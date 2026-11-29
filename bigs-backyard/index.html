@@ -135,6 +135,10 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
 .bb-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; line-height: 1.5; }
 .bb-chart { position: relative; width: 100%; min-width: 0; }
 .bb-chart svg { display: block; overflow: visible; }
+.bb-photo { --veil: 0.8; background: linear-gradient(color-mix(in srgb, var(--color-panel) calc(var(--veil) * 100%), transparent), color-mix(in srgb, var(--color-panel) calc(var(--veil) * 100%), transparent)), url("img/yard-dots-bg.jpg") center 70% / cover no-repeat; border-radius: var(--cds-radius); }
+@property --veil { syntax: '<number>'; inherits: false; initial-value: 0.8; }
+.bb-photo-credit { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.bb-photo-credit a { color: inherit; }
 .bb-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .bb-chip { display: inline-flex; gap: 8px; align-items: center; font: inherit; font-size: var(--cds-font-size-caption); font-weight: 600; color: var(--color-fg); background: transparent; border: 1px solid var(--color-border-line); border-radius: 999px; padding: 5px 12px; cursor: pointer; font-variant-numeric: tabular-nums; }
 .bb-chip i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 1.5px solid var(--c); }
@@ -254,8 +258,9 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
         <p class="bb-note">Pick the championships to stack. Each dot is one runner, placed on the yard where they stopped. Hover a dot for the name and nation.</p>
         <div class="bb-chips" id="yard-chips" role="group" aria-label="Championships to show"></div>
         <div class="bb-read" id="yard-read" aria-live="polite"></div>
-        <div class="bb-chart bb-h450 dash-skeleton" id="chart-yarddots" data-draw="yardDots" data-source="runners" role="img" aria-label="One dot per runner, stacked by the yard where they stopped, for the chosen championships"></div>
+        <div class="bb-chart bb-photo bb-h450 dash-skeleton" id="chart-yarddots" data-draw="yardDots" data-source="runners" role="img" aria-label="One dot per runner, stacked by the yard where they stopped, for the chosen championships"></div>
         <ul class="bb-legend" id="yard-leg"></ul>
+        <p class="bb-photo-credit">Background: Photo by <a href="https://unsplash.com/@falaqkun?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Falaq Lazuardi</a> on <a href="https://unsplash.com/photos/man-in-gray-t-shirt-and-black-shorts-playing-golf-during-daytime-RtUK6jT5y_A?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a></p>
         <p class="bb-note">The 100-mile mark is a magnet. In 2026, <b data-draw="num" data-source="tests" data-where="id=spike24" data-field="a" data-fmt="int">—</b> of <b data-draw="num" data-source="headline" data-field="runners">—</b> starters stopped at exactly 24 yards, and <b data-draw="num" data-source="tests" data-where="id=spike24ns" data-field="team" data-fmt="int">—</b> of them were <span data-draw="num" data-source="tests" data-where="id=spike24ns" data-field="teamName" data-fmt="text">—</span>'s team, who stopped together. The other <b data-draw="num" data-source="tests" data-where="id=spike24ns" data-field="a" data-fmt="int">—</b> are still <b data-draw="num" data-source="tests" data-where="id=spike24ns" data-field="effect" data-fmt="x">—</b> the average of the yards around them <span class="bb-badge" data-draw="badge" data-source="tests" data-where="id=spike24ns" data-field="result">—</span>. A smaller peak follows at 48 yards <span class="bb-badge" data-draw="badge" data-source="tests" data-where="id=spike48" data-field="result">—</span>. The bump at 72 yards is within noise <span class="bb-badge" data-draw="badge" data-source="tests" data-where="id=spike72" data-field="result">—</span>. Counts are runners, not shares, so a bigger field makes a taller pile.</p>
       <p class="chart-src"><b>Source:</b> <a href="https://makeovermonday.vercel.app/dataset/big-s-backyard-ultramarathon-world-team-championships" target="_blank" rel="noopener">Big’s Backyard Ultramarathon World Team Championships</a> (MakeoverMonday dataset), race results from the World Team Championships. Official site: <a href="https://wtc2026.bigsbackyardultra.com/" target="_blank" rel="noopener">Big’s Backyard Ultra</a>.</p>
 </div>
@@ -865,6 +870,35 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     const l = document.createElement('label'); l.className = 'bb-chk'; l.innerHTML = '<input type="checkbox" checked> Mark the biggest stop-together team'; l.querySelector('input').addEventListener('change', (e) => { edTeam = e.target.checked; dash.draw('yardDots'); dash.draw('yardHazard'); }); box.appendChild(l);
   };
   window.bbSetEditions = (list) => { edOn.clear(); list.forEach((y) => edOn.add(y)); document.querySelectorAll('#yard-chips .bb-chip').forEach((b) => b.setAttribute('aria-pressed', edOn.has(Number(b.dataset.y)))); dash.draw('yardDots'); dash.draw('yardHazard'); };
+  // Intro for the yard-dots chart (~5 s): the photo alone, then the axes build, the stacks sweep in left to right, and the photo fades behind them.
+  // Plays once when the chart scrolls into view, and again on the home page's Replay button. Skipped for reduced motion.
+  const RMQ = window.matchMedia('(prefers-reduced-motion: reduce)'); let yardAnim = RMQ.matches ? null : 'io', yardIO = null;
+  const yardIntro = (el, svgEl) => {
+    if (yardIO) { yardIO.disconnect(); yardIO = null; }
+    if (!yardAnim || !svgEl.animate) return;
+    const mode = yardAnim, END = 5000, fadeVeil = !!(window.CSS && CSS.registerProperty);
+    if (fadeVeil) el.style.setProperty('--veil', '0'); svgEl.style.opacity = '0';
+    const play = () => {
+      yardAnim = null; yardIO = null; svgEl.style.opacity = ''; el.style.removeProperty('--veil');
+      const A = (n, kf, delay, dur, ease) => n.animate(kf, { delay, duration: dur, easing: ease || 'ease-out', fill: 'backwards' });
+      if (fadeVeil) A(el, [{ '--veil': 0 }, { '--veil': 0.8 }], 500, END - 500, 'ease-in-out');
+      const q = (sel) => [...svgEl.querySelectorAll(sel)];
+      const grow = (n, delay, dur) => { n.style.transformBox = 'fill-box'; n.style.transformOrigin = '0 50%'; A(n, [{ opacity: 0, transform: 'scaleX(0)' }, { opacity: 1, transform: 'scaleX(1)' }], delay, dur, 'ease-in-out'); };
+      q('.bb-axis-l').forEach((n) => grow(n, 700, 700));
+      q('.bb-grid-l').reverse().forEach((n, i) => grow(n, 900 + i * 90, 600));
+      q('.bb-band').forEach((n, i) => A(n, [{ opacity: 0 }, { opacity: 1 }], 1000 + i * 100, 500));
+      q('.bb-tick, .bb-axt').forEach((n) => A(n, [{ opacity: 0 }, { opacity: 1 }], 1100, 600));
+      const dots = q('circle'); if (!dots.length) return;
+      const xs = dots.map((n) => +n.getAttribute('cx')), x0 = Math.min(...xs), x1 = Math.max(...xs), T0 = 1700, SPAN = 2850, seen = new Map(); let t24 = null;
+      dots.forEach((n, i) => { const k = xs[i], row = seen.get(k) || 0; seen.set(k, row + 1); const f = x1 > x0 ? (k - x0) / (x1 - x0) : 0;
+        n.style.transformBox = 'fill-box'; n.style.transformOrigin = 'center';
+        A(n, [{ opacity: 0, transform: 'scale(0.3)' }, { opacity: 1, transform: 'scale(1)' }], T0 + f * SPAN + Math.min(row * 6, 260), 160); });
+      const lab = svgEl.querySelector('.bb-labstrong'); if (lab) { const lx = +lab.getAttribute('x'); t24 = T0 + ((lx - x0) / (x1 - x0 || 1)) * SPAN + 500; A(lab, [{ opacity: 0 }, { opacity: 1 }], Math.min(t24, END - 450), 450); }
+    };
+    if (mode === 'now' || !('IntersectionObserver' in window)) play();
+    else { yardIO = new IntersectionObserver((es) => { if (es[0].isIntersecting) { yardIO.disconnect(); play(); } }, { threshold: 0.4 }); yardIO.observe(el); }
+  };
+  addEventListener('message', (e) => { if (e.data && e.data.type === 'pug-replay' && !RMQ.matches) { yardAnim = 'now'; dash.draw('yardDots'); } });
   dash.draw('yardDots', (el) => {
     const got = state(el, ['runners']); if (!got) return; chips();
     const all = edRows(got[0]); const TOP = edTop(all); const sel = EDS.filter((y) => edOn.has(y)); const rows = all.filter((r) => edOn.has(r.y));
@@ -887,6 +921,7 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     document.getElementById('yard-read').innerHTML = `<div><b>${f0(rows.length)}</b>runners shown</div><div><b>${n24}</b>stopped at 24 yards (${pct1(n24 / rows.length)})</div><div><b>${n48}</b>stopped at 48 yards (${pct1(n48 / rows.length)})</div>`;
     const lg = document.getElementById('yard-leg'); const tn = TOP[2026]; const tc = all.filter((o) => o.y === 2026 && o.yd === 24 && o.nat === tn).length;
     lg.innerHTML = sel.map((yy) => `<li><span class="bb-sw" style="background:${col(yearIdx[yy])};border-radius:50%"></span>${yy} (${f0(all.filter((o) => o.y === yy).length)} runners)</li>`).join('') + (edTeam && sel.includes(2026) ? `<li><span class="bb-sw" style="background:var(--color-fg);border-radius:50%"></span>${tn}'s team, 2026 (${tc} stopped together at 24)</li>` : '') + '<li><span class="bb-sw" style="background:var(--cds-chart-grid)"></span>Milestone yards (24, 48, 72…)</li>';
+    yardIntro(el, svg.node());
   });
   dash.draw('yardHazard', (el) => {
     const got = state(el, ['runners']); if (!got) return;
