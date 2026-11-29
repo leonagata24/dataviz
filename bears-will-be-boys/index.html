@@ -225,9 +225,14 @@ details.tbl .n { text-align: right; }
 .chart-src { grid-column: 1 / -1; margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: var(--fg-muted); }
 .chart-src b { font-weight: 600; }
 .chart-src a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+html.pug-embed .keyrow li:last-child{display:none}
+.vl.inw{fill:#fff}
+.icbg{fill:transparent;pointer-events:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .icbg{fill:#E8E4DA}}
+:root[data-theme="dark"] .icbg{fill:#E8E4DA}
 </style>
 <link rel="stylesheet" href="../pug-header.css">
-<script src="../embed.js?v=6"></script><script defer src="../analytics.js"></script><script defer src="../stat-info.js?v=1"></script><script defer src="../feedback.js?v=2"></script>
+<script src="../embed.js?v=9"></script><script defer src="../analytics.js"></script><script defer src="../stat-info.js?v=1"></script><script defer src="../feedback.js?v=2"></script>
 </head>
 <body>
 <div class="w">
@@ -454,7 +459,8 @@ const tiles = [
 $("#tiles").innerHTML = tiles.map(t => `<div class="tile"><span class="tile-l">${t[0]}</span><span class="tile-v">${t[1]}</span><span class="tile-s">${t[2]}</span></div>`).join("");
 
 /* ---------- 1. diverging bars by animal ---------- */
-const s1 = {sort: "n", show: "20"};
+const EMB = !!window.PUG_EMBED;
+const s1 = {sort: "n", show: EMB ? "all" : "20"};
 $("#s1p").innerHTML = `Each row is an animal, split by pronoun. ${bigG.length} animals appear five or more times and cover ${pct(NC - other.n, NC)}% of all characters. Frogs (${byG.get("frog").h} of ${byG.get("frog").n}), fish and foxes are almost all male. Birds and ducks are the only common animals with more girls than boys, and cats come close to even.`;
 function drawC1() {
   let rows = bigG.slice();
@@ -464,7 +470,7 @@ function drawC1() {
   if (s1.sort === "she") rows.sort((a, b) => sh(a) - sh(b) || b.n - a.n);
   if (s1.show === "20") rows = rows.slice(0, 20);
   else rows.push(other);
-  const cw = $("#c1").clientWidth || 760, W = Math.max(340, Math.min(cw, 980)), narrow = W < 560, L = narrow ? 128 : 166, R = narrow ? 40 : 64, rowH = 26, top = 40, H = top + rows.length * rowH + 8;
+  const cw = $("#c1").clientWidth || 760, W = Math.max(340, Math.min(cw, 980)), narrow = W < 560, L = narrow ? 128 : 166, R = narrow ? 40 : 64, rowH = EMB ? 20 : 26, top = 40, H = top + rows.length * rowH + 8;
   const plotW = W - L - R, mid = L + plotW / 2;
   const mx = Math.max(...bigG.map(o => Math.max(o.h, o.s)), other.h, other.s);
   const xs = v => v / mx * (plotW / 2);
@@ -480,14 +486,16 @@ function drawC1() {
     const y = top + k * rowH, g = el("g", {}, svg);
     const hit = el("rect", {x: 0, y, width: W, height: rowH, rx: 4, class: "rowhit" + (state.a === o.g ? " on" : "")}, g);
     const lab = el("text", {x: o.other ? 20 : rowH + 22, y: y + rowH / 2 + 4.5, class: "lb"}, g);
-    lab.textContent = o.other ? `${restG.length} other animals` : `${o.g}`;
+    lab.textContent = o.other ? `${restG.length} others` : `${o.g}`;
+    if (!o.other && ICONS[o.g]) el("rect", {x: 19, y, width: rowH, height: rowH, rx: 5, class: "icbg"}, g);
     if (!o.other && ICONS[o.g]) el("image", {href: ICONS[o.g], x: 20, y: y + 1, width: rowH - 2, height: rowH - 2}, g);
-    const bh = 14, by = y + (rowH - bh) / 2;
+    const bh = EMB ? 11 : 14, by = y + (rowH - bh) / 2, ty = by + bh / 2 + 4;
     if (o.h) el("rect", {x: mid - xs(o.h), y: by, width: Math.max(xs(o.h) - 1, 1), height: bh, rx: 3, class: "he"}, g);
     if (o.s) el("rect", {x: mid + 1, y: by, width: Math.max(xs(o.s) - 1, 1), height: bh, rx: 3, class: "she"}, g);
-    const vh = el("text", {x: mid - xs(o.h) - 5, y: by + 11, "text-anchor": "end", class: "vl"}, g); vh.textContent = o.h || "";
-    const vs = el("text", {x: mid + xs(o.s) + 5, y: by + 11, class: "vl"}, g); vs.textContent = o.s || "";
-    const p = el("text", {x: W, y: by + 11, "text-anchor": "end", class: "vl"}, g); p.textContent = pct(o.h, o.h + o.s) + "%";
+    const inside = o.other && mid - xs(o.h) - 34 < L;
+    const vh = el("text", inside ? {x: mid - xs(o.h) + 6, y: ty, class: "vl inw"} : {x: mid - xs(o.h) - 5, y: ty, "text-anchor": "end", class: "vl"}, g); vh.textContent = o.h || "";
+    const vs = el("text", {x: mid + xs(o.s) + 5, y: ty, class: "vl"}, g); vs.textContent = o.s || "";
+    const p = el("text", {x: W, y: ty, "text-anchor": "end", class: "vl"}, g); p.textContent = pct(o.h, o.h + o.s) + "%";
     const nb = o.other ? null : o.books.size;
     const html = `<b>${o.other ? restG.length + " other animals" : o.g}</b><br>${o.h} he/him · ${o.s} she/her${o.i ? " · " + o.i + " it" : ""}<br><span class="m">${o.n} characters${nb ? " in " + nb + " books" : ""}${o.other ? "" : " · click to list them"}</span>`;
     hit.addEventListener("mousemove", e => showTip(e, html)); hit.addEventListener("mouseleave", hideTip);

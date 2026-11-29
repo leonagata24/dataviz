@@ -18,7 +18,7 @@
     "mc-trend": ["#trend .panel"],
     "cc-map": ["#map .plate"],
     "bb-stops": ["#chart-yarddots", ".bb-card"],
-    "bw-animals": ["#c1c", ".card"],
+    "bw-animals": ["section[aria-labelledby=\"s1\"] .card"],
     "tn-offseason": ["#offseason .panel"],
     "uf-rate": ["#cFun", ".card"],
     "cf-scatter": ["#flip"],
@@ -62,7 +62,7 @@
     var CTRL = {
       "mn-dist": [".ctrl", ".note"], "hb-surv": [".replay", ".note", ".chart-src"], "cc-map": [".slider", ".ticks", ".note-s", ".why", ".chart-src"],
       "lk-matrix": [".cap"], "pz-ai": [".chart-src"], "mc-trend": [".hint", ".chart-src"], "tn-offseason": [".chart-src"],
-      "bb-stops": [".bb-chips", ".bb-note", ".chart-src"], "bw-animals": [".controls", ".cstat", ".sec-p", ".chart-src"], "uf-rate": [".controls", ".cstat", ".sec-p", ".chart-src"], "cf-scatter": [".fp", ".chart-src"]
+      "bb-stops": [".bb-chips", ".bb-note", ".chart-src"], "bw-animals": [".controls", ".cstat", ".sec-p", ".chart-src", ".tbl"], "uf-rate": [".controls", ".cstat", ".sec-p", ".chart-src"], "cf-scatter": [".fp", ".chart-src"]
     }[key] || [];
     for (var c = 0; c < CTRL.length; c++) {
       var hits = el.querySelectorAll(CTRL[c]);
