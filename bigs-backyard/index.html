@@ -870,9 +870,9 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     const all = edRows(got[0]); const TOP = edTop(all); const sel = EDS.filter((y) => edOn.has(y)); const rows = all.filter((r) => edOn.has(r.y));
     const g = geo(el); const { W, small, L, R, band } = g; const T = 22, B = 62, H = small ? 380 : 450, base = H - B, avail = base - T - 6;
     const stacks = d3.group(rows, (r) => r.yd); const mx = d3.max([...stacks.values()], (v) => v.length) || 1;
-    const cand = d3.range(1, 7).map((c) => ({ c, d: Math.min(band / c, avail / Math.ceil(mx / c)) })); const dmax = d3.max(cand, (o) => o.d); const pk = cand.find((o) => o.d >= 0.8 * dmax);
+    const ymax = Math.ceil(mx / 20) * 20 || 20; const cand = d3.range(1, 7).map((c) => ({ c, d: Math.min(band / c, avail / Math.ceil(ymax / c)) })); const dmax = d3.max(cand, (o) => o.d); const pk = cand.find((o) => o.d >= 0.8 * dmax);
     const c = pk.c, d = Math.min(pk.d, small ? 6 : 8), r = Math.max(0.9, d / 2 - 0.35);
-    const ymax = Math.ceil(mx / 20) * 20 || 20; const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
     const xc = (k) => L + (k - 0.5) * band, y = (n) => base - n / c * d; const step = ymax > 120 ? 40 : ymax > 60 ? 20 : 10;
     d3.range(0, ymax + 1, step).forEach((t) => { svg.append('line').attr('class', 'bb-grid-l').attr('x1', L).attr('x2', W - R).attr('y1', y(t)).attr('y2', y(t)); svg.append('text').attr('class', 'bb-tick').attr('x', L - 7).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(t); });
     [24, 48, 72, 96, 120].forEach((k) => svg.append('rect').attr('class', 'bb-band').attr('x', xc(k) - band * (c > 1 ? 0.55 : 0.5)).attr('y', T).attr('width', band * (c > 1 ? 1.1 : 1)).attr('height', base - T));
