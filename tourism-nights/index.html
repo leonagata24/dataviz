@@ -185,7 +185,7 @@ footer p { margin: 0; }
 </style>
 
 <link rel="stylesheet" href="../pug-header.css">
-<script src="../embed.js?v=8"></script><script defer src="../analytics.js"></script><script defer src="../stat-info.js?v=1"></script><script defer src="../feedback.js?v=2"></script>
+<script src="../embed.js?v=9"></script><script defer src="../analytics.js"></script><script defer src="../stat-info.js?v=1"></script><script defer src="../feedback.js?v=2"></script>
 </head>
 <body>
 <div class="wrap">
@@ -563,8 +563,13 @@ $("#codes").textContent = Object.entries(CN).map(([c, n]) => `${c} ${n}`).join("
   const final = () => { [...dots, ...qd, ...qb, ...labs].forEach((n) => { n.style.transition = ""; n.style.opacity = 1; }); };
   const hold = () => { dots.forEach((n) => { n.style.transition = "opacity .25s"; n.style.opacity = 0; }); [...qd, ...qb, ...labs].forEach((n) => { n.style.transition = "none"; n.style.opacity = 0; }); };
   let run = 0;
+  const SHORT = { "Paris region (Île-de-France)": "Paris region", "Rhône-Alpes (Lyon, Alps)": "Rhône-Alpes (Lyon, Alps)" };
   const flash = (name, col, ok) => { const d = svgE.querySelector(`.dot[data-n="${CSS.escape(name)}"]`); if (!d) return;
-    const cx = +d.getAttribute("cx"), cy = +d.getAttribute("cy");
+    const cx = +d.getAttribute("cx"), cy = +d.getAttribute("cy"), rr = +d.getAttribute("r");
+    const up = name.startsWith("Paris"), tx = document.createElementNS("http://www.w3.org/2000/svg", "text"); tx.setAttribute("class", "lab flash"); tx.setAttribute("x", up ? cx : cx + rr + 7); tx.setAttribute("y", up ? cy - 95 : cy + 4); if (up) tx.setAttribute("text-anchor", "middle");
+    let ln = null; if (up) { ln = document.createElementNS("http://www.w3.org/2000/svg", "line"); ln.setAttribute("class", "flash"); ln.setAttribute("x1", cx); ln.setAttribute("x2", cx); ln.setAttribute("y1", cy - rr - 2); ln.setAttribute("y2", cy - 88); ln.setAttribute("stroke", col); ln.setAttribute("stroke-width", 1.2); ln.style.transition = "opacity .35s"; ln.style.opacity = 0; svgE.appendChild(ln); requestAnimationFrame(() => (ln.style.opacity = 1)); setTimeout(() => { ln.style.opacity = 0; setTimeout(() => ln.remove(), 400); }, 2400); }
+    tx.setAttribute("style", `font-weight:700;fill:${col};paint-order:stroke;stroke:var(--paper);stroke-width:3px;opacity:0;transition:opacity .35s`); tx.textContent = SHORT[name] || name; svgE.appendChild(tx);
+    requestAnimationFrame(() => (tx.style.opacity = 1)); setTimeout(() => { tx.style.opacity = 0; setTimeout(() => tx.remove(), 400); }, 2400);
     for (let k = 0; k < 2; k++) setTimeout(() => { if (!ok()) return; const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
       c.setAttribute("class", "flash"); c.setAttribute("cx", cx); c.setAttribute("cy", cy); c.setAttribute("r", 8); c.setAttribute("fill", "none"); c.setAttribute("stroke", col); c.setAttribute("stroke-width", 2.5); svgE.appendChild(c);
       c.animate([{ r: 8, strokeOpacity: 1 }, { r: 34, strokeOpacity: 0 }], { duration: 800, easing: "ease-out" }).onfinish = () => c.remove(); }, k * 420); };
