@@ -13,6 +13,13 @@
 .dqa-t td:nth-child(2){width:84px}.dqa-t td:nth-child(3){width:44%}
 @media(max-width:700px){.dqa-t{min-width:0}.dqa-t thead{display:none}.dqa-t tr,.dqa-t th,.dqa-t td{display:block;width:auto!important}.dqa-t tr{border-top:1px solid var(--rule);padding:10px 0}.dqa-t tbody th,.dqa-t td{border:0;padding:3px 0}.dqa-t tbody th{font-size:15px}.dqa-t td[data-l="Found"]::before,.dqa-t td[data-l="Done"]::before{content:attr(data-l) ": ";font-weight:700;color:var(--muted)}}
 .dqa-r{display:inline-block;border:1px solid var(--muted);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap}
+.quad { font-family: var(--f-body); font-size: 12.5px; font-weight: 700; pointer-events: none; }
+.quad.n { font-weight: 500; font-size: 11.5px; }
+.qb { fill: none; stroke-width: 1.2; }
+.replay-row { text-align: right; margin: 2px 0 0; }
+.replay { font: 600 10.5px var(--f-body); color: var(--muted); background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 1px 8px; cursor: pointer; }
+.replay:hover { border-color: var(--ink); color: var(--ink); }
+html.pug-embed .replay-row, html.pug-embed .swipe { display: none; }
 .chart-src { grid-column: 1 / -1; margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
 .chart-src b { font-weight: 600; }
 .chart-src a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
@@ -29,6 +36,7 @@
   --bg: #f2f5f7; --paper: #ffffff; --ink: #0f1f29; --ink-2: #374955; --muted: #5d6d78;
   --rule: #d8e0e6; --grid: #e7ecf0; --chip: #e9eef2;
   --s0: #eef3f5; --s1: #d3ebea; --s2: #a6d5d4; --s3: #6fb7b8; --s4: #3d9497; --s5: #1c6f74; --s6: #0a4a50;
+  --qa: #4a46c8; --qb: #0d8a5c; --qc: #c4281f; --qd: #b0307a;
   --q4: #b8650f; --q4-soft: #f4dfc4; --na: #e3e7ea; --land: #e9edf0;
   --f-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
   --f-body: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
@@ -36,6 +44,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    --qa: #9a97ff; --qb: #3fd19b; --qc: #ff6b5e; --qd: #ff7fc0;
     --bg: #0c151a; --paper: #131f26; --ink: #e5edf1; --ink-2: #b8c6ce; --muted: #8a9aa5;
     --rule: #24343e; --grid: #1c2a32; --chip: #1c2b33;
     --s0: #162329; --s1: #173a3f; --s2: #1c5459; --s3: #237276; --s4: #3a9599; --s5: #6dbcbc; --s6: #b2e2df;
@@ -44,6 +53,7 @@
   }
 }
 :root[data-theme="dark"] {
+  --qa: #9a97ff; --qb: #3fd19b; --qc: #ff6b5e; --qd: #ff7fc0;
   --bg: #0c151a; --paper: #131f26; --ink: #e5edf1; --ink-2: #b8c6ce; --muted: #8a9aa5;
   --rule: #24343e; --grid: #1c2a32; --chip: #1c2b33;
   --s0: #162329; --s1: #173a3f; --s2: #1c5459; --s3: #237276; --s4: #3a9599; --s5: #6dbcbc; --s6: #b2e2df;
@@ -175,7 +185,7 @@ footer p { margin: 0; }
 </style>
 
 <link rel="stylesheet" href="../pug-header.css">
-<script src="../embed.js?v=6"></script><script defer src="../analytics.js"></script><script defer src="../stat-info.js?v=1"></script><script defer src="../feedback.js?v=2"></script>
+<script src="../embed.js?v=8"></script><script defer src="../analytics.js"></script><script defer src="../stat-info.js?v=1"></script><script defer src="../feedback.js?v=2"></script>
 </head>
 <body>
 <div class="wrap">
@@ -508,7 +518,7 @@ $("#codes").textContent = Object.entries(CN).map(([c, n]) => `${c} ${n}`).join("
 /* off-season bubbles: share of year in Q4 against December-to-October ratio */
 (function () {
   const W = 1000, H = 496, m = { t: 20, r: 20, b: 34, l: 66 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
-  const yMax = 0.4, lo = 0.1, hi = 5, even = 92 / 365;
+  const yMax = 0.45, lo = 0.1, hi = 5, even = 92 / 365;
   const x = (v) => m.l + ((Math.log(Math.min(hi, Math.max(lo, v))) - Math.log(lo)) / (Math.log(hi) - Math.log(lo))) * iw, y = (v) => m.t + ih - (v / yMax) * ih;
   const rad = (t) => 2.5 + Math.sqrt(t / 4e7) * 12.5;
   const euS = EU.q4 / EU.t; $("#eu-q4").textContent = pct(euS, 1);
@@ -523,21 +533,53 @@ $("#codes").textContent = Object.entries(CN).map(([c, n]) => `${c} ${n}`).join("
   g += `<line class="base" x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}"/>`;
   const refs = [[even, `an even year ${pct(even)}`, "var(--q4)", ""], [med, `typical region ${pct(med)}`, "var(--ink-2)", "2 3"], [euS, `EU total ${pct(euS, 1)}`, "var(--ink)", "5 4"]];
   refs.forEach(([v, t, c, d], i) => (g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-width="1.2" ${d ? `stroke-dasharray="${d}"` : ""}/><text x="${i === 0 ? W - m.r - 4 : m.l + 6}" y="${y(v) + (i === 0 ? -6 : i === 1 ? -5 : 14)}" text-anchor="${i === 0 ? "end" : "start"}" style="fill:${c};paint-order:stroke;stroke:var(--paper);stroke-width:3px">${t}</text>`));
+  const XQ = x(1.6), YQ = y(0.22), TT = m.t, BB = m.t + ih, LL = m.l, RR = W - m.r, QC = ["var(--qa)", "var(--qb)", "var(--qc)", "var(--qd)"];
+  const qn = [R.filter((r) => r.q4s > 0.22 && r.ratio < 1.6).length, R.filter((r) => r.q4s > 0.22 && r.ratio >= 1.6).length, R.filter((r) => r.q4s <= 0.22 && r.ratio < 1.6).length, R.filter((r) => r.q4s <= 0.22 && r.ratio >= 1.6).length];
+  g += `<line x1="${XQ}" x2="${XQ}" y1="${TT}" y2="${BB}" stroke="var(--ink-2)" stroke-opacity=".55" stroke-width="1"/><line x1="${LL}" x2="${RR}" y1="${YQ}" y2="${YQ}" stroke="var(--ink-2)" stroke-opacity=".55" stroke-width="1"/>`;
+  [`M${XQ},${TT}H${LL}V${YQ}`, `M${XQ},${TT}H${RR}V${YQ}`, `M${XQ},${BB}H${LL}V${YQ}`, `M${XQ},${BB}H${RR}V${YQ}`].forEach((d, i) => (g += `<path class="qb" data-i="${i}" d="${d}" stroke="${QC[i]}"/>`));
   [...R].sort((a, b) => b.t - a.t).forEach((r) => (g += `<circle class="dot" data-n="${esc(r.n)}" cx="${x(r.ratio)}" cy="${y(r.q4s)}" r="${rad(r.t)}" fill="var(${cls(r)})" fill-opacity=".5" stroke="var(${cls(r)})" stroke-width="1"/>`));
-  const L = [["Alsace", -1, -12, "end"], ["Northern and Eastern Finland", -1, 22, "end"], ["South-West Oltenia", -1, -8, "end"], ["Vienna", 1, -12, "start"], ["Prague", -1, -14, "end"], ["Budapest", 1, 16, "start"], ["Canary Islands", 1, -10, "start"], ["Adriatic Croatia", 1, -12, "start"], ["Ionian Islands", 1, 18, "start"], ["La Réunion", 1, -10, "start"]];
+  const L = [["Alsace", -1, -12, "end"], ["Northern and Eastern Finland", -1, 22, "end"], ["South-West Oltenia", -1, -8, "end"], ["Vienna", 1, -12, "start"], ["Prague", -1, -14, "end"], ["Budapest", 1, 16, "start"], ["Canary Islands", 1, -10, "start"], ["Adriatic Croatia", 1, -12, "start"], ["Ionian Islands", 1, -30, "start"], ["La Réunion", 1, -10, "start"]];
   L.forEach(([n, dx, dy, an]) => { const r = R.find((v) => v.n === n); if (!r) return;
     g += `<text class="lab" x="${x(r.ratio) + dx * (rad(r.t) + 3)}" y="${y(r.q4s) + dy}" text-anchor="${an}" style="font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3px">${esc(n)}</text>`; });
+  const QN = ["Always-busy pugs", "Christmas-gathering pugs", "Off-season nappers", "Snow-zoomies pugs"], QX = [LL + 10, RR - 10, LL + 10, RR - 10], QY = [TT + 17, TT + 17, BB - 24, BB - 24], QA = ["start", "end", "start", "end"];
+  QN.forEach((t, i) => (g += `<text class="quad qd" data-i="${i}" x="${QX[i]}" y="${QY[i]}" text-anchor="${QA[i]}" style="fill:${QC[i]};paint-order:stroke;stroke:var(--paper);stroke-width:3px">${t}</text><text class="quad n qd" data-i="${i}" x="${QX[i]}" y="${QY[i] + 14}" text-anchor="${QA[i]}" style="fill:${QC[i]};paint-order:stroke;stroke:var(--paper);stroke-width:3px">${qn[i]} regions</text>`));
   g += `<text transform="translate(15 ${m.t + ih / 2}) rotate(-90)" text-anchor="middle" style="fill:var(--ink-2);font-weight:500">Share of the year’s nights in October to December</text></svg>`;
   const lg = (c, t) => `<span style="display:inline-flex;align-items:center;gap:6px"><svg width="14" height="14" style="flex:none" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="var(${c})" fill-opacity=".5" stroke="var(${c})"/></svg>${t}</span>`;
   const leg = `<div class="legend" style="margin-top:10px;gap:6px 18px;padding-left:4px">${lg("--q4", `Christmas jump: December at least 1.6× October and Q4 above 22% (${nX} regions)`)}${lg("--s5", `Busy all autumn: Q4 above 22% (${nB})`)}${lg("--s3", "All other regions")}<span>Bubble area = total nights in 2025</span></div>`;
   const note = `<p class="note" style="margin-top:8px">${nEven} of ${R.length} regions reach an even year’s share of Q4 (92 of 365 days, ${pct(even, 1)}). The EU total, ${pct(euS, 1)}, counts every night equally, so huge summer coasts such as Adriatic Croatia (39M nights, 4%) pull it below the typical region, ${pct(med, 1)}. The “Christmas jump” rule is mine, not a standard, and small regions have noisy ratios, so read the big bubbles first.</p>`;
-  const box = $("#scatter"); box.innerHTML = `<div style="overflow-x:auto"><div style="min-width:600px">${g}</div></div><p class="note" style="margin:4px 0 0;text-align:center;font-weight:600;color:var(--ink-2)">Across: how much busier December is than October (December nights ÷ October nights, log scale)</p><p class="note swipe" style="margin:2px 0 0;text-align:center">Swipe the chart sideways to see all of it.</p>${leg}${note}`; const tip = $("#tip-x");
+  const box = $("#scatter"); box.innerHTML = `<div style="overflow-x:auto"><div style="min-width:600px">${g}</div></div><p class="note" style="margin:4px 0 0;text-align:center;font-weight:600;color:var(--ink-2)">Across: how much busier December is than October (December nights ÷ October nights, log scale)</p><p class="note swipe" style="margin:2px 0 0;text-align:center">Swipe the chart sideways to see all of it.</p><div class="replay-row"><button type="button" class="replay" id="tn-replay">↻ Replay</button></div>${leg}${note}`; const tip = $("#tip-x");
   box.querySelectorAll(".dot").forEach((c) => {
     const r = R.find((v) => v.n === c.dataset.n);
     c.addEventListener("mousemove", (e) => { const b = box.parentElement.getBoundingClientRect();
       tipAt(tip, box.parentElement, e.clientX - b.left, e.clientY - b.top, `<b>${esc(r.label)}</b><br>${fmtM(r.t, 2)} nights in 2025<br>Q4: ${fmtM(r.q4, 2)} · ${pct(r.q4s, 1)} of its year<br>December is ${r.ratio.toFixed(1)}× October`); });
     c.addEventListener("mouseleave", () => hideTip(tip));
   });
+
+  /* animation: bubbles appear left to right, then each quadrant name fades in with its representative region flashing, then the region labels */
+  const svgE = box.querySelector("svg"), dots = [...svgE.querySelectorAll(".dot")].sort((a, b) => +a.getAttribute("cx") - +b.getAttribute("cx")),
+    qd = [...svgE.querySelectorAll("text.qd")], qb = [...svgE.querySelectorAll("path.qb")], labs = [...svgE.querySelectorAll("text.lab")];
+  const REP = ["Paris region (Île-de-France)", "Alsace", "Adriatic Croatia", "Rhône-Alpes (Lyon, Alps)"];
+  const fade = (n, v) => { n.style.transition = "opacity .45s"; n.style.opacity = v; };
+  const final = () => { [...dots, ...qd, ...qb, ...labs].forEach((n) => { n.style.transition = ""; n.style.opacity = 1; }); };
+  const hold = () => { dots.forEach((n) => { n.style.transition = "opacity .25s"; n.style.opacity = 0; }); [...qd, ...qb, ...labs].forEach((n) => { n.style.transition = "none"; n.style.opacity = 0; }); };
+  let run = 0;
+  const flash = (name, col, ok) => { const d = svgE.querySelector(`.dot[data-n="${CSS.escape(name)}"]`); if (!d) return;
+    const cx = +d.getAttribute("cx"), cy = +d.getAttribute("cy");
+    for (let k = 0; k < 2; k++) setTimeout(() => { if (!ok()) return; const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      c.setAttribute("class", "flash"); c.setAttribute("cx", cx); c.setAttribute("cy", cy); c.setAttribute("r", 8); c.setAttribute("fill", "none"); c.setAttribute("stroke", col); c.setAttribute("stroke-width", 2.5); svgE.appendChild(c);
+      c.animate([{ r: 8, strokeOpacity: 1 }, { r: 34, strokeOpacity: 0 }], { duration: 800, easing: "ease-out" }).onfinish = () => c.remove(); }, k * 420); };
+  const play = () => { const my = ++run, ok = () => run === my, wait = (ms, f) => setTimeout(() => { if (ok()) f(); }, ms);
+    svgE.querySelectorAll(".flash").forEach((n) => n.remove()); hold();
+    const t0 = performance.now(), N = dots.length; let shown = 0;
+    (function step(now) { if (!ok()) return; const k = Math.min(N, Math.ceil((now - t0) / 5000 * N)); for (; shown < k; shown++) fade(dots[shown], 1);
+      if (shown < N) { requestAnimationFrame(step); return; }
+      [0, 1, 2, 3].forEach((i) => wait(500 + i * 1300, () => { qd.filter((n) => +n.dataset.i === i).forEach((n) => fade(n, 1)); fade(qb[i], 1); flash(REP[i], `var(--q${"abcd"[i]})`, ok); }));
+      wait(500 + 4 * 1300, () => labs.forEach((n) => fade(n, 1))); })(t0); };
+  const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  box.__play = play;
+  if (rm) final(); else { hold(); const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); play(); } }, { threshold: 0.4 }); io.observe(box); }
+  addEventListener("message", (e) => { if (e.data && e.data.type === "pug-replay" && !rm) play(); });
+  $("#tn-replay").onclick = () => { if (!rm) play(); else final(); };
 })();
 </script>
 <script>
