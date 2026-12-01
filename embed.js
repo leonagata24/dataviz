@@ -20,6 +20,7 @@
     "bb-stops": ["#chart-yarddots", ".bb-card"],
     "bw-animals": ["section[aria-labelledby=\"s1\"] .card"],
     "tn-offseason": ["#offseason .panel"],
+    "tn-map": ["#map-sec .panel"],
     "uf-rate": ["#cFun", ".card"],
     "cf-scatter": ["#flip"],
     "lk-matrix": ["#s5 .card"]
@@ -61,7 +62,7 @@
     // on the home page the chart is a preview: remove the simulation controls and selections (they live on the full page)
     var CTRL = {
       "mn-dist": [".ctrl", ".note"], "hb-surv": [".replay", ".note", ".chart-src"], "cc-map": [".slider", ".ticks", ".note-s", ".why", ".chart-src"],
-      "lk-matrix": [".cap"], "pz-ai": [".chart-src"], "mc-trend": [".hint", ".chart-src"], "tn-offseason": [".chart-src"],
+      "lk-matrix": [".cap"], "pz-ai": [".chart-src"], "mc-trend": [".hint", ".chart-src"], "tn-offseason": [".chart-src"], "tn-map": [".controls", ".anim", ".chart-src"],
       "bb-stops": [".bb-chips", ".bb-note", ".chart-src"], "bw-animals": [".controls", ".cstat", ".sec-p", ".chart-src", ".tbl"], "uf-rate": [".controls", ".cstat", ".sec-p", ".chart-src"], "cf-scatter": [".fp", ".chart-src"]
     }[key] || [];
     for (var c = 0; c < CTRL.length; c++) {

@@ -185,7 +185,7 @@ footer p { margin: 0; }
 </style>
 
 <link rel="stylesheet" href="../pug-header.css">
-<script src="../embed.js?v=9"></script><script defer src="../analytics.js"></script><script defer src="../stat-info.js?v=1"></script><script defer src="../feedback.js?v=2"></script>
+<script src="../embed.js?v=10"></script><script defer src="../analytics.js"></script><script defer src="../stat-info.js?v=1"></script><script defer src="../feedback.js?v=2"></script>
 </head>
 <body>
 <div class="wrap">
@@ -678,7 +678,14 @@ $("#codes").textContent = Object.entries(CN).map(([c, n]) => `${c} ${n}`).join("
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const btn = $("#anim");
   let timer = null, started = false;
+  const EMB = !!window.PUG_EMBED;
+  function playOnce() {
+    stop(); let i = 0; showMonth(0);
+    timer = setInterval(() => { i++; if (i > 11) { stop(); S.p = "q4"; sel.value = ""; setPeriodButtons(); render(); return; } showMonth(i); }, 1300);
+  }
+  addEventListener("message", (e) => { if (e.data && e.data.type === "pug-replay" && !reduce) { started = true; playOnce(); } });
   function play() {
+    if (EMB) return playOnce();
     if (timer) return;
     const cur = S.p === "q4" || S.p === "year" ? -1 : +S.p;
     showMonth((cur + 1) % 12);
@@ -695,7 +702,7 @@ $("#codes").textContent = Object.entries(CN).map(([c, n]) => `${c} ${n}`).join("
     const io = new IntersectionObserver((es) => {
       es.forEach((e) => {
         if (e.isIntersecting && !started) { started = true; play(); }
-        else if (!e.isIntersecting && timer) stop();
+        else if (!e.isIntersecting && timer && !EMB) stop();
       });
     }, { threshold: 0.45 });
     io.observe($("#map"));
