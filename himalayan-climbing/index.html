@@ -210,12 +210,12 @@ html.pug-embed .card.has-replay .cap { padding-right: 0; }
   <section class="sec" id="s5">
     <div class="fh"><span class="fb">Card<b>V</b></span><span class="qn">The altitude map</span><h2>Where on the mountain did Everest’s deaths happen?</h2></div>
     <div class="ans"><span class="stamp">Climbers high, staff low</span><span>Of the 303 Everest deaths with a recorded height, climbers’ deaths cluster high: a median of <b>8,200 m</b>, with <b>56% (103 of 185) at or above 8,000 m</b>. Hired staff’s deaths cluster low: a median of <b>5,800 m</b>, with <b>12% (14 of 118) at or above 8,000 m</b>. No recorded death height reaches the 8,850 m summit; the highest is 8,830 m.</span></div>
-    <p>Each dot is one death, placed by expedition year and recorded height, and they appear in date order. The photo behind is only scenery: its peak sits on the summit line, and the dots are light-toned with dark rings so they read against sky, cloud and rock.</p>
+    <p>Each dot is one death, placed by expedition year and recorded height, and they appear in date order. Crowded dots are nudged apart so every death shows (the caption under the chart says by how much). The photo behind is only scenery: its peak sits on the summit line.</p>
     <div class="card has-replay" id="card5">
       <div class="legend" id="lg5"></div>
       <svg id="c5" role="img" aria-label="Timeline of Everest deaths: one dot per death, by year and recorded height, colored by climbers and hired staff, over a photo of a snowy peak whose summit sits on the 8,850 meter line"></svg>
       <p class="cap srcB">Source: The Himalayan Database via TidyTuesday (2020-09-22); records through spring 2019, about seven years old. 303 of 306 Everest deaths have a recorded height (185 of 186 climbers, 118 of 120 hired staff). The summit line is the 8,850 m the file lists for Everest. The percentages show each group’s share of its own deaths in each 1,000 m band, rounded, so a group can total a point or so off 100.</p>
-      <p class="cap nB">Dots in crowded spots are nudged apart by up to about 150 m, so read heights from the tooltip, not the position. Heights are as recorded in the file.</p>
+      <p class="cap nB" id="nB">Dots are nudged apart so that each death shows.</p>
       <p class="cap credit">Photo by <a href="https://unsplash.com/@itskabita?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">kabita Darlami</a> on <a href="https://unsplash.com/photos/black-and-white-mountain-under-white-clouds-z2goRB28K6o?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a></p>
       <button class="replay" id="re5" type="button" aria-label="Replay the animation">Replay</button>
     </div>
@@ -493,19 +493,23 @@ function chart5(animate) {
   el("line", { x1: L, x2: L + pw, y1: sy, y2: sy, stroke: "#f2fafc", "stroke-dasharray": "5 4", "stroke-width": 1.6 }, svg);
   const lab = (s, yy, o) => { const e = T(svg, L + 8, yy, s, Object.assign({ "font-size": 11.5, "font-weight": 600, fill: "#f2fafc" }, o)); return e; };
   lab("Everest summit, 8,850 m", sy + 15);
-  const r = narrow ? 2.7 : 3.5, placed = [], nodes = [], gap = 2 * r + .8;
+  const RW = 2.4, RN = 1.8, r = narrow ? RN : RW, placed = [], nodes = [], gap = 2 * r + (narrow ? 1.2 : 1.4), disp = [];
   DOTS.forEach(([yr, h, hired]) => {
     const cy0 = y(h), cx0 = x(yr) + pw / 98 / 2; let best = null;
-    for (let ring = 0; ring < 40 && !best; ring++) {
-      const m = ring === 0 ? 1 : ring * 8;
+    for (let ring = 0; ring < 60 && !best; ring++) {
+      const m = ring === 0 ? 1 : ring * 10; let bd = 1e9;
       for (let k = 0; k < m; k++) {
-        const ang = (k / m) * Math.PI * 2 + ring * .7, rad = ring * gap * .62;
+        const ang = (k / m) * Math.PI * 2 + ring * .7, rad = ring * gap * .5;
         const cx = Math.min(w - R - r, Math.max(L + r, cx0 + Math.cos(ang) * rad)), cy = Math.min(y(4000) - r, Math.max(top + r, cy0 + Math.sin(ang) * rad * .55));
-        if (!placed.some(q => Math.hypot(q[0] - cx, q[1] - cy) < gap)) { best = [cx, cy]; break; }
+        const dd = Math.hypot(cx - cx0, cy - cy0);
+        if (dd < bd && !placed.some(q => Math.hypot(q[0] - cx, q[1] - cy) < gap)) { bd = dd; best = [cx, cy]; }
       }
     }
-    best = best || [cx0, cy0]; placed.push(best); nodes.push([best[0], best[1], yr, h, hired]);
+    best = best || [cx0, cy0]; placed.push(best); disp.push([Math.abs(best[1] - cy0) / ph * 5000, Math.abs(best[0] - cx0) / pw * 98]); nodes.push([best[0], best[1], yr, h, hired]);
   });
+  { const sv = disp.map(d => d[0]).sort((a, b) => a - b), q = f => Math.ceil(sv[Math.min(sv.length - 1, Math.floor(f * sv.length))] / 10) * 10 || 10, mh = Math.max.apply(null, disp.map(d => d[1])), nb = $("#nB");
+    window.__nudge = { med: q(.5), p90: q(.9), max: Math.ceil(sv[sv.length - 1] / 10) * 10, yrs: mh };
+    if (nb) nb.textContent = `Dots are nudged apart so that each death shows. Half of them move less than ${q(.5)} m and 90% less than ${q(.9)} m; the furthest moves about ${Math.ceil(sv[sv.length - 1] / 10) * 10} m, and some move up to ${mh < 1 ? "under a year" : Math.ceil(mh) + (Math.ceil(mh) === 1 ? " year" : " years")} sideways. Read exact heights from the tooltip, not the position.`; }
   const counter = T(svg, L + pw, 18, "", { "font-size": 12, "text-anchor": "end", fill: css("--muted") });
   const grp = hired => DOTS.filter(d => !!d[2] === hired).map(d => d[1]), med = a => { const s = a.slice().sort((p, q) => p - q), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
   const dk = "#06141c";
