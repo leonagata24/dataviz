@@ -105,7 +105,6 @@ a { color: inherit; }
 .halo { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
 .halo-p { paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
 
-.card.votd { border: 2px solid var(--sun); }
 /* cartogram controls */
 .seg { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 8px; }
 .seg button { font: 500 12px var(--mono); color: var(--fg); background: var(--panel); border: 1.5px solid var(--axis); border-radius: 99px; padding: 6px 14px; cursor: pointer; }
@@ -186,9 +185,10 @@ a { color: inherit; }
     <div class="tile" style="--tc:var(--sky)"><span class="tile-l">Sub-Saharan Africa’s share of 2025’s growth</span><span class="tile-v">43%</span><span class="tile-s">against 16.1% of world population</span></div>
   </section>
 
-  <section class="sec" id="votd">
-    <div class="fh"><span class="fb">Visualization<b>of the day</b></span><span class="qn">The pugs’ pick</span><h2>What if every country were sized by its people instead of its land?</h2></div>
-    <div class="card votd">
+  <section class="sec" id="s1">
+    <div class="fh"><span class="fb">Lap<b>I</b></span><span class="qn">The reframe</span><h2>How many countries does it take to fill half the dog park?</h2></div>
+    <div class="ans"><span class="stamp">Seven</span><span>India, China, the United States, Indonesia, Pakistan, Nigeria and Brazil together hold <b>51.2%</b> of the 8.2 billion people in the 2025 estimate. At the other end, the <b>median economy has 6.5 million people</b> while the average is 37.8 million, 57 of the 217 economies have fewer than 1 million, and the smallest 108 economies together hold only 2.4% of humanity. The crowd is a few giants and a very long tail.</span></div>
+    <div class="card">
       <p class="ct">The dog park, resized</p>
       <p class="cs">Each circle is one of the 217 economies. First its circle shows how much area the economy covers; then it morphs into its 2025 population. Hover a circle for the numbers.</p>
       <div class="seg" role="group" aria-label="Cartogram view"><button type="button" data-m="0" aria-pressed="true">Area</button><button type="button" data-m="1" aria-pressed="false">Population</button><button type="button" class="rp">↺ Replay</button></div>
@@ -196,11 +196,6 @@ a { color: inherit; }
       <div class="lg"><span><i class="bar" style="--c:var(--sun)"></i>The seven economies that hold half of humanity</span><span><i class="bar" style="--c:var(--grass)"></i>The other 210 economies</span><span><i class="land"></i>Continents, for orientation</span></div>
       <p class="src">Source: population from World Bank, SP.POP.TOTL, 2025 (estimate). Area and map position: <a href="https://github.com/mledoze/countries" target="_blank" rel="noopener">mledoze/countries</a> (total area, includes inland water; position is a country’s approximate center); continents: Natural Earth. Circles are nudged apart so none overlap, so positions are approximate.</p>
     </div>
-  </section>
-
-  <section class="sec" id="s1">
-    <div class="fh"><span class="fb">Lap<b>I</b></span><span class="qn">The reframe</span><h2>How many countries does it take to fill half the dog park?</h2></div>
-    <div class="ans"><span class="stamp">Seven</span><span>India, China, the United States, Indonesia, Pakistan, Nigeria and Brazil together hold <b>51.2%</b> of the 8.2 billion people in the 2025 estimate. At the other end, the <b>median economy has 6.5 million people</b> while the average is 37.8 million, 57 of the 217 economies have fewer than 1 million, and the smallest 108 economies together hold only 2.4% of humanity. The crowd is a few giants and a very long tail.</span></div>
     <div class="card">
       <p class="ct">The few and the many</p>
       <p class="cs">Cumulative share of the 2025 world population, with economies ranked from largest to smallest.</p>
