@@ -44,9 +44,11 @@ a { color: inherit; }
 
 /* hero: mown-lawn stripes, chalk touchline, pug badge */
 .hero { position: relative; margin-top: 14px; border-radius: 22px; overflow: hidden; color: var(--hero-ink); border: 2px solid var(--hero-gold);
-  background: repeating-linear-gradient(90deg, var(--stripe-a) 0 64px, var(--stripe-b) 64px 128px); }
+  background: linear-gradient(90deg, rgba(12,38,22,.92) 0%, rgba(12,38,22,.74) 48%, rgba(12,38,22,.12) 100%), url(hero-dogs.jpg) center 60% / cover, var(--stripe-a); }
+@media (max-width: 720px) { .hero { background: linear-gradient(rgba(12,38,22,.86), rgba(12,38,22,.8)), url(hero-dogs.jpg) center / cover, var(--stripe-a); } }
+.credit { margin: 4px 0 0; font-size: 11px; color: var(--hero-muted); }
+.credit a { color: inherit; text-underline-offset: 2px; }
 .hero::before { content: ""; position: absolute; inset: 14px; border: 2px solid rgba(255,254,248,.55); border-radius: 12px; pointer-events: none; }
-.hero::after { content: ""; position: absolute; right: -90px; top: 50%; width: 260px; height: 260px; margin-top: -130px; border: 2px solid rgba(255,254,248,.38); border-radius: 50%; pointer-events: none; }
 .hero-t { position: relative; z-index: 1; max-width: 50rem; padding: clamp(28px, 4.6vw, 52px) clamp(26px, 4.6vw, 56px) 44px; display: grid; gap: 14px; }
 .hero-badge { position: absolute; z-index: 2; right: clamp(16px, 4vw, 48px); bottom: 14px; width: clamp(64px, 10vw, 104px); height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
 .eyebrow { font: 500 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; margin: 0; color: var(--hero-gold); }
@@ -173,6 +175,7 @@ a { color: inherit; }
         <dt>Unit</dt><dd>One person, counted at midyear (2025 is an estimate)</dd>
         <dt>Crew</dt><dd>Four pugs, one clipboard, zero treats counted</dd>
       </dl>
+      <p class="credit">Hero photo by <a href="https://unsplash.com/@judy_beth_morris_idaho?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener">Judy Beth Morris</a> on <a href="https://unsplash.com/photos/dogs-playing-in-a-shallow-water-park-with-people-watching-nPhV6BZt9Ks?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a></p>
     </div>
     <img class="hero-badge" src="../pug-head.png" alt="" width="141" height="128">
   </header>
