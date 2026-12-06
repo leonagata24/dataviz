@@ -15,6 +15,7 @@
   --grass: #2e6b3d; --lawn: #78a85c; --sun: #d98a1e; --clay: #b0472a; --sky: #2b7a9e; --chalk: #fffef8; --slate: #7b8a7e;
   --stripe-a: #3d7d4a; --stripe-b: #347243; --hero-ink: #f8fbef; --hero-muted: #d3e5c8; --hero-gold: #f3cf6b;
   --ok: #1f6b2f; --warn: #8a5800; --bad: #a3262a; --shadow: 0 6px 20px rgba(30,60,35,.16);
+  --pr0: #fbd9cf; --pr1: #f4a58f; --pr2: #e0674d; --pr3: #b8321f; --pr4: #7d1710;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   color-scheme: dark;
@@ -23,6 +24,7 @@
   --grass: #6fc486; --lawn: #8cc26f; --sun: #f0a73e; --clay: #f08a62; --sky: #62b4d6; --chalk: #f2f6e6; --slate: #8ca594;
   --stripe-a: #1f4a2c; --stripe-b: #1a4026; --hero-ink: #f1f7e8; --hero-muted: #b9d3bf; --hero-gold: #f3cf6b;
   --ok: #6fd07f; --warn: #e0a020; --bad: #f08a8d; --shadow: 0 6px 20px rgba(0,0,0,.55);
+  --pr0: #6b2a25; --pr1: #a63d30; --pr2: #d4573f; --pr3: #f07d62; --pr4: #ffb09c;
 } }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -31,6 +33,7 @@
   --grass: #6fc486; --lawn: #8cc26f; --sun: #f0a73e; --clay: #f08a62; --sky: #62b4d6; --chalk: #f2f6e6; --slate: #8ca594;
   --stripe-a: #1f4a2c; --stripe-b: #1a4026; --hero-ink: #f1f7e8; --hero-muted: #b9d3bf; --hero-gold: #f3cf6b;
   --ok: #6fd07f; --warn: #e0a020; --bad: #f08a8d; --shadow: 0 6px 20px rgba(0,0,0,.55);
+  --pr0: #6b2a25; --pr1: #a63d30; --pr2: #d4573f; --pr3: #f07d62; --pr4: #ffb09c;
 }
 [hidden] { display: none !important; }
 *, *::before, *::after { box-sizing: border-box; }
@@ -201,7 +204,8 @@ a { color: inherit; }
       <div class="seg" role="group" aria-label="Cartogram view"><button type="button" data-m="0" aria-pressed="true">Area</button><button type="button" data-m="1" aria-pressed="false">Population</button><button type="button" data-m="2" aria-pressed="false">By year</button><button type="button" class="rp">↺ Replay</button></div>
       <div class="yr" id="yrbox" hidden><input type="range" id="yrs" min="1960" max="2025" step="1" value="2025" aria-label="Year"><b id="yrv">2025</b><span id="yrw"></span></div>
       <div class="chart" id="c0" role="img" aria-label="Cartogram of 217 economies. Circles sized by total area at first, then by 2025 population. The seven largest by population cover 25% of the combined area of all economies but hold 51.2% of people; Russian Federation has the most area, 17.1 million square kilometers, and 1.7% of people."></div>
-      <div class="lg"><span><i class="bar" style="--c:var(--sun)"></i><span id="lg7">The seven economies that hold half of humanity</span></span><span><i class="bar" style="--c:var(--grass)"></i>The other 210 economies</span><span><i class="land"></i>Continents, for orientation</span></div>
+      <div class="lg" id="lgy" hidden><span>Population that year:</span><span><i class="bar" style="--c:var(--pr0)"></i>under 1 million</span><span><i class="bar" style="--c:var(--pr1)"></i>1 to 10 million</span><span><i class="bar" style="--c:var(--pr2)"></i>10 to 50 million</span><span><i class="bar" style="--c:var(--pr3)"></i>50 to 200 million</span><span><i class="bar" style="--c:var(--pr4)"></i>200 million or more</span><span><i class="land"></i>Continents, for orientation</span></div>
+      <div class="lg" id="lgn"><span><i class="bar" style="--c:var(--sun)"></i><span id="lg7">The seven economies that hold half of humanity</span></span><span><i class="bar" style="--c:var(--grass)"></i>The other 210 economies</span><span><i class="land"></i>Continents, for orientation</span></div>
       <p class="src">Source: population from World Bank, SP.POP.TOTL, 2025 (estimate). Area and map position: <a href="https://github.com/mledoze/countries" target="_blank" rel="noopener">mledoze/countries</a> (total area, includes inland water; position is a country’s approximate center); continents: Natural Earth. Circles are nudged apart so none overlap, so positions are approximate.</p>
     </div>
     <div class="card">
@@ -625,8 +629,12 @@ function chartCart() {
     els.forEach(o => {
       const n = o.n, i = o.i, [px, py] = posAt(i, CART.y), pr = K * Math.sqrt(popAt(i, CART.y));
       const x = (n.xa + (px - n.xa) * e) * s, y = (n.ya + (py - n.ya) * e) * s, r = (n.ra + (pr - n.ra) * e) * s;
+      if (CART.yearMode) {
+        const pp = popAt(i, CART.y), bin = pp >= 2e8 ? 4 : pp >= 5e7 ? 3 : pp >= 1e7 ? 2 : pp >= 1e6 ? 1 : 0, key = "b" + bin;
+        if (o.seven !== key) { o.seven = key; o.c.setAttribute("fill", `var(--pr${bin})`); o.c.setAttribute("stroke", `var(--pr${Math.min(4, bin + (bin < 4 ? 1 : 0))})`); o.c.setAttribute("fill-opacity", .9); }
+      }
       const isSeven = sv.has(n.c);
-      if (o.seven !== isSeven) { o.seven = isSeven; o.c.setAttribute("fill", isSeven ? "var(--sun)" : "var(--grass)"); o.c.setAttribute("stroke", isSeven ? "var(--sun)" : "var(--grass)"); o.c.setAttribute("fill-opacity", isSeven ? .78 : .5); }
+      if (!CART.yearMode && o.seven !== isSeven) { o.seven = isSeven; o.c.setAttribute("fill", isSeven ? "var(--sun)" : "var(--grass)"); o.c.setAttribute("stroke", isSeven ? "var(--sun)" : "var(--grass)"); o.c.setAttribute("fill-opacity", isSeven ? .78 : .5); }
       o.c.setAttribute("cx", x.toFixed(1)); o.c.setAttribute("cy", y.toFixed(1)); o.c.setAttribute("r", Math.max(.4, r).toFixed(2));
       const fit = 2 * r >= o.wTxt + 2, op = Math.min(1, (o.labA ? a : 0) + (fit ? e : 0));
       o.t.setAttribute("x", x.toFixed(1)); o.t.setAttribute("y", (y + 4).toFixed(1)); o.t.setAttribute("opacity", op.toFixed(2));
@@ -643,7 +651,8 @@ function chartCart() {
       let tot = 0; for (let i = 0; i < cd.nodes.length; i++) tot += popAt(i, yr);
       $("#yrw").textContent = (tot / 1e9).toFixed(2) + " billion in the " + cd.nodes.length + " economies";
     }
-    $("#lg7").textContent = CART.yearMode ? "The seven largest economies that year" : "The seven economies that hold half of humanity";
+    $("#lgy").hidden = !CART.yearMode; $("#lgn").hidden = CART.yearMode;
+        $("#lg7").textContent = CART.yearMode ? "The seven largest economies that year" : "The seven economies that hold half of humanity";
   }
   CART.update = update; update();
 }
