@@ -609,7 +609,7 @@ function chartCart() {
     const c = mk("circle", {}, g);
     const nm = SHORT[n.n] || n.n, wTxt = nm.length * 6;
     const labA = 2 * n.ra * s >= wTxt + 2;
-    const t = mk("text", { class: "t b halo-p", "text-anchor": "middle", "pointer-events": "none", style: "font-size:11px" }, svg, nm);
+    const t = mk("text", { class: "t b", fill: "#fff", stroke: "none", "text-anchor": "middle", "pointer-events": "none", style: "font-size:11px;fill:#fff;stroke:none" }, svg, nm);
     hover(c, () => {
       const yr = CART.yearMode ? Math.round(CART.y) : 2025, p = Math.round(popAt(i, yr));
       return `<b>${n.n}</b><br>${yr} population: ${p ? fmt(p) : "n/a"}${yr === 2025 ? " (estimate)" : ""}<br>Area: ${fmt(Math.round(n.a))} km²<br>${p ? fmt(Math.round(p / n.a)) + " people per km²" : ""}`;
