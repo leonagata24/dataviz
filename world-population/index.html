@@ -662,12 +662,13 @@ function chartBars() {
   const svg = svgIn(host, W, H), rows = D.cart.years.rows, nm = cd.nodes;
   const cand = new Set();
   for (let y = Y0; y <= Y1; y++) nm.map((n, i) => i).sort((p, q) => popAt(q, y) - popAt(p, y)).slice(0, BARN + 4).forEach(i => cand.add(i));
-  let maxP = 0; rows.forEach(r => r.forEach(v => { if (v != null && v * 1000 > maxP) maxP = v * 1000; }));
+  nm.map((n, i) => i).sort((p, q) => nm[q].a - nm[p].a).slice(0, BARN + 4).forEach(i => cand.add(i));
+  const maxA = Math.max(...nm.map(n => n.a)); let maxP = 0; rows.forEach(r => r.forEach(v => { if (v != null && v * 1000 > maxP) maxP = v * 1000; }));
   const nameW = Math.min(92, W * 0.27), x0 = nameW + 6, colG = W, colM = W - 60, xmax = colM - 92;
   const ttl = mk("text", { class: "t b", x: 0, y: 14 }, svg, "");
-  mk("text", { class: "t m", x: x0 + (colG - x0) / 2, y: H - 6, "text-anchor": "middle" }, svg, "Bar: people. Tick: 1960 level.");
-  mk("text", { class: "t m", x: colM, y: 34, "text-anchor": "end", style: "font-size:10px" }, svg, "vs 1960");
-  mk("text", { class: "t m", x: colG, y: 34, "text-anchor": "end", style: "font-size:10px" }, svg, "5-yr growth");
+  const foot = mk("text", { class: "t m", x: x0 + (colG - x0) / 2, y: H - 6, "text-anchor": "middle" }, svg, "");
+  const hM = mk("text", { class: "t m", x: colM, y: 34, "text-anchor": "end", style: "font-size:10px" }, svg, "vs 1960");
+  const hG = mk("text", { class: "t m", x: colG, y: 34, "text-anchor": "end", style: "font-size:10px" }, svg, "5-yr growth");
   const list = [...cand].map(i => {
     const g = mk("g", {}, svg), rect = mk("rect", { x: x0, y: 2, height: rowH - 5, rx: 2, fill: "var(--pr0)", "fill-opacity": ".85" }, g);
     const tick = mk("rect", { y: 0, width: 1.1, height: rowH - 1, fill: "#fff" }, g);
@@ -675,7 +676,7 @@ function chartBars() {
     const val = mk("text", { class: "t m", y: rowH - 6, style: "font-size:11px" }, g, "");
     const mul = mk("text", { class: "t m", x: colM, y: rowH - 6, "text-anchor": "end", style: "font-size:11px" }, g, "");
     const gro = mk("text", { class: "t m", x: colG, y: rowH - 6, "text-anchor": "end", style: "font-size:11px" }, g, "");
-    hover(g, () => { const yr = CART.yearMode ? Math.round(CART.y) : 2025, p = popAt(i, yr), p60 = popAt(i, Y0); return `<b>${nm[i].n}</b><br>${yr} population: ${fmt(Math.round(p))}<br>1960 population: ${fmt(Math.round(p60))}<br>${p60 ? (p / p60).toFixed(1) + "x the 1960 level" : ""}`; });
+    hover(g, () => { const yr = CART.yearMode ? Math.round(CART.y) : 2025, p = popAt(i, yr), p60 = popAt(i, Y0); return `<b>${nm[i].n}</b><br>Total area: ${fmt(Math.round(nm[i].a))} km²<br>${yr} population: ${fmt(Math.round(p))}<br>1960 population: ${fmt(Math.round(p60))}<br>${p60 ? (p / p60).toFixed(1) + "x the 1960 level" : ""}`; });
     return { i, g, rect, tick, val, mul, gro, y: null, ty: 0, bin: null };
   });
   function place(r) { r.g.setAttribute("transform", `translate(0,${(top + r.y).toFixed(1)})`); r.g.setAttribute("opacity", Math.max(0, Math.min(1, 1 - (r.y - (BARN - 1) * rowH) / rowH)).toFixed(2)); }
@@ -685,17 +686,20 @@ function chartBars() {
     if (moving) CART.braf = requestAnimationFrame(step);
   }
   function upd() {
-    const yr = CART.yearMode ? Math.round(CART.y) : 2025, yv = CART.yearMode ? CART.y : 2025;
-    ttl.textContent = "Top " + BARN + " economies by population, " + yr;
-    const pp = list.map(r => [r, popAt(r.i, yv)]).sort((p, q) => q[1] - p[1]);
-    pp.forEach(([r, p], rank) => {
+    const yr = CART.yearMode ? Math.round(CART.y) : 2025, yv = CART.yearMode ? CART.y : 2025, e = ease(CART.t), a = 1 - e, areaView = e < .5;
+    ttl.textContent = "Top " + BARN + " economies by " + (areaView ? "total area" : "population" + (CART.yearMode ? ", " + yr : " in 2025"));
+    foot.textContent = areaView ? "Bar: total area in km². Color: 2025 population." : "Bar: people. Tick: 1960 level.";
+    hM.setAttribute("opacity", e.toFixed(2)); hG.setAttribute("opacity", e.toFixed(2));
+    const pp = list.map(r => { const p = popAt(r.i, yv), A = nm[r.i].a; return [r, p, A, a * (A / maxA) + e * (p / maxP)]; }).sort((p, q) => q[3] - p[3]);
+    pp.forEach(([r, p, A, L], rank) => {
       r.ty = rank * rowH;
-      const w = Math.max(1, (xmax - x0) * p / maxP), bin = p >= 2e8 ? 4 : p >= 5e7 ? 3 : p >= 1e7 ? 2 : p >= 1e6 ? 1 : 0;
-      r.rect.setAttribute("width", w.toFixed(1)); r.val.setAttribute("x", (x0 + w + 4).toFixed(1)); r.val.textContent = barVal(p);
+      const w = Math.max(1, (xmax - x0) * L), bin = p >= 2e8 ? 4 : p >= 5e7 ? 3 : p >= 1e7 ? 2 : p >= 1e6 ? 1 : 0;
+      r.rect.setAttribute("width", w.toFixed(1)); r.val.setAttribute("x", (x0 + w + 4).toFixed(1));
+      r.val.textContent = areaView ? (A >= 1e6 ? (A / 1e6).toFixed(1) + "M km²" : Math.round(A / 1e3) + "K km²") : barVal(p);
       const p60 = popAt(r.i, Y0), pb = popAt(r.i, yv - 5), ratio = p60 ? p / p60 : null;
-      r.tick.setAttribute("x", (x0 + (xmax - x0) * p60 / maxP - .55).toFixed(1)); r.tick.setAttribute("opacity", p60 ? 1 : 0);
-      r.mul.textContent = ratio == null ? "n/a" : ratio.toFixed(1) + "x";
-      r.gro.textContent = yv - 5 < Y0 || !pb ? "n/a" : ((p / pb - 1) * 100 >= 0 ? "+" : "−") + Math.abs((p / pb - 1) * 100).toFixed(1) + "%";
+      r.tick.setAttribute("x", (x0 + (xmax - x0) * (p60 / maxP) * e - .55).toFixed(1)); r.tick.setAttribute("opacity", p60 ? e.toFixed(2) : 0);
+      r.mul.textContent = ratio == null ? "n/a" : ratio.toFixed(1) + "x"; r.mul.setAttribute("opacity", e.toFixed(2));
+      r.gro.textContent = yv - 5 < Y0 || !pb ? "n/a" : ((p / pb - 1) * 100 >= 0 ? "+" : "−") + Math.abs((p / pb - 1) * 100).toFixed(1) + "%"; r.gro.setAttribute("opacity", e.toFixed(2));
       if (r.bin !== bin) { r.bin = bin; r.rect.setAttribute("fill", `var(--pr${bin})`); }
       if (r.y == null) { r.y = rank < BARN ? r.ty : BARN * rowH + rowH; }
     });
