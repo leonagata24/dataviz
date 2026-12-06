@@ -14,7 +14,7 @@
   --grid: #e2e9d6; --axis: #8fa38f; --ref: #5f7566;
   --grass: #2e6b3d; --lawn: #78a85c; --sun: #d98a1e; --clay: #b0472a; --sky: #2b7a9e; --chalk: #fffef8; --slate: #7b8a7e;
   --stripe-a: #3d7d4a; --stripe-b: #347243; --hero-ink: #f8fbef; --hero-muted: #d3e5c8; --hero-gold: #f3cf6b;
-  --ocean: #c3d9d6; --land: #f6f8ec; --bord: #a9b9a6; --b0g: #b4dcab; --b1g: #1d5f35; --b0o: #f5cf8f; --b1o: #b5600a; --bop: .62;
+  --ocean: #c3d9d6; --land: #f6f8ec; --pr0: #fbd9cf; --pr1: #f4a58f; --pr2: #e0674d; --pr3: #b8321f; --pr4: #7d1710; --bord: #a9b9a6; --b0g: #b4dcab; --b1g: #1d5f35; --b0o: #f5cf8f; --b1o: #b5600a; --bop: .62;
   --ok: #1f6b2f; --warn: #8a5800; --bad: #a3262a; --shadow: 0 6px 20px rgba(30,60,35,.16);
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
@@ -23,7 +23,7 @@
   --grid: #213528; --axis: #52715b; --ref: #8fae98;
   --grass: #6fc486; --lawn: #8cc26f; --sun: #f0a73e; --clay: #f08a62; --sky: #62b4d6; --chalk: #f2f6e6; --slate: #8ca594;
   --stripe-a: #1f4a2c; --stripe-b: #1a4026; --hero-ink: #f1f7e8; --hero-muted: #b9d3bf; --hero-gold: #f3cf6b;
-  --ocean: #08110c; --land: #2b4636; --bord: #4f7360; --b0g: #7fe6a6; --b1g: #00b84f; --b0o: #ffd27a; --b1o: #ff8200; --bop: .72;
+  --pr0: #ffc9bd; --pr1: #ff9a84; --pr2: #ff5b43; --pr3: #ef2c25; --pr4: #cc0022; --ocean: #08110c; --land: #2b4636; --bord: #4f7360; --b0g: #7fe6a6; --b1g: #00b84f; --b0o: #ffd27a; --b1o: #ff8200; --bop: .72;
   --ok: #6fd07f; --warn: #e0a020; --bad: #f08a8d; --shadow: 0 6px 20px rgba(0,0,0,.55);
 } }
 :root[data-theme="dark"] {
@@ -32,7 +32,7 @@
   --grid: #213528; --axis: #52715b; --ref: #8fae98;
   --grass: #6fc486; --lawn: #8cc26f; --sun: #f0a73e; --clay: #f08a62; --sky: #62b4d6; --chalk: #f2f6e6; --slate: #8ca594;
   --stripe-a: #1f4a2c; --stripe-b: #1a4026; --hero-ink: #f1f7e8; --hero-muted: #b9d3bf; --hero-gold: #f3cf6b;
-  --ocean: #08110c; --land: #2b4636; --bord: #4f7360; --b0g: #7fe6a6; --b1g: #00b84f; --b0o: #ffd27a; --b1o: #ff8200; --bop: .72;
+  --pr0: #ffc9bd; --pr1: #ff9a84; --pr2: #ff5b43; --pr3: #ef2c25; --pr4: #cc0022; --ocean: #08110c; --land: #2b4636; --bord: #4f7360; --b0g: #7fe6a6; --b1g: #00b84f; --b0o: #ffd27a; --b1o: #ff8200; --bop: .72;
   --ok: #6fd07f; --warn: #e0a020; --bad: #f08a8d; --shadow: 0 6px 20px rgba(0,0,0,.55);
 }
 [hidden] { display: none !important; }
@@ -122,6 +122,8 @@ a { color: inherit; }
 .yr[hidden] { display: none; }
 .yr input { flex: 1 1 160px; min-width: 120px; accent-color: var(--grass); }
 .yr b { font: 700 28px var(--disp); letter-spacing: -.03em; }
+.cartrow { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: start; }
+@media (max-width: 860px) { .cartrow { grid-template-columns: 1fr; } }
 .def { margin: 4px 0 14px; max-width: 70ch; font-size: 13px; color: var(--second); }
 .t.ctl { font-size: 11px; }
 
@@ -203,11 +205,14 @@ a { color: inherit; }
     <p class="cs def"><b>What “economy” and “large” mean here.</b> An economy is a country or territory with its own row in the World Bank data: 217 of them, including places like Hong Kong, Puerto Rico and Greenland. The 48 groups in the file (regions, income groups and the World total) are not economies and are left out of the rankings. Large means many people living there (the 2025 midyear estimate), not a big land area or a big GDP.</p>
     <div class="card">
       <p class="ct">The dog park, resized</p>
-      <p class="cs">Each circle is one of the 217 economies. First its circle shows how much area the economy covers; then it morphs into its 2025 population. Darker means bigger. Press By year to watch 1960 to 2025. Hover a circle for the numbers.</p>
+      <p class="cs">Each circle is one of the 217 economies. First its circle shows how much area the economy covers; then it morphs into its 2025 population. Darker red means more people. Press By year to watch 1960 to 2025. Hover a circle for the numbers.</p>
       <div class="seg" role="group" aria-label="Cartogram view"><button type="button" data-m="0" aria-pressed="true">Area</button><button type="button" data-m="1" aria-pressed="false">Population</button><button type="button" data-m="2" aria-pressed="false">By year</button><button type="button" class="rp">↺ Replay</button></div>
       <div class="yr" id="yrbox" hidden><input type="range" id="yrs" min="1960" max="2025" step="1" value="2025" aria-label="Year"><b id="yrv">2025</b><span id="yrw"></span></div>
-      <div class="chart" id="c0" role="img" aria-label="Cartogram of 217 economies. Circles sized by total area at first, then by 2025 population. The seven largest by population cover 25% of the combined area of all economies but hold 51.2% of people; Russian Federation has the most area, 17.1 million square kilometers, and 1.7% of people."></div>
-      <div class="lg"><span><i class="bar" style="background:linear-gradient(90deg,var(--b0o),var(--b1o))"></i><span id="lg7">The seven economies that hold half of humanity</span></span><span><i class="bar" style="background:linear-gradient(90deg,var(--b0g),var(--b1g))"></i>The other 210 economies</span><span><i class="bl"></i>Country borders</span></div>
+      <div class="cartrow">
+        <div class="chart" id="c0" role="img" aria-label="Cartogram of 217 economies. Circles sized by total area at first, then by 2025 population. The seven largest by population cover 25% of the combined area of all economies but hold 51.2% of people; Russian Federation has the most area, 17.1 million square kilometers, and 1.7% of people."></div>
+        <div class="chart" id="cb" role="img" aria-label="Bar chart of the largest economies by population. It reorders as the map view and year change."></div>
+      </div>
+      <div class="lg"><span id="lgt">Color is 2025 population:</span><span><i class="bar" style="--c:var(--pr0)"></i>under 1 million</span><span><i class="bar" style="--c:var(--pr1)"></i>1 to 10 million</span><span><i class="bar" style="--c:var(--pr2)"></i>10 to 50 million</span><span><i class="bar" style="--c:var(--pr3)"></i>50 to 200 million</span><span><i class="bar" style="--c:var(--pr4)"></i>200 million or more</span><span><i class="bl"></i>Country borders</span></div>
       <p class="src">Source: population from World Bank, SP.POP.TOTL, 2025 (estimate). Area and map position: <a href="https://github.com/mledoze/countries" target="_blank" rel="noopener">mledoze/countries</a> (total area, includes inland water; position is a country’s approximate center); country borders: Natural Earth. Each circle sits at its country’s approximate center, so circles can overlap; they are see-through.</p>
     </div>
     <div class="card">
@@ -598,7 +603,7 @@ const hexRGB = h => { h = h.trim().replace("#", ""); return [0, 2, 4].map(k => p
 const mixHex = (a, b, t) => "rgb(" + a.map((v, k) => Math.round(v + (b[k] - v) * t)).join(",") + ")";
 function chartCart() {
   const host = $("#c0"), W = Math.max(300, host.clientWidth), cd = D.cart, s = W / cd.W, H = cd.H * s + 46;
-  const svg = svgIn(host, W, H), top7 = new Set(cd.top7), K = cd.years.k;
+  const svg = svgIn(host, W, H), K = cd.years.k;
   const sea = mk("path", { d: cd.sphere, transform: `scale(${s})`, fill: "var(--ocean)" }, svg);
   const land = mk("path", { d: cd.land, transform: `scale(${s})`, fill: "var(--land)" }, svg);
   const bord = mk("path", { d: cd.borders, transform: `scale(${s})`, fill: "none", stroke: "var(--bord)", "stroke-width": 0.4, "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke" }, svg);
@@ -619,21 +624,15 @@ function chartCart() {
   const kx = 14, ky = H - 24;
   const kc = mk("circle", { cy: ky, fill: "var(--ref)", "fill-opacity": .35 }, svg);
   const kt = mk("text", { class: "t m", y: ky + 4 }, svg, "");
-  function sevenFor(yr) {
-    if (!CART.yearMode) return top7;
-    const k = "y" + yr; if (CART.key === k) return CART.sevenSet;
-    const idx = cd.nodes.map((n, i) => i).sort((a, b) => popAt(b, yr) - popAt(a, yr)).slice(0, 7);
-    CART.key = k; CART.sevenSet = new Set(idx.map(i => cd.nodes[i].c)); return CART.sevenSet;
-  }
   function update() {
-    const e = ease(CART.t), a = 1 - e, yr = Math.round(CART.y), sv = sevenFor(yr);
-    
-    const cs = getComputedStyle(document.documentElement), G0 = hexRGB(cs.getPropertyValue("--b0g")), G1 = hexRGB(cs.getPropertyValue("--b1g")), O0 = hexRGB(cs.getPropertyValue("--b0o")), O1 = hexRGB(cs.getPropertyValue("--b1o")), bop = cs.getPropertyValue("--bop").trim() || ".65";
-    const rs = els.map(o => o.n.ra + (K * Math.sqrt(popAt(o.i, CART.y)) - o.n.ra) * e), rmax = Math.max(...rs);
+    const e = ease(CART.t), a = 1 - e, yr = Math.round(CART.y);
+    const bop = getComputedStyle(document.documentElement).getPropertyValue("--bop").trim() || ".7";
+    const rs = els.map(o => o.n.ra + (K * Math.sqrt(popAt(o.i, CART.y)) - o.n.ra) * e);
     els.forEach((o, q) => {
-      const n = o.n, r0 = rs[q], x = n.x * s, y = n.y * s, r = r0 * s, tt = Math.sqrt(r0 / rmax);
-      const isSeven = sv.has(n.c);
-      o.c.setAttribute("fill", isSeven ? mixHex(O0, O1, tt) : mixHex(G0, G1, tt)); o.c.setAttribute("fill-opacity", bop);
+      const n = o.n, r0 = rs[q], x = n.x * s, y = n.y * s, r = r0 * s;
+      const pp = popAt(o.i, CART.y), bin = pp >= 2e8 ? 4 : pp >= 5e7 ? 3 : pp >= 1e7 ? 2 : pp >= 1e6 ? 1 : 0;
+      if (o.bin !== bin) { o.bin = bin; o.c.setAttribute("fill", `var(--pr${bin})`); }
+      o.c.setAttribute("fill-opacity", bop);
       o.c.setAttribute("cx", x.toFixed(1)); o.c.setAttribute("cy", y.toFixed(1)); o.c.setAttribute("r", Math.max(.4, r).toFixed(2));
       const fit = 2 * r >= o.wTxt + 2, op = Math.min(1, (o.labA ? a : 0) + (fit ? e : 0));
       o.t.setAttribute("x", x.toFixed(1)); o.t.setAttribute("y", (y + 4).toFixed(1)); o.t.setAttribute("opacity", op.toFixed(2));
@@ -650,9 +649,50 @@ function chartCart() {
       let tot = 0; for (let i = 0; i < cd.nodes.length; i++) tot += popAt(i, yr);
       $("#yrw").textContent = (tot / 1e9).toFixed(2) + " billion in the " + cd.nodes.length + " economies";
     }
-    $("#lg7").textContent = CART.yearMode ? "The seven largest economies that year" : "The seven economies that hold half of humanity";
+    $("#lgt").textContent = CART.yearMode ? "Population in " + yr + ":" : "Color is 2025 population:";
+    CART.bars && CART.bars();
   }
   CART.update = update; update();
+}
+const BARN = 18;
+const nameOf = n => n.n === "Congo, Dem. Rep." ? "DR Congo" : n.n === "Congo, Rep." ? "Congo" : n.n === "Russian Federation" ? "Russia" : n.n === "Turkiye" ? "Türkiye" : n.n.replace(/, .*$/, "").replace(/ \(.*\)/, "");
+const barVal = p => p >= 1e9 ? (p / 1e9).toFixed(2) + "B" : p >= 1e7 ? Math.round(p / 1e6) + "M" : (p / 1e6).toFixed(1) + "M";
+function chartBars() {
+  const host = $("#cb"), W = Math.max(250, host.clientWidth), cd = D.cart, rowH = 19, top = 26, H = top + BARN * rowH + 28;
+  const svg = svgIn(host, W, H), rows = D.cart.years.rows, nm = cd.nodes;
+  const cand = new Set();
+  for (let y = Y0; y <= Y1; y++) nm.map((n, i) => i).sort((p, q) => popAt(q, y) - popAt(p, y)).slice(0, BARN + 4).forEach(i => cand.add(i));
+  let maxP = 0; rows.forEach(r => r.forEach(v => { if (v != null && v * 1000 > maxP) maxP = v * 1000; }));
+  const nameW = Math.min(104, W * 0.36), x0 = nameW + 6, xmax = W - 54;
+  const ttl = mk("text", { class: "t b", x: 0, y: 14 }, svg, "");
+  mk("text", { class: "t m", x: x0 + (xmax - x0) / 2, y: H - 6, "text-anchor": "middle" }, svg, "People living there (bars start at zero)");
+  const list = [...cand].map(i => {
+    const g = mk("g", {}, svg), rect = mk("rect", { x: x0, y: 2, height: rowH - 5, rx: 2, fill: "var(--pr0)", "fill-opacity": ".85" }, g);
+    const lab = mk("text", { class: "t", x: 0, y: rowH - 6, style: "font-size:11px" }, g, nameOf(nm[i]));
+    const val = mk("text", { class: "t m", y: rowH - 6, style: "font-size:11px" }, g, "");
+    hover(g, () => { const yr = CART.yearMode ? Math.round(CART.y) : 2025; return `<b>${nm[i].n}</b><br>${yr} population: ${fmt(Math.round(popAt(i, yr)))}`; });
+    return { i, g, rect, val, y: null, ty: 0, bin: null };
+  });
+  function place(r) { r.g.setAttribute("transform", `translate(0,${(top + r.y).toFixed(1)})`); r.g.setAttribute("opacity", Math.max(0, Math.min(1, 1 - (r.y - (BARN - 1) * rowH) / rowH)).toFixed(2)); }
+  function step() {
+    let moving = false;
+    list.forEach(r => { const d = r.ty - r.y; if (Math.abs(d) > .4 && !REDUCED()) { r.y += d * .22; moving = true; } else r.y = r.ty; place(r); });
+    if (moving) CART.braf = requestAnimationFrame(step);
+  }
+  function upd() {
+    const yr = CART.yearMode ? Math.round(CART.y) : 2025, yv = CART.yearMode ? CART.y : 2025;
+    ttl.textContent = "Top " + BARN + " economies by population, " + yr;
+    const pp = list.map(r => [r, popAt(r.i, yv)]).sort((p, q) => q[1] - p[1]);
+    pp.forEach(([r, p], rank) => {
+      r.ty = rank * rowH;
+      const w = Math.max(1, (xmax - x0) * p / maxP), bin = p >= 2e8 ? 4 : p >= 5e7 ? 3 : p >= 1e7 ? 2 : p >= 1e6 ? 1 : 0;
+      r.rect.setAttribute("width", w.toFixed(1)); r.val.setAttribute("x", (x0 + w + 4).toFixed(1)); r.val.textContent = barVal(p);
+      if (r.bin !== bin) { r.bin = bin; r.rect.setAttribute("fill", `var(--pr${bin})`); }
+      if (r.y == null) { r.y = rank < BARN ? r.ty : BARN * rowH + rowH; }
+    });
+    cancelAnimationFrame(CART.braf); CART.braf = requestAnimationFrame(step);
+  }
+  CART.bars = upd; upd();
 }
 function cartTween(to, dur, done) {
   cancelAnimationFrame(CART.raf);
@@ -682,7 +722,7 @@ $("#yrs").addEventListener("input", e => { clearTimeout(CART.to); cancelAnimatio
 if (REDUCED()) { CART.t = 1; }
 new IntersectionObserver((es, ob) => { if (es[0].isIntersecting && !CART.started) { CART.started = true; if (!REDUCED()) cartPlay(); ob.disconnect(); } }, { threshold: .45 }).observe(document.querySelector("#c0"));
 
-const R = [chartCart, chart1, chart2a, chart2b, chart3, chart4];
+const R = [chartCart, chartBars, chart1, chart2a, chart2b, chart3, chart4];
 function renderAll() { R.forEach(f => f()); }
 renderAll();
 let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(renderAll, 120); }).observe(document.querySelector(".wrap"));
