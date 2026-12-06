@@ -107,8 +107,8 @@ a { color: inherit; }
 .grid { stroke: var(--grid); stroke-width: 1; }
 .axl { stroke: var(--axis); stroke-width: 1; }
 .ref { stroke: var(--ref); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
-.halo { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
-.halo-p { paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
+.halo { stroke: none; }
+.halo-p { stroke: none; }
 
 /* cartogram controls */
 .seg { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 8px; }
@@ -667,8 +667,9 @@ function chartBars() {
   const nameW = Math.min(92, W * 0.27), x0 = nameW + 6, colG = W, colM = W - 60, xmax = colM - 92;
   const ttl = mk("text", { class: "t b", x: 0, y: 14 }, svg, "");
   const foot = mk("text", { class: "t m", x: x0 + (colG - x0) / 2, y: H - 6, "text-anchor": "middle" }, svg, "");
-  const hM = mk("text", { class: "t m", x: colM, y: 34, "text-anchor": "end", style: "font-size:10px" }, svg, "vs 1960");
-  const hG = mk("text", { class: "t m", x: colG, y: 34, "text-anchor": "end", style: "font-size:10px" }, svg, "5-yr growth");
+  const hM = mk("text", { class: "t m", x: colM, y: 35, "text-anchor": "end", style: "font-size:10px" }, svg, "vs 1960");
+  const hG = mk("text", { class: "t m", x: colG, y: 25, "text-anchor": "end", style: "font-size:10px" }, svg, "5-yr");
+  const hG2 = mk("text", { class: "t m", x: colG, y: 35, "text-anchor": "end", style: "font-size:10px" }, svg, "growth");
   const list = [...cand].map(i => {
     const g = mk("g", {}, svg), rect = mk("rect", { x: x0, y: 2, height: rowH - 5, rx: 2, fill: "var(--pr0)", "fill-opacity": ".85" }, g);
     const tick = mk("rect", { y: 0, width: 1.1, height: rowH - 1, fill: "#fff" }, g);
@@ -689,7 +690,7 @@ function chartBars() {
     const yr = CART.yearMode ? Math.round(CART.y) : 2025, yv = CART.yearMode ? CART.y : 2025, e = ease(CART.t), a = 1 - e, areaView = e < .5;
     ttl.textContent = "Top " + BARN + " economies by " + (areaView ? "total area" : "population" + (CART.yearMode ? ", " + yr : " in 2025"));
     foot.textContent = areaView ? "Bar: total area in km². Color: 2025 population." : "Bar: people. Tick: 1960 level.";
-    hM.setAttribute("opacity", e.toFixed(2)); hG.setAttribute("opacity", e.toFixed(2));
+    hM.setAttribute("opacity", e.toFixed(2)); hG.setAttribute("opacity", e.toFixed(2)); hG2.setAttribute("opacity", e.toFixed(2));
     const pp = list.map(r => { const p = popAt(r.i, yv), A = nm[r.i].a; return [r, p, A, a * (A / maxA) + e * (p / maxP)]; }).sort((p, q) => q[3] - p[3]);
     pp.forEach(([r, p, A, L], rank) => {
       r.ty = rank * rowH;
