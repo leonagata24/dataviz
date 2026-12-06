@@ -14,7 +14,7 @@
   --grid: #e2e9d6; --axis: #8fa38f; --ref: #5f7566;
   --grass: #2e6b3d; --lawn: #78a85c; --sun: #d98a1e; --clay: #b0472a; --sky: #2b7a9e; --chalk: #fffef8; --slate: #7b8a7e;
   --stripe-a: #3d7d4a; --stripe-b: #347243; --hero-ink: #f8fbef; --hero-muted: #d3e5c8; --hero-gold: #f3cf6b;
-  --ocean: #c3d9d6; --land: #f6f8ec; --bord: #3d5742; --b0g: #b4dcab; --b1g: #1d5f35; --b0o: #f5cf8f; --b1o: #b5600a; --bop: .62;
+  --ocean: #c3d9d6; --land: #f6f8ec; --bord: #a9b9a6; --b0g: #b4dcab; --b1g: #1d5f35; --b0o: #f5cf8f; --b1o: #b5600a; --bop: .62;
   --ok: #1f6b2f; --warn: #8a5800; --bad: #a3262a; --shadow: 0 6px 20px rgba(30,60,35,.16);
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
@@ -23,7 +23,7 @@
   --grid: #213528; --axis: #52715b; --ref: #8fae98;
   --grass: #6fc486; --lawn: #8cc26f; --sun: #f0a73e; --clay: #f08a62; --sky: #62b4d6; --chalk: #f2f6e6; --slate: #8ca594;
   --stripe-a: #1f4a2c; --stripe-b: #1a4026; --hero-ink: #f1f7e8; --hero-muted: #b9d3bf; --hero-gold: #f3cf6b;
-  --ocean: #08110c; --land: #2b4636; --bord: #7fa58b; --b0g: #7fe6a6; --b1g: #00b84f; --b0o: #ffd27a; --b1o: #ff8200; --bop: .72;
+  --ocean: #08110c; --land: #2b4636; --bord: #4f7360; --b0g: #7fe6a6; --b1g: #00b84f; --b0o: #ffd27a; --b1o: #ff8200; --bop: .72;
   --ok: #6fd07f; --warn: #e0a020; --bad: #f08a8d; --shadow: 0 6px 20px rgba(0,0,0,.55);
 } }
 :root[data-theme="dark"] {
@@ -32,7 +32,7 @@
   --grid: #213528; --axis: #52715b; --ref: #8fae98;
   --grass: #6fc486; --lawn: #8cc26f; --sun: #f0a73e; --clay: #f08a62; --sky: #62b4d6; --chalk: #f2f6e6; --slate: #8ca594;
   --stripe-a: #1f4a2c; --stripe-b: #1a4026; --hero-ink: #f1f7e8; --hero-muted: #b9d3bf; --hero-gold: #f3cf6b;
-  --ocean: #08110c; --land: #2b4636; --bord: #7fa58b; --b0g: #7fe6a6; --b1g: #00b84f; --b0o: #ffd27a; --b1o: #ff8200; --bop: .72;
+  --ocean: #08110c; --land: #2b4636; --bord: #4f7360; --b0g: #7fe6a6; --b1g: #00b84f; --b0o: #ffd27a; --b1o: #ff8200; --bop: .72;
   --ok: #6fd07f; --warn: #e0a020; --bad: #f08a8d; --shadow: 0 6px 20px rgba(0,0,0,.55);
 }
 [hidden] { display: none !important; }
@@ -116,7 +116,7 @@ a { color: inherit; }
 .seg button[aria-pressed="true"] { background: var(--grass); border-color: var(--grass); color: var(--chalk); }
 .seg button:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
 .seg .rp { margin-left: auto; }
-.lg i.bl { width: 16px; height: 0; border-top: 1px solid var(--bord); }
+.lg i.bl { width: 16px; height: 0; border-top: 0.5px solid var(--bord); }
 .lg i.land { width: 16px; height: 10px; border: 0; background: var(--grid); border-radius: 2px; outline: 1px solid var(--axis); }
 .yr { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 2px 0 6px; font: 500 12px var(--mono); }
 .yr[hidden] { display: none; }
@@ -601,7 +601,7 @@ function chartCart() {
   const svg = svgIn(host, W, H), top7 = new Set(cd.top7), K = cd.years.k;
   const sea = mk("path", { d: cd.sphere, transform: `scale(${s})`, fill: "var(--ocean)" }, svg);
   const land = mk("path", { d: cd.land, transform: `scale(${s})`, fill: "var(--land)" }, svg);
-  const bord = mk("path", { d: cd.borders, transform: `scale(${s})`, fill: "none", stroke: "var(--bord)", "stroke-width": 0.6, "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke" }, svg);
+  const bord = mk("path", { d: cd.borders, transform: `scale(${s})`, fill: "none", stroke: "var(--bord)", "stroke-width": 0.4, "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke" }, svg);
   const g = mk("g", {}, svg), els = [];
   const order = cd.nodes.map((n, i) => i).sort((a, b) => cd.nodes[b].p - cd.nodes[a].p);
   order.forEach(i => {
