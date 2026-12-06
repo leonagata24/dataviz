@@ -122,8 +122,8 @@ a { color: inherit; }
 .yr[hidden] { display: none; }
 .yr input { flex: 1 1 160px; min-width: 120px; accent-color: var(--grass); }
 .yr b { font: 700 28px var(--disp); letter-spacing: -.03em; }
-.cartrow { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: start; }
-@media (max-width: 860px) { .cartrow { grid-template-columns: 1fr; } }
+.cartrow { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 14px; align-items: start; }
+@media (max-width: 980px) { .cartrow { grid-template-columns: 1fr; } }
 .def { margin: 4px 0 14px; max-width: 70ch; font-size: 13px; color: var(--second); }
 .t.ctl { font-size: 11px; }
 
@@ -658,20 +658,25 @@ const BARN = 18;
 const nameOf = n => n.n === "Congo, Dem. Rep." ? "DR Congo" : n.n === "Congo, Rep." ? "Congo" : n.n === "Russian Federation" ? "Russia" : n.n === "Turkiye" ? "Türkiye" : n.n.replace(/, .*$/, "").replace(/ \(.*\)/, "");
 const barVal = p => p >= 1e9 ? (p / 1e9).toFixed(2) + "B" : p >= 1e7 ? Math.round(p / 1e6) + "M" : (p / 1e6).toFixed(1) + "M";
 function chartBars() {
-  const host = $("#cb"), W = Math.max(250, host.clientWidth), cd = D.cart, rowH = 19, top = 26, H = top + BARN * rowH + 28;
+  const host = $("#cb"), W = Math.max(250, host.clientWidth), cd = D.cart, rowH = 19, top = 40, H = top + BARN * rowH + 28;
   const svg = svgIn(host, W, H), rows = D.cart.years.rows, nm = cd.nodes;
   const cand = new Set();
   for (let y = Y0; y <= Y1; y++) nm.map((n, i) => i).sort((p, q) => popAt(q, y) - popAt(p, y)).slice(0, BARN + 4).forEach(i => cand.add(i));
   let maxP = 0; rows.forEach(r => r.forEach(v => { if (v != null && v * 1000 > maxP) maxP = v * 1000; }));
-  const nameW = Math.min(104, W * 0.36), x0 = nameW + 6, xmax = W - 54;
+  const nameW = Math.min(92, W * 0.27), x0 = nameW + 6, colG = W, colM = W - 60, xmax = colM - 92;
   const ttl = mk("text", { class: "t b", x: 0, y: 14 }, svg, "");
-  mk("text", { class: "t m", x: x0 + (xmax - x0) / 2, y: H - 6, "text-anchor": "middle" }, svg, "People living there (bars start at zero)");
+  mk("text", { class: "t m", x: x0 + (colG - x0) / 2, y: H - 6, "text-anchor": "middle" }, svg, "Bar: people. Tick: 1960 level.");
+  mk("text", { class: "t m", x: colM, y: 34, "text-anchor": "end", style: "font-size:10px" }, svg, "vs 1960");
+  mk("text", { class: "t m", x: colG, y: 34, "text-anchor": "end", style: "font-size:10px" }, svg, "5-yr growth");
   const list = [...cand].map(i => {
     const g = mk("g", {}, svg), rect = mk("rect", { x: x0, y: 2, height: rowH - 5, rx: 2, fill: "var(--pr0)", "fill-opacity": ".85" }, g);
+    const tick = mk("rect", { y: 0, width: 1.6, height: rowH - 1, fill: "var(--fg)", "fill-opacity": ".9" }, g);
     const lab = mk("text", { class: "t", x: 0, y: rowH - 6, style: "font-size:11px" }, g, nameOf(nm[i]));
     const val = mk("text", { class: "t m", y: rowH - 6, style: "font-size:11px" }, g, "");
-    hover(g, () => { const yr = CART.yearMode ? Math.round(CART.y) : 2025; return `<b>${nm[i].n}</b><br>${yr} population: ${fmt(Math.round(popAt(i, yr)))}`; });
-    return { i, g, rect, val, y: null, ty: 0, bin: null };
+    const mul = mk("text", { class: "t m", x: colM, y: rowH - 6, "text-anchor": "end", style: "font-size:11px" }, g, "");
+    const gro = mk("text", { class: "t m", x: colG, y: rowH - 6, "text-anchor": "end", style: "font-size:11px" }, g, "");
+    hover(g, () => { const yr = CART.yearMode ? Math.round(CART.y) : 2025, p = popAt(i, yr), p60 = popAt(i, Y0); return `<b>${nm[i].n}</b><br>${yr} population: ${fmt(Math.round(p))}<br>1960 population: ${fmt(Math.round(p60))}<br>${p60 ? (p / p60).toFixed(2) + "x the 1960 level" : ""}`; });
+    return { i, g, rect, tick, val, mul, gro, y: null, ty: 0, bin: null };
   });
   function place(r) { r.g.setAttribute("transform", `translate(0,${(top + r.y).toFixed(1)})`); r.g.setAttribute("opacity", Math.max(0, Math.min(1, 1 - (r.y - (BARN - 1) * rowH) / rowH)).toFixed(2)); }
   function step() {
@@ -687,6 +692,10 @@ function chartBars() {
       r.ty = rank * rowH;
       const w = Math.max(1, (xmax - x0) * p / maxP), bin = p >= 2e8 ? 4 : p >= 5e7 ? 3 : p >= 1e7 ? 2 : p >= 1e6 ? 1 : 0;
       r.rect.setAttribute("width", w.toFixed(1)); r.val.setAttribute("x", (x0 + w + 4).toFixed(1)); r.val.textContent = barVal(p);
+      const p60 = popAt(r.i, Y0), pb = popAt(r.i, yv - 5), ratio = p60 ? p / p60 : null;
+      r.tick.setAttribute("x", (x0 + (xmax - x0) * p60 / maxP - .8).toFixed(1)); r.tick.setAttribute("opacity", p60 ? 1 : 0);
+      r.mul.textContent = ratio == null ? "n/a" : (ratio >= 10 ? ratio.toFixed(1) : ratio.toFixed(2)) + "x";
+      r.gro.textContent = yv - 5 < Y0 || !pb ? "n/a" : ((p / pb - 1) * 100 >= 0 ? "+" : "−") + Math.abs((p / pb - 1) * 100).toFixed(1) + "%";
       if (r.bin !== bin) { r.bin = bin; r.rect.setAttribute("fill", `var(--pr${bin})`); }
       if (r.y == null) { r.y = rank < BARN ? r.ty : BARN * rowH + rowH; }
     });
