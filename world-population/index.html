@@ -663,12 +663,15 @@ function cartMorph(target, dur) { CART.yearMode = false; CART.key = ""; cartTwee
 function cartYears() {
   CART.yearMode = true; CART.key = "";
   if (REDUCED()) { CART.t = 1; CART.y = Y1; CART.update(); return; }
-  cartTween({ t: 1, y: Y0 }, 900, () => setTimeout(() => cartTween({ y: Y1, lin: true }, 14000), 300));
+  cartTween({ t: 1, y: Y0 }, 900, () => { CART.to = setTimeout(() => cartTween({ y: Y1, lin: true }, 14000), 300); });
 }
-function cartPlay() { CART.yearMode = false; CART.t = 0; CART.y = Y1; CART.update(); setTimeout(() => cartTween({ t: 1 }, 3000), 900); }
-document.querySelectorAll(".seg button[data-m]").forEach(b => b.addEventListener("click", () => { CART.started = true; const m = +b.dataset.m; if (m === 2) cartYears(); else cartMorph(m, 1600); }));
-document.querySelector(".seg .rp").addEventListener("click", () => { CART.started = true; if (CART.yearMode) { CART.y = Y0; CART.update(); cartTween({ y: Y1, lin: true }, 14000); } else cartPlay(); });
-$("#yrs").addEventListener("input", e => { cancelAnimationFrame(CART.raf); CART.yearMode = true; CART.t = 1; CART.y = +e.target.value; CART.update(); });
+function cartPlay() {
+  clearTimeout(CART.to); CART.yearMode = false; CART.key = ""; CART.t = 0; CART.y = Y1; CART.update();
+  CART.to = setTimeout(() => cartTween({ t: 1 }, 3000, () => { CART.to = setTimeout(cartYears, 1400); }), 900);
+}
+document.querySelectorAll(".seg button[data-m]").forEach(b => b.addEventListener("click", () => { CART.started = true; clearTimeout(CART.to); const m = +b.dataset.m; if (m === 2) cartYears(); else cartMorph(m, 1600); }));
+document.querySelector(".seg .rp").addEventListener("click", () => { CART.started = true; cartPlay(); });
+$("#yrs").addEventListener("input", e => { clearTimeout(CART.to); cancelAnimationFrame(CART.raf); CART.yearMode = true; CART.t = 1; CART.y = +e.target.value; CART.update(); });
 if (REDUCED()) { CART.t = 1; }
 new IntersectionObserver((es, ob) => { if (es[0].isIntersecting && !CART.started) { CART.started = true; if (!REDUCED()) cartPlay(); ob.disconnect(); } }, { threshold: .45 }).observe(document.querySelector("#c0"));
 
