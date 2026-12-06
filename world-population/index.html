@@ -670,12 +670,12 @@ function chartBars() {
   mk("text", { class: "t m", x: colG, y: 34, "text-anchor": "end", style: "font-size:10px" }, svg, "5-yr growth");
   const list = [...cand].map(i => {
     const g = mk("g", {}, svg), rect = mk("rect", { x: x0, y: 2, height: rowH - 5, rx: 2, fill: "var(--pr0)", "fill-opacity": ".85" }, g);
-    const tick = mk("rect", { y: 0, width: 1.6, height: rowH - 1, fill: "var(--fg)", "fill-opacity": ".9" }, g);
+    const tick = mk("rect", { y: 0, width: 1.1, height: rowH - 1, fill: "#fff" }, g);
     const lab = mk("text", { class: "t", x: 0, y: rowH - 6, style: "font-size:11px" }, g, nameOf(nm[i]));
     const val = mk("text", { class: "t m", y: rowH - 6, style: "font-size:11px" }, g, "");
     const mul = mk("text", { class: "t m", x: colM, y: rowH - 6, "text-anchor": "end", style: "font-size:11px" }, g, "");
     const gro = mk("text", { class: "t m", x: colG, y: rowH - 6, "text-anchor": "end", style: "font-size:11px" }, g, "");
-    hover(g, () => { const yr = CART.yearMode ? Math.round(CART.y) : 2025, p = popAt(i, yr), p60 = popAt(i, Y0); return `<b>${nm[i].n}</b><br>${yr} population: ${fmt(Math.round(p))}<br>1960 population: ${fmt(Math.round(p60))}<br>${p60 ? (p / p60).toFixed(2) + "x the 1960 level" : ""}`; });
+    hover(g, () => { const yr = CART.yearMode ? Math.round(CART.y) : 2025, p = popAt(i, yr), p60 = popAt(i, Y0); return `<b>${nm[i].n}</b><br>${yr} population: ${fmt(Math.round(p))}<br>1960 population: ${fmt(Math.round(p60))}<br>${p60 ? (p / p60).toFixed(1) + "x the 1960 level" : ""}`; });
     return { i, g, rect, tick, val, mul, gro, y: null, ty: 0, bin: null };
   });
   function place(r) { r.g.setAttribute("transform", `translate(0,${(top + r.y).toFixed(1)})`); r.g.setAttribute("opacity", Math.max(0, Math.min(1, 1 - (r.y - (BARN - 1) * rowH) / rowH)).toFixed(2)); }
@@ -693,8 +693,8 @@ function chartBars() {
       const w = Math.max(1, (xmax - x0) * p / maxP), bin = p >= 2e8 ? 4 : p >= 5e7 ? 3 : p >= 1e7 ? 2 : p >= 1e6 ? 1 : 0;
       r.rect.setAttribute("width", w.toFixed(1)); r.val.setAttribute("x", (x0 + w + 4).toFixed(1)); r.val.textContent = barVal(p);
       const p60 = popAt(r.i, Y0), pb = popAt(r.i, yv - 5), ratio = p60 ? p / p60 : null;
-      r.tick.setAttribute("x", (x0 + (xmax - x0) * p60 / maxP - .8).toFixed(1)); r.tick.setAttribute("opacity", p60 ? 1 : 0);
-      r.mul.textContent = ratio == null ? "n/a" : (ratio >= 10 ? ratio.toFixed(1) : ratio.toFixed(2)) + "x";
+      r.tick.setAttribute("x", (x0 + (xmax - x0) * p60 / maxP - .55).toFixed(1)); r.tick.setAttribute("opacity", p60 ? 1 : 0);
+      r.mul.textContent = ratio == null ? "n/a" : ratio.toFixed(1) + "x";
       r.gro.textContent = yv - 5 < Y0 || !pb ? "n/a" : ((p / pb - 1) * 100 >= 0 ? "+" : "−") + Math.abs((p / pb - 1) * 100).toFixed(1) + "%";
       if (r.bin !== bin) { r.bin = bin; r.rect.setAttribute("fill", `var(--pr${bin})`); }
       if (r.y == null) { r.y = rank < BARN ? r.ty : BARN * rowH + rowH; }
