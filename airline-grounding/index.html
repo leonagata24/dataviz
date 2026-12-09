@@ -278,6 +278,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
       <tr><td>Short window</td><td><span class="v warn">Four days</span></td><td>One pre-event day, and that day shows only 99 U.S.-linked cancellations. Thursday, Nov 12, is already 10 times higher with no cause in the file.</td><td>Multiples are stated against Wednesday only, and Thursday is flagged.</td></tr>
       <tr><td>Provenance</td><td><span class="v warn">Partly checked</span></td><td>The FlightAware MiseryMap page is an interactive map with no dates or definitions; the MakeoverMonday dataset page did not load its content for the pugs, so the original visualization could not be reviewed.</td><td>Only the workbook and the FAA and press context were used.</td></tr>
       <tr><td>Map coordinates</td><td><span class="v ok">Matched</span></td><td>All 214 origin airports were matched to a location by their three-letter IATA code from the airport name; none were left out. Bubbles are origin airports only, so destinations and flights between two listed airports are not drawn.</td><td>Locations come from the airportsdata package, not from the workbook; bubble area is proportional to flights.</td></tr>
+      <tr><td>Airline codes</td><td><span class="v warn">Added by the pugs</span></td><td>The workbook lists airline names only. The two-character badges on Gate III (AA, DL, WN, UA, OO, YX, B6, AS) are standard IATA airline codes added by the pugs. “Republic” in the file is assumed to be Republic Airways (YX), the U.S. regional carrier, and “United” is United Airlines (UA), not the separate “China United Airlines” row.</td><td>Codes are labels for readability, not source data; B6 is a letter and a digit. SkyWest and Republic often fly for the big carriers, so their rows are not the same as those carriers’ own flights.</td></tr>
       <tr><td>Second opinion</td><td><span class="v ok">Matches</span></td><td>Every number on this page was recomputed from the raw workbook with separately written code, including the sums, shares, ranks and multiples.</td><td>Both computations agree.</td></tr>
       </tbody></table></div>
   </section>
@@ -327,7 +328,7 @@ function chart1() {
     const ox = wide ? 62 + i * (pw + 64) : 62, oy = wide ? top : top + i * (ph + gapY);
     const iw = pw, ih = ph - 78, base = oy + ih + 14;
     const g = el("g", {}, svg);
-    txt(g, P.t + " flights, within, into or out of the U.S.", { x: ox, y: oy - 12, "font-size": 12.5, "font-weight": 600 });
+    txt(g, P.t + (wide ? " flights, within, into or out of the U.S." : " flights, U.S.-linked"), { x: ox, y: oy - 12, "font-size": 12.5, "font-weight": 600 });
     P.tk.forEach(v => { const y = base - 14 - (v / P.max) * ih; el("line", { x1: ox, x2: ox + iw, y1: y, y2: y, stroke: grid }, g); txt(g, f0(v), { x: ox - 7, y: y + 4, "text-anchor": "end", "font-size": 10.5, fill: muted }); });
     axisTitle(g, "Flights", ox - 54, oy + ih / 2, true);
     const bw = Math.min(64, iw / 4 * .62);
