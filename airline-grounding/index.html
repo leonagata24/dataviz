@@ -105,9 +105,9 @@ html.pug-embed .replay { display: none; }
 .mcap { max-width: calc(100% - 90px); }
 .mapwrap { position: relative; }
 .mapwrap > svg { display: block; width: 100%; }
-.lcwrap { position: absolute; left: 1.2%; bottom: 2.5%; width: min(37%, 390px); background: rgba(23,19,15,.84); border-radius: 10px; padding: 2px; }
+.lcwrap { position: absolute; left: 1.2%; bottom: 2.5%; width: min(37%, 390px); background: rgba(23,19,15,.3); backdrop-filter: blur(1.5px); border-radius: 10px; padding: 2px; }
 .lcwrap svg { display: block; width: 100%; height: auto; }
-@media (max-width: 760px) { .lcwrap { position: static; width: 100%; margin-top: 8px; } }
+@media (max-width: 760px) { .lcwrap { position: static; background: rgba(23,19,15,.84); backdrop-filter: none; width: 100%; margin-top: 8px; } }
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
 @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } .ans { grid-template-columns: minmax(0, 1fr); } }
 .cav ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 7px; }
