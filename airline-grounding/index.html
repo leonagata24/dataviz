@@ -34,7 +34,7 @@ a { color: inherit; }
 /* hero: the departures board */
 .hero { margin-top: 14px; border-radius: 22px; overflow: hidden; color: var(--board-ink); background:
   repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 2px, transparent 2px 56px),
-  linear-gradient(170deg, #1f1912, var(--board)); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); border-bottom: 6px solid var(--or); position: relative; }
+  linear-gradient(170deg, #1f1912, var(--board)); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); border-bottom: 6px solid var(--or); position: relative; }
 .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: repeating-linear-gradient(90deg, #f6ecda 0 26px, transparent 26px 52px); opacity: .55; }
 .hero-t { padding: clamp(22px, 4vw, 44px); display: grid; gap: 14px; align-content: start; }
 .eyebrow { font: 500 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; margin: 0; color: var(--amber); }
@@ -44,8 +44,11 @@ a { color: inherit; }
 .lede a { font-weight: 600; color: var(--amber); }
 .reading { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; font: 500 12px var(--mono); max-width: 36rem; border-top: 1.5px dashed rgba(255,179,71,.45); padding-top: 10px; color: var(--board-mut); }
 .reading dt { text-transform: uppercase; letter-spacing: .08em; color: var(--amber); } .reading dd { margin: 0; color: var(--board-ink); }
-.hero-art { display: grid; place-items: center; padding: 22px 18px; }
-.board { width: 100%; max-width: 430px; background: var(--board-2); border: 1px solid #3a3228; border-radius: 14px; padding: 12px 14px 14px; font-family: var(--mono); box-shadow: 0 10px 28px rgba(0,0,0,.45); }
+.hero-photo { margin: 0; position: relative; min-height: 340px; background: #2a1d10; }
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 40%; display: block; }
+.hero-photo figcaption { position: absolute; left: 0; right: 0; bottom: 6px; padding: 22px 14px 10px; font: 500 11px/1.35 var(--mono); color: #f6ecda; background: linear-gradient(0deg, rgba(23,19,15,.82), transparent); }
+.hero-photo figcaption a { color: #ffd9a0; text-decoration: underline; text-underline-offset: 2px; }
+.board { width: 100%; max-width: 460px; margin-top: 6px; background: var(--board-2); border: 1px solid #3a3228; border-radius: 14px; padding: 12px 14px 14px; font-family: var(--mono); box-shadow: 0 10px 28px rgba(0,0,0,.45); }
 .board-h { display: flex; align-items: center; gap: 10px; color: var(--amber); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 1px solid #3a3228; }
 .board-h img { width: 30px; height: 28px; object-fit: contain; }
 .board-h b { margin-left: auto; font-weight: 500; color: var(--board-mut); letter-spacing: .06em; }
@@ -59,7 +62,7 @@ a { color: inherit; }
 .board-f { padding-top: 9px; font-size: 10.5px; color: var(--board-mut); line-height: 1.45; }
 @media (prefers-reduced-motion: no-preference) { .blink { animation: blink 1.6s steps(2, jump-none) infinite; } }
 @keyframes blink { 50% { opacity: .35; } }
-@media (max-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr); } .hero-art { padding-top: 0; } }
+@media (max-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr); } .hero-photo { order: -1; min-height: 280px; } }
 
 main { display: grid; gap: 22px; padding-block: 22px 64px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: 12px; }
@@ -153,8 +156,6 @@ td:first-child { font-weight: 600; white-space: nowrap; }
         <dt>Counts</dt><dd>Flights canceled and delayed, worldwide and U.S.-linked</dd>
         <dt>Tower</dt><dd>Three pugs, one treat jar, no radar</dd>
       </dl>
-    </div>
-    <div class="hero-art">
       <div class="board" role="img" aria-label="Departures board showing U.S.-linked cancellations and delays for November 11 to 14, 2026">
         <div class="board-h"><img src="../pug-head.png" alt=""><span>Pug air traffic control</span><b>U.S.-linked</b></div>
         <div class="brow bh"><span>Day</span><span style="text-align:right">Canceled</span><span style="text-align:right">Delayed</span><span style="text-align:right">Status</span></div>
@@ -165,6 +166,10 @@ td:first-child { font-weight: 600; white-space: nowrap; }
         <div class="board-f">Source: FlightAware Aggregates sheet, flights within, into or out of the United States. Status words are the pugs’ own.</div>
       </div>
     </div>
+    <figure class="hero-photo">
+      <img src="hero.jpg" alt="A tired traveler sitting on an airport floor against an orange wall, head in hand, with a teal suitcase beside him" width="1100" height="1112" fetchpriority="high">
+      <figcaption>Photo by <a href="https://unsplash.com/@donald_merrill?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Donald Merrill</a> on <a href="https://unsplash.com/photos/man-sitting-on-floor-with-luggage-looking-tired-pQfr3fd5VcQ?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></figcaption>
+    </figure>
   </header>
 
   <main>
