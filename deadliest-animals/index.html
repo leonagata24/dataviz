@@ -319,7 +319,9 @@ function drawBars() {
     s += `<g class="row-hit" data-i="${i}"><rect x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent"/>`;
     s += `<title>${esc(a.n)}</title>` + icon(a.n, m.l - 24, y + rowH / 2, 14.5);
     s += `<rect x="${m.l}" y="${y + 4}" width="${w}" height="${rowH - 8}" rx="2" fill="${col(a.mech)}"/>`;
-    s += `<text x="${m.l + w + 5}" y="${y + rowH / 2 + 4}" font-size="${fs}" class="t-mono">${val(a)}</text></g>`;
+    const inside = narrow && w > 96;
+    if (inside) s += `<text x="${m.l + 8}" y="${y + rowH / 2 + 4}" font-size="${fs}" font-weight="600" style="fill:${onCol(a.mech)}">${esc(a.n)}</text>`;
+    s += `<text x="${m.l + w + 5}" y="${y + rowH / 2 + 4}" font-size="${fs}" class="t-mono">${val(a)}${narrow && !inside ? ` <tspan class="t-muted" style="font-family:var(--disp)">· ${esc(a.n)}</tspan>` : ""}</text></g>`;
   });
   s += "</svg>";
   host.innerHTML = s; fitText(host);
