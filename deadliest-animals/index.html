@@ -94,6 +94,7 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
 svg text { font-family: var(--disp); fill: var(--ink); }
 svg .t-muted { fill: var(--muted); }
 svg .t-mono { font-family: var(--mono); }
+#c2 use { transition: opacity .15s; }
 .row-hit { cursor: default; }
 .tip { position: fixed; z-index: 20; pointer-events: none; max-width: 270px; background: var(--ink); color: var(--paper); border-radius: 10px; padding: 8px 11px; font-size: 12.5px; line-height: 1.4; box-shadow: var(--shadow); opacity: 0; transition: opacity .12s; left: 0; top: 0; }
 .tip.on { opacity: 1; }
@@ -349,7 +350,7 @@ function drawWaffle() {
 }
 function setHi(i) {
   hi2 = i;
-  document.querySelectorAll("#c2 use").forEach((r) => { r.style.opacity = i === null || +r.dataset.i === i ? 1 : 0.2; });
+  document.querySelectorAll("#c2 use").forEach((r) => { r.style.opacity = i === null || +r.dataset.i === i ? 1 : 0.06; });
   document.querySelectorAll("#wf-legend .lg-i").forEach((l) => l.classList.toggle("on", +l.dataset.i === i));
 }
 (function buildWfLegend() {
