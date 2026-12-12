@@ -12,7 +12,7 @@
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --bg: #ecdcb9; --paper: #faf3e1; --ink: #2a2017; --muted: #6a5a45; --line: #d6c29a; --grid: #e6d6b2; --axis: #8a7757;
   --dis: #ee8a0b; --ven: #cc4509; --atk: #7a1016; --on-dis: #2a2017; --on-ven: #ffffff; --on-atk: #ffffff;
-  --dis-l: #f7c06a; --ven-l: #e8946a; --atk-l: #c46a70; --card: #fffefa;
+  --dis-l: #f7c06a; --ven-l: #e8946a; --atk-l: #c46a70; --card: #fffefa; --rest: #b3a58d;
   --w0: #2f5fa8; --w1: #7a3f9d; --w2: #c9a227; --w3: #7b5230; --w4: #6f7b8c; --w5: #c23b86; --w6: #4aa3d8; --w7: #a98bd0; --w8: #b08d57; --w9: #e58fb0; --w10: #2d2f7a; --w11: #8b8b8b;
   --good: #2e7d32; --on-good: #ffffff; --amber: #f0a030; --on-amber: #2a2017;
   --rng: #9fd09a; --ihme: #1f5c26; --oth: #f0a030; --head: #c4540a;
@@ -22,7 +22,7 @@
   color-scheme: dark;
   --bg: #17120d; --paper: #231b13; --ink: #f4ead7; --muted: #c3ae8e; --line: #3a2d1f; --grid: #33271a; --axis: #7d6a4e;
   --dis: #ffc04d; --ven: #ff7a1f; --atk: #f0474e; --on-dis: #2a1c05; --on-ven: #2a1200; --on-atk: #ffffff;
-  --dis-l: #8f6a24; --ven-l: #a04c16; --atk-l: #8f2f35; --card: #0f0b08;
+  --dis-l: #8f6a24; --ven-l: #a04c16; --atk-l: #8f2f35; --card: #0f0b08; --rest: #85745c;
   --w0: #6fa0ee; --w1: #b184d8; --w2: #f0cc4a; --w3: #b98a5e; --w4: #9aa7ba; --w5: #ee6fb0; --w6: #7fd0ff; --w7: #cdb4ee; --w8: #d6b680; --w9: #f4a6c4; --w10: #8a8fe6; --w11: #bdbdbd;
   --good: #58c46a; --on-good: #10210f; --amber: #ffc04d; --on-amber: #2a1c05;
   --rng: #2f5a38; --ihme: #9be8a8; --oth: #ffc04d; --head: #ff7a1f;
@@ -32,7 +32,7 @@
   color-scheme: dark;
   --bg: #17120d; --paper: #231b13; --ink: #f4ead7; --muted: #c3ae8e; --line: #3a2d1f; --grid: #33271a; --axis: #7d6a4e;
   --dis: #ffc04d; --ven: #ff7a1f; --atk: #f0474e; --on-dis: #2a1c05; --on-ven: #2a1200; --on-atk: #ffffff;
-  --dis-l: #8f6a24; --ven-l: #a04c16; --atk-l: #8f2f35; --card: #0f0b08;
+  --dis-l: #8f6a24; --ven-l: #a04c16; --atk-l: #8f2f35; --card: #0f0b08; --rest: #85745c;
   --w0: #6fa0ee; --w1: #b184d8; --w2: #f0cc4a; --w3: #b98a5e; --w4: #9aa7ba; --w5: #ee6fb0; --w6: #7fd0ff; --w7: #cdb4ee; --w8: #d6b680; --w9: #f4a6c4; --w10: #8a8fe6; --w11: #bdbdbd;
   --good: #58c46a; --on-good: #10210f; --amber: #ffc04d; --on-amber: #2a1c05;
   --rng: #2f5a38; --ihme: #9be8a8; --oth: #ffc04d; --head: #ff7a1f;
@@ -207,7 +207,7 @@ table.aud { width: 100%; border-collapse: collapse; font-size: 12.8px; min-width
     <div class="fh"><span class="fb">Case<b>III</b></span><span class="qn">The plot twist</span><h2>Wait, the human is on the list? And what do the dogs have to say?</h2></div>
     <div class="ans"><span class="stamp">One per method</span><span>Group the suspects by how they kill and each method has one dominant culprit: mosquitoes are <b>91.1%</b> of the disease group, snakes <b>96.5%</b> of the venom group, and <b>humans 99.7%</b> of the attack group. Every other animal that attacks, trampling, mauling or biting (elephants, big cats, crocodiles, hippos, bears, sharks) adds up to <b>1,526 deaths a year, 0.1% of the list</b>. OWID counts humans separately from “animals,” but the pugs keep the human in the lineup. The pugs also filed a formal objection to dogs at 40,000: OWID says most of those deaths are rabies rather than wounds.</span></div>
     <div class="card">
-      <div class="legend" aria-label="Color legend"><b>How it mostly kills:</b><span><i class="sw" style="background:var(--dis)"></i>Spreads disease</span><span><i class="sw" style="background:var(--ven)"></i>Venom</span><span><i class="sw" style="background:var(--atk)"></i>Attack or violence</span><span><i class="sw" style="background:linear-gradient(90deg,var(--atk-l),var(--ven-l),var(--dis-l))"></i>Lighter shade: everyone else in that group</span></div>
+      <div class="legend" aria-label="Color legend"><b>How it mostly kills:</b><span><i class="sw" style="background:var(--dis)"></i>Spreads disease</span><span><i class="sw" style="background:var(--ven)"></i>Venom</span><span><i class="sw" style="background:var(--atk)"></i>Attack or violence</span><span><i class="sw" style="background:var(--rest)"></i>Everyone else in that group</span></div>
       <div id="c3" aria-label="Stacked bars of deaths per year by how animals kill"></div>
     </div>
     <p class="note">Grouping by the pugs from OWID’s descriptions: disease spread (mosquitoes, kissing bugs, sandflies, tsetse flies, freshwater snails, roundworms, tapeworms, plus dogs and gray wolves, whose deaths OWID says are mostly rabies), venom (snakes, scorpions, spiders, bees, wasps and hornets, jellyfish) and attack or violence (humans, elephants, big cats, crocodiles, hippos, bears, sharks). If dogs and wolves were counted as attackers instead, the order of the three groups would not change, and humans would still be 93.5% of the attack group.</p>
@@ -370,7 +370,7 @@ function setHi(i) {
 function drawMethods() {
   const host = $("#c3"), W = Math.max(300, host.clientWidth || 700), narrow = W < 540;
   const m = {l: narrow ? 100 : 150, r: 14, t: 14, b: 50}, rowH = 64, H = m.t + m.b + rowH * 3, pw = W - m.l - m.r, fs = narrow ? 11 : 12;
-  const X = (v) => m.l + v / 800000 * pw;
+  const X = (v) => m.l + v / 850000 * pw;
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Deaths per year by how animals kill, top suspect versus the rest of the group">`;
   (narrow ? [0, 4e5, 8e5] : [0, 2e5, 4e5, 6e5, 8e5]).forEach((v) => { const x = X(v); s += `<line x1="${x}" x2="${x}" y1="${m.t - 6}" y2="${H - m.b}" stroke="var(--grid)"/><text x="${x}" y="${H - m.b + 16}" text-anchor="middle" font-size="11" class="t-muted">${v ? v / 1000 + "k" : "0"}</text>`; });
   s += `<line x1="${m.l}" x2="${m.l}" y1="${m.t - 6}" y2="${H - m.b}" stroke="var(--axis)"/>`;
@@ -382,7 +382,7 @@ function drawMethods() {
     const parts = narrow && g.label.includes(" ") ? [g.label.slice(0, g.label.indexOf(" ", Math.floor(g.label.length / 3))), g.label.slice(g.label.indexOf(" ", Math.floor(g.label.length / 3)) + 1)] : [g.label];
     s += `<text x="${m.l - 8}" y="${y + bh / 2 + (parts.length > 1 ? -1 : 4)}" text-anchor="end" font-size="${fs}" font-weight="600" data-mw="${m.l - 12}">${parts.map((p, k) => `<tspan x="${m.l - 8}" dy="${k ? 13 : 0}">${esc(p)}</tspan>`).join("")}</text>`;
     s += `<rect x="${m.l}" y="${y}" width="${wTop}" height="${bh}" rx="2" fill="${col(g.m)}"/>`;
-    s += `<rect x="${m.l + wTop}" y="${y}" width="${wRest}" height="${bh}" rx="2" fill="${colL(g.m)}"/>`;
+    s += `<rect x="${m.l + wTop}" y="${y}" width="${wRest}" height="${bh}" rx="2" fill="var(--rest)"/>`;
     const lab = narrow ? `${fmt(g.top)}` : `${fmt(g.top)} (${g.topPct}% of group)`;
     if (wTop > lab.length * fs * 0.62 + 44) s += icon(g.topName, m.l + 17, y + bh / 2, 12.5) + `<text x="${m.l + 36}" y="${y + bh / 2 + 4}" font-size="${fs}" font-weight="600" style="fill:${onCol(g.m)}">${esc(lab)}</text>`;
     else s += icon(g.topName, m.l + wTop + wRest + 18, y + bh / 2, 12.5) + `<text x="${m.l + wTop + wRest + 37}" y="${y + bh / 2 + 4}" font-size="${fs}" font-weight="600">${esc(lab)}</text>`;
