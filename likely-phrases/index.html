@@ -103,6 +103,7 @@ html, body { overflow-x: hidden; }
 .mx-scroll svg { min-width: 620px; }
 .mx-scroll svg#c5 { min-width: 600px; }
 html.pug-embed .mx-scroll svg, html.pug-embed .mx-scroll svg#c5 { min-width: 0; }
+html.pug-embed .mx-scroll { overflow: visible; }
 svg text { font-family: var(--disp); }
 svg .mono { font-family: var(--mono); }
 html.pug-embed .replay { display: none; }
@@ -295,7 +296,7 @@ function legendItem(host, cls, color, label) { const s = document.createElement(
 function chart1() {
   const svg = document.getElementById("c1"); svg.innerHTML = "";
   const rows = D.likely, W = 860, left = 170, right = 92, top = 34, rowH = 25, H = top + rows.length * rowH + 62;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.aspectRatio = W + " / " + H; // WebKit sizes a height:auto svg inside an overflow box from this, not the viewBox
   const sx = v => left + v * (W - left - right);
   const cLose = css("--indigo"), cTie = css("--gold"), cWin = css("--teal"), grid = css("--grid"), axis = css("--axis"), ref = css("--ref");
   for (let t = 0; t <= 100; t += 20) {
@@ -325,7 +326,7 @@ function chart2() {
   const svg = document.getElementById("c2"); svg.innerHTML = "";
   const bars = D.flips.map(f => ({ lab: f.bin, n: f.n, p: f.p, lo: f.lo, hi: f.hi, k: f.k, lp: false })).concat([{ lab: "Likely vs Probable", n: D.lp.n, p: D.lp.p, lo: D.lp.lo, hi: D.lp.hi, k: D.lp.k, lp: true }]);
   const W = 860, H = 380, left = 76, right = 20, top = 22, bot = 96, pw = W - left - right, ph = H - top - bot, ymax = .32;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.aspectRatio = W + " / " + H; // WebKit sizes a height:auto svg inside an overflow box from this, not the viewBox
   const sy = v => top + ph - v / ymax * ph, grid = css("--grid"), axis = css("--axis"), cb = css("--indigo"), cg = css("--gold");
   for (let t = 0; t <= 30; t += 5) { el("line", { x1: left, x2: W - right, y1: sy(t / 100), y2: sy(t / 100), stroke: t === 0 ? axis : grid, "stroke-width": t === 0 ? 1.5 : 1 }, svg); txt(svg, t + "%", { x: left - 8, y: sy(t / 100) + 4, "text-anchor": "end", "font-size": 12, fill: css("--muted") }); }
   const slot = pw / bars.length, bw = Math.min(70, slot * .56);
@@ -351,7 +352,7 @@ function chart2() {
 function chart3() {
   const svg = document.getElementById("c3"); svg.innerHTML = "";
   const R = D.rank, n = R.length, W = 860, left = 176, right = 28, top = 14, rowH = 27, bot = 66, H = top + n * rowH + bot;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.aspectRatio = W + " / " + H; // WebKit sizes a height:auto svg inside an overflow box from this, not the viewBox
   const xmin = -6.8, xmax = 8.2, sx = v => left + (v - xmin) / (xmax - xmin) * (W - left - right);
   const grid = css("--grid"), axis = css("--axis"), up = css("--up"), down = css("--down"), mid = css("--mid");
   const ae = R.find(r => r.term === "About Even");
@@ -386,7 +387,7 @@ function chart4() {
   const svg = document.getElementById("c4"); svg.innerHTML = "";
   const names = D.order, n = names.length, cell = 30, W = 860, left = 172, top = 150, H = top + n * cell + 40;
   MX.n = n;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.aspectRatio = W + " / " + H; // WebKit sizes a height:auto svg inside an overflow box from this, not the viewBox
   const cUp = css("--up"), cDn = css("--down");
   function hexrgb(c) { if (c.startsWith("#")) { const h = c.slice(1); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); } return c.match(/\d+/g).slice(0, 3).map(Number); }
   function mixc(a, b, t) { const pa = hexrgb(a), pb = hexrgb(b); return `rgb(${pa.map((v, i) => Math.round(v + (pb[i] - v) * t)).join(",")})`; }
@@ -443,7 +444,7 @@ function playMatrix() {
 function chart5() {
   const svg = document.getElementById("c5"); svg.innerHTML = "";
   const names = D.order, n = names.length, W = 860, H = 450, left = 76, right = 24, top = 22, bot = 96, pw = W - left - right, ph = H - top - bot;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.aspectRatio = W + " / " + H; // WebKit sizes a height:auto svg inside an overflow box from this, not the viewBox
   const ymin = 45, ymax = 100, sx = k => left + (k - .5) / (n - 1) * pw, sy = v => top + ph - (v - ymin) / (ymax - ymin) * ph;
   const grid = css("--grid"), axis = css("--axis"), ind = css("--indigo"), gold = css("--gold"), fg = css("--fg"), muted = css("--muted");
   const byK = [];
