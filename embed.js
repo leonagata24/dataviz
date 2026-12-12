@@ -38,6 +38,7 @@
     "html.pug-embed .pug-embed-target{border:0!important;border-image:none!important;box-shadow:none!important;background-image:none!important;border-radius:0!important}" +
     "html.pug-embed .pug-embed-path::before,html.pug-embed .pug-embed-path::after,html.pug-embed .pug-embed-target::before,html.pug-embed .pug-embed-target::after{content:none!important;display:none!important}") +
     "html.pug-embed .pf{display:none!important}" +
+    "html.pug-embed{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}" +
     // one typeface family on the home page: the studies keep their own type on their own pages, but the preview speaks the site's Sora
     "html.pug-embed,html.pug-embed *{font-family:\"Sora\",system-ui,sans-serif!important}";
   document.head.appendChild(css);
@@ -114,12 +115,16 @@
     var last = 0;
     var measure = function () {
       var h = Math.ceil(el.getBoundingClientRect().bottom + (window.scrollY || 0));
+      // iOS can lay text out larger than the first reading: never report less than what the card's own content needs
+      var sh = el.getBoundingClientRect().top + (window.scrollY || 0) + el.scrollHeight;
+      if (sh > h) h = Math.ceil(sh);
       if (h > 0 && Math.abs(h - last) > 1) { last = h; post(h); }
     };
     measure();
-    if (window.ResizeObserver) new ResizeObserver(measure).observe(el);
+    if (window.ResizeObserver) { var ro = new ResizeObserver(measure); ro.observe(el); ro.observe(document.body); el.querySelectorAll("svg,.mx-scroll").forEach(function (n) { ro.observe(n); }); }
     window.addEventListener("load", measure);
-    setTimeout(measure, 600); setTimeout(measure, 2000);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    setTimeout(measure, 600); setTimeout(measure, 2000); setTimeout(measure, 4500);
     window.dispatchEvent(new Event("resize"));
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();
