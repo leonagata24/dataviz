@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs’ Most Wanted List · World’s deadliest animals</title>
+<meta name="description" content="MakeoverMonday 2026 Week 37: the world’s deadliest animals. Mosquitoes cause about half of the 1.5 million deaths on the list, humans are second, and sharks and wolves are rounding errors. With uncertainty ranges and a full data quality audit. 2023 estimates, about three years old.">
+<style>
+:root {
+  color-scheme: light;
+  --disp: "Sora", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --bg: #ecdcb9; --paper: #faf3e1; --ink: #2a2017; --muted: #6a5a45; --line: #d6c29a; --grid: #e6d6b2; --axis: #8a7757;
+  --dis: #2e7d32; --ven: #f0a030; --atk: #c4540a; --on-dis: #ffffff; --on-ven: #2a2017; --on-atk: #ffffff;
+  --dis-l: #a9d3a3; --ven-l: #f8d596; --atk-l: #e9a878;
+  --rng: #bfe0b8; --ihme: #1f5c26; --oth: #f0a030; --head: #c4540a;
+  --stamp: #c4540a; --ok: #1f6b2f; --warn: #8a5800; --flag: #a4480a; --shadow: 0 6px 18px rgba(60,40,10,.18);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --bg: #17120d; --paper: #231b13; --ink: #f4ead7; --muted: #c3ae8e; --line: #3a2d1f; --grid: #33271a; --axis: #7d6a4e;
+  --dis: #58c46a; --ven: #ffc04d; --atk: #ff7a1f; --on-dis: #10210f; --on-ven: #2a1c05; --on-atk: #2a1200;
+  --dis-l: #2d6a3a; --ven-l: #7a5a22; --atk-l: #8a4413;
+  --rng: #2f5a38; --ihme: #9be8a8; --oth: #ffc04d; --head: #ff7a1f;
+  --stamp: #ff9a4d; --ok: #7fdc8c; --warn: #ffc04d; --flag: #ff9a4d; --shadow: 0 6px 18px rgba(0,0,0,.55);
+} }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17120d; --paper: #231b13; --ink: #f4ead7; --muted: #c3ae8e; --line: #3a2d1f; --grid: #33271a; --axis: #7d6a4e;
+  --dis: #58c46a; --ven: #ffc04d; --atk: #ff7a1f; --on-dis: #10210f; --on-ven: #2a1c05; --on-atk: #2a1200;
+  --dis-l: #2d6a3a; --ven-l: #7a5a22; --atk-l: #8a4413;
+  --rng: #2f5a38; --ihme: #9be8a8; --oth: #ffc04d; --head: #ff7a1f;
+  --stamp: #ff9a4d; --ok: #7fdc8c; --warn: #ffc04d; --flag: #ff9a4d; --shadow: 0 6px 18px rgba(0,0,0,.55);
+}
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--disp); font-size: 14.5px; line-height: 1.55; }
+b, strong { font-weight: 600; }
+a { color: inherit; }
+.wrap { max-width: 70rem; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { padding-top: 16px; display: grid; gap: 10px; }
+.disclaimer { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+.hero { position: relative; margin-top: 14px; background: var(--paper); border-radius: 18px; padding: 26px 28px 24px; display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; box-shadow: var(--shadow); overflow: hidden;
+  background-image: repeating-linear-gradient(135deg, transparent 0 22px, rgba(196,84,10,.05) 22px 24px); }
+.hero-t { min-width: 0; }
+.eyebrow { margin: 0 0 6px; font: 500 11.5px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.title { margin: 0 0 10px; font-size: clamp(30px, 6vw, 52px); line-height: 1.05; font-weight: 700; letter-spacing: -.02em; }
+.title span { color: var(--stamp); }
+.lede { margin: 0 0 14px; max-width: none; font-size: 15px; }
+.reading { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; font-size: 12.5px; }
+.reading dt { font: 500 11px/1.9 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.reading dd { margin: 0; }
+.hero-badge { width: 112px; height: auto; justify-self: end; }
+.wanted { position: absolute; right: 22px; top: 12px; transform: rotate(7deg); font: 700 12px/1 var(--mono); letter-spacing: .18em; color: var(--stamp); opacity: .8; padding: 6px 10px; border-radius: 4px; background: var(--paper); box-shadow: inset 0 0 0 2px var(--stamp); }
+
+.tiles { margin: 14px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.tile { background: var(--paper); border-radius: 14px; padding: 12px 14px 13px; display: grid; gap: 2px; box-shadow: var(--shadow); border-top: 5px solid var(--tc); }
+.tile-l { font: 500 11px/1.35 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.tile-v { font-size: 27px; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
+.tile-s { font-size: 12.5px; color: var(--muted); }
+
+.sec { margin: 22px 0; background: var(--paper); border-radius: 16px; padding: 20px 22px 22px; box-shadow: var(--shadow); }
+.fh { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "fb qn" "fb h"; gap: 0 14px; align-items: center; margin-bottom: 10px; }
+.fb { grid-area: fb; font: 700 11px/1.15 var(--mono); letter-spacing: .12em; text-align: center; text-transform: uppercase; color: var(--paper); background: var(--stamp); padding: 9px 11px; border-radius: 6px; transform: rotate(-3deg); }
+.fb b { display: block; font-size: 20px; letter-spacing: 0; }
+.qn { grid-area: qn; font: 500 11px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.fh h2 { grid-area: h; margin: 0; font-size: clamp(19px, 3.2vw, 25px); line-height: 1.2; letter-spacing: -.01em; }
+.ans { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; margin: 8px 0 14px; }
+.stamp { font: 700 15px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--stamp); padding: 8px 12px; border-radius: 4px; box-shadow: inset 0 0 0 2px var(--stamp); transform: rotate(-2deg); white-space: nowrap; }
+.ans > span:last-child { min-width: 0; }
+.sec p { margin: 0 0 10px; }
+.note { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
+.src { font: 400 11.5px/1.5 var(--mono); color: var(--muted); margin: 12px 0 0; padding-top: 0; }
+
+.card { background: var(--bg); border-radius: 12px; padding: 14px 14px 12px; }
+.ctl { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 0 0 8px; font-size: 12.5px; }
+.seg { display: inline-flex; background: var(--paper); border-radius: 99px; padding: 3px; gap: 2px; }
+.seg button { font: 600 12px/1 var(--disp); color: var(--ink); background: transparent; border: 0; border-radius: 99px; padding: 8px 13px; cursor: pointer; min-height: 32px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.seg button:focus-visible, .lg-i:focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; margin: 0 0 8px; color: var(--ink); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; flex: 0 0 auto; display: inline-block; }
+.sw.dot { border-radius: 50%; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font-family: var(--disp); fill: var(--ink); }
+svg .t-muted { fill: var(--muted); }
+svg .t-mono { font-family: var(--mono); }
+.row-hit { cursor: default; }
+.tip { position: fixed; z-index: 20; pointer-events: none; max-width: 270px; background: var(--ink); color: var(--paper); border-radius: 10px; padding: 8px 11px; font-size: 12.5px; line-height: 1.4; box-shadow: var(--shadow); opacity: 0; transition: opacity .12s; left: 0; top: 0; }
+.tip.on { opacity: 1; }
+.tip b { font-weight: 600; }
+.tip small { display: block; opacity: .8; font-size: 11.5px; }
+
+.wf-legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 4px 14px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 12.5px; }
+.lg-i { display: grid; grid-template-columns: 12px 1fr auto; gap: 7px; align-items: center; padding: 3px 6px; border-radius: 8px; cursor: default; }
+.lg-i:hover, .lg-i.on { background: var(--paper); }
+.lg-i .n { min-width: 0; }
+.lg-i .c { font: 500 11.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.mag { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; margin: 14px 0 0; padding: 12px 14px; background: var(--bg); border-radius: 12px; }
+.mag-sq { position: relative; width: 56px; height: 56px; background: var(--grid); border-radius: 4px; overflow: hidden; }
+.mag-sq i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--atk); }
+.mag p { margin: 0; font-size: 13px; }
+
+.cav { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.cav li { padding-left: 18px; position: relative; }
+.cav li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; border-radius: 2px; background: var(--stamp); }
+.chg { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 6px; }
+
+.audit-intro { margin-bottom: 12px; }
+.aud-wrap { overflow-x: auto; }
+table.aud { width: 100%; border-collapse: collapse; font-size: 12.8px; min-width: 760px; }
+.aud th { text-align: left; font: 500 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 6px 10px; border-bottom: 2px solid var(--line); }
+.aud td { padding: 9px 10px; vertical-align: top; border-bottom: 1px solid var(--line); }
+.aud td:first-child { font-weight: 600; width: 14%; }
+.aud td:nth-child(2) { width: 8%; }
+.chip { display: inline-block; font: 600 11px/1 var(--mono); padding: 4px 8px; border-radius: 99px; text-transform: uppercase; letter-spacing: .04em; }
+.chip.ok { background: var(--dis); color: var(--on-dis); }
+.chip.warn { background: var(--ven); color: var(--on-ven); }
+.chip.flag { background: var(--atk); color: var(--on-atk); }
+
+.foot { margin: 22px 0 34px; display: grid; gap: 6px; font-size: 12px; color: var(--muted); }
+@media (max-width: 760px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .hero { grid-template-columns: 1fr; padding: 22px 18px; }
+  .hero-badge { display: none; }
+  .wanted { display: none; }
+  .sec { padding: 16px 14px 18px; }
+  .ans { grid-template-columns: 1fr; gap: 10px; }
+  .stamp { justify-self: start; }
+  .fh { grid-template-columns: auto 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<link rel="stylesheet" href="../pug-header.css">
+<script src="../embed.js?v=7"></script><script defer src="../analytics.js"></script><script defer src="../stat-info.js?v=1"></script><script defer src="../feedback.js?v=2"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="credits pug-hdr">
+      <a class="home pug-home" href="https://leonagata24.github.io/dataviz/">The Pugs’ Data Viz Studies</a>
+      <span class="pug-ai">Pugs do use AI assistants for science.</span>
+      <span><b>MakeoverMonday 2026 · Week 37</b></span>
+      <span>Project: <a href="https://makeovermonday.vercel.app/dataset/what-are-the-world-s-deadliest-animals" target="_blank" rel="noopener">MakeoverMonday</a></span>
+      <span>Article: <a href="https://ourworldindata.org/deadliest-animals" target="_blank" rel="noopener">What are the world’s deadliest animals, and can we protect ourselves against them?</a>, Our World in Data</span>
+      <span>Data: <a href="https://docs.owid.io/projects/etl/analyses/deadliest_animals/" target="_blank" rel="noopener">Deadliest animals (OWID technical analysis)</a></span>
+    </div>
+    <p class="disclaimer">Every figure on this page is computed from the one data file and was recomputed with separately written code (SQL on a CSV copy); the two agree on all 38 figures. The estimates belong to Our World in Data and the sources it triangulates (IHME, WHO and others); this page is not affiliated with any of them. They are estimates for 2023, some from 2021, so about three years old (see the <a href="#audit">data quality audit</a> at the bottom).</p>
+  </div>
+
+  <header class="hero">
+    <div class="hero-t">
+      <p class="eyebrow">Threat assessment bureau · 21 suspects · 2023 estimates</p>
+      <h1 class="title">The Pugs’ <span>Most Wanted</span> List</h1>
+      <p class="lede">Our World in Data estimates how many people each kind of animal kills in a year. The pugs, who have personally been menaced by a vacuum cleaner and a squirrel, opened a case file and asked four questions: <b>who should a pug actually fear, whose paw prints are really at the scene, is the human on this list, and do we trust the numbers?</b> Before any of that, the pugs audited the file; the <a href="#audit">audit sits at the bottom</a>, as the last page of the case file.</p>
+      <dl class="reading">
+        <dt>Question</dt><dd>Which animal kills the most people?</dd>
+        <dt>Unit</dt><dd>People killed per year, a rounded estimate (2023)</dd>
+        <dt>Crew</dt><dd>Four pugs, one magnifying glass, one chewed case file</dd>
+      </dl>
+    </div>
+    <img class="hero-badge" src="../pug-head.png" alt="" width="141" height="128">
+    <span class="wanted" aria-hidden="true">WANTED</span>
+  </header>
+
+  <main>
+  <section class="tiles" aria-label="Key numbers">
+    <div class="tile" style="--tc:var(--dis)"><span class="tile-l">Deaths a year on the list</span><span class="tile-v">1.5 million</span><span class="tile-s">the sum of 21 rounded estimates; 939,681 without humans</span></div>
+    <div class="tile" style="--tc:var(--dis)"><span class="tile-l">Mosquitoes’ share</span><span class="tile-v">49%</span><span class="tile-s">760,000 deaths a year, the top suspect</span></div>
+    <div class="tile" style="--tc:var(--atk)"><span class="tile-l">The human, second place</span><span class="tile-v">39%</span><span class="tile-s">600,000 from conflict, homicide and police violence</span></div>
+    <div class="tile" style="--tc:var(--ven)"><span class="tile-l">The Scary Eight combined</span><span class="tile-v">681</span><span class="tile-s">sharks, wolves, bears, big cats, crocodiles, hippos, spiders, jellyfish: 0.04% of the list</span></div>
+  </section>
+
+  <section class="sec" id="s1">
+    <div class="fh"><span class="fb">Case<b>I</b></span><span class="qn">The reframe</span><h2>Which animal should a pug actually be afraid of?</h2></div>
+    <div class="ans"><span class="stamp">Mosquitoes</span><span>About <b>760,000 deaths a year</b>, 49% of the list’s 1,539,681, and OWID says over 80% of those are malaria. Humans are second at 600,000 (39%) and snakes third at 100,000 (6.5%). <b>The top three hold 95% of all deaths on the list</b>; the other 18 animals share the remaining 5%. Flip to the log scale to find the tail: sharks at 6 deaths a year, gray wolves at 5. Mosquitoes cause about 127,000 times as many deaths as sharks.</span></div>
+    <div class="card">
+      <div class="ctl"><span class="seg" role="group" aria-label="Axis scale"><button type="button" id="b-lin" aria-pressed="true">Linear scale</button><button type="button" id="b-log" aria-pressed="false">Log scale</button></span></div>
+      <div class="legend" aria-label="Color legend"><b>How it mostly kills:</b><span><i class="sw" style="background:var(--dis)"></i>Spreads disease</span><span><i class="sw" style="background:var(--ven)"></i>Venom</span><span><i class="sw" style="background:var(--atk)"></i>Attack or violence</span></div>
+      <div id="c1" aria-label="Bar chart of deaths per year for 21 animals"></div>
+      <p class="note">“&gt;” marks a lower bound: OWID says the true number is likely higher. The groups by how each animal kills are the pugs’ own simplification (see Case III), not a column in the file.</p>
+    </div>
+    <p class="src">Source: Our World in Data, “What are the world’s deadliest animals” (Mar 9, 2026) and its technical page; via MakeoverMonday Week 37. Estimates for 2023 (some WHO figures 2021), about three years old.</p>
+  </section>
+
+  <section class="sec" id="s2">
+    <div class="fh"><span class="fb">Case<b>II</b></span><span class="qn">Shrink the file</span><h2>If the case file had only 1,000 victims, whose paw prints are at the scene?</h2></div>
+    <div class="ans"><span class="stamp">494 squares</span><span>Each square is one in a thousand of the list’s deaths, about 1,540 people a year. <b>Mosquitoes take 494 squares, humans 390, snakes 65, dogs 26</b>, and the other 17 animals share 25. Nine animals, including all of the Scary Eight, earn no square at all.</span></div>
+    <div class="card">
+      <div id="c2" aria-label="Waffle chart of 1,000 squares, one per thousandth of deaths on the list"></div>
+      <ul class="wf-legend" id="wf-legend"></ul>
+      <div class="mag"><div class="mag-sq" aria-hidden="true"><i style="height:44%"></i></div><p><b>The Scary Eight, magnified.</b> Sharks, gray wolves, bears, big cats, crocodiles, hippos, spiders and jellyfish together cause 681 deaths a year: <b>0.44 of one square</b> out of 1,000. Mosquitoes cause 1,116 times as many. Crocodiles and hippos are lower bounds, so the true figure is a bit higher.</p></div>
+    </div>
+    <p class="src">Source: Our World in Data (2023 estimates, about three years old); squares assigned by the largest-remainder method so the total is exactly 1,000. Colors show how each animal mostly kills, as in Case I.</p>
+  </section>
+
+  <section class="sec" id="s3">
+    <div class="fh"><span class="fb">Case<b>III</b></span><span class="qn">The plot twist</span><h2>Wait, the human is on the list? And what do the dogs have to say?</h2></div>
+    <div class="ans"><span class="stamp">One per method</span><span>Group the suspects by how they kill and each method has one dominant culprit: mosquitoes are <b>91.1%</b> of the disease group, snakes <b>96.5%</b> of the venom group, and <b>humans 99.7%</b> of the attack group. Every other animal that attacks, trampling, mauling or biting (elephants, big cats, crocodiles, hippos, bears, sharks) adds up to <b>1,526 deaths a year, 0.1% of the list</b>. OWID counts humans separately from “animals,” but the pugs keep the human in the lineup. The pugs also filed a formal objection to dogs at 40,000: OWID says most of those deaths are rabies rather than wounds.</span></div>
+    <div class="card">
+      <div class="legend" aria-label="Color legend"><b>How it mostly kills:</b><span><i class="sw" style="background:var(--dis)"></i>Spreads disease</span><span><i class="sw" style="background:var(--ven)"></i>Venom</span><span><i class="sw" style="background:var(--atk)"></i>Attack or violence</span><span><i class="sw" style="background:var(--grid)"></i>Lighter shade: everyone else in that group</span></div>
+      <div id="c3" aria-label="Stacked bars of deaths per year by how animals kill"></div>
+    </div>
+    <p class="note">Grouping by the pugs from OWID’s descriptions: disease spread (mosquitoes, kissing bugs, sandflies, tsetse flies, freshwater snails, roundworms, tapeworms, plus dogs and gray wolves, whose deaths OWID says are mostly rabies), venom (snakes, scorpions, spiders, bees, wasps and hornets, jellyfish) and attack or violence (humans, elephants, big cats, crocodiles, hippos, bears, sharks). If dogs and wolves were counted as attackers instead, the order of the three groups would not change, and humans would still be 93.5% of the attack group.</p>
+    <p class="src">Source: Our World in Data (2023 estimates, about three years old); grouping by the pugs.</p>
+  </section>
+
+  <section class="sec" id="s4">
+    <div class="fh"><span class="fb">Case<b>IV</b></span><span class="qn">The chart the pug disagrees with</span><h2>Do the pugs trust numbers that look this precise?</h2></div>
+    <div class="ans"><span class="stamp">Roughly</span><span>“760,000” looks like a count. It is a rounded triangulation of several sources, and the sources do not agree. <b>For dogs, published estimates run from 6,661 to 70,000, a 10.5-fold spread</b>; for freshwater snails they differ by only 20%. Each headline figure sits inside the range of its sources, but ranks below the top few should be read as tiers, not exact positions. OWID itself says it is confident about orders of magnitude, not exact values.</span></div>
+    <div class="card">
+      <div class="legend" aria-label="Chart legend"><span><i class="sw" style="background:var(--rng)"></i>Published range (IHME or WHO)</span><span><i class="sw dot" style="background:var(--ihme)"></i>IHME estimate</span><span><i class="sw dot" style="background:var(--oth)"></i>Other published estimates (WHO, CDC)</span><span><i class="sw dot" style="background:var(--head)"></i>Headline figure on the OWID chart</span></div>
+      <div id="c4" aria-label="Range chart of published estimates for eight causes of death"></div>
+    </div>
+    <p class="note">Only the eight animals whose deaths come from one clearly named cause are shown, so the estimates compare like with like. Mosquitoes and humans are left out because the published figures measure different things (malaria alone vs all mosquito diseases; homicide alone vs conflict plus homicide plus police). IHME estimates are for 2023; WHO Global Health Estimates (GHE) are mostly for 2021. The “Highest ÷ lowest” column divides the largest published figure by the smallest.</p>
+    <p class="src">Source: Our World in Data technical page, “Deadliest animals” (figures read Dec 12, 2026); IHME Global Burden of Disease; WHO; CDC. Data about three to five years old.</p>
+  </section>
+
+  <section class="sec" id="notes">
+    <div class="fh"><span class="fb">Case<b>V</b></span><span class="qn">Limits and makeover notes</span><h2>What this page cannot say, and what changed from the original</h2></div>
+    <ul class="cav">
+      <li><b>Deaths are not danger per encounter.</b> The list counts deaths, not risk per meeting. OWID points out that large predators are easier to avoid than disease-carrying insects, and the file has no exposure data. “Who should a pug fear” is a question about where deaths come from, not about what happens when you meet one.</li>
+      <li><b>The estimates are rounded and triangulated, not counts.</b> All 21 values have one or two significant digits. Treat the top three as firm and the long tail as tiers (Case IV).</li>
+      <li><b>The 1 and 2 order is not settled.</b> Mosquitoes lead humans by 160,000, which is 27% of the human figure. OWID’s own source notes show war deaths alone swinging by roughly 150,000 between 2022 and 2023, so a different year or definition could swap them.</li>
+      <li><b>Data are about three years old.</b> Most figures are for 2023, some WHO figures are for 2021, and the scorpion estimate leans partly on a 2012 study.</li>
+      <li><b>The grouping by method is the pugs’ own.</b> It is a judgment from OWID’s descriptions, not part of the data (Case III shows it does not change the conclusions).</li>
+    </ul>
+    <p class="note" style="margin-top:14px"><b>What changed from the original Tableau view:</b></p>
+    <ol class="chg">
+      <li>The original grouped by biological class (Insect, Mammal, Reptile). That puts the disease-carrying mosquito and the stinging bee in one bar and splits “Mammal” into humans, dogs and elephants. Grouping by <b>how each animal kills</b> separates the causes.</li>
+      <li>The original showed a plain bar chart on a linear scale, so 14 of 21 animals were slivers. This page adds a log scale, a 1,000-square view and the ratios that make the tail readable.</li>
+      <li>The original showed one number per animal with no sense of reliability. Case IV adds the published ranges, and the audit adds the missing lower-bound flag.</li>
+    </ol>
+  </section>
+
+  <section class="sec" id="audit">
+    <div class="fh"><span class="fb">Audit<br>✓</span><span class="qn">Data quality audit · one file, 21 rows by 4 columns</span><h2>Does this data smell right?</h2></div>
+    <p class="audit-intro">The pugs sniffed the file before trusting a single number, and the results shaped what the analysis above dares to say. Eleven checks, with what each one means for the page.</p>
+    <div class="aud-wrap"><table class="aud">
+      <thead><tr><th>Check</th><th>Verdict</th><th>What the pugs found</th><th>What it means for the page</th></tr></thead>
+      <tbody>
+      <tr><td>Structure</td><td><span class="chip ok">Pass</span></td><td>One table with 21 rows and 4 columns: Animal, Animal_Type, Number of humans killed per year, Estimate_Qualifier. No metadata: no year, unit note or source column.</td><td>Simple enough to read in full. Year, units and sources had to come from the OWID pages.</td></tr>
+      <tr><td>Duplicates and missing values</td><td><span class="chip ok">Pass</span></td><td>21 unique animals, 0 repeated. 0 missing values in the name, type and number columns. The qualifier is empty in 19 of 21 rows, by design.</td><td>Nothing is counted twice and nothing had to be filled in.</td></tr>
+      <tr><td>Value sanity</td><td><span class="chip ok">Pass</span></td><td>All 21 values are positive whole numbers, from 5 (gray wolves) to 760,000 (mosquitoes), a ratio of 152,000 to 1. They sum to 1,539,681.</td><td>Units are people per year, and the spread is the real story, not an error.</td></tr>
+      <tr><td>Cross-check with the source</td><td><span class="chip ok">Pass</span></td><td>All 21 values match the final figures on OWID’s technical page (read Dec 12, 2026). The sum without humans (939,681) and the human figure (600,000) match the article’s “almost 1 million” and “more than half a million.”</td><td>The file is a faithful copy of the published estimates.</td></tr>
+      <tr><td>Lower-bound flag (“&gt;”)</td><td><span class="chip flag">Flag</span></td><td>The file flags crocodiles (&gt;150) and hippos (&gt;50) as lower bounds but not bees, wasps and hornets (500), which OWID’s technical page also marks as a lower bound (only countries with records are counted).</td><td>The page marks all three with “&gt;”. The list’s total and the shares are floors, not exact sums.</td></tr>
+      <tr><td>Time coverage</td><td><span class="chip warn">Flag</span></td><td>No year column. OWID says the chart is for 2023; IHME figures are mostly 2023, WHO Global Health Estimates mostly 2021, and some animals (scorpions, elephants, jellyfish) rest on older or local sources.</td><td>Read the file as one rough snapshot, about three years old. It cannot show trends.</td></tr>
+      <tr><td>Rounding and precision</td><td><span class="chip warn">Flag</span></td><td>All 21 values have at most two significant digits, so differences between neighbors are not meaningful: elephants (1,000) vs tsetse flies (1,500), or bees (&gt;500) vs big cats (300).</td><td>Ranks 1 to 4 are treated as firm; the tail is described in tiers.</td></tr>
+      <tr><td>Do the ranks hold up?</td><td><span class="chip warn">Flag</span></td><td>Source ranges (Case IV) are wide: 10.5× for dogs, 6.3× for tapeworms, 4.7× for sandflies. Dogs’ IHME estimate (15,811) is barely above freshwater snails (14,000), and its range reaches far below. The lead of mosquitoes over humans (160,000) is similar to a one-year swing in war deaths.</td><td>Ranks 1 and 2 could swap; dogs and snails could swap; the page never claims exact positions.</td></tr>
+      <tr><td>Definitions</td><td><span class="chip warn">Flag</span></td><td>“Killed” mixes attacks, venom and disease transmission. Animal_Type is a biological class, not a cause (“Mollusc” means freshwater snails, whose deaths come from a parasite they host; “Insect” mixes mosquitoes with bees). Humans are included although OWID counts them separately.</td><td>Totals by Animal_Type are not used. The pugs group by how each animal kills and flag the grouping as their own.</td></tr>
+      <tr><td>Grouping sensitivity</td><td><span class="chip ok">Pass</span></td><td>Disease 54.2%, attack 39.1%, venom 6.7%. Moving dogs and wolves from disease to attack gives 51.6% and 41.7%: the same order. Humans are still 93.5% of the attack group.</td><td>The Case III conclusions do not depend on the grouping choice.</td></tr>
+      <tr><td>Coverage and second implementation</td><td><span class="chip ok">Pass</span></td><td>The list is OWID’s selection of 21 groups, not every animal. Every number on this page (38 figures) was recomputed with separate SQL code; the two agree.</td><td>Shares are shares of this list, not of all deaths caused by animals.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <footer class="foot">
+    <span>Source: <a href="https://ourworldindata.org/deadliest-animals" target="_blank" rel="noopener">Our World in Data, “What are the world’s deadliest animals, and can we protect ourselves against them?”</a> (Mar 9, 2026) and its <a href="https://docs.owid.io/projects/etl/analyses/deadliest_animals/" target="_blank" rel="noopener">technical analysis</a>; for <a href="https://makeovermonday.vercel.app/dataset/what-are-the-world-s-deadliest-animals" target="_blank" rel="noopener">MakeoverMonday</a> 2026 Week 37. Underlying sources include IHME’s Global Burden of Disease and WHO.</span>
+    <span>Pug art by the daughter of the human we own.</span>
+  </footer>
+  </main>
+</div>
+<div class="tip" id="tip" role="status"></div>
+<script>
+const D = {"total": 1539681, "animals": [{"n": "Mosquitoes", "type": "Insect", "v": 760000, "lb": false, "mech": "dis"}, {"n": "Humans", "type": "Mammal", "v": 600000, "lb": false, "mech": "atk"}, {"n": "Snakes", "type": "Reptile", "v": 100000, "lb": false, "mech": "ven"}, {"n": "Dogs", "type": "Mammal", "v": 40000, "lb": false, "mech": "dis"}, {"n": "Freshwater snails", "type": "Mollusc", "v": 14000, "lb": false, "mech": "dis"}, {"n": "Kissing bugs", "type": "Insect", "v": 8000, "lb": false, "mech": "dis"}, {"n": "Sandflies", "type": "Insect", "v": 5000, "lb": false, "mech": "dis"}, {"n": "Roundworms", "type": "Nematode", "v": 4000, "lb": false, "mech": "dis"}, {"n": "Scorpions", "type": "Arachnid", "v": 3000, "lb": false, "mech": "ven"}, {"n": "Tapeworms", "type": "Flatworm", "v": 2000, "lb": false, "mech": "dis"}, {"n": "Tsetse flies", "type": "Insect", "v": 1500, "lb": false, "mech": "dis"}, {"n": "Elephants", "type": "Mammal", "v": 1000, "lb": false, "mech": "atk"}, {"n": "Bees, wasps & hornets", "type": "Insect", "v": 500, "lb": true, "mech": "ven"}, {"n": "Big cats", "type": "Mammal", "v": 300, "lb": false, "mech": "atk"}, {"n": "Crocodiles", "type": "Reptile", "v": 150, "lb": true, "mech": "atk"}, {"n": "Jellyfish", "type": "Cnidarian", "v": 100, "lb": false, "mech": "ven"}, {"n": "Hippopotamuses", "type": "Mammal", "v": 50, "lb": true, "mech": "atk"}, {"n": "Spiders", "type": "Arachnid", "v": 50, "lb": false, "mech": "ven"}, {"n": "Bears", "type": "Mammal", "v": 20, "lb": false, "mech": "atk"}, {"n": "Sharks", "type": "Fish", "v": 6, "lb": false, "mech": "atk"}, {"n": "Gray wolves", "type": "Mammal", "v": 5, "lb": false, "mech": "dis"}], "sq": {"Mosquitoes": 494, "Humans": 390, "Snakes": 65, "Dogs": 26, "Freshwater snails": 9, "Kissing bugs": 5, "Sandflies": 3, "Roundworms": 3, "Scorpions": 2, "Tapeworms": 1, "Tsetse flies": 1, "Elephants": 1, "Bees, wasps & hornets": 0, "Big cats": 0, "Crocodiles": 0, "Jellyfish": 0, "Hippopotamuses": 0, "Spiders": 0, "Bears": 0, "Sharks": 0, "Gray wolves": 0}, "notes": {"Mosquitoes": "Mostly malaria; OWID says over 80%.", "Humans": "Conflict, homicide and police killings; OWID counts these separately from animals.", "Snakes": "OWID calls this one of its most uncertain estimates.", "Dogs": "OWID: most deaths are rabies rather than wounds.", "Freshwater snails": "Schistosomiasis, a parasite the snails host.", "Kissing bugs": "Chagas disease.", "Sandflies": "Leishmaniasis.", "Tsetse flies": "Trypanosomiasis (sleeping sickness).", "Tapeworms": "Cysticercosis.", "Roundworms": "Ascariasis.", "Gray wolves": "Most deaths are rabies, not attack wounds.", "Bees, wasps & hornets": "Lower bound: only countries with records are counted.", "Crocodiles": "Lower bound: some countries are missing.", "Hippopotamuses": "Lower bound."}, "methods": [{"m": "dis", "label": "Disease spread", "topName": "Mosquitoes", "top": 760000, "rest": 74505, "restN": 8, "total": 834505, "pct": 54.2, "topPct": "91.1", "restPct": "8.9", "members": "Mosquitoes, Dogs, Freshwater snails, Kissing bugs, Sandflies, Roundworms, Tapeworms, Tsetse flies, Gray wolves"}, {"m": "ven", "label": "Venom", "topName": "Snakes", "top": 100000, "rest": 3650, "restN": 4, "total": 103650, "pct": 6.7, "topPct": "96.5", "restPct": "3.5", "members": "Snakes, Scorpions, Bees, wasps & hornets, Jellyfish, Spiders"}, {"m": "atk", "label": "Attack or violence", "topName": "Humans", "top": 600000, "rest": 1526, "restN": 6, "total": 601526, "pct": 39.1, "topPct": "99.7", "restPct": "0.3", "members": "Humans, Elephants, Big cats, Crocodiles, Hippopotamuses, Bears, Sharks"}], "c4": [{"n": "Snakes", "h": 100000, "rng": [81410, 137880, "WHO range"], "ih": [90000, "IHME, all venomous animal contact"], "oth": [], "ratio": 1.6936494288170987}, {"n": "Dogs", "h": 40000, "rng": [6661, 27439, "IHME range"], "ih": [15811, "IHME 2023"], "oth": [[43833, "WHO GHE 2023"], [59000, "WHO rabies factsheet"], [70000, "CDC"]], "ratio": 10.508932592703799}, {"n": "Freshwater snails", "h": 14000, "rng": null, "ih": [13467, "IHME 2023"], "oth": [[11792, "WHO factsheet"], [14133, "WHO GHE 2021"]], "ratio": 1.1985244233378562}, {"n": "Kissing bugs", "h": 8000, "rng": [7500, 9400, "IHME range"], "ih": [8148, "IHME 2023"], "oth": [[10000, "WHO factsheet"], [6449, "WHO GHE 2021"]], "ratio": 1.5506280043417584}, {"n": "Sandflies", "h": 5000, "rng": [1853, 8724, "IHME range"], "ih": [4627, "IHME 2023"], "oth": [[5799, "WHO GHE 2021"]], "ratio": 4.708041014570966}, {"n": "Roundworms", "h": 4000, "rng": null, "ih": [4973, "IHME 2023"], "oth": [[3747, "WHO GHE 2021"]], "ratio": 1.3271950894048572}, {"n": "Tapeworms", "h": 2000, "rng": [1092, 2054, "IHME range"], "ih": [1511, "IHME 2023"], "oth": [[6866, "WHO GHE 2021"]], "ratio": 6.287545787545787}, {"n": "Tsetse flies", "h": 1500, "rng": [672, 2491, "IHME range"], "ih": [1417, "IHME 2023"], "oth": [[1098, "WHO GHE 2021"]], "ratio": 3.706845238095238}]};
+const $ = (s) => document.querySelector(s);
+const fmt = (n) => n.toLocaleString("en-US");
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const MECH = {dis: "Spreads disease", ven: "Venom", atk: "Attack or violence"};
+const NOTE = D.notes;
+const tip = $("#tip");
+function showTip(html, ev) { tip.innerHTML = html; tip.classList.add("on"); moveTip(ev); }
+function moveTip(ev) {
+  const r = tip.getBoundingClientRect();
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14;
+  tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+}
+function hideTip() { tip.classList.remove("on"); }
+function fitText(host) { host.querySelectorAll("[data-mw]").forEach((t) => { let f = parseFloat(t.getAttribute("font-size")); while (t.getBBox().width > +t.dataset.mw && f > 9) { f -= 0.5; t.setAttribute("font-size", f); } }); }
+addEventListener("scroll", hideTip, {passive: true});
+const col = (m) => "var(--" + m + ")";
+const colL = (m) => "var(--" + m + "-l)";
+const onCol = (m) => "var(--on-" + m + ")";
+const val = (a) => (a.lb ? ">" : "") + fmt(a.v);
+
+/* ---------- Chart 1: bars, linear or log ---------- */
+const st1 = {log: false};
+function drawBars() {
+  const host = $("#c1"), W = Math.max(300, host.clientWidth || 700), narrow = W < 540;
+  const m = {l: narrow ? 128 : 160, r: narrow ? 60 : 74, t: 24, b: 48}, rowH = 24, n = D.animals.length;
+  const H = m.t + m.b + rowH * n, pw = W - m.l - m.r, fs = narrow ? 11 : 12;
+  const X = st1.log ? (v) => m.l + Math.log10(v) / 6 * pw : (v) => m.l + v / 800000 * pw;
+  const ticks = st1.log ? [[1, "1"], [10, "10"], [100, "100"], [1e3, "1k"], [1e4, "10k"], [1e5, "100k"], [1e6, "1M"]] : (narrow ? [[0, "0"], [4e5, "400k"], [8e5, "800k"]] : [[0, "0"], [2e5, "200k"], [4e5, "400k"], [6e5, "600k"], [8e5, "800k"]]);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Deaths per year by animal">`;
+  s += `<text x="${m.l - 8}" y="12" text-anchor="end" class="t-muted" font-size="11">Animal</text>`;
+  ticks.forEach(([v, l]) => { const x = X(v); s += `<line x1="${x}" x2="${x}" y1="${m.t - 4}" y2="${H - m.b}" stroke="var(--grid)"/><text x="${x}" y="${H - m.b + 16}" text-anchor="middle" font-size="11" class="t-muted">${l}</text>`; });
+  s += `<line x1="${m.l}" x2="${m.l}" y1="${m.t - 4}" y2="${H - m.b}" stroke="var(--axis)"/>`;
+  s += `<text x="${m.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="12" class="t-muted">Deaths per year (people)${st1.log ? ", log scale" : ""}</text>`;
+  D.animals.forEach((a, i) => {
+    const y = m.t + i * rowH, w = Math.max(2, X(a.v) - m.l);
+    s += `<g class="row-hit" data-i="${i}"><rect x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent"/>`;
+    s += `<text x="${m.l - 8}" y="${y + rowH / 2 + 4}" text-anchor="end" font-size="${fs}" data-mw="${m.l - 12}">${esc(a.n)}</text>`;
+    s += `<rect x="${m.l}" y="${y + 4}" width="${w}" height="${rowH - 8}" rx="2" fill="${col(a.mech)}"/>`;
+    s += `<text x="${m.l + w + 5}" y="${y + rowH / 2 + 4}" font-size="${fs}" class="t-mono">${val(a)}</text></g>`;
+  });
+  s += "</svg>";
+  host.innerHTML = s; fitText(host);
+  host.querySelectorAll(".row-hit").forEach((g) => {
+    const a = D.animals[+g.dataset.i];
+    const html = `<b>${esc(a.n)}</b>: ${val(a)} deaths a year<small>${(a.v / D.total * 100).toFixed(a.v / D.total < 0.001 ? 4 : 2)}% of the list · ${MECH[a.mech]}${a.lb ? " · lower bound" : ""}</small><small>${esc(NOTE[a.n] || "")}</small>`;
+    g.addEventListener("pointermove", (e) => showTip(html, e));
+    g.addEventListener("pointerleave", hideTip);
+  });
+}
+$("#b-lin").addEventListener("click", () => { st1.log = false; $("#b-lin").setAttribute("aria-pressed", "true"); $("#b-log").setAttribute("aria-pressed", "false"); drawBars(); });
+$("#b-log").addEventListener("click", () => { st1.log = true; $("#b-log").setAttribute("aria-pressed", "true"); $("#b-lin").setAttribute("aria-pressed", "false"); drawBars(); });
+
+/* ---------- Chart 2: 1,000-square waffle ---------- */
+let hi2 = null;
+function drawWaffle() {
+  const host = $("#c2"), W = Math.max(280, host.clientWidth || 700), cols = W >= 640 ? 50 : 25, rows = 1000 / cols, gap = W >= 640 ? 2 : 1.5;
+  const s = (W - (cols - 1) * gap) / cols, H = rows * (s + gap) - gap;
+  const seq = []; D.animals.forEach((a, i) => { for (let k = 0; k < D.sq[a.n]; k++) seq.push(i); });
+  let h = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="1,000 squares, each one thousandth of the deaths on the list">`;
+  seq.forEach((ai, k) => {
+    const a = D.animals[ai], x = (k % cols) * (s + gap), y = Math.floor(k / cols) * (s + gap);
+    h += `<rect data-i="${ai}" x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${s.toFixed(2)}" height="${s.toFixed(2)}" rx="1.5" fill="${col(a.mech)}"/>`;
+  });
+  host.innerHTML = h + "</svg>";
+  host.querySelectorAll("rect").forEach((r) => {
+    const a = D.animals[+r.dataset.i];
+    r.addEventListener("pointermove", (e) => { setHi(+r.dataset.i); showTip(`<b>${esc(a.n)}</b>: ${D.sq[a.n]} squares<small>${val(a)} deaths a year · ${MECH[a.mech]}</small>`, e); });
+    r.addEventListener("pointerleave", () => { setHi(null); hideTip(); });
+  });
+  setHi(hi2);
+}
+function setHi(i) {
+  hi2 = i;
+  document.querySelectorAll("#c2 rect").forEach((r) => { r.style.opacity = i === null || +r.dataset.i === i ? 1 : 0.2; });
+  document.querySelectorAll("#wf-legend .lg-i").forEach((l) => l.classList.toggle("on", +l.dataset.i === i));
+}
+(function buildWfLegend() {
+  const ul = $("#wf-legend");
+  ul.innerHTML = D.animals.map((a, i) => {
+    const sq = D.sq[a.n];
+    return `<li class="lg-i" data-i="${i}" tabindex="0"><i class="sw" style="background:${col(a.mech)}"></i><span class="n">${esc(a.n)}</span><span class="c">${sq > 0 ? sq + (sq === 1 ? " square" : " squares") : "0 squares"}</span></li>`;
+  }).join("");
+  ul.querySelectorAll(".lg-i").forEach((l) => {
+    const i = +l.dataset.i, a = D.animals[i];
+    l.addEventListener("pointerenter", () => setHi(i));
+    l.addEventListener("pointerleave", () => setHi(null));
+    l.addEventListener("focus", () => setHi(i));
+    l.addEventListener("blur", () => setHi(null));
+    l.title = `${a.n}: ${val(a)} deaths a year (${(a.v / D.total * 100).toFixed(a.v / D.total < 0.001 ? 4 : 2)}% of the list)`;
+  });
+})();
+
+/* ---------- Chart 3: one suspect per method ---------- */
+function drawMethods() {
+  const host = $("#c3"), W = Math.max(300, host.clientWidth || 700), narrow = W < 540;
+  const m = {l: narrow ? 100 : 150, r: 14, t: 14, b: 50}, rowH = 64, H = m.t + m.b + rowH * 3, pw = W - m.l - m.r, fs = narrow ? 11 : 12;
+  const X = (v) => m.l + v / 800000 * pw;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Deaths per year by how animals kill, top suspect versus the rest of the group">`;
+  (narrow ? [0, 4e5, 8e5] : [0, 2e5, 4e5, 6e5, 8e5]).forEach((v) => { const x = X(v); s += `<line x1="${x}" x2="${x}" y1="${m.t - 6}" y2="${H - m.b}" stroke="var(--grid)"/><text x="${x}" y="${H - m.b + 16}" text-anchor="middle" font-size="11" class="t-muted">${v ? v / 1000 + "k" : "0"}</text>`; });
+  s += `<line x1="${m.l}" x2="${m.l}" y1="${m.t - 6}" y2="${H - m.b}" stroke="var(--axis)"/>`;
+  s += `<text x="${m.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="12" class="t-muted">Deaths per year (people)</text>`;
+  s += `<text x="${m.l - 8}" y="${m.t - 4}" text-anchor="end" font-size="11" class="t-muted">How it kills</text>`;
+  D.methods.forEach((g, i) => {
+    const y = m.t + 8 + i * rowH, bh = 26, wTop = X(g.top) - m.l, wRest = Math.max(2, X(g.rest) - m.l);
+    s += `<g class="row-hit" data-i="${i}"><rect x="0" y="${y - 6}" width="${W}" height="${rowH - 4}" fill="transparent"/>`;
+    const parts = narrow && g.label.includes(" ") ? [g.label.slice(0, g.label.indexOf(" ", Math.floor(g.label.length / 3))), g.label.slice(g.label.indexOf(" ", Math.floor(g.label.length / 3)) + 1)] : [g.label];
+    s += `<text x="${m.l - 8}" y="${y + bh / 2 + (parts.length > 1 ? -1 : 4)}" text-anchor="end" font-size="${fs}" font-weight="600" data-mw="${m.l - 12}">${parts.map((p, k) => `<tspan x="${m.l - 8}" dy="${k ? 13 : 0}">${esc(p)}</tspan>`).join("")}</text>`;
+    s += `<rect x="${m.l}" y="${y}" width="${wTop}" height="${bh}" rx="2" fill="${col(g.m)}"/>`;
+    s += `<rect x="${m.l + wTop}" y="${y}" width="${wRest}" height="${bh}" rx="2" fill="${colL(g.m)}"/>`;
+    const lab = narrow ? `${g.topName} ${fmt(g.top)}` : `${g.topName} ${fmt(g.top)} (${g.topPct}% of group)`;
+    if (wTop > lab.length * fs * 0.62 + 16) s += `<text x="${m.l + 8}" y="${y + bh / 2 + 4}" font-size="${fs}" font-weight="600" style="fill:${onCol(g.m)}">${esc(lab)}</text>`;
+    else s += `<text x="${m.l + wTop + wRest + 8}" y="${y + bh / 2 + 4}" font-size="${fs}" font-weight="600">${esc(lab)}</text>`;
+    s += `<text x="${m.l}" y="${y + bh + 15}" font-size="${fs}" class="t-muted" data-mw="${W - m.l - 2}">${narrow ? `+ ${g.restN} others: ${fmt(g.rest)} (${g.restPct}%)` : `+ ${g.restN} others in the group: ${fmt(g.rest)} (${g.restPct}% of the group)`}</text></g>`;
+  });
+  host.innerHTML = s + "</svg>"; fitText(host);
+  host.querySelectorAll(".row-hit").forEach((gEl) => {
+    const g = D.methods[+gEl.dataset.i];
+    const html = `<b>${esc(g.label)}</b>: ${fmt(g.total)} deaths a year, ${g.pct}% of the list<small>${esc(g.members)}</small>`;
+    gEl.addEventListener("pointermove", (e) => showTip(html, e));
+    gEl.addEventListener("pointerleave", hideTip);
+  });
+}
+
+/* ---------- Chart 4: how sure are we ---------- */
+function drawRanges() {
+  const host = $("#c4"), W = Math.max(300, host.clientWidth || 700), narrow = W < 540;
+  const m = {l: narrow ? 120 : 150, r: narrow ? 56 : 92, t: 30, b: 50}, rowH = 36, n = D.c4.length, H = m.t + m.b + rowH * n, pw = W - m.l - m.r, fs = narrow ? 11 : 12;
+  const lo = Math.log10(500), hi = Math.log10(200000), X = (v) => m.l + (Math.log10(v) - lo) / (hi - lo) * pw;
+  const ticks = [[500, "500"], [1000, "1k"], [2000, "2k"], [5000, "5k"], [1e4, "10k"], [2e4, "20k"], [5e4, "50k"], [1e5, "100k"], [2e5, "200k"]];
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Published estimates versus headline figure for eight causes of death">`;
+  s += `<text x="${m.l - 8}" y="14" text-anchor="end" font-size="11" class="t-muted">Animal</text>`;
+  s += `<text x="${W}" y="14" text-anchor="end" font-size="11" class="t-muted">${narrow ? "High ÷ low" : "Highest ÷ lowest"}</text>`;
+  ticks.forEach(([v, l]) => { if (narrow && [500, 2000, 20000, 50000, 200000].includes(v)) return; const x = X(v); s += `<line x1="${x}" x2="${x}" y1="${m.t - 6}" y2="${H - m.b}" stroke="var(--grid)"/><text x="${x}" y="${H - m.b + 16}" text-anchor="middle" font-size="11" class="t-muted">${l}</text>`; });
+  s += `<line x1="${m.l}" x2="${m.l}" y1="${m.t - 6}" y2="${H - m.b}" stroke="var(--axis)"/>`;
+  s += `<text x="${m.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="12" class="t-muted">Deaths per year (people), log scale</text>`;
+  D.c4.forEach((c, i) => {
+    const y = m.t + i * rowH, cy = y + rowH / 2;
+    s += `<g class="row-hit" data-i="${i}"><rect x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent"/>`;
+    s += `<text x="${m.l - 8}" y="${cy + 4}" text-anchor="end" font-size="${fs}" data-mw="${m.l - 12}">${esc(c.n)}</text>`;
+    if (c.rng) s += `<rect x="${X(c.rng[0])}" y="${cy - 6}" width="${X(c.rng[1]) - X(c.rng[0])}" height="12" rx="2" fill="var(--rng)"/>`;
+    c.oth.forEach((o) => { s += `<circle cx="${X(o[0])}" cy="${cy}" r="4.2" fill="var(--oth)"/>`; });
+    s += `<circle cx="${X(c.ih[0])}" cy="${cy}" r="4.2" fill="var(--ihme)"/>`;
+    s += `<circle cx="${X(c.h)}" cy="${cy}" r="6.2" fill="var(--head)" fill-opacity=".92"/>`;
+    s += `<text x="${W}" y="${cy + 4}" text-anchor="end" font-size="${fs}" class="t-mono">${c.ratio.toFixed(1)}×</text></g>`;
+  });
+  host.innerHTML = s + "</svg>"; fitText(host);
+  host.querySelectorAll(".row-hit").forEach((g) => {
+    const c = D.c4[+g.dataset.i];
+    const lines = [`Headline: ${fmt(c.h)}`, `${c.ih[1]}: ${fmt(c.ih[0])}`].concat(c.rng ? [`${c.rng[2]}: ${fmt(c.rng[0])} to ${fmt(c.rng[1])}`] : [], c.oth.map((o) => `${o[1]}: ${fmt(o[0])}`));
+    const html = `<b>${esc(c.n)}</b><small>${lines.map(esc).join("<br>")}</small>`;
+    g.addEventListener("pointermove", (e) => showTip(html, e));
+    g.addEventListener("pointerleave", hideTip);
+  });
+}
+
+function drawAll() { drawBars(); drawWaffle(); drawMethods(); drawRanges(); }
+let lastW = 0;
+new ResizeObserver(() => { const w = Math.round($("#c1").clientWidth); if (w && w !== lastW) { lastW = w; drawAll(); } }).observe($("#c1"));
+drawAll();
+</script>
+</body>
+</html>
