@@ -589,10 +589,17 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll);
 drawAll();
 const re5 = $("#re5"); re5.addEventListener("click", () => { played5 = true; chart5(true); });
+// inside the home page the dots start only once the home page has swapped the live chart in over the snapshot
+const EMB5 = !!window.PUG_EMBED; let shown5 = !EMB5, vis5 = false;
 if (!RM && "IntersectionObserver" in window) {
-  const io5 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !played5) { played5 = true; chart5(true); io5.disconnect(); } }), { threshold: .4 });
+  const io5 = new IntersectionObserver(es => es.forEach(e => { vis5 = e.isIntersecting; if (vis5 && !played5 && shown5) { played5 = true; chart5(true); } }), { threshold: .4 });
   io5.observe($("#card5"));
 }
+addEventListener("message", e => {
+  const d = e.data; if (!d || RM) return;
+  if (d.type === "pug-live" && !shown5) { shown5 = true; if (vis5 && !played5) { played5 = true; chart5(true); } }
+  if (d.type === "pug-replay") { played5 = true; chart5(true); }
+});
 const re4 = $("#re4"); re4.addEventListener("click", () => { played4 = true; chart4(true); });
 if (re4 && !RM && "IntersectionObserver" in window) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !played4) { played4 = true; chart4(true); io.disconnect(); } }), { threshold: .4 });
