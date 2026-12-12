@@ -107,6 +107,7 @@ svg .t-mono { font-family: var(--mono); }
 .mu2 { font: 600 12px/1 var(--disp); color: var(--paper); background: var(--ink); border: 0; border-radius: 99px; padding: 10px 15px; min-height: 32px; cursor: pointer; margin-left: 8px; vertical-align: top; }
 .mu2:hover { opacity: .85; }
 .mu2:focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }
+.rp2 { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--muted); }
 html.pug-embed .mu2 { display: none; }
 .music-credit a { color: inherit; }
 @keyframes pop { from { opacity: 0; transform: scale(.2); } }
@@ -211,7 +212,7 @@ table.aud { width: 100%; border-collapse: collapse; font-size: 12.8px; min-width
     <div class="fh"><span class="fb">Case<b>II</b></span><span class="qn">Shrink the file</span><h2 id="c2-h">If the case file had only 1,000 victims, whose paw prints are at the scene?</h2></div>
     <div class="ans"><span class="stamp" id="c2-stamp">494 skulls</span><span id="c2-ans"></span></div>
     <div class="card">
-      <div class="ctl"><span class="seg" role="group" aria-label="Number of skulls"><button type="button" id="b-100" aria-pressed="false">100 skulls</button><button type="button" id="b-1k" aria-pressed="true">1,000 skulls</button></span> <button type="button" class="mu2" id="mu2" aria-pressed="false" aria-label="Replay the skulls with background music"><span class="pi" aria-hidden="true">&#9654;</span> <span class="pt">Play with music</span></button></div>
+      <div class="ctl"><span class="seg" role="group" aria-label="Number of skulls"><button type="button" id="b-100" aria-pressed="false">100 skulls</button><button type="button" id="b-1k" aria-pressed="true">1,000 skulls</button></span> <button type="button" class="mu2" id="mu2" aria-pressed="false" aria-label="Replay the skulls with background music"><span class="pi" aria-hidden="true">&#9654;</span> <span class="pt">Play with music</span></button> <button type="button" class="mu2 rp2" id="rp2" aria-label="Replay the skull animation without music">&#8635; Replay</button></div>
       <div id="c2" aria-label="1,000 skulls, one per tenth of a percent of deaths on the list"></div>
       <ul class="wf-legend" id="wf-legend"></ul>
       <div class="mag"><svg class="mag-sq" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="mclip"><rect id="mclip-r" x="0" y="23" width="24" height="24"/></clipPath></defs><use href="#sk-path" fill="var(--rest)" fill-opacity=".6"/><use href="#sk-path" fill="var(--atk)" clip-path="url(#mclip)"/></svg><p id="c2-mag"></p></div>
@@ -522,6 +523,7 @@ function musicToggle() {
   if (pr && pr.then) pr.then(ok).catch(() => musicUi(false, "Sound blocked, try again")); else ok();
 }
 $("#mu2").addEventListener("click", musicToggle);
+$("#rp2").addEventListener("click", () => { shown2 = true; play2(); });
 // the home page shows its own music button beside Replay and calls this inside its tap, so the sound may start
 window.__pugMusicTap = musicToggle;
 addEventListener("message", (e) => { if (e.data && e.data.type === "pug-music") musicToggle(); });
