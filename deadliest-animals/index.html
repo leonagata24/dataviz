@@ -112,9 +112,10 @@ html.pug-embed .mu2 { display: none; }
 .music-credit a { color: inherit; }
 @keyframes pop { from { opacity: 0; transform: translateX(-10px); } }
 @keyframes lgin { from { opacity: 0; transform: translateX(-6px); } }
-.wf-legend .lg-i.anim { animation: lgin .45s ease-out backwards; }
+.wf-legend .lg-i.anim, .lg-t.anim { animation: lgin .45s ease-out backwards; }
+.lg-t { margin: 22px 0 -4px; font: 600 12px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 #c2 use.anim { animation: pop .6s ease-out backwards; transform-box: fill-box; }
-@media (prefers-reduced-motion: reduce) { #c2 use.anim, .wf-legend .lg-i.anim { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #c2 use.anim, .wf-legend .lg-i.anim, .lg-t.anim { animation: none; } }
 .wf-legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 4px 14px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 12.5px; }
 .lg-i { display: grid; grid-template-columns: 12px 34px 1fr; gap: 7px; align-items: center; padding: 3px 6px; border-radius: 8px; cursor: default; }
 .lg-i:hover, .lg-i.on { background: var(--paper); }
@@ -216,6 +217,7 @@ table.aud { width: 100%; border-collapse: collapse; font-size: 12.8px; min-width
     <div class="card">
       <div class="ctl"><span class="seg" role="group" aria-label="Number of skulls"><button type="button" id="b-100" aria-pressed="false">100 skulls</button><button type="button" id="b-1k" aria-pressed="true">1,000 skulls</button></span> <button type="button" class="mu2" id="mu2" aria-pressed="false" aria-label="Replay the skulls with background music"><span class="pi" aria-hidden="true">&#9654;</span> <span class="pt">Play with music</span></button> <button type="button" class="mu2 rp2" id="rp2" aria-label="Replay the skull animation without music">&#8635; Replay</button></div>
       <div id="c2" aria-label="1,000 skulls, one per tenth of a percent of deaths on the list"></div>
+      <p class="lg-t" id="wf-lgt">Death by</p>
       <ul class="wf-legend" id="wf-legend"></ul>
       <div class="mag"><svg class="mag-sq" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="mclip"><rect id="mclip-r" x="0" y="23" width="24" height="24"/></clipPath></defs><use href="#sk-path" fill="var(--rest)" fill-opacity=".6"/><use href="#sk-path" fill="var(--atk)" clip-path="url(#mclip)"/></svg><p id="c2-mag"></p></div>
     </div>
@@ -392,6 +394,8 @@ function drawWaffle() {
     l.classList.toggle("anim", st2.play); l.style.animationDelay = "";
     if (st2.play) l.style.animationDelay = (last[+l.dataset.i] / N * 6.4 + 0.6).toFixed(3) + "s";
   });
+  const gt = $("#wf-lgt"); gt.style.visibility = st2.seen ? "visible" : "hidden"; gt.classList.toggle("anim", st2.play); gt.style.animationDelay = "";
+  if (st2.play) gt.style.animationDelay = (Math.min(...Object.values(last)) / N * 6.4 + 0.6).toFixed(3) + "s";
   st2.play = false;
   setHi(hi2);
 }
