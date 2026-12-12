@@ -381,7 +381,7 @@ function drawWaffle() {
   host.style.visibility = st2.seen ? "visible" : "hidden";
   host.querySelectorAll("use").forEach((r) => {
     const a = D.animals[+r.dataset.i];
-    r.addEventListener("pointermove", (e) => { setHi(+r.dataset.i); showTip(`<b>${esc(a.n)}</b>: ${sq[a.n]} skulls<small>${val(a)} deaths a year · ${MECH[a.mech]}</small>`, e); });
+    r.addEventListener("pointermove", (e) => { setHi(+r.dataset.i); showTip(`<b>${esc(a.n)}</b>: ${sq[a.n]} skulls · ${pct2(a)}% of deaths<small>${val(a)} deaths a year · ${MECH[a.mech]}</small>`, e); });
     r.addEventListener("pointerleave", () => { setHi(null); hideTip(); });
   });
   st2.play = false;
@@ -399,10 +399,11 @@ function setHi(i) {
   document.querySelectorAll("#c2 use").forEach((r) => { r.style.opacity = i === null || +r.dataset.i === i ? 1 : 0.06; });
   document.querySelectorAll("#wf-legend .lg-i").forEach((l) => l.classList.toggle("on", +l.dataset.i === i));
 }
+const pct2 = (a) => { const p = a.v / D.total * 100; return p.toFixed(1); };
 function buildWfLegend() {
   const ul = $("#wf-legend");
   ul.innerHTML = D.animals.map((a, i) => ({a, i, sq: SQ()[a.n]})).filter((o) => o.sq > 0).map(({a, i, sq}) =>
-    `<li class="lg-i" data-i="${i}" tabindex="0"><i class="sw" style="background:var(--w${i})"></i><img class="ic" src="${D.icons[a.n]}" alt="${esc(a.n)}"><span class="c"><b class="nm">${esc(a.n)}</b>${sq + (sq === 1 ? " skull" : " skulls")}</span></li>`).join("");
+    `<li class="lg-i" data-i="${i}" tabindex="0"><i class="sw" style="background:var(--w${i})"></i><img class="ic" src="${D.icons[a.n]}" alt="${esc(a.n)}"><span class="c"><b class="nm">${esc(a.n)}</b>${pct2(a)}%</span></li>`).join("");
   ul.querySelectorAll(".lg-i").forEach((l) => {
     const i = +l.dataset.i, a = D.animals[i];
     l.addEventListener("pointerenter", () => setHi(i));
