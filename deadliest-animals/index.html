@@ -11,24 +11,27 @@
   --disp: "Sora", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --bg: #ecdcb9; --paper: #faf3e1; --ink: #2a2017; --muted: #6a5a45; --line: #d6c29a; --grid: #e6d6b2; --axis: #8a7757;
-  --dis: #2e7d32; --ven: #f0a030; --atk: #c4540a; --on-dis: #ffffff; --on-ven: #2a2017; --on-atk: #ffffff;
-  --dis-l: #a9d3a3; --ven-l: #f8d596; --atk-l: #e9a878;
+  --dis: #f6ae45; --ven: #d4580a; --atk: #9a1c1f; --on-dis: #2a2017; --on-ven: #ffffff; --on-atk: #ffffff;
+  --dis-l: #fbdcaa; --ven-l: #f0b98a; --atk-l: #dda0a0;
+  --good: #2e7d32; --on-good: #ffffff; --amber: #f0a030; --on-amber: #2a2017;
   --rng: #bfe0b8; --ihme: #1f5c26; --oth: #f0a030; --head: #c4540a;
   --icon-bg: #fffaf0; --stamp: #c4540a; --ok: #1f6b2f; --warn: #8a5800; --flag: #a4480a; --shadow: 0 6px 18px rgba(60,40,10,.18);
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   color-scheme: dark;
   --bg: #17120d; --paper: #231b13; --ink: #f4ead7; --muted: #c3ae8e; --line: #3a2d1f; --grid: #33271a; --axis: #7d6a4e;
-  --dis: #58c46a; --ven: #ffc04d; --atk: #ff7a1f; --on-dis: #10210f; --on-ven: #2a1c05; --on-atk: #2a1200;
-  --dis-l: #2d6a3a; --ven-l: #7a5a22; --atk-l: #8a4413;
+  --dis: #ffc04d; --ven: #ff7a1f; --atk: #e0383e; --on-dis: #2a1c05; --on-ven: #2a1200; --on-atk: #ffffff;
+  --dis-l: #7a5a22; --ven-l: #8a4413; --atk-l: #7a252a;
+  --good: #58c46a; --on-good: #10210f; --amber: #ffc04d; --on-amber: #2a1c05;
   --rng: #2f5a38; --ihme: #9be8a8; --oth: #ffc04d; --head: #ff7a1f;
   --icon-bg: #efe3c8; --stamp: #ff9a4d; --ok: #7fdc8c; --warn: #ffc04d; --flag: #ff9a4d; --shadow: 0 6px 18px rgba(0,0,0,.55);
 } }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #17120d; --paper: #231b13; --ink: #f4ead7; --muted: #c3ae8e; --line: #3a2d1f; --grid: #33271a; --axis: #7d6a4e;
-  --dis: #58c46a; --ven: #ffc04d; --atk: #ff7a1f; --on-dis: #10210f; --on-ven: #2a1c05; --on-atk: #2a1200;
-  --dis-l: #2d6a3a; --ven-l: #7a5a22; --atk-l: #8a4413;
+  --dis: #ffc04d; --ven: #ff7a1f; --atk: #e0383e; --on-dis: #2a1c05; --on-ven: #2a1200; --on-atk: #ffffff;
+  --dis-l: #7a5a22; --ven-l: #8a4413; --atk-l: #7a252a;
+  --good: #58c46a; --on-good: #10210f; --amber: #ffc04d; --on-amber: #2a1c05;
   --rng: #2f5a38; --ihme: #9be8a8; --oth: #ffc04d; --head: #ff7a1f;
   --icon-bg: #efe3c8; --stamp: #ff9a4d; --ok: #7fdc8c; --warn: #ffc04d; --flag: #ff9a4d; --shadow: 0 6px 18px rgba(0,0,0,.55);
 }
@@ -118,8 +121,8 @@ table.aud { width: 100%; border-collapse: collapse; font-size: 12.8px; min-width
 .aud td:first-child { font-weight: 600; width: 14%; }
 .aud td:nth-child(2) { width: 8%; }
 .chip { display: inline-block; font: 600 11px/1 var(--mono); padding: 4px 8px; border-radius: 99px; text-transform: uppercase; letter-spacing: .04em; }
-.chip.ok { background: var(--dis); color: var(--on-dis); }
-.chip.warn { background: var(--ven); color: var(--on-ven); }
+.chip.ok { background: var(--good); color: var(--on-good); }
+.chip.warn { background: var(--amber); color: var(--on-amber); }
 .chip.flag { background: var(--atk); color: var(--on-atk); }
 
 .foot { margin: 22px 0 34px; display: grid; gap: 6px; font-size: 12px; color: var(--muted); }
