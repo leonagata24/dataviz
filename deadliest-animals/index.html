@@ -108,7 +108,9 @@ svg .t-mono { font-family: var(--mono); }
 .lg-i { display: grid; grid-template-columns: 12px 34px 1fr; gap: 7px; align-items: center; padding: 3px 6px; border-radius: 8px; cursor: default; }
 .lg-i:hover, .lg-i.on { background: var(--paper); }
 .lg-i .n { min-width: 0; }
-.lg-i .c { font: 500 11.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; text-align: left; }
+.lg-i .c { font: 500 11.5px/1.25 var(--mono); color: var(--muted); white-space: nowrap; text-align: left; }
+.lg-i .nm { display: none; font: 600 11.5px/1.25 var(--disp); color: var(--ink); white-space: normal; }
+@media (max-width: 600px) { .wf-legend { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } .lg-i .nm { display: block; } }
 .ic { width: 34px; height: 34px; border-radius: 50%; background: var(--icon-bg); padding: 2px; display: block; }
 .mag { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; margin: 14px 0 0; padding: 12px 14px; background: var(--bg); border-radius: 12px; }
 .mag-sq { width: 56px; height: 56px; }
@@ -362,7 +364,7 @@ function setHi(i) {
 (function buildWfLegend() {
   const ul = $("#wf-legend");
   ul.innerHTML = D.animals.map((a, i) => ({a, i, sq: D.sq[a.n]})).filter((o) => o.sq > 0).map(({a, i, sq}) =>
-    `<li class="lg-i" data-i="${i}" tabindex="0"><i class="sw" style="background:var(--w${i})"></i><img class="ic" src="${D.icons[a.n]}" alt="${esc(a.n)}"><span class="c">${sq + (sq === 1 ? " skull" : " skulls")}</span></li>`).join("");
+    `<li class="lg-i" data-i="${i}" tabindex="0"><i class="sw" style="background:var(--w${i})"></i><img class="ic" src="${D.icons[a.n]}" alt="${esc(a.n)}"><span class="c"><b class="nm">${esc(a.n)}</b>${sq + (sq === 1 ? " skull" : " skulls")}</span></li>`).join("");
   ul.querySelectorAll(".lg-i").forEach((l) => {
     const i = +l.dataset.i, a = D.animals[i];
     l.addEventListener("pointerenter", () => setHi(i));
@@ -390,7 +392,7 @@ function drawMethods() {
     s += `<text x="${m.l - 8}" y="${y + bh / 2 + (parts.length > 1 ? -1 : 4)}" text-anchor="end" font-size="${fs}" font-weight="600" data-mw="${m.l - 12}">${parts.map((p, k) => `<tspan x="${m.l - 8}" dy="${k ? 13 : 0}">${esc(p)}</tspan>`).join("")}</text>`;
     s += `<rect x="${m.l}" y="${y}" width="${wTop}" height="${bh}" rx="2" fill="${col(g.m)}"/>`;
     s += `<rect x="${m.l + wTop}" y="${y}" width="${wRest}" height="${bh}" rx="2" fill="var(--rest)"/>`;
-    const lab = narrow ? `${fmt(g.top)}` : `${fmt(g.top)} (${g.topPct}% of group)`;
+    const lab = narrow ? `${g.topName} ${Math.round(g.top / 1000)}k` : `${fmt(g.top)} (${g.topPct}% of group)`;
     if (wTop > lab.length * fs * 0.62 + 44) s += icon(g.topName, m.l + 17, y + bh / 2, 12.5) + `<text x="${m.l + 36}" y="${y + bh / 2 + 4}" font-size="${fs}" font-weight="600" style="fill:${onCol(g.m)}">${esc(lab)}</text>`;
     else s += icon(g.topName, m.l + wTop + wRest + 18, y + bh / 2, 12.5) + `<text x="${m.l + wTop + wRest + 37}" y="${y + bh / 2 + 4}" font-size="${fs}" font-weight="600">${esc(lab)}</text>`;
     s += `<text x="${m.l}" y="${y + bh + 15}" font-size="${fs}" class="t-muted" data-mw="${W - m.l - 2}">${narrow ? `+ ${g.restN} others: ${fmt(g.rest)} (${g.restPct}%)` : `+ ${g.restN} others in the group: ${fmt(g.rest)} (${g.restPct}% of the group)`}</text></g>`;
@@ -420,6 +422,7 @@ function drawRanges() {
     const y = m.t + i * rowH, cy = y + rowH / 2;
     s += `<g class="row-hit" data-i="${i}"><rect x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent"/>`;
     s += `<title>${esc(c.n)}</title>` + icon(c.n, m.l - 24, cy, 16);
+    if (narrow) s += `<text x="${m.l + 6}" y="${y + 11}" font-size="10.5" class="t-muted" font-weight="600">${esc(c.n)}</text>`;
     if (c.rng) s += `<rect x="${X(c.rng[0])}" y="${cy - 6}" width="${X(c.rng[1]) - X(c.rng[0])}" height="12" rx="2" fill="var(--rng)"/>`;
     c.oth.forEach((o) => { s += `<circle cx="${X(o[0])}" cy="${cy}" r="4.2" fill="var(--oth)"/>`; });
     s += `<circle cx="${X(c.ih[0])}" cy="${cy}" r="4.2" fill="var(--ihme)"/>`;
