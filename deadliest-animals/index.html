@@ -116,13 +116,18 @@ html.pug-embed .mu2 { display: none; }
 .lg-t { margin: 22px 0 -4px; font: 600 12px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 #c2 use.anim { animation: pop .6s ease-out backwards; transform-box: fill-box; }
 @media (prefers-reduced-motion: reduce) { #c2 use.anim, .wf-legend .lg-i.anim, .lg-t.anim { animation: none; } }
+.c2-wrap.side { display: flex; align-items: flex-start; gap: 28px; }
+.c2-wrap.side .c2-main { flex: 1 1 auto; min-width: 0; }
+.c2-wrap.side .c2-side { flex: 0 0 236px; }
+.c2-wrap.side .lg-t { margin: 0 0 6px; }
+.c2-wrap.side .wf-legend { grid-template-columns: 1fr; gap: 2px; margin-top: 0; }
 .wf-legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 4px 14px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 12.5px; }
 .lg-i { display: grid; grid-template-columns: 12px 34px 1fr; gap: 7px; align-items: center; padding: 3px 6px; border-radius: 8px; cursor: default; }
 .lg-i:hover, .lg-i.on { background: var(--paper); }
 .lg-i .n { min-width: 0; }
 .lg-i .c { font: 500 11.5px/1.25 var(--mono); color: var(--muted); white-space: nowrap; text-align: left; }
 .lg-i .nm { display: block; font: 600 11.5px/1.25 var(--disp); color: var(--ink); white-space: normal; }
-@media (max-width: 600px) { .wf-legend { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }
+@media (max-width: 600px) { .wf-legend { grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); } }
 .ic { width: 34px; height: 34px; border-radius: 50%; background: var(--icon-bg); padding: 2px; display: block; }
 .mag { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; margin: 14px 0 0; padding: 12px 14px; background: var(--bg); border-radius: 12px; }
 .mag-sq { width: 56px; height: 56px; }
@@ -217,9 +222,9 @@ html.pug-embed .mu2 { display: none; }
     <div class="ans"><span class="stamp" id="c2-stamp">494 skulls</span><span id="c2-ans"></span></div>
     <div class="card">
       <div class="ctl"><span class="seg" role="group" aria-label="Number of skulls"><button type="button" id="b-100" aria-pressed="false">100 skulls</button><button type="button" id="b-1k" aria-pressed="true">1,000 skulls</button></span> <button type="button" class="mu2" id="mu2" aria-pressed="false" aria-label="Replay the skulls with background music"><span class="pi" aria-hidden="true">&#9654;</span> <span class="pt">Play with music</span></button> <button type="button" class="mu2 rp2" id="rp2" aria-label="Replay the skull animation without music">&#8635; Replay</button></div>
-      <div id="c2" aria-label="1,000 skulls, one per tenth of a percent of deaths on the list"></div>
-      <p class="lg-t" id="wf-lgt">Death by</p>
-      <ul class="wf-legend" id="wf-legend"></ul>
+      <div class="c2-wrap"><div class="c2-main"><div id="c2" aria-label="1,000 skulls, one per tenth of a percent of deaths on the list"></div>
+      </div><aside class="c2-side"><p class="lg-t" id="wf-lgt">Death by</p>
+      <ul class="wf-legend" id="wf-legend"></ul></aside></div>
       <div class="mag"><svg class="mag-sq" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="mclip"><rect id="mclip-r" x="0" y="23" width="24" height="24"/></clipPath></defs><use href="#sk-path" fill="var(--rest)" fill-opacity=".6"/><use href="#sk-path" fill="var(--atk)" clip-path="url(#mclip)"/></svg><p id="c2-mag"></p></div>
     </div>
     <p class="src" id="c2-src"></p>
@@ -374,8 +379,10 @@ function copy2() {
 }
 function drawWaffle() {
   const N = st2.n, sq = SQ();
-  const host = $("#c2"), W = Math.max(280, host.clientWidth || 700), wide = W >= 640;
-  const cols = N === 100 ? (wide ? 20 : 10) : (wide ? 50 : 25), rows = N / cols, gap = N === 100 ? (wide ? 8 : 5) : (wide ? 2 : 1.5);
+  const host = $("#c2"), wrap = host.closest(".c2-wrap"), side = wrap.parentElement.clientWidth >= 820;
+  wrap.classList.toggle("side", side);
+  const W = Math.max(280, host.clientWidth || 700), wide = W >= 640;
+  const cols = N === 100 ? (side || wide ? 20 : 10) : (side ? 40 : wide ? 50 : 25), rows = N / cols, gap = N === 100 ? (side || wide ? 8 : 5) : (side ? 2.5 : wide ? 2 : 1.5);
   const s = (W - (cols - 1) * gap) / cols, H = rows * (s + gap) - gap;
   const seq = []; D.animals.forEach((a, i) => { for (let k = 0; k < sq[a.n]; k++) seq.push(i); });
   let h = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${N} skulls">`;
