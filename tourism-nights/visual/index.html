@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Europe's Platform Nights · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  spread: 1.4, title: "Europe's Platform Nights", eyebrow: "MakeoverMonday 2026 · Week 41",
+  nodes: [
+  { id: "map", key: "vm-tn-map", short: "Map", title: "Q4 put Andalucía on top. Pick another month and the map moves",
+    sub: "Each EU region is shaded by the nights guests spent in rentals booked through Airbnb, Booking.com and Expedia.",
+    src: "Source: Eurostat, tourism nights booked through online platforms (Airbnb, Booking, Expedia), 2025, via the MakeoverMonday dataset." },
+  { id: "monthly", key: "vm-tn-monthly", short: "Months", title: "August is four times January",
+    sub: "December (58.7M) is 41% above November (41.6M).",
+    src: "Source: Eurostat, tourism nights booked through online platforms (Airbnb, Booking, Expedia), 2025, via the MakeoverMonday dataset." },
+  { id: "slope", key: "vm-tn-slope", short: "Q4 rank", title: "The Q4 ranking is not the year's ranking",
+    sub: "Rank of each region for the full year (left) and for Q4 alone (right).",
+    src: "Source: Eurostat, tourism nights booked through online platforms (Airbnb, Booking, Expedia), 2025, via the MakeoverMonday dataset." },
+  { id: "heat", key: "vm-tn-heat", short: "Seasons", title: "Every region has its own high season",
+    sub: "Darker cells are busier months; the outlined cell is the peak.",
+    src: "Source: Eurostat, tourism nights booked through online platforms (Airbnb, Booking, Expedia), 2025, via the MakeoverMonday dataset." },
+  { id: "scatter", key: "vm-tn-scatter", short: "Off-season", title: "Cities stay busy after summer. A few Christmas regions jump in December",
+    sub: "Each bubble is a region, sized by its 2025 nights.",
+    src: "Source: Eurostat, tourism nights booked through online platforms (Airbnb, Booking, Expedia), 2025, via the MakeoverMonday dataset." },
+  { id: "perres", key: "vm-tn-perres", short: "Per resident", title: "Big totals, small footprints: islands carry the heaviest load",
+    sub: "EU average: 2.1 nights per resident.",
+    src: "Source: Eurostat, tourism nights booked through online platforms (Airbnb, Booking, Expedia), 2025, via the MakeoverMonday dataset. Population: Eurostat, 1 January 2025." }
+],
+  edges: [
+  ["map", "monthly", 0.6, "same year"],
+  ["map", "slope", 0.7, "regions"],
+  ["monthly", "heat", 0.7, "by month"],
+  ["heat", "scatter", 0.7, "seasons"],
+  ["slope", "heat", 0.4, "ranks"],
+  ["map", "perres", 0.5, "regions"],
+  ["scatter", "monthly", 0.5, "Q4"]
+]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../visual-map.js"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>

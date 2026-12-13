@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Things in the Sky That Are Not Squirrels · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  spread: 1.4, title: "Things in the Sky That Are Not Squirrels", eyebrow: "MakeoverMonday 2026 · Week 45",
+  nodes: [
+  { id: "surv", key: "vm-hb-surv", short: "Survival", title: "How long before a toy ends up in the closet?",
+    sub: "Share of balloons still listed as in service, by year built.",
+    src: "Source: The Hot Air Balloon Database, via the Hot Air Balloon dataset on Kaggle (MakeoverMonday 2026 Week 45)." },
+  { id: "mk", key: "vm-hb-mk", short: "Makers", title: "Who makes the giant balls now?",
+    sub: "Who built the US-based balloons, by decade built.",
+    src: "Source: The Hot Air Balloon Database, via the Hot Air Balloon dataset on Kaggle (MakeoverMonday 2026 Week 45)." },
+  { id: "size", key: "vm-hb-size", short: "Size", title: "Is the bed getting bigger?",
+    sub: "Balloon size by decade built: the standard settles in, then the big end grows.",
+    src: "Source: The Hot Air Balloon Database, via the Hot Air Balloon dataset on Kaggle (MakeoverMonday 2026 Week 45)." },
+  { id: "ani", key: "vm-hb-ani", short: "Animal names", title: "Are there any dogs up there? And do rescues keep their name?",
+    sub: "Animal words in balloon names.",
+    src: "Source: The Hot Air Balloon Database, via the Hot Air Balloon dataset on Kaggle (MakeoverMonday 2026 Week 45)." },
+  { id: "seen", key: "vm-hb-seen", short: "Sightings", title: "Has anyone actually sniffed these?",
+    sub: "Balloons seen in person, by year of sighting.",
+    src: "Source: The Hot Air Balloon Database, via the Hot Air Balloon dataset on Kaggle (MakeoverMonday 2026 Week 45)." }
+],
+  edges: [
+  ["surv", "mk", 0.6, "by decade"],
+  ["mk", "size", 0.6, "by decade"],
+  ["surv", "size", 0.5, "built"],
+  ["ani", "mk", 0.4, "names"],
+  ["seen", "surv", 0.5, "records"],
+  ["seen", "ani", 0.3, "who looked"]
+]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../visual-map.js"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>

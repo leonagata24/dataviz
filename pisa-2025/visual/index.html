@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Did the Robot Do the Homework? · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  spread: 1.4, title: "Did the Robot Do the Homework?", eyebrow: "MakeoverMonday 2026 · Week 44",
+  nodes: [
+  { id: "ai", key: "vm-pz-ai", short: "AI vs math", title: "Did the chatbot do the homework?",
+    sub: "Across countries, weekly AI use shows no detectable link with math scores (−0.05).",
+    src: "Source: OECD (2026), PISA 2025 Results (Volume I), Tables I.1 and I.6 (CC BY 4.0), via the MakeoverMonday dataset." },
+  { id: "bd", key: "vm-pz-bd", short: "Bans, focus", title: "Do phone bans actually work?",
+    sub: "Bans go with less reported distraction (+0.41).",
+    src: "Source: OECD (2026), PISA 2025 Results (Volume I), Tables I.1 and I.6 (CC BY 4.0), via the MakeoverMonday dataset." },
+  { id: "bm", key: "vm-pz-bm", short: "Bans, math", title: "Phone bans against math score",
+    sub: "No detectable link with math scores (−0.15).",
+    src: "Source: OECD (2026), PISA 2025 Results (Volume I), Tables I.1 and I.6 (CC BY 4.0), via the MakeoverMonday dataset." },
+  { id: "cor", key: "vm-pz-cor", short: "Six measures", title: "So does anything digital line up with scores?",
+    sub: "Only schools’ capacity to use digital devices tracks math scores (+0.67).",
+    src: "Source: OECD (2026), PISA 2025 Results (Volume I), Tables I.1 and I.6 (CC BY 4.0), via the MakeoverMonday dataset." },
+  { id: "aa", key: "vm-pz-aa", short: "Doubt the robot", title: "Are schools teaching kids to doubt the robot?",
+    sub: "In all 85 countries, more students were taught to assess AI output than use AI weekly: a median 66% against 48%.",
+    src: "Source: OECD (2026), PISA 2025 Results (Volume I), Tables I.1 and I.6 (CC BY 4.0), via the MakeoverMonday dataset." }
+],
+  edges: [
+  ["ai", "aa", 0.8, "AI use"],
+  ["bd", "bm", 0.9, "phone bans"],
+  ["ai", "cor", 0.6, "math"],
+  ["bm", "cor", 0.6, "math"],
+  ["bd", "cor", 0.4, "digital"],
+  ["ai", "bm", 0.4, "math score"]
+]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../visual-map.js"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>

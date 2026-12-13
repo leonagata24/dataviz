@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bears Will Be Boys · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  spread: 1.4, title: "Bears Will Be Boys", eyebrow: "MakeoverMonday 2026 · Week 36",
+  nodes: [
+  { id: "c1", key: "vm-bw-c1", short: "Animals", title: "Bears lead the cast, and most of them are boys",
+    sub: "37 animals appear five or more times and cover 82% of all characters.",
+    src: "Source: Kids book animals (MakeoverMonday dataset), compiled by The Pudding for “Bears Will Be Boys.”" },
+  { id: "c1b", key: "vm-bw-c1b", short: "Ghost girls", title: "Frogs have 1 girl where the genre’s split would give 5",
+    sub: "About 1 in 3 characters with a he/him or she/her pronoun is a girl (265 of 824).",
+    src: "Source: Kids book animals (MakeoverMonday dataset), compiled by The Pudding for “Bears Will Be Boys.”" },
+  { id: "c1c", key: "vm-bw-c1c", short: "Luck line", title: "5 of 19 animals stray past the luck line, where chance predicts about one",
+    sub: "None is a sure outlier.",
+    src: "Source: Kids book animals (MakeoverMonday dataset), compiled by The Pudding for “Bears Will Be Boys.”" },
+  { id: "c2", key: "vm-bw-c2", short: "Decades", title: "The gap narrowed in the 1980s and 90s, then widened again",
+    sub: "Female characters went from 24% in the 1950s to a high of 40% in the 1980s, then fell back to 27% in the 2010s.",
+    src: "Source: Kids book animals (MakeoverMonday dataset), compiled by The Pudding for “Bears Will Be Boys.”" },
+  { id: "c3", key: "vm-bw-c3", short: "Goodreads", title: "Goodreads rating and popularity, one dot per book",
+    sub: "Readers do not seem to mind either way.",
+    src: "Source: Kids book animals (MakeoverMonday dataset), compiled by The Pudding for “Bears Will Be Boys.” Ratings and rating counts: Goodreads, as collected by The Pudding." }
+],
+  edges: [
+  ["c1", "c1b", 0.85, "same animals"],
+  ["c1b", "c1c", 0.85, "luck check"],
+  ["c1", "c1c", 0.6, "chance"],
+  ["c2", "c3", 0.7, "same books"],
+  ["c1", "c2", 0.4, "over time"]
+]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../visual-map.js"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>

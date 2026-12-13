@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs at Base Camp · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  spread: 1.4, title: "The Pugs at Base Camp", eyebrow: "MakeoverMonday 2026 · Week 48",
+  nodes: [
+  { id: "c1", key: "vm-hm-c1", short: "Peaks", title: "Does the tallest peak bite the hardest?",
+    sub: "Everest has the biggest crowd by far: 15,083 climber-trips.",
+    src: "Source: The Himalayan Database via TidyTuesday (2020-09-22); records through spring 2019, about seven years old." },
+  { id: "c2a", key: "vm-hm-c2a", short: "Hired staff", title: "Who carries the bag?",
+    sub: "Hired staff are 120 of Everest’s 306 deaths (39%), against 29% across all peaks in the file.",
+    src: "Source: The Himalayan Database via TidyTuesday (2020-09-22); records through spring 2019, about seven years old." },
+  { id: "c3", key: "vm-hm-c3", short: "After the top", title: "Wait, they made it to the top first?",
+    sub: "74 of 5,126 summit climber-trips (1.4%) ended in a death.",
+    src: "Source: The Himalayan Database via TidyTuesday (2020-09-22); records through spring 2019, about seven years old." },
+  { id: "c4", key: "vm-hm-c4", short: "Safer?", title: "Safer, or just better equipped?",
+    sub: "About 30 climber deaths for every 100 summit trips in the 1980s against about 2 in the 2010s.",
+    src: "Source: The Himalayan Database via TidyTuesday (2020-09-22); records through spring 2019, about seven years old." },
+  { id: "c5", key: "vm-hm-c5", short: "Heights", title: "Where on the mountain did Everest’s deaths happen?",
+    sub: "Each dot is one death, placed by expedition year and recorded height.",
+    src: "Source: The Himalayan Database via TidyTuesday (2020-09-22); records through spring 2019, about seven years old." }
+],
+  edges: [
+  ["c1", "c2a", 0.6, "Everest"],
+  ["c2a", "c3", 0.5, "who dies"],
+  ["c1", "c4", 0.55, "over time"],
+  ["c4", "c5", 0.8, "Everest deaths"],
+  ["c3", "c5", 0.7, "where"],
+  ["c2a", "c5", 0.6, "who, where"]
+]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../visual-map.js"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>

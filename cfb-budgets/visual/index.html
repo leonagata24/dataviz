@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Money gets you in the poll · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  spread: 1.4, title: "Money gets you in the poll", eyebrow: "MakeoverMonday 2026 · Week 38",
+  nodes: [
+  { id: "kf", key: "vm-cf-kf", short: "Budget vs rank", title: "Ranked teams spend about $13M more than everyone else",
+    sub: "Each football is a program: further right means a bigger budget, higher up means a better AP rank.",
+    src: "Source: CFB roster spending 2026 (MakeoverMonday dataset): estimated 2026 roster budgets and AP Top 25 rankings." },
+  { id: "fl", key: "vm-cf-fl", short: "Spend vs poll", title: "Twenty-five teams spend the most. Seven of them are not in the poll",
+    sub: "Of the 25 biggest spenders, 18 are ranked and 7 are not.",
+    src: "Source: CFB roster spending 2026 (MakeoverMonday dataset): estimated 2026 roster budgets and AP Top 25 rankings." },
+  { id: "pr", key: "vm-cf-pr", short: "Odds", title: "A $10M bigger budget goes with about 5.5 times the odds of being ranked",
+    sub: "This curve uses all 68 teams.",
+    src: "Source: CFB roster spending 2026 (MakeoverMonday dataset): estimated 2026 roster budgets and AP Top 25 rankings." },
+  { id: "gp", key: "vm-cf-gp", short: "Gaps", title: "Georgia, Indiana and BYU ranked far above their budgets. Oregon ranked far below.",
+    sub: "Georgia is the 15th-biggest spender of the 25 and ranks 2nd.",
+    src: "Source: CFB roster spending 2026 (MakeoverMonday dataset): estimated 2026 roster budgets and AP Top 25 rankings." },
+  { id: "cf", key: "vm-cf-cf", short: "Conferences", title: "Of the four conferences, the SEC spends the most and puts the most teams in the poll",
+    sub: "Nine of 16 SEC teams are ranked, against 7 of 18 in the Big Ten.",
+    src: "Source: CFB roster spending 2026 (MakeoverMonday dataset): estimated 2026 roster budgets and AP Top 25 rankings." },
+  { id: "pt", key: "vm-cf-pt", short: "Nicknames", title: "Dog, cat or neither: no sign that a nickname matters for making the poll",
+    sub: "The pugs sorted the 68 teams by nickname: 4 dog-family, 13 cat-family and 51 neither.",
+    src: "Source: CFB roster spending 2026 (MakeoverMonday dataset). Nicknames: Wikipedia, List of NCAA Division I FBS football programs, grouped by the pugs." }
+],
+  edges: [
+  ["kf", "fl", 0.85, "same teams"],
+  ["kf", "pr", 0.85, "odds"],
+  ["fl", "gp", 0.7, "rank gaps"],
+  ["kf", "gp", 0.55, "outliers"],
+  ["kf", "cf", 0.55, "by conference"],
+  ["cf", "pt", 0.4, "by nickname"],
+  ["fl", "pr", 0.45, "who got in"]
+]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../visual-map.js"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>

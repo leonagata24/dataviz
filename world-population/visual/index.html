@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs Count the Pack · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  spread: 1.4, title: "The Pugs Count the Pack", eyebrow: "MakeoverMonday 2026 · Week 39",
+  nodes: [
+  { id: "c0", key: "vm-wp-c0", short: "Dog park", title: "The dog park, resized",
+    sub: "Each circle is one of the 217 economies: first its area, then its 2025 population.",
+    src: "Source: population from World Bank, SP.POP.TOTL, 2025 (estimate). Area and map position: mledoze/countries; country borders: Natural Earth." },
+  { id: "c1", key: "vm-wp-c1", short: "Half the park", title: "How many countries does it take to fill half the dog park?",
+    sub: "Seven countries hold 51.2% of the 8.2 billion people in the 2025 estimate.",
+    src: "Source: World Bank, World Development Indicators, SP.POP.TOTL, 2025 midyear estimate (a modeled estimate, not a count)." },
+  { id: "c2b", key: "vm-wp-c2b", short: "Ranks", title: "Who took the leash?",
+    sub: "Rank among all 217 economies, 1960 against 2025.",
+    src: "Source: World Bank, SP.POP.TOTL, 1960 and 2025. West Bank and Gaza has no values before 1990 and is not ranked in 1960." },
+  { id: "c3a", key: "vm-wp-c3a", short: "Growth", title: "The pack’s growth rate more than halved, so why do we still add 74.5 million a year?",
+    sub: "",
+    src: "Source: World Bank, SP.POP.TOTL, 1960 to 2025 (2025 estimated)." },
+  { id: "c4", key: "vm-wp-c4", short: "Regions", title: "Where are the puppies, and who is shrinking?",
+    sub: "By World Bank region, as a percent of the world total.",
+    src: "Source: World Bank, SP.POP.TOTL, 1960 to 2025 (2025 estimated)." }
+],
+  edges: [
+  ["c0", "c1", 0.9, "same economies"],
+  ["c0", "c2b", 0.6, "ranks"],
+  ["c2b", "c4", 0.5, "who grows"],
+  ["c3a", "c4", 0.6, "growth"],
+  ["c0", "c4", 0.5, "regions"],
+  ["c1", "c3a", 0.5, "over time"]
+]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../visual-map.js"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>

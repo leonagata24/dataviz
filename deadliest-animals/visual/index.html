@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs’ Most Wanted List · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  spread: 1.4, title: "The Pugs’ Most Wanted List", eyebrow: "MakeoverMonday 2026 · Week 37",
+  nodes: [
+  { id: "c1", key: "vm-da-c1", short: "Most wanted", title: "Which animal should a pug actually be afraid of?",
+    sub: "A “>” marks a lower bound: OWID says the true number is likely higher.",
+    src: "Source: Our World in Data, “What are the world’s deadliest animals” (Mar 9, 2026) and its technical page; via MakeoverMonday Week 37. Estimates for 2023, about three years old." },
+  { id: "c2", key: "vm-da-c2", short: "100 skulls", title: "If the case file had only 100 victims, whose paw prints are at the scene?",
+    sub: "",
+    src: "Source: Our World in Data (2023 estimates, about three years old); skulls assigned by the largest-remainder method so the total is exactly 100." },
+  { id: "c3", key: "vm-da-c3", short: "Groups", title: "Wait, the human is on the list? And what do the dogs have to say?",
+    sub: "",
+    src: "Source: Our World in Data (2023 estimates, about three years old); grouping by the pugs." },
+  { id: "c4", key: "vm-da-c4", short: "Precision", title: "Do the pugs trust numbers that look this precise?",
+    sub: "Only the eight animals whose deaths come from one clearly named cause are shown, so the estimates compare like with like.",
+    src: "Source: Our World in Data technical page, “Deadliest animals” (figures read Dec 12, 2026); IHME Global Burden of Disease; WHO; CDC. Data about three to five years old." }
+],
+  edges: [
+  ["c1", "c2", 0.9, "same deaths"],
+  ["c1", "c3", 0.8, "grouped"],
+  ["c2", "c3", 0.6, "who kills"],
+  ["c1", "c4", 0.5, "how sure"]
+]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../visual-map.js"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>

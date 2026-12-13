@@ -31,7 +31,78 @@
     "ap-c3": ["#s3 .card"],
     "ap-c4": ["#s4 .two"],
     "ap-mapv": ["#vd .card"],
-    "da-skulls": ["#c2", ".card"]
+    "da-skulls": ["#c2", ".card"],
+    /*VM-BEGIN*/
+    "vm-bw-c1": ["#c1",".card"],
+    "vm-bw-c1b": ["#c1b",".card"],
+    "vm-bw-c1c": ["#c1c",".card"],
+    "vm-bw-c2": ["#c2",".card"],
+    "vm-bw-c3": ["#c3",".card"],
+    "vm-bb-attrition": ["#chart-attrition",".bb-card"],
+    "vm-bb-yarddots": ["#chart-yarddots",".bb-card"],
+    "vm-bb-yardhaz": ["#chart-yardhaz",".bb-card"],
+    "vm-bb-hazard": ["#chart-hazard",".bb-card"],
+    "vm-bb-lap": ["#chart-lap",".bb-card"],
+    "vm-bb-stops": ["#chart-stops",".bb-card"],
+    "vm-bb-depth": ["#chart-depth",".bb-card"],
+    "vm-bb-rest": ["#chart-rest",".bb-card"],
+    "vm-cc-rank": ["#rank .plate"],
+    "vm-cc-map": ["#map .plate"],
+    "vm-cc-share": ["#share .plate"],
+    "vm-cc-growth": ["#growth .plate"],
+    "vm-cf-kf": ["#kf","section"],
+    "vm-cf-fl": ["#fl","section"],
+    "vm-cf-pr": ["#pr","section"],
+    "vm-cf-gp": ["#gp","section"],
+    "vm-cf-cf": ["#cf","section"],
+    "vm-cf-pt": ["#pt","section"],
+    "vm-da-c1": ["#c1",".card"],
+    "vm-da-c2": ["#c2",".card"],
+    "vm-da-c3": ["#c3",".card"],
+    "vm-da-c4": ["#c4",".card"],
+    "vm-hm-c1": ["#c1",".card"],
+    "vm-hm-c2a": ["#c2a",".card"],
+    "vm-hm-c3": ["#c3",".card"],
+    "vm-hm-c4": ["#c4",".card"],
+    "vm-hm-c5": ["#c5",".card"],
+    "vm-hb-surv": ["#card-surv"],
+    "vm-hb-mk": ["#c-mk",".card"],
+    "vm-hb-size": ["#card-size"],
+    "vm-hb-ani": ["#c-ani",".card"],
+    "vm-hb-seen": ["#c-seen",".card"],
+    "vm-lp-c1": ["#c1",".card"],
+    "vm-lp-c2": ["#c2",".card"],
+    "vm-lp-c3": ["#ladder-card"],
+    "vm-lp-c4": ["#c4",".card"],
+    "vm-mt-waffle": ["#c-waffle",".card"],
+    "vm-mt-states": ["#c-states",".card"],
+    "vm-mt-markets": ["#c-markets",".card"],
+    "vm-mt-flow": ["#c-flow",".card"],
+    "vm-mc-rank": ["#rank",".panel"],
+    "vm-mc-trend": ["#chart",".panel"],
+    "vm-pz-ai": ["#c-ai",".card"],
+    "vm-pz-bd": ["#c-bd",".card"],
+    "vm-pz-bm": ["#c-bm",".card"],
+    "vm-pz-cor": ["#c-cor",".card"],
+    "vm-pz-aa": ["#c-aa",".card"],
+    "vm-tn-map": ["#map-sec .panel"],
+    "vm-tn-monthly": ["#monthly",".panel"],
+    "vm-tn-slope": ["#slope",".panel"],
+    "vm-tn-heat": ["#heat",".panel"],
+    "vm-tn-scatter": ["#scatter",".panel"],
+    "vm-tn-perres": ["#perres"],
+    "vm-uf-map": ["#map",".mapwrap"],
+    "vm-uf-fun": ["#cFun",".card"],
+    "vm-uf-rate": ["#cRate",".card"],
+    "vm-uf-hour": ["#cHour",".card"],
+    "vm-uf-shape": ["#cShape",".card"],
+    "vm-uf-dur": ["#cDur",".card"],
+    "vm-wp-c0": ["#c0",".card"],
+    "vm-wp-c1": ["#c1",".card"],
+    "vm-wp-c2b": ["#c2b",".card"],
+    "vm-wp-c3a": ["#c3a",".card"],
+    "vm-wp-c4": ["#c4",".card"],
+    /*VM-END*/
   };
 
   var css = document.createElement("style");
@@ -39,10 +110,11 @@
     "html.pug-embed,html.pug-embed body{margin:0!important;padding:0!important;min-height:0!important;height:auto!important;overflow:hidden!important}" +
     "html.pug-embed .pug-embed-path{margin:0!important;padding:0!important;gap:0!important;border:0!important;max-width:none!important;min-height:0!important;box-shadow:none!important;transform:none!important}" +
     "html.pug-embed .pug-embed-target{margin:0!important;max-width:none!important}" +
-    (key === "cc-map" ? "" :
+    (key === "cc-map" || /^vm-cc-/.test(key) ? "" :
     "html.pug-embed .pug-embed-target{border:0!important;border-image:none!important;box-shadow:none!important;background-image:none!important;border-radius:0!important}" +
     "html.pug-embed .pug-embed-path::before,html.pug-embed .pug-embed-path::after,html.pug-embed .pug-embed-target::before,html.pug-embed .pug-embed-target::after{content:none!important;display:none!important}") +
     "html.pug-embed .pf{display:none!important}" +
+    (/^vm-/.test(key) ? "html.pug-embed .pug-embed-path{grid-template-columns:minmax(0,1fr)!important}html.pug-embed,html.pug-embed body{overflow-x:auto!important;overflow-y:hidden!important}" : "") +
     "html.pug-embed{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}" +
     // one typeface family on the home page: the studies keep their own type on their own pages, but the preview speaks the site's Sora
     "html.pug-embed,html.pug-embed *{font-family:\"Sora\",system-ui,sans-serif!important}";
@@ -73,7 +145,7 @@
       "mn-dist": [".ctrl", ".note"], "hb-surv": [".replay", ".note", ".chart-src"], "cc-map": [".slider", ".ticks", ".note-s", ".why", ".chart-src"],
       "lk-matrix": [".cap"], "pz-ai": [".chart-src"], "mc-trend": [".hint", ".chart-src"], "tn-offseason": [".chart-src"], "tn-map": [".controls", ".anim", ".chart-src"],
       "bb-stops": [".bb-chips", ".bb-note", ".chart-src"], "bw-animals": [".controls", ".cstat", ".sec-p", ".chart-src", ".tbl"], "uf-rate": [".controls", ".cstat", ".sec-p", ".chart-src"], "cf-scatter": [".fp", ".chart-src"], "hk-dots": [".nB"], "ap-map": [".dchips", ".mcap"], "ap-c1": [".cap"], "ap-c2": [".cap"], "ap-c3": [".cap"], "ap-mapv": [".mcap"], "da-skulls": [".mag"]
-    }[key] || [];
+    }[key] || (/^vm-/.test(key) ? [".chart-src", ".replay", ".replay-row", ".swipe"] : []); /*VMCTRL*/
     for (var c = 0; c < CTRL.length; c++) {
       var hits = el.querySelectorAll(CTRL[c]);
       for (var h = 0; h < hits.length; h++) {
@@ -100,6 +172,7 @@
     var block = function (ev) {
       var t = ev.target;
       if (!el.contains(t) || !t.closest) return;
+      if (/^vm-/.test(key)) return; // the visual map opens charts fully interactive
       if (t.closest(".ii, a, .pf, [data-keep]")) return;
       if (key === "uf-rate" && t.closest("svg")) return; // a saucer opens the full page on that state
       if (key === "mc-trend" && t.closest(".chip")) return; // cowbell: the decade buttons work on the home page

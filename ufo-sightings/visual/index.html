@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UFO Sightings · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  spread: 1.4, title: "UFO Sightings", eyebrow: "MakeoverMonday 2026 · Week 25",
+  nodes: [
+  { id: "map", key: "vm-uf-map", short: "Map", title: "Location of UFO sightings",
+    sub: "1,317 reports in the United States.",
+    src: "Source: NUFORC reports with images, via the MakeoverMonday 2026 Week 25 dataset. Map outlines: U.S. Census Bureau cartographic boundaries, via us-atlas." },
+  { id: "fun", key: "vm-uf-fun", short: "Luck funnel", title: "19 of 51 states fall outside the luck funnel, where a coin would flag about 3.5",
+    sub: "",
+    src: "Source: NUFORC reports with images, via the MakeoverMonday 2026 Week 25 dataset." },
+  { id: "rate", key: "vm-uf-rate", short: "Per million", title: "The same 51 states, ranked by reports per million residents",
+    sub: "New Mexico, Oregon, Arizona, Utah and Washington all sit clearly above the national rate of 4.0 per million.",
+    src: "Source: NUFORC reports with images, via the MakeoverMonday 2026 Week 25 dataset. State populations: U.S. Census Bureau, 2020 Census." },
+  { id: "hour", key: "vm-uf-hour", short: "Hour", title: "Time of day",
+    sub: "Peak hour: 7 pm.",
+    src: "Source: NUFORC reports with images, via the MakeoverMonday 2026 Week 25 dataset." },
+  { id: "shape", key: "vm-uf-shape", short: "Shapes", title: "Reported shape",
+    sub: "NUFORC’s 22 shape labels grouped into 7.",
+    src: "Source: NUFORC reports with images, via the MakeoverMonday 2026 Week 25 dataset." },
+  { id: "dur", key: "vm-uf-dur", short: "Duration", title: "How long it lasted",
+    sub: "",
+    src: "Source: NUFORC reports with images, via the MakeoverMonday 2026 Week 25 dataset." }
+],
+  edges: [
+  ["map", "rate", 0.8, "per million"],
+  ["map", "fun", 0.6, "same reports"],
+  ["fun", "rate", 0.9, "same states"],
+  ["hour", "shape", 0.6, "same reports"],
+  ["shape", "dur", 0.6, "same reports"],
+  ["hour", "dur", 0.6, "same reports"],
+  ["map", "hour", 0.35, "when"]
+]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../visual-map.js"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>

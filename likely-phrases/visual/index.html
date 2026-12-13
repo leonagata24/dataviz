@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pug Oracle reads “likely” · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  spread: 1.4, title: "The Pug Oracle reads “likely”", eyebrow: "MakeoverMonday 2026 · Week 47",
+  nodes: [
+  { id: "c1", key: "vm-lp-c1", short: "Likely vs rest", title: "Is “likely” just “probable” in a nicer collar?",
+    sub: "The chart pits “Likely” against each of the other 18 phrases.",
+    src: "Source: pairwise comparisons file (Zenodo 18750055, article by Adam Kucharski). Share of respondents choosing “Likely” as the higher probability, per matchup, with 95% Wilson ranges." },
+  { id: "c2", key: "vm-lp-c2", short: "Coin flips", title: "When the crowd splits 53 to 47, is everyone flipping coins?",
+    sub: "Each of 5,174 respondents saw their first pair again as their tenth.",
+    src: "Source: pairwise comparisons file. Each of 5,174 respondents saw their first pair again as their tenth, with the phrases swapped." },
+  { id: "c3", key: "vm-lp-c3", short: "Ladder", title: "How many different things can a pug actually say?",
+    sub: "Strength scores are fitted to all 51,740 answers.",
+    src: "Source: pairwise comparisons file. Bradley–Terry strength scores fitted to all 51,740 answers; ranges are from 1,000 resamples of respondents." },
+  { id: "c4", key: "vm-lp-c4", short: "Matrix", title: "Can the pugs draw a clean line from “almost no chance” to “will happen”?",
+    sub: "Each cell shows how often the row phrase was picked over the column phrase.",
+    src: "Source: pairwise comparisons file. Cell = share of people who picked the row phrase as higher than the column phrase." }
+],
+  edges: [
+  ["c1", "c3", 0.7, "same answers"],
+  ["c3", "c4", 0.85, "ranked order"],
+  ["c1", "c4", 0.6, "pairs"],
+  ["c2", "c3", 0.5, "agreement"],
+  ["c1", "c2", 0.5, "same pairs"]
+]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../visual-map.js"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>

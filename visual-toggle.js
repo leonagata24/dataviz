@@ -1,0 +1,27 @@
+/* Words | Visual switch for a study page. Visual (the 3D chart map in ./visual/) is the default view;
+   a visitor who picked Words on this device stays on Words. Loaded synchronously in the page <head>. */
+(function () {
+  var q = location.search;
+  if (/[?&]potd=/.test(q)) return; // home-page embeds never redirect or show the switch
+  var pref = "visual";
+  try { pref = localStorage.getItem("pug-view") || "visual"; } catch (e) {}
+  if (!/[?&]view=/.test(q) && pref !== "words") { location.replace("visual/" + location.hash); return; }
+  var css = document.createElement("style");
+  css.textContent = ".vtog{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:10px 0 0;font-family:'Sora',system-ui,sans-serif}" +
+    ".vtog .seg{display:inline-flex;background:var(--panel,#fbf8f2);border:1px solid var(--line,rgba(127,127,127,.35));border-radius:99px;padding:3px;gap:2px}" +
+    ".vtog .seg a{font:600 12px/1 'Sora',system-ui,sans-serif;color:var(--fg,#231b13);text-decoration:none;border-radius:99px;padding:8px 14px;min-height:32px;display:inline-flex;align-items:center}" +
+    ".vtog .seg a[aria-current=page]{background:var(--fg,#231b13);color:var(--bg,#efeae1)}" +
+    ".vtog .seg a:focus-visible{outline:2px solid #ffb347;outline-offset:2px}" +
+    ".vtog .note{font-size:12px;color:var(--muted,#66594a);line-height:1.4}";
+  document.head.appendChild(css);
+  document.addEventListener("DOMContentLoaded", function () {
+    var h = document.querySelector(".pug-hdr");
+    if (!h || document.querySelector(".vtog")) return;
+    var d = document.createElement("div");
+    d.className = "vtog";
+    d.innerHTML = '<span class="seg" role="group" aria-label="Page view"><a href="./?view=words" aria-current="page" id="go-w">Words</a><a href="visual/" id="go-v">Visual</a></span><span class="note"><b>Words</b> has detailed explanations. <b>Visual</b> is mostly charts and headlines.</span>';
+    h.parentNode.insertBefore(d, h.nextSibling);
+    d.querySelector("#go-v").addEventListener("click", function () { try { localStorage.setItem("pug-view", "visual"); } catch (e) {} });
+    d.querySelector("#go-w").addEventListener("click", function () { try { localStorage.setItem("pug-view", "words"); } catch (e) {} });
+  });
+})();

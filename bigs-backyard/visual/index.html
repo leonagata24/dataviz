@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Last One Standing · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  spread: 1.4, title: "Last One Standing", eyebrow: "MakeoverMonday 2026 · Week 43",
+  nodes: [
+  { id: "attrition", key: "vm-bb-attrition", short: "Still running", title: "Who's still running?",
+    sub: "Dashed lines mark every 24 yards, which is 100 miles and one full day.",
+    src: "Source: Big’s Backyard Ultramarathon World Team Championships (MakeoverMonday dataset), race results from the World Team Championships." },
+  { id: "yarddots", key: "vm-bb-yarddots", short: "Stop dots", title: "Where runners stopped, one dot per runner",
+    sub: "",
+    src: "Source: Big’s Backyard Ultramarathon World Team Championships (MakeoverMonday dataset), race results from the World Team Championships." },
+  { id: "yardhaz", key: "vm-bb-yardhaz", short: "Stop odds", title: "Among runners still going, how likely is a stop here?",
+    sub: "",
+    src: "Source: Big’s Backyard Ultramarathon World Team Championships (MakeoverMonday dataset), race results from the World Team Championships." },
+  { id: "hazard", key: "vm-bb-hazard", short: "Night shift", title: "Chance of stopping, by local hour",
+    sub: "Most nations started in the afternoon, so the 14:00 spike is mostly runners stopping at 24 yards.",
+    src: "Source: Big’s Backyard Ultramarathon World Team Championships (MakeoverMonday dataset), race results from the World Team Championships." },
+  { id: "lap", key: "vm-bb-lap", short: "Lap time", title: "Lap time against each runner's own typical lap",
+    sub: "",
+    src: "Source: Big’s Backyard Ultramarathon World Team Championships (MakeoverMonday dataset), race results from the World Team Championships." },
+  { id: "stops", key: "vm-bb-stops", short: "How it ends", title: "How 2026 runners stopped, by how far they got",
+    sub: "Share of non-winners in each band of final yards.",
+    src: "Source: Big’s Backyard Ultramarathon World Team Championships (MakeoverMonday dataset), race results from the World Team Championships." },
+  { id: "depth", key: "vm-bb-depth", short: "Stars or depth", title: "Stars or depth?",
+    sub: "A team's score is the total yards of all 15 runners.",
+    src: "Source: Big’s Backyard Ultramarathon World Team Championships (MakeoverMonday dataset), race results from the World Team Championships." },
+  { id: "rest", key: "vm-bb-rest", short: "Rest", title: "The minutes between loops",
+    sub: "Minutes left in the hour after each lap, counted back from the runner's last completed yard.",
+    src: "Source: Big’s Backyard Ultramarathon World Team Championships (MakeoverMonday dataset), race results from the World Team Championships." }
+],
+  edges: [
+  ["attrition", "yarddots", 0.9, "same runners"],
+  ["attrition", "yardhaz", 0.9, "as a chance"],
+  ["yarddots", "yardhaz", 0.8, "same yards"],
+  ["attrition", "stops", 0.6, "how it ends"],
+  ["hazard", "lap", 0.8, "the night"],
+  ["hazard", "yarddots", 0.45, "by hour"],
+  ["stops", "rest", 0.6, "last yards"],
+  ["depth", "attrition", 0.35, "teams"],
+  ["rest", "lap", 0.6, "pace"]
+]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../visual-map.js"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>

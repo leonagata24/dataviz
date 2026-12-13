@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Por qué México? · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  spread: 1.4, title: "¿Por qué México?", eyebrow: "MakeoverMonday 2026 · Week 46",
+  nodes: [
+  { id: "waffle", key: "vm-mt-waffle", short: "Poultry", title: "What fraction of Minnesota's poultry is turkey?",
+    sub: "Each square is 1% of Minnesota's poultry production.",
+    src: "Source: Minnesota Department of Agriculture, Minnesota Turkey Fact Sheet (2023). The year of the shares is not labeled, so the data is about three years old." },
+  { id: "states", key: "vm-mt-states", short: "States", title: "Minnesota leads, by a nose and a half",
+    sub: "Share of U.S. turkeys raised, by state: Minnesota 18%.",
+    src: "Source: Minnesota Department of Agriculture, Minnesota Turkey Fact Sheet (2023). The year of the shares is not labeled, so the data is about three years old." },
+  { id: "markets", key: "vm-mt-markets", short: "Markets", title: "One customer is doing most of the shopping",
+    sub: "Mexico takes 71% of Minnesota's turkey export value.",
+    src: "Source: Minnesota Department of Agriculture, Minnesota Turkey Fact Sheet (2023). The year of the shares is not labeled, so the data is about three years old." },
+  { id: "flow", key: "vm-mt-flow", short: "Stress test", title: "The Mexico stress test: how far would the turkeys have to go?",
+    sub: "Streams run in a straight line from Minnesota, and their width is proportional to estimated dollars.",
+    src: "Source: Minnesota Department of Agriculture, Minnesota Turkey Fact Sheet (2023). The year of the shares is not labeled, so the data is about three years old." }
+],
+  edges: [
+  ["waffle", "states", 0.6, "turkey"],
+  ["states", "markets", 0.5, "to export"],
+  ["markets", "flow", 0.9, "same dollars"],
+  ["waffle", "markets", 0.4, "sector"]
+]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../visual-map.js"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>
