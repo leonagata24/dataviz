@@ -15,6 +15,8 @@ ${CFG.home ? `<header class="hdr"><a class="hlogo" href="../"><img src="../pug-r
   </div>`}
 </div>`}
 
+${CFG.footer ? `<footer class="hfoot">${CFG.footer}</footer>` : ""}
+<div class="mz" role="group" aria-label="Zoom the map"><button type="button" id="mzin" aria-label="Zoom the map in">+</button><button type="button" id="mzout" aria-label="Zoom the map out">−</button><button type="button" id="mzfit" aria-label="Reset the map view">⟲</button></div>
 <canvas id="scene" tabindex="0" aria-label="A 3D map of ${CFG.nodes.length} charts. Drag to turn it, scroll or pinch to zoom, press a chart to open it."></canvas>
 <div class="tip" id="tip"></div>
 <p class="hint" id="hint">${CFG.home && innerWidth < 700 ? "<b>The Pug factor:</b> the right amount of random thinking and creativity that makes life and data a lot more interesting." : "Drag to turn the map · scroll or pinch to zoom · tap a chart to open it"}</p>
@@ -179,8 +181,8 @@ function fitHome(initial) {
     if (ok) break; d *= 1.04;
   }
   home.target = new THREE.Vector3(0, 0, 0);
-  home.pos = dir.multiplyScalar(d);
   if (typeof controls !== "undefined" && controls) controls.maxDistance = Math.max(38, d * 1.6);
+  home.pos = dir.multiplyScalar(d * (CFG.homeZoom || 1));
   if (initial) camera.up.copy(along);
 }
 function refit() { if (!current && !tween && !moved) { fitHome(); camera.position.copy(home.pos); controls.target.copy(home.target); } }
@@ -251,7 +253,7 @@ let lastH = 0, fitK = 1, fitT = 0;
 let userK = null;
 function applyFit() {
   const fr = $("#fr"), box = $(".frame"); if (!lastH) return;
-  const A = innerHeight - box.getBoundingClientRect().top - 66;
+  const A = innerHeight - box.getBoundingClientRect().top - 66 - (CFG.home ? 30 : 0);
   if (innerWidth < 700) fitK = 1;
   else { const vis = lastH * fitK; if (vis > A || (fitK < 1 && vis < A * .93)) fitK = Math.max(.33, Math.min(1, fitK * A / vis)); }
   const k = userK == null ? fitK : userK;
@@ -266,6 +268,15 @@ function applyFit() {
 const zoomBy = (f) => { const k = userK == null ? fitK : userK; userK = Math.max(.3, Math.min(2.2, k * f)); applyFit(); };
 $("#zin").addEventListener("click", () => zoomBy(1.25)); $("#zout").addEventListener("click", () => zoomBy(.8)); $("#zfit").addEventListener("click", () => { userK = null; applyFit(); });
 addEventListener("resize", () => { fitK = 1; userK = null; applyFit(); });
+
+/* map zoom buttons */
+function dolly(f) {
+  if (current || tween) return; controls.autoRotate = false; moved = true;
+  const v = camera.position.clone().sub(controls.target); const L = Math.max(controls.minDistance, Math.min(controls.maxDistance, v.length() * f));
+  camera.position.copy(controls.target).addScaledVector(v.normalize(), L);
+}
+$("#mzin").addEventListener("click", () => dolly(.72)); $("#mzout").addEventListener("click", () => dolly(1.39));
+$("#mzfit").addEventListener("click", () => { if (current) return; moved = false; controls.autoRotate = false; fly(home.pos.clone(), home.target.clone(), 600); });
 
 /* pointer: open on tap, not on drag */
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let down = null;
