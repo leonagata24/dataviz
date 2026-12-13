@@ -210,7 +210,7 @@ function showPanel(n) {
   $("#ov-h").textContent = n.title; $("#ov-sub").textContent = n.sub; $("#ov-src").textContent = n.src;
   $("#where").textContent = `Chart ${idx} of ${NODES.length} · one of the connected charts on this map`;
   const fr = $("#fr"); fr.title = "Interactive chart: " + n.title;
-  fr.style.height = "420px"; fr.src = `../?potd=${n.key}&v=1`;
+  lastH = 0; fitK = 1; fr.style.width = "100%"; fr.style.transform = ""; $(".frame").style.height = ""; fr.style.height = "420px"; fr.src = `../?potd=${n.key}&v=1`;
   fr.onload = () => { try { fr.contentWindow.postMessage({ type: "pug-live" }, "*"); } catch (e) {} };
   const ul = $("#rel-l"); ul.innerHTML = "";
   n.links.forEach((l) => { const li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.className = "chip";
@@ -232,8 +232,18 @@ $("#back").addEventListener("click", closeNode);
 addEventListener("keydown", (e) => { if (e.key === "Escape") closeNode(); });
 addEventListener("message", (e) => {
   const d = e.data; if (!d || d.type !== "pug-embed" || !current || e.source !== $("#fr").contentWindow || d.key !== current.key) return;
-  if (d.h > 0) $("#fr").style.height = Math.ceil(d.h) + "px";
+  if (d.h > 0) { lastH = d.h; applyFit(); clearTimeout(fitT); fitT = setTimeout(applyFit, 500); setTimeout(applyFit, 1500); setTimeout(applyFit, 3500); }
 });
+/* On a desktop screen shrink the opened chart (scaled down, centered) until it fits without scrolling. */
+let lastH = 0, fitK = 1, fitT = 0;
+function applyFit() {
+  const fr = $("#fr"), box = $(".frame"); if (!lastH) return;
+  if (innerWidth < 700) fitK = 1;
+  else { const vis = lastH * fitK, A = innerHeight - box.getBoundingClientRect().top - 66; if (vis > A || (fitK < 1 && vis < A * .93)) fitK = Math.max(.33, Math.min(1, fitK * A / vis)); }
+  fr.style.width = "100%"; fr.style.transformOrigin = "50% 0"; fr.style.transform = fitK < 1 ? `scale(${fitK})` : "";
+  fr.style.height = Math.ceil(lastH) + "px"; box.style.height = Math.ceil(lastH * fitK) + "px";
+}
+addEventListener("resize", () => { fitK = 1; applyFit(); });
 
 /* pointer: open on tap, not on drag */
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let down = null;

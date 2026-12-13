@@ -21,6 +21,6 @@ with sync_playwright() as p:
         pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:150]))
         pg.route('**/*',route)
         nid=ns[int(sys.argv[5])][0] if mode=='open' else ''
-        pg.goto(f'http://localhost:8765/{d}/visual/'+('#'+nid if nid else ''));pg.wait_for_timeout(9000 if nid else 1800)
+        pg.goto(f'http://localhost:8765/{d}/visual/'+('#'+nid if nid else ''));pg.wait_for_timeout(11000 if nid else 1800)
         pg.screenshot(path=f'/tmp/vt-{d}-{W}-{sch}-{mode}.png');print(d,errs[:3],flush=True)
         ctx.close()
