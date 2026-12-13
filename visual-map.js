@@ -8,10 +8,10 @@ document.body.insertAdjacentHTML("afterbegin", `
 <div class="bar">
   <a class="home" href="https://leonagata24.github.io/dataviz/">The Pugs’ Data Viz Studies</a>
   <span class="ttl"><b>${CFG.title}</b> · ${CFG.eyebrow}</span>
-  <div class="vt">
+  ${CFG.home ? `<div class="vt"><span class="note">${CFG.homeNote || ""}</span></div>` : `<div class="vt">
     <span class="seg" role="group" aria-label="Page view"><a href="../" id="go-words">Words</a><a href="./" aria-current="page">Visual</a></span>
     <span class="note"><b>Words</b> has detailed explanations. <b>Visual</b> is mostly charts and headlines.</span>
-  </div>
+  </div>`}
 </div>
 <canvas id="scene" tabindex="0" aria-label="A 3D map of ${CFG.nodes.length} charts. Drag to turn it, scroll or pinch to zoom, press a chart to open it."></canvas>
 <div class="tip" id="tip"></div>
@@ -20,7 +20,7 @@ document.body.insertAdjacentHTML("afterbegin", `
 <div id="fallback"><ul id="fblist"></ul></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ov-h">
   <div class="panel">
-    <div class="ph"><button type="button" class="back" id="back">← Back to map</button><span class="where" id="where"></span></div>
+    <div class="ph"><button type="button" class="back" id="back">${CFG.backLabel || "← Back to map"}</button><span class="where" id="where"></span><a class="go" id="go" hidden></a></div>
     <h1 id="ov-h"></h1>
     <p class="sub" id="ov-sub"></p>
     <div class="rel" id="rel"><h2>Linked on the map to</h2><ul id="rel-l"></ul></div>
@@ -28,8 +28,7 @@ document.body.insertAdjacentHTML("afterbegin", `
     <p class="src" id="ov-src"></p>
   </div>
 </div>`);
-try { localStorage.setItem("pug-view", "visual"); } catch (e) {}
-document.getElementById("go-words").addEventListener("click", () => { try { localStorage.setItem("pug-view", "words"); } catch (e) {} });
+if (!CFG.home) { try { localStorage.setItem("pug-view", "visual"); } catch (e) {} document.getElementById("go-words").addEventListener("click", () => { try { localStorage.setItem("pug-view", "words"); } catch (e) {} }); }
 const NODES = CFG.nodes; NODES.forEach((n) => { n.img = n.img || n.id; });
 const EDGES = CFG.edges.map((e) => [e[0], e[1], e[2], e[3]]);
 const byId = {}; NODES.forEach((n, i) => { n.i = i; byId[n.id] = n; });
@@ -55,6 +54,7 @@ function layout() {
   }
   const c = P.reduce((a, p) => a.add(p), new THREE.Vector3()).multiplyScalar(1 / P.length);
   P.forEach((p, i) => { p.sub(c); NODES[i].pos = p; });
+  if (CFG.positions) NODES.forEach((n) => { const q = CFG.positions[n.id]; if (q) n.pos = new THREE.Vector3(q[0], q[1], q[2]); });
 }
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -103,6 +103,12 @@ function textureFor(n) {
   (document.fonts && document.fonts.load ? document.fonts.load("700 52px Sora").then(() => draw(img.complete && img.naturalWidth ? img : null)).catch(() => {}) : 0);
   return tex;
 }
+function clusterSprite(text) {
+  const cv = document.createElement("canvas"); cv.width = 900; cv.height = 140; const c = cv.getContext("2d");
+  c.font = "700 64px Sora, system-ui, sans-serif"; c.lineWidth = 12; c.strokeStyle = "#15100c"; c.strokeText(text, 450, 72); c.fillStyle = "#F3E8D9"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(text, 450, 72);
+  const t = new THREE.CanvasTexture(cv), sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false }));
+  sp.scale.set(4.6, 4.6 * 140 / 900, 1); sp.renderOrder = 6; return sp;
+}
 function labelSprite(text) {
   const cv = document.createElement("canvas"); cv.width = 520; cv.height = 96;
   const c = cv.getContext("2d"); c.font = "500 42px 'JetBrains Mono', ui-monospace, monospace";
@@ -132,7 +138,9 @@ function build() {
     cyl.scale.set(r, len, r); cyl.position.copy(a).add(b).multiplyScalar(.5);
     cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize()); scene.add(cyl);
     const sp = labelSprite(e.label); sp.position.copy(cyl.position); sp.renderOrder = 5; scene.add(sp);
+    
   });
+  (CFG.clusters || []).forEach((c) => { const sp = clusterSprite(c.text); sp.position.set(c.pos[0], c.pos[1], c.pos[2]); scene.add(sp); });
   fitHome(true);
   controls = new THREE.OrbitControls(camera, canvas);
   controls.enableDamping = true; controls.dampingFactor = .08; controls.enablePan = false; controls.rotateSpeed = .7; controls.zoomSpeed = .8;
@@ -207,10 +215,11 @@ function openNode(n, fromList) {
 function showPanel(n) {
   if (current !== n) return;
   const idx = NODES.indexOf(n) + 1;
-  $("#ov-h").textContent = n.title; $("#ov-sub").textContent = n.sub; $("#ov-src").textContent = n.src;
-  $("#where").textContent = `Chart ${idx} of ${NODES.length} · one of the connected charts on this map`;
+  $("#ov-h").textContent = n.panelTitle || n.title; $("#ov-sub").textContent = n.sub; $("#ov-src").textContent = n.src;
+  $("#where").textContent = n.where || `Chart ${idx} of ${NODES.length} · one of the connected charts on this map`;
+  const go = $("#go"); if (n.href) { go.hidden = false; go.href = n.href; go.textContent = n.hrefLabel || "Open this study"; } else go.hidden = true;
   const fr = $("#fr"); fr.title = "Interactive chart: " + n.title;
-  lastH = 0; fitK = 1; fr.style.width = "100%"; fr.style.transform = ""; $(".frame").style.height = ""; fr.style.height = "420px"; fr.src = `../?potd=${n.key}&v=1`;
+  lastH = 0; fitK = 1; fr.style.width = "100%"; fr.style.transform = ""; $(".frame").style.height = ""; fr.style.height = "420px"; fr.src = `../${n.page || ""}${n.page ? "/" : ""}?potd=${n.key}&v=1`;
   fr.onload = () => { try { fr.contentWindow.postMessage({ type: "pug-live" }, "*"); } catch (e) {} };
   const ul = $("#rel-l"); ul.innerHTML = "";
   n.links.forEach((l) => { const li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.className = "chip";
@@ -282,7 +291,7 @@ if (!renderer || typeof THREE === "undefined") {
   $("#fallback").style.display = "block"; canvas.style.display = "none"; $("#hint").style.display = "none";
 } else {
   build(); wire(); requestAnimationFrame(loop);
-  const h = location.hash.slice(1); if (byId[h]) setTimeout(() => openNode(byId[h]), 600);
+  const h = location.hash.slice(1) || CFG.start || ""; if (byId[h]) setTimeout(() => openNode(byId[h]), 600);
 }
 
 })();

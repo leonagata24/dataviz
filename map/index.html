@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs’ Data Viz Studies · Map</title>
+<meta name="description" content="Today’s viz of the day, and every study mapped by theme: closer studies share a theme, lines say how they connect.">
+<link rel="stylesheet" href="../pug-header.css">
+<link rel="stylesheet" href="../visual-map.css">
+</head>
+<body>
+<script>
+const STUDIES = [
+ {
+  "id": "airline-grounding",
+  "page": "airline-grounding",
+  "img": "../airline-grounding/visual/c5",
+  "key": "ap-mapv",
+  "short": "Ground stop",
+  "name": "Sit. Stay. Ground stop.",
+  "theme": "Up in the sky",
+  "rep": "Where did the planes sit down?",
+  "sub": "On Friday 95% of the canceled departures in the file were at U.S. airports, led by O’Hare’s 553.",
+  "week": "MakeoverMonday 2026 · Week 49"
+ },
+ {
+  "id": "bears-will-be-boys",
+  "page": "bears-will-be-boys",
+  "img": "../bears-will-be-boys/visual/c1",
+  "key": "vm-bw-c1",
+  "short": "Bears",
+  "name": "Bears Will Be Boys",
+  "theme": "Animals and farms",
+  "rep": "Bears lead the cast, and most of them are boys",
+  "sub": "37 animals appear five or more times and cover 82% of all characters.",
+  "week": "MakeoverMonday 2026 · Week 36"
+ },
+ {
+  "id": "bigs-backyard",
+  "page": "bigs-backyard",
+  "img": "../bigs-backyard/visual/attrition",
+  "key": "vm-bb-attrition",
+  "short": "Last One Standing",
+  "name": "Last One Standing",
+  "theme": "Sport and endurance",
+  "rep": "Who's still running?",
+  "sub": "Dashed lines mark every 24 yards, which is 100 miles and one full day.",
+  "week": "MakeoverMonday 2026 · Week 43"
+ },
+ {
+  "id": "census-century",
+  "page": "census-century",
+  "img": "../census-century/visual/map",
+  "key": "vm-cc-map",
+  "short": "Census",
+  "name": "The Census Century",
+  "theme": "People and places",
+  "rep": "How the country filled in, and where its middle went",
+  "sub": "Each dot is 100,000 people, colored by region.",
+  "week": "MakeoverMonday 2026 · Week 42"
+ },
+ {
+  "id": "cfb-budgets",
+  "page": "cfb-budgets",
+  "img": "../cfb-budgets/visual/kf",
+  "key": "vm-cf-kf",
+  "short": "College football",
+  "name": "Money gets you in the poll",
+  "theme": "Sport and endurance",
+  "rep": "Ranked teams spend about $13M more than everyone else",
+  "sub": "Each football is a program: further right means a bigger budget, higher up means a better AP rank.",
+  "week": "MakeoverMonday 2026 · Week 38"
+ },
+ {
+  "id": "deadliest-animals",
+  "page": "deadliest-animals",
+  "img": "../deadliest-animals/visual/c1",
+  "key": "vm-da-c1",
+  "short": "Deadliest animals",
+  "name": "The Pugs’ Most Wanted List",
+  "theme": "Animals and farms",
+  "rep": "Which animal should a pug actually be afraid of?",
+  "sub": "A “>” marks a lower bound: OWID says the true number is likely higher.",
+  "week": "MakeoverMonday 2026 · Week 37"
+ },
+ {
+  "id": "himalayan-climbing",
+  "page": "himalayan-climbing",
+  "img": "../himalayan-climbing/visual/c5",
+  "key": "vm-hm-c5",
+  "short": "Base Camp",
+  "name": "The Pugs at Base Camp",
+  "theme": "Sport and endurance",
+  "rep": "Where on the mountain did Everest’s deaths happen?",
+  "sub": "Each dot is one death, placed by expedition year and recorded height.",
+  "week": "MakeoverMonday 2026 · Week 48"
+ },
+ {
+  "id": "hot-air-balloons",
+  "page": "hot-air-balloons",
+  "img": "../hot-air-balloons/visual/surv",
+  "key": "vm-hb-surv",
+  "short": "Balloons",
+  "name": "Things in the Sky That Are Not Squirrels",
+  "theme": "Up in the sky",
+  "rep": "How long before a toy ends up in the closet?",
+  "sub": "Share of balloons still listed as in service, by year built.",
+  "week": "MakeoverMonday 2026 · Week 45"
+ },
+ {
+  "id": "likely-phrases",
+  "page": "likely-phrases",
+  "img": "../likely-phrases/visual/c1",
+  "key": "vm-lp-c1",
+  "short": "Likely",
+  "name": "The Pug Oracle reads “likely”",
+  "theme": "Words, music and minds",
+  "rep": "Is “likely” just “probable” in a nicer collar?",
+  "sub": "The chart pits “Likely” against each of the other 18 phrases.",
+  "week": "MakeoverMonday 2026 · Week 47"
+ },
+ {
+  "id": "mn-turkey",
+  "page": "mn-turkey",
+  "img": "../mn-turkey/visual/flow",
+  "key": "vm-mt-flow",
+  "short": "Turkey",
+  "name": "¿Por qué México?",
+  "theme": "Animals and farms",
+  "rep": "The Mexico stress test: how far would the turkeys have to go?",
+  "sub": "Streams run in a straight line from Minnesota, and their width is proportional to estimated dollars.",
+  "week": "MakeoverMonday 2026 · Week 46"
+ },
+ {
+  "id": "more-cowbell",
+  "page": "more-cowbell",
+  "img": "../more-cowbell/visual/trend",
+  "key": "vm-mc-trend",
+  "short": "Cowbell",
+  "name": "More Cowbell",
+  "theme": "Words, music and minds",
+  "rep": "When the cowbell had rizz",
+  "sub": "Each year is a channel, and every lit light is one song.",
+  "week": "MakeoverMonday 2026 · Week 40"
+ },
+ {
+  "id": "pisa-2025",
+  "page": "pisa-2025",
+  "img": "../pisa-2025/visual/ai",
+  "key": "vm-pz-ai",
+  "short": "Robot homework",
+  "name": "Did the Robot Do the Homework?",
+  "theme": "Words, music and minds",
+  "rep": "Did the chatbot do the homework?",
+  "sub": "Across countries, weekly AI use shows no detectable link with math scores (−0.05).",
+  "week": "MakeoverMonday 2026 · Week 44"
+ },
+ {
+  "id": "tourism-nights",
+  "page": "tourism-nights",
+  "img": "../tourism-nights/visual/map",
+  "key": "vm-tn-map",
+  "short": "Platform nights",
+  "name": "Europe's Platform Nights",
+  "theme": "People and places",
+  "rep": "Q4 put Andalucía on top. Pick another month and the map moves",
+  "sub": "Each EU region is shaded by the nights guests spent in rentals booked through Airbnb, Booking.com and Expedia.",
+  "week": "MakeoverMonday 2026 · Week 41"
+ },
+ {
+  "id": "ufo-sightings",
+  "page": "ufo-sightings",
+  "img": "../ufo-sightings/visual/map",
+  "key": "vm-uf-map",
+  "short": "UFOs",
+  "name": "UFO Sightings",
+  "theme": "Up in the sky",
+  "rep": "Location of UFO sightings",
+  "sub": "1,317 reports in the United States.",
+  "week": "MakeoverMonday 2026 · Week 25"
+ },
+ {
+  "id": "world-population",
+  "page": "world-population",
+  "img": "../world-population/visual/c1",
+  "key": "vm-wp-c1",
+  "short": "Population",
+  "name": "The Pugs Count the Pack",
+  "theme": "People and places",
+  "rep": "How many countries does it take to fill half the dog park?",
+  "sub": "Seven countries hold 51.2% of the 8.2 billion people in the 2025 estimate.",
+  "week": "MakeoverMonday 2026 · Week 39"
+ }
+];
+const EDGES = [["bigs-backyard", "cfb-budgets", 0.95, "sport"], ["bigs-backyard", "himalayan-climbing", 0.9, "sport"], ["cfb-budgets", "himalayan-climbing", 0.95, "sport"], ["deadliest-animals", "mn-turkey", 0.95, "animals"], ["deadliest-animals", "bears-will-be-boys", 0.9, "animals"], ["mn-turkey", "bears-will-be-boys", 0.95, "animals"], ["likely-phrases", "pisa-2025", 0.95, "words"], ["likely-phrases", "more-cowbell", 0.9, "words"], ["pisa-2025", "more-cowbell", 0.95, "words"], ["airline-grounding", "hot-air-balloons", 0.95, "sky"], ["airline-grounding", "ufo-sightings", 0.9, "sky"], ["hot-air-balloons", "ufo-sightings", 0.95, "sky"], ["census-century", "world-population", 0.95, "people"], ["census-century", "tourism-nights", 0.9, "people"], ["world-population", "tourism-nights", 0.95, "people"], ["airline-grounding", "tourism-nights", 0.2, "travel"], ["himalayan-climbing", "deadliest-animals", 0.2, "danger"], ["bears-will-be-boys", "pisa-2025", 0.2, "kids"], ["hot-air-balloons", "himalayan-climbing", 0.15, "high up"]];
+function add(src){return new Promise(function(ok){var s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=ok;document.body.appendChild(s)})}
+(async function(){
+  let today = null;
+  try {
+    const t = await (await fetch("../index.html")).text();
+    const R = JSON.parse(t.match(/const ROSTER=(\{.*?\});/)[1]), F = JSON.parse(t.match(/const FEAT=(\[.*?\]);\n/s)[1]);
+    const now = new Date(), day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
+    const i = day - Math.floor(Date.parse(R.start + "T00:00:00Z") / 864e5), k = R.keys[((i % R.keys.length) + R.keys.length) % R.keys.length];
+    today = F.find(function(x){return x.k === k;}) || null;
+  } catch (e) {}
+  const nodes = STUDIES.map(function(s){
+    const n = { id: s.id, page: s.page, key: s.key, img: s.img, short: s.short, title: s.name, sub: s.rep + " " + s.sub, src: s.week, where: s.theme + " · one of 15 studies", href: "../" + s.page + "/visual/", hrefLabel: "Open the whole study as a map" };
+    if (today && today.u.replace("/", "") === s.page) {
+      n.key = today.k; n.panelTitle = today.t; n.sub = today.o.split(/(?<=[.?!])\s/)[0]; n.where = "Viz of the day · " + s.name; n.src = s.week; n.hrefLabel = "Open the whole study as a map";
+    }
+    return n;
+  });
+  const TH = {}; STUDIES.forEach(function(s){ (TH[s.theme] = TH[s.theme] || []).push(s.id); });
+  const positions = {}; Object.keys(TH).forEach(function(t, ti, all){
+    const a = ti / all.length * Math.PI * 2, cx = Math.cos(a) * 12.5, cz = Math.sin(a) * 12.5, cy = (ti % 2 ? 1.4 : -1.4);
+    TH[t].forEach(function(id, mi, mem){ const b = mi / mem.length * Math.PI * 2 + a, r = 3.9; positions[id] = [cx + Math.cos(b) * r, cy + (mi - 1) * 1.1, cz + Math.sin(b) * r]; });
+  });
+  const clusters = Object.keys(TH).map(function(t){ const ids = TH[t], p = ids.map(function(id){return positions[id];}); const cx = p.reduce(function(a,q){return a+q[0];},0)/p.length, cz = p.reduce(function(a,q){return a+q[2];},0)/p.length, my = Math.max.apply(null,p.map(function(q){return q[1];})); return { text: t, pos: [cx, p.reduce(function(a,q){return a+q[1];},0)/p.length, cz] }; });
+  window.VMAP = { positions: positions, clusters: clusters, home: true, spread: 1.1, title: "All studies", eyebrow: "15 studies, mapped by theme", backLabel: "See all studies →", homeNote: "Studies that share a theme sit closer together.", start: today ? today.u.replace("/", "") : "", nodes: nodes, edges: EDGES };
+  await add("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js");
+  await add("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js");
+  await add("../visual-map.js");
+  await add("../analytics.js");
+})();
+</script>
+</body>
+</html>

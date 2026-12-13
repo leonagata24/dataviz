@@ -54,3 +54,6 @@ body.open .hint { opacity: 0; }
 #fallback .chip { width: 100%; font-size: 14px; }
 @media (max-width: 560px) { .vt { margin-left: 0; } .ttl { display: none; } .ov { padding-top: 70px; } }
 @media (prefers-reduced-motion: reduce) { .ov, .ov.on, .hint { transition: none; } }
+
+.panel .go { display: inline-block; margin-left: auto; padding: 10px 16px; border-radius: 99px; background: var(--ink); color: var(--panel); font: 600 13px/1 Sora, system-ui, sans-serif; text-decoration: none; }
+.panel .go:focus-visible { outline: 2px solid #ffb347; outline-offset: 2px; }
