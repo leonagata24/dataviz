@@ -94,3 +94,4 @@ body.open .mz { display: none; }
 .home-map #scene { height: calc(100% - var(--hh) - var(--fh)); }
 .home-map .ov { padding-bottom: calc(var(--fh) + 8px); }
 .home-map .hint { bottom: calc(var(--fh) + 10px); }
+.panel .go[hidden] { display: none; }

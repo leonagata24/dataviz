@@ -224,7 +224,7 @@ function showPanel(n) {
   $("#where").textContent = n.where || `Chart ${idx} of ${NODES.length} · one of the connected charts on this map`;
   const go = $("#go"); if (n.href) { go.hidden = false; go.href = n.href; go.textContent = n.hrefLabel || "Open this study"; } else go.hidden = true;
   const fr = $("#fr"); fr.title = "Interactive chart: " + n.title;
-  lastH = 0; fitK = 1; userK = null; fr.style.width = "100%"; fr.style.transform = ""; $(".frame").style.height = ""; fr.style.height = "420px"; fr.src = `../${n.page || ""}${n.page ? "/" : ""}?potd=${n.key}&v=1`;
+  lastH = 0; lastHZ = 0; zoomedLayout = false; fitK = 1; userK = null; fr.style.width = "100%"; fr.style.transform = ""; $(".frame").style.height = ""; fr.style.height = "420px"; fr.src = `../${n.page || ""}${n.page ? "/" : ""}?potd=${n.key}&v=1`;
   fr.onload = () => { try { fr.contentWindow.postMessage({ type: "pug-live" }, "*"); } catch (e) {} };
   const ul = $("#rel-l"); ul.innerHTML = "";
   n.links.forEach((l) => { const li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.className = "chip";
@@ -246,28 +246,31 @@ $("#back").addEventListener("click", closeNode);
 addEventListener("keydown", (e) => { if (e.key === "Escape") closeNode(); });
 addEventListener("message", (e) => {
   const d = e.data; if (!d || d.type !== "pug-embed" || !current || e.source !== $("#fr").contentWindow || d.key !== current.key) return;
-  if (d.h > 0) { lastH = d.h; applyFit(); clearTimeout(fitT); fitT = setTimeout(applyFit, 500); setTimeout(applyFit, 1500); setTimeout(applyFit, 3500); }
+  if (d.h > 0) { if (zoomedLayout) lastHZ = d.h; else lastH = d.h; applyFit(); clearTimeout(fitT); fitT = setTimeout(applyFit, 500); setTimeout(applyFit, 1500); setTimeout(applyFit, 3500); }
 });
 /* On a desktop screen shrink the opened chart (scaled down, centered) until it fits without scrolling. */
 let lastH = 0, fitK = 1, fitT = 0;
-let userK = null;
+let userK = null, lastHZ = 0, zoomedLayout = false;
 function applyFit() {
   const fr = $("#fr"), box = $(".frame"); if (!lastH) return;
   const A = innerHeight - box.getBoundingClientRect().top - 66 - (CFG.home ? 30 : 0);
+  /* the fit scale is always worked out from the chart's natural-width height (lastH), never from a zoomed layout's height */
   if (innerWidth < 700) fitK = 1;
   else { const vis = lastH * fitK; if (vis > A || (fitK < 1 && vis < A * .93)) fitK = Math.max(.33, Math.min(1, fitK * A / vis)); }
-  const k = userK == null ? fitK : userK;
-  fr.style.width = k > 1 ? (100 / k) + "%" : "100%"; fr.style.transformOrigin = k > 1 ? "0 0" : "50% 0"; fr.style.transform = k !== 1 ? `scale(${k})` : "";
-  fr.style.height = Math.ceil(lastH) + "px";
-  const vis = Math.ceil(lastH * k);
-  box.style.height = (userK != null && k > fitK ? Math.max(200, Math.min(vis, A)) : vis) + "px";
-  box.style.overflow = userK != null && k > fitK ? "auto" : "hidden";
-  if (userK != null && k <= fitK) { userK = null; }
+  if (userK != null && userK <= fitK + .01) userK = null;
+  const k = userK == null ? fitK : userK, wide = k > 1;
+  if (zoomedLayout !== wide) { zoomedLayout = wide; lastHZ = 0; }
+  fr.style.width = wide ? (100 / k) + "%" : "100%"; fr.style.transformOrigin = wide ? "0 0" : "50% 0"; fr.style.transform = k !== 1 ? `scale(${k})` : "";
+  const ih = Math.ceil(wide ? (lastHZ || lastH * k) : lastH);
+  fr.style.height = ih + "px";
+  const vis = Math.ceil(ih * k), scroll = userK != null && k > fitK;
+  box.style.height = (scroll ? Math.max(200, Math.min(vis, A)) : vis) + "px";
+  box.style.overflow = scroll ? "auto" : "hidden";
   $("#zfit").disabled = userK == null;
 }
 const zoomBy = (f) => { const k = userK == null ? fitK : userK; userK = Math.max(.3, Math.min(2.2, k * f)); applyFit(); };
 $("#zin").addEventListener("click", () => zoomBy(1.25)); $("#zout").addEventListener("click", () => zoomBy(.8)); $("#zfit").addEventListener("click", () => { userK = null; applyFit(); });
-addEventListener("resize", () => { fitK = 1; userK = null; applyFit(); });
+addEventListener("resize", () => { fitK = 1; userK = null; lastHZ = 0; applyFit(); });
 
 /* map zoom buttons */
 function dolly(f) {
