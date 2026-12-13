@@ -24,6 +24,7 @@ document.body.insertAdjacentHTML("afterbegin", `
     <h1 id="ov-h"></h1>
     <p class="sub" id="ov-sub"></p>
     <div class="rel" id="rel"><h2>Linked on the map to</h2><ul id="rel-l"></ul></div>
+    <div class="zoom" id="zoom" role="group" aria-label="Zoom the chart"><span>Zoom</span><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zfit" aria-label="Fit to screen">Fit</button><button type="button" id="zin" aria-label="Zoom in">+</button></div>
     <div class="frame"><iframe id="fr" title=""></iframe></div>
     <p class="src" id="ov-src"></p>
   </div>
@@ -219,7 +220,7 @@ function showPanel(n) {
   $("#where").textContent = n.where || `Chart ${idx} of ${NODES.length} · one of the connected charts on this map`;
   const go = $("#go"); if (n.href) { go.hidden = false; go.href = n.href; go.textContent = n.hrefLabel || "Open this study"; } else go.hidden = true;
   const fr = $("#fr"); fr.title = "Interactive chart: " + n.title;
-  lastH = 0; fitK = 1; fr.style.width = "100%"; fr.style.transform = ""; $(".frame").style.height = ""; fr.style.height = "420px"; fr.src = `../${n.page || ""}${n.page ? "/" : ""}?potd=${n.key}&v=1`;
+  lastH = 0; fitK = 1; userK = null; fr.style.width = "100%"; fr.style.transform = ""; $(".frame").style.height = ""; fr.style.height = "420px"; fr.src = `../${n.page || ""}${n.page ? "/" : ""}?potd=${n.key}&v=1`;
   fr.onload = () => { try { fr.contentWindow.postMessage({ type: "pug-live" }, "*"); } catch (e) {} };
   const ul = $("#rel-l"); ul.innerHTML = "";
   n.links.forEach((l) => { const li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.className = "chip";
@@ -245,14 +246,24 @@ addEventListener("message", (e) => {
 });
 /* On a desktop screen shrink the opened chart (scaled down, centered) until it fits without scrolling. */
 let lastH = 0, fitK = 1, fitT = 0;
+let userK = null;
 function applyFit() {
   const fr = $("#fr"), box = $(".frame"); if (!lastH) return;
+  const A = innerHeight - box.getBoundingClientRect().top - 66;
   if (innerWidth < 700) fitK = 1;
-  else { const vis = lastH * fitK, A = innerHeight - box.getBoundingClientRect().top - 66; if (vis > A || (fitK < 1 && vis < A * .93)) fitK = Math.max(.33, Math.min(1, fitK * A / vis)); }
-  fr.style.width = "100%"; fr.style.transformOrigin = "50% 0"; fr.style.transform = fitK < 1 ? `scale(${fitK})` : "";
-  fr.style.height = Math.ceil(lastH) + "px"; box.style.height = Math.ceil(lastH * fitK) + "px";
+  else { const vis = lastH * fitK; if (vis > A || (fitK < 1 && vis < A * .93)) fitK = Math.max(.33, Math.min(1, fitK * A / vis)); }
+  const k = userK == null ? fitK : userK;
+  fr.style.width = k > 1 ? (100 / k) + "%" : "100%"; fr.style.transformOrigin = k > 1 ? "0 0" : "50% 0"; fr.style.transform = k !== 1 ? `scale(${k})` : "";
+  fr.style.height = Math.ceil(lastH) + "px";
+  const vis = Math.ceil(lastH * k);
+  box.style.height = (userK != null && k > fitK ? Math.max(200, Math.min(vis, A)) : vis) + "px";
+  box.style.overflow = userK != null && k > fitK ? "auto" : "hidden";
+  if (userK != null && k <= fitK) { userK = null; }
+  $("#zfit").disabled = userK == null;
 }
-addEventListener("resize", () => { fitK = 1; applyFit(); });
+const zoomBy = (f) => { const k = userK == null ? fitK : userK; userK = Math.max(.3, Math.min(2.2, k * f)); applyFit(); };
+$("#zin").addEventListener("click", () => zoomBy(1.25)); $("#zout").addEventListener("click", () => zoomBy(.8)); $("#zfit").addEventListener("click", () => { userK = null; applyFit(); });
+addEventListener("resize", () => { fitK = 1; userK = null; applyFit(); });
 
 /* pointer: open on tap, not on drag */
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let down = null;

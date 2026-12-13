@@ -57,3 +57,9 @@ body.open .hint { opacity: 0; }
 
 .panel .go { display: inline-block; margin-left: auto; padding: 10px 16px; border-radius: 99px; background: var(--ink); color: var(--panel); font: 600 13px/1 Sora, system-ui, sans-serif; text-decoration: none; }
 .panel .go:focus-visible { outline: 2px solid #ffb347; outline-offset: 2px; }
+
+.zoom { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin: 4px 0 6px; font: 600 11.5px/1 Sora, system-ui, sans-serif; color: var(--pmuted); }
+.zoom button { min-width: 36px; min-height: 32px; padding: 0 10px; border-radius: 99px; border: 1px solid var(--pline); background: var(--panel); color: var(--ink); font: 700 15px/1 Sora, system-ui, sans-serif; cursor: pointer; }
+.zoom button#zfit { font-size: 12px; }
+.zoom button:disabled { opacity: .4; cursor: default; }
+.zoom button:focus-visible { outline: 2px solid #ffb347; outline-offset: 2px; }
