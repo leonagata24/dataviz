@@ -158,9 +158,10 @@ table.aud { width: 100%; border-collapse: collapse; font-size: 12.8px; min-width
   .fh { grid-template-columns: auto 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+html.pug-embed .mu2 { display: none; }
 </style>
 <link rel="stylesheet" href="../pug-header.css">
-<script src="../embed.js?v=11"></script><script defer src="../analytics.js"></script><script defer src="../stat-info.js?v=1"></script><script defer src="../feedback.js?v=2"></script>
+<script src="../embed.js?v=13"></script><script defer src="../analytics.js"></script><script defer src="../stat-info.js?v=1"></script><script defer src="../feedback.js?v=2"></script>
 </head>
 <body>
 <div class="wrap">
@@ -354,7 +355,8 @@ $("#b-log").addEventListener("click", () => { st1.log = true; $("#b-log").setAtt
 
 /* ---------- Chart 2: 100-skull waffle ---------- */
 let hi2 = null;
-const st2 = {n: 1000, play: false, seen: false};
+const st2 = {n: window.PUG_EMBED ? 100 : 1000, play: false, seen: false};
+if (window.PUG_EMBED) { $("#b-100").setAttribute("aria-pressed", "true"); $("#b-1k").setAttribute("aria-pressed", "false"); } // the home-page version opens on 100 skulls, with the 1,000 toggle
 const SQ = () => (st2.n === 100 ? D.sq : D.sq1k);
 const TOPS = ["Mosquitoes", "Humans", "Snakes", "Dogs"];
 function copy2() {
