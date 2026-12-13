@@ -63,3 +63,21 @@ body.open .hint { opacity: 0; }
 .zoom button#zfit { font-size: 12px; }
 .zoom button:disabled { opacity: .4; cursor: default; }
 .zoom button:focus-visible { outline: 2px solid #ffb347; outline-offset: 2px; }
+
+/* home map: the site header sits above the map and above any opened chart */
+.home-map { --hh: 72px; }
+.hdr { position: fixed; z-index: 6; top: 0; left: 0; right: 0; height: var(--hh); display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 max(18px, env(safe-area-inset-left)); background: #15100c; border-bottom: 1px solid rgba(226,197,155,.22); }
+.hlogo { display: flex; align-items: center; gap: 14px; color: #F3E8D9; text-decoration: none; min-width: 0; }
+.hlogo img { height: 56px; width: auto; flex: none; }
+.hlogo .ht { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.hlogo b { font: 700 20px/1.1 Sora, system-ui, sans-serif; letter-spacing: -.02em; }
+.hlogo .htag { font: 400 12.5px/1.3 Sora, system-ui, sans-serif; font-style: normal; color: #cdb99d; }
+.hlogo .htag strong { color: #F3E8D9; }
+.hnote { font: 400 11.5px/1.35 Sora, system-ui, sans-serif; color: #b9a78d; max-width: 260px; text-align: right; }
+.home-map #scene { top: var(--hh); height: calc(100% - var(--hh)); inset: var(--hh) 0 0 0; }
+.home-map .ov { padding-top: calc(var(--hh) + 12px); }
+@media (max-width: 700px) {
+  .home-map { --hh: 56px; }
+  .hlogo img { height: 40px; } .hlogo b { font-size: 16px; } .hlogo .htag, .hnote { display: none; }
+  .home-map .ov { padding-top: calc(var(--hh) + 8px); }
+}

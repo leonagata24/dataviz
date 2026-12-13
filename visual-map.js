@@ -4,18 +4,20 @@
 (function () {
 "use strict";
 const CFG = window.VMAP;
+if (CFG.home) document.documentElement.classList.add("home-map");
 document.body.insertAdjacentHTML("afterbegin", `
-<div class="bar">
+${CFG.home ? `<header class="hdr"><a class="hlogo" href="../"><img src="../pug-rock.png" alt=""><span class="ht"><b>The Pugs’ Data Viz Studies</b><i class="htag"><strong>The Pug factor:</strong> the right amount of random thinking and creativity that makes life and data a lot more interesting.</i></span></a><span class="hnote">${CFG.homeNote || ""}</span></header>` : `<div class="bar">
   <a class="home" href="https://leonagata24.github.io/dataviz/">The Pugs’ Data Viz Studies</a>
   <span class="ttl"><b>${CFG.title}</b> · ${CFG.eyebrow}</span>
   ${CFG.home ? `<div class="vt"><span class="note">${CFG.homeNote || ""}</span></div>` : `<div class="vt">
     <span class="seg" role="group" aria-label="Page view"><a href="../" id="go-words">Words</a><a href="./" aria-current="page">Visual</a></span>
     <span class="note"><b>Words</b> has detailed explanations. <b>Visual</b> is mostly charts and headlines.</span>
   </div>`}
-</div>
+</div>`}
+
 <canvas id="scene" tabindex="0" aria-label="A 3D map of ${CFG.nodes.length} charts. Drag to turn it, scroll or pinch to zoom, press a chart to open it."></canvas>
 <div class="tip" id="tip"></div>
-<p class="hint" id="hint">Drag to turn the map · scroll or pinch to zoom · tap a chart to open it</p>
+<p class="hint" id="hint">${CFG.home && innerWidth < 700 ? "<b>The Pug factor:</b> the right amount of random thinking and creativity that makes life and data a lot more interesting." : "Drag to turn the map · scroll or pinch to zoom · tap a chart to open it"}</p>
 <nav class="sr" id="srlist" aria-label="Charts"></nav>
 <div id="fallback"><ul id="fblist"></ul></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ov-h">
@@ -159,7 +161,7 @@ function axes() {
   return [e1, e2, new THREE.Vector3().crossVectors(e1, e2).normalize()];
 }
 function fitHome(initial) {
-  const [e1, e2, e3] = axes(), w = innerWidth, h = innerHeight, asp = w / h, portrait = asp < 1, t = Math.tan(camera.fov * Math.PI / 360);
+  const [e1, e2, e3] = axes(), w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight, asp = w / h, portrait = asp < 1, t = Math.tan(camera.fov * Math.PI / 360);
   let h1 = 0, h2 = 0; NODES.forEach((n) => { h1 = Math.max(h1, Math.abs(n.pos.dot(e1))); h2 = Math.max(h2, Math.abs(n.pos.dot(e2))); });
   const along = portrait ? e1 : e2, across = portrait ? e2 : e1, hy = (portrait ? h1 : h2) + 2.3, hx = (portrait ? h2 : h1) + 2.6;
   const dir = e3.clone().addScaledVector(across, .22).addScaledVector(along, .12).normalize();
@@ -183,7 +185,7 @@ function fitHome(initial) {
 }
 function refit() { if (!current && !tween && !moved) { fitHome(); camera.position.copy(home.pos); controls.target.copy(home.target); } }
 function resize() {
-  const w = innerWidth, h = innerHeight; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(w, h, false);
+  const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(w, h, false);
   camera.aspect = w / h; camera.updateProjectionMatrix();
   if (!current && !tween && !moved) { fitHome(); camera.position.copy(home.pos); controls.target.copy(home.target); }
 }
