@@ -233,7 +233,7 @@ table.aud { width: 100%; border-collapse: collapse; font-size: 12.8px; min-width
     <div class="fh"><span class="fb">Case<b>II</b></span><span class="qn">Shrink the file</span><h2 id="c2-h">If the case file had only 1,000 victims, whose paw prints are at the scene?</h2></div>
     <div class="ans"><span class="stamp" id="c2-stamp">494 skulls</span><span id="c2-ans"></span></div>
     <div class="card">
-      <div class="ctl"><span class="seg" role="group" aria-label="Number of skulls"><button type="button" id="b-100" aria-pressed="false">100 skulls</button><button type="button" id="b-1k" aria-pressed="true">1,000 skulls</button></span> <button type="button" class="mu2" id="mu2" aria-pressed="false" aria-label="Replay the skulls with background music"><span class="pi" aria-hidden="true">&#9654;</span> <span class="pt">Play with music</span></button> <button type="button" class="mu2 rp2" id="rp2" aria-label="Replay the skull animation without music">&#8635; Replay</button></div>
+      <div class="ctl"><span class="seg" role="group" aria-label="Number of skulls"><button type="button" id="b-100" aria-pressed="true">100 skulls</button><button type="button" id="b-1k" aria-pressed="false">1,000 skulls</button></span> <button type="button" class="mu2" id="mu2" aria-pressed="false" aria-label="Replay the skulls with background music"><span class="pi" aria-hidden="true">&#9654;</span> <span class="pt">Play with music</span></button> <button type="button" class="mu2 rp2" id="rp2" aria-label="Replay the skull animation without music">&#8635; Replay</button></div>
       <div class="c2-wrap"><div class="c2-main"><div id="c2" aria-label="1,000 skulls, one per tenth of a percent of deaths on the list"></div>
       </div><aside class="c2-side"><p class="lg-t" id="wf-lgt">Death by</p>
       <ul class="wf-legend" id="wf-legend"></ul></aside></div>
@@ -410,8 +410,7 @@ $("#b-log").addEventListener("click", () => { st1.log = true; $("#b-log").setAtt
 
 /* ---------- Chart 2: 100-skull waffle ---------- */
 let hov2 = null, geo2 = null;
-const st2 = {n: window.PUG_EMBED ? 100 : 1000, play: false, seen: false};
-if (window.PUG_EMBED) { $("#b-100").setAttribute("aria-pressed", "true"); $("#b-1k").setAttribute("aria-pressed", "false"); } // the home-page version opens on 100 skulls, with the 1,000 toggle
+const st2 = {n: 100, play: false, seen: false};
 const SQ = () => (st2.n === 100 ? D.sq : D.sq1k);
 const TOPS = ["Mosquitoes", "Humans", "Snakes", "Dogs"];
 function copy2() {
@@ -429,7 +428,7 @@ function copy2() {
 }
 function drawWaffle() {
   const N = st2.n, sq = SQ();
-  const host = $("#c2"), wrap = host.closest(".c2-wrap"), side = wrap.parentElement.clientWidth >= 820;
+  const host = $("#c2"), wrap = host.closest(".c2-wrap"), side = wrap.parentElement.clientWidth >= (window.PUG_EMBED ? 600 : 820);
   wrap.classList.toggle("side", side);
   const W = Math.max(280, host.clientWidth || 700), wide = W >= 640;
   const cols = N === 100 ? (side || wide ? 20 : 10) : (side ? 40 : wide ? 50 : 25), rows = N / cols, gap = N === 100 ? (side || wide ? 8 : 5) : (side ? 2.5 : wide ? 2 : 1.5);
@@ -476,8 +475,9 @@ function setN(n) {
 }
 $("#b-100").addEventListener("click", () => setN(100));
 $("#b-1k").addEventListener("click", () => setN(1000));
-function setHi(i) { hov2 = i; paint2(); }          // mouse hover, temporary
-function selectAnimal(i) { SEL[2] = i === null || SEL[2] === i ? null : i; hideTip(); paint2(); }   // tap or click, pinned
+let mute2 = null;   // animal just un-pinned: ignore hover on it until the pointer leaves or moves to another
+function setHi(i) { if (i === null) mute2 = null; else if (i === mute2) return; hov2 = i; paint2(); }          // mouse hover, temporary
+function selectAnimal(i) { const was = SEL[2]; SEL[2] = i === null || was === i ? null : i; if (SEL[2] === null) { mute2 = i !== null ? i : null; hov2 = null; } hideTip(); paint2(); }   // tap or click, pinned
 function paint2() {
   const i = hov2 !== null ? hov2 : SEL[2];
   document.querySelectorAll("#c2 use").forEach((r) => { r.style.opacity = i === null || +r.dataset.i === i ? 1 : 0.06; });
