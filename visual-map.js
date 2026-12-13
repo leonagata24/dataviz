@@ -6,7 +6,7 @@
 const CFG = window.VMAP;
 if (CFG.home) document.documentElement.classList.add("home-map");
 document.body.insertAdjacentHTML("afterbegin", `
-${CFG.home ? `<header class="hdr"><a class="hlogo" href="../"><img src="../pug-rock.png" alt=""><span class="ht"><b>The Pugs’ Data Viz Studies</b><i class="htag"><strong>The Pug factor:</strong> the right amount of random thinking and creativity that makes life and data a lot more interesting.</i></span></a><span class="hnote">${CFG.homeNote || ""}</span></header>` : `<div class="bar">
+${CFG.home ? `<header class="hdr"><a class="hlogo" href="../"><img src="../pug-rock.png" alt=""><span class="ht"><b>The Pugs’ Data Viz Studies</b><i class="htag"><strong>The Pug factor:</strong> the right amount of random thinking and creativity that makes life and data a lot more interesting.</i></span></a><span class="hnote">${CFG.homeNote || ""}</span><span class="hview" role="group" aria-label="Home page view"><a href="../map/" aria-current="page">Visual</a><a href="../?view=cards" id="vcards" onclick="try{localStorage.setItem('pug-home-view','cards')}catch(e){}">Cards</a></span></header>` : `<div class="bar">
   <a class="home" href="https://leonagata24.github.io/dataviz/">The Pugs’ Data Viz Studies</a>
   <span class="ttl"><b>${CFG.title}</b> · ${CFG.eyebrow}</span>
   ${CFG.home ? `<div class="vt"><span class="note">${CFG.homeNote || ""}</span></div>` : `<div class="vt">

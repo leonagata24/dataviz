@@ -95,3 +95,9 @@ body.open .mz { display: none; }
 .home-map .ov { padding-bottom: calc(var(--fh) + 8px); }
 .home-map .hint { bottom: calc(var(--fh) + 10px); }
 .panel .go[hidden] { display: none; }
+
+.hview { display: inline-flex; gap: 2px; padding: 3px; margin-left: 14px; border: 1px solid rgba(226,197,155,.45); border-radius: 99px; flex: none; }
+.hview a { font: 600 12px/1 Sora, system-ui, sans-serif; color: #F3E8D9; text-decoration: none; padding: 8px 13px; border-radius: 99px; min-height: 32px; display: inline-flex; align-items: center; }
+.hview a[aria-current=page] { background: #F3E8D9; color: #15100c; }
+.hview a:focus-visible { outline: 2px solid #ffb347; outline-offset: 2px; }
+@media (max-width: 700px) { .hview { margin-left: 8px; } .hview a { padding: 7px 10px; } }
