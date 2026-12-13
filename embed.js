@@ -98,7 +98,7 @@
       if (t.closest(".ii, a, .pf, [data-keep]")) return;
       if (key === "uf-rate" && t.closest("svg")) return; // a saucer opens the full page on that state
       if (key === "mc-trend" && t.closest(".chip")) return; // cowbell: the decade buttons work on the home page
-      if (key === "da-skulls" && t.closest(".seg")) return; // skulls: the 100 / 1,000 toggle works on the home page
+      if (key === "da-skulls" && t.closest(".seg, #c2, .c2-side, .readout")) return; // skulls: the toggle and tap-to-highlight work on the home page
       if (ev.type === "keydown" && ev.key !== "Enter" && ev.key !== " ") return;
       if (t.closest("button, input, select, svg, [role=button], [tabindex]")) { ev.stopPropagation(); ev.preventDefault(); }
     };
