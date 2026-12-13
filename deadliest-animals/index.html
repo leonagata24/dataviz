@@ -431,7 +431,7 @@ function drawWaffle() {
   const host = $("#c2"), wrap = host.closest(".c2-wrap"), side = wrap.parentElement.clientWidth >= (window.PUG_EMBED ? 600 : 820);
   wrap.classList.toggle("side", side);
   const W = Math.max(280, host.clientWidth || 700), wide = W >= 640;
-  const cols = N === 100 ? (side || wide ? 20 : 10) : (side ? 40 : wide ? 50 : 25), rows = N / cols, gap = N === 100 ? (side || wide ? 8 : 5) : (side ? 2.5 : wide ? 2 : 1.5);
+  const cols = N === 100 ? (side && window.PUG_EMBED ? 10 : side || wide ? 20 : 10) : (side ? 40 : wide ? 50 : 25), rows = N / cols, gap = N === 100 ? (side && window.PUG_EMBED ? 9 : side || wide ? 8 : 5) : (side ? 2.5 : wide ? 2 : 1.5);
   const s = (W - (cols - 1) * gap) / cols, H = rows * (s + gap) - gap;
   const seq = []; D.animals.forEach((a, i) => { for (let k = 0; k < sq[a.n]; k++) seq.push(i); });
   let h = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${N} skulls">`;
