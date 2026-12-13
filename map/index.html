@@ -6,7 +6,7 @@
 <title>The Pugs’ Data Viz Studies · Map</title>
 <meta name="description" content="Today’s viz of the day, and every study mapped by theme: closer studies share a theme, lines say how they connect.">
 <link rel="stylesheet" href="../pug-header.css">
-<link rel="stylesheet" href="../visual-map.css?v=9">
+<link rel="stylesheet" href="../visual-map.css?v=10">
 </head>
 <body>
 <script>
@@ -193,7 +193,7 @@ const STUDIES = [
   "week": "MakeoverMonday 2026 · Week 39"
  }
 ];
-const EDGES = [["bigs-backyard", "cfb-budgets", 0.95, "sport"], ["bigs-backyard", "himalayan-climbing", 0.9, "sport"], ["cfb-budgets", "himalayan-climbing", 0.95, "sport"], ["deadliest-animals", "mn-turkey", 0.95, "animals"], ["deadliest-animals", "bears-will-be-boys", 0.9, "animals"], ["mn-turkey", "bears-will-be-boys", 0.95, "animals"], ["likely-phrases", "pisa-2025", 0.95, "words"], ["likely-phrases", "more-cowbell", 0.9, "words"], ["pisa-2025", "more-cowbell", 0.95, "words"], ["airline-grounding", "hot-air-balloons", 0.95, "sky"], ["airline-grounding", "ufo-sightings", 0.9, "sky"], ["hot-air-balloons", "ufo-sightings", 0.95, "sky"], ["census-century", "world-population", 0.95, "people"], ["census-century", "tourism-nights", 0.9, "people"], ["world-population", "tourism-nights", 0.95, "people"], ["airline-grounding", "tourism-nights", 0.2, "travel"], ["himalayan-climbing", "deadliest-animals", 0.2, "danger"], ["bears-will-be-boys", "pisa-2025", 0.2, "kids"], ["hot-air-balloons", "himalayan-climbing", 0.15, "high up"]];
+const EDGES = [["bigs-backyard", "cfb-budgets", 0.95, "endurance vs. big budgets", "sport"], ["bigs-backyard", "himalayan-climbing", 0.9, "pushing past the limit", "sport"], ["cfb-budgets", "himalayan-climbing", 0.95, "climbing the rankings", "sport"], ["deadliest-animals", "mn-turkey", 0.95, "who’s scary, who’s dinner", "animals"], ["deadliest-animals", "bears-will-be-boys", 0.9, "feared in life, cast in books", "animals"], ["mn-turkey", "bears-will-be-boys", 0.95, "from the farm to the storybook", "animals"], ["likely-phrases", "pisa-2025", 0.95, "words, numbers and AI", "words"], ["likely-phrases", "more-cowbell", 0.9, "how we say it, how it sounds", "words"], ["pisa-2025", "more-cowbell", 0.95, "from homework to hits", "words"], ["airline-grounding", "hot-air-balloons", 0.95, "what flies, what grounds", "sky"], ["airline-grounding", "ufo-sightings", 0.9, "grounded planes, mystery lights", "sky"], ["hot-air-balloons", "ufo-sightings", 0.95, "not squirrels, not planes", "sky"], ["census-century", "world-population", 0.95, "one country, then the world", "people"], ["census-century", "tourism-nights", 0.9, "settling vs. sleeping over", "people"], ["world-population", "tourism-nights", 0.95, "the pack on the move", "people"], ["airline-grounding", "tourism-nights", 0.2, "flights to holiday nights", "travel"], ["himalayan-climbing", "deadliest-animals", 0.2, "which risk is real?", "danger"], ["bears-will-be-boys", "pisa-2025", 0.2, "kids’ stories, kids’ homework", "kids"], ["hot-air-balloons", "himalayan-climbing", 0.15, "reaching for the sky", "high up"]];
 function add(src){return new Promise(function(ok){var s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=ok;document.body.appendChild(s)})}
 (async function(){
   let today = null;
@@ -221,7 +221,7 @@ function add(src){return new Promise(function(ok){var s=document.createElement("
   window.VMAP = { homeZoom: 0.5, search: "search.json", footer: FOOTER, positions: positions, clusters: clusters, home: true, spread: 1.1, title: "All studies", eyebrow: "15 studies, mapped by theme", backLabel: "See all studies →", homeNote: "Studies that share a theme sit closer together.", start: today ? today.u.replace("/", "") : "", nodes: nodes, edges: EDGES };
   await add("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js");
   await add("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js");
-  await add("../visual-map.js?v=9");
+  await add("../visual-map.js?v=10");
   await add("../analytics.js");
 })();
 </script>

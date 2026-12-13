@@ -36,10 +36,10 @@ ${CFG.footer ? `<footer class="hfoot">${CFG.footer}</footer>` : ""}
 </div>`);
 if (!CFG.home) { try { localStorage.setItem("pug-view", "visual"); } catch (e) {} document.getElementById("go-words").addEventListener("click", () => { try { localStorage.setItem("pug-view", "words"); } catch (e) {} }); }
 const NODES = CFG.nodes; NODES.forEach((n) => { n.img = n.img || n.id; });
-const EDGES = CFG.edges.map((e) => [e[0], e[1], e[2], e[3]]);
+const EDGES = CFG.edges.map((e) => [e[0], e[1], e[2], e[3], e[4]]);
 const byId = {}; NODES.forEach((n, i) => { n.i = i; byId[n.id] = n; });
-EDGES.forEach((e) => { e.a = byId[e[0]]; e.b = byId[e[1]]; e.s = e[2]; e.label = e[3]; });
-NODES.forEach((n) => { n.links = EDGES.filter((e) => e.a === n || e.b === n).map((e) => ({ other: e.a === n ? e.b : e.a, label: e.label, s: e.s })).sort((x, y) => y.s - x.s); });
+EDGES.forEach((e) => { e.a = byId[e[0]]; e.b = byId[e[1]]; e.s = e[2]; e.label = e[3]; e.short = e[4] || e[3]; });
+NODES.forEach((n) => { n.links = EDGES.filter((e) => e.a === n || e.b === n).map((e) => ({ other: e.a === n ? e.b : e.a, label: e.short, s: e.s })).sort((x, y) => y.s - x.s); });
 
 /* Layout: a small spring simulation in 3D. Strong links get short springs, every chart pushes the others away. Fixed seed, so the map is the same every visit. */
 function layout() {
@@ -116,14 +116,15 @@ function clusterSprite(text) {
   sp.scale.set(4.6, 4.6 * 140 / 900, 1); sp.renderOrder = 6; return sp;
 }
 function labelSprite(text) {
-  const cv = document.createElement("canvas"); cv.width = 520; cv.height = 96;
-  const c = cv.getContext("2d"); c.font = "500 42px 'JetBrains Mono', ui-monospace, monospace";
-  const w = Math.min(500, c.measureText(text).width + 56);
+  const font = "500 42px 'JetBrains Mono', ui-monospace, monospace", m = document.createElement("canvas").getContext("2d"); m.font = font;
+  const CW = Math.max(520, Math.min(1500, Math.ceil(m.measureText(text).width + 70))), cv = document.createElement("canvas"); cv.width = CW; cv.height = 96;
+  const c = cv.getContext("2d"); c.font = font;
+  const w = Math.min(CW - 20, c.measureText(text).width + 56);
   c.fillStyle = "rgba(21,16,12,.88)"; c.strokeStyle = "#E2C59B"; c.lineWidth = 3;
-  const x = (520 - w) / 2; c.beginPath(); c.roundRect ? c.roundRect(x, 12, w, 72, 36) : c.rect(x, 12, w, 72); c.fill(); c.stroke();
-  c.fillStyle = "#F3E8D9"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(text, 260, 49);
-  const t = new THREE.CanvasTexture(cv), s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false }));
-  s.scale.set(2.6, 2.6 * 96 / 520, 1); return s;
+  const x = (CW - w) / 2; c.beginPath(); c.roundRect ? c.roundRect(x, 12, w, 72, 36) : c.rect(x, 12, w, 72); c.fill(); c.stroke();
+  c.fillStyle = "#F3E8D9"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(text, CW / 2, 49);
+  const t = new THREE.CanvasTexture(cv), sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false }));
+  sp.scale.set(2.6 * CW / 520, 2.6 * 96 / 520, 1); return sp;
 }
 function build() {
   scene = new THREE.Scene(); scene.background = new THREE.Color(0x15100c); scene.fog = new THREE.Fog(0x15100c, 40, 130);
