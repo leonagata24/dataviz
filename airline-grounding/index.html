@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sit. Stay. Ground stop. · U.S. airline delays and cancellations</title>
 <meta name="description" content="MakeoverMonday 2026 Week 49: the FAA nationwide ground stop of November 13, 2026, read from FlightAware counts for November 11 to 14. U.S.-linked cancellations jumped 93 times, delays peaked the day after, and the pugs audit the data.">
+<script>try{if(!/[?&](potd|view)=/.test(location.search)&&localStorage.getItem("pug-view")==="visual")location.replace("visual/"+location.hash)}catch(e){}</script>
 <style>
 :root {
   color-scheme: light;
@@ -29,6 +30,12 @@ b, strong { font-weight: 600; }
 a { color: inherit; }
 .wrap { max-width: 70rem; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .top { padding-top: 16px; display: grid; gap: 10px; }
+.vtog { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 10px 0 0; }
+.vtog .seg { display: inline-flex; background: var(--panel); border: 1px solid var(--line, rgba(127,127,127,.3)); border-radius: 99px; padding: 3px; gap: 2px; }
+.vtog .seg a { font: 600 12px/1 var(--disp); color: var(--fg); text-decoration: none; border-radius: 99px; padding: 8px 14px; min-height: 32px; display: inline-flex; align-items: center; }
+.vtog .seg a[aria-current="page"] { background: var(--fg); color: var(--bg); }
+.vtog .seg a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.vtog .note { font-size: 12px; color: var(--muted); line-height: 1.4; }
 .disclaimer { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
 
 /* hero: the departures board */
@@ -130,7 +137,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
 .tip.on { opacity: 1; }
 </style>
 <link rel="stylesheet" href="../pug-header.css">
-<script src="../embed.js?v=13"></script><script defer src="../analytics.js"></script><script defer src="../feedback.js?v=2"></script>
+<script src="../embed.js?v=14"></script><script defer src="../analytics.js"></script><script defer src="../feedback.js?v=2"></script>
 </head>
 <body>
 <div class="wrap">
@@ -143,6 +150,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
       <span>Article: <a href="https://www.flightaware.com/miserymap/" target="_blank" rel="noopener">FlightAware MiseryMap</a></span>
       <span>Data: <a href="https://www.flightaware.com/live/cancelled" target="_blank" rel="noopener">FlightAware cancelled flights</a></span>
     </div>
+    <div class="vtog"><span class="seg" role="group" aria-label="Page view"><a href="./?view=words" aria-current="page" id="go-w">Words</a><a href="visual/" id="go-v">Visual</a></span><span class="note"><b>Words</b> has detailed explanations. <b>Visual</b> is mostly charts and headlines.</span></div>
     <p class="disclaimer">Every figure on this page is computed from the four-sheet FlightAware file and was recomputed a second time with separately written code. FlightAware and the FAA are not affiliated with this page.</p>
   </div>
 
@@ -546,6 +554,8 @@ let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() 
 if (matchMedia("(prefers-color-scheme: dark)").addEventListener) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll);
 const io = "IntersectionObserver" in window ? new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting && !anim1) { play1(); io.disconnect(); } }); }, { threshold: .35 }) : null;
 if (io && !RM) io.observe(document.getElementById("card1")); else anim1 = true;
+document.getElementById("go-v").addEventListener("click",function(){try{localStorage.setItem("pug-view","visual")}catch(e){}});
+document.getElementById("go-w").addEventListener("click",function(){try{localStorage.setItem("pug-view","words")}catch(e){}});
 </script>
 </body>
 </html>
