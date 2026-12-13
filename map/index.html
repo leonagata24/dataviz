@@ -6,7 +6,7 @@
 <title>The Pugs’ Data Viz Studies · Map</title>
 <meta name="description" content="Today’s viz of the day, and every study mapped by theme: closer studies share a theme, lines say how they connect.">
 <link rel="stylesheet" href="../pug-header.css">
-<link rel="stylesheet" href="../visual-map.css?v=7">
+<link rel="stylesheet" href="../visual-map.css?v=8">
 </head>
 <body>
 <script>
@@ -205,9 +205,10 @@ function add(src){return new Promise(function(ok){var s=document.createElement("
     today = F.find(function(x){return x.k === k;}) || null;
   } catch (e) {}
   const nodes = STUDIES.map(function(s){
-    const n = { id: s.id, page: s.page, key: s.key, img: s.img, short: s.short, title: s.name, sub: s.rep + " " + s.sub, src: s.week, where: s.theme + " · one of 15 studies", href: "../" + s.page + "/visual/", hrefLabel: "Open the whole study as a map" };
+    const n = { theme: s.theme, id: s.id, page: s.page, key: s.key, img: s.img, short: s.short, title: s.name, sub: s.rep + " " + s.sub, src: s.week, where: s.theme + " · one of 15 studies", href: "../" + s.page + "/visual/", hrefLabel: "Open the whole study as a map" };
     if (today && today.u.replace("/", "") === s.page) {
       n.key = today.k; n.panelTitle = today.t; n.sub = today.o.split(/(?<=[.?!])\s/)[0]; n.where = "Viz of the day · " + s.name; n.src = s.week; n.hrefLabel = "Open the whole study as a map";
+      n.ctx = "<b>Today’s pug pick.</b> Every day the pugs feature one chart from our MakeoverMonday studies. This one comes from <b>" + s.name + "</b> (" + s.week + "). Press <b>See all studies</b> to explore all 15 on a map, grouped by theme.";
     }
     return n;
   });
@@ -217,10 +218,10 @@ function add(src){return new Promise(function(ok){var s=document.createElement("
     TH[t].forEach(function(id, mi, mem){ const b = mi / mem.length * Math.PI * 2 + a, r = 3.9; positions[id] = [cx + Math.cos(b) * r, cy + (mi - 1) * 1.1, cz + Math.sin(b) * r]; });
   });
   const clusters = Object.keys(TH).map(function(t){ const ids = TH[t], p = ids.map(function(id){return positions[id];}); const cx = p.reduce(function(a,q){return a+q[0];},0)/p.length, cz = p.reduce(function(a,q){return a+q[2];},0)/p.length, my = Math.max.apply(null,p.map(function(q){return q[1];})); return { text: t, pos: [cx, p.reduce(function(a,q){return a+q[1];},0)/p.length, cz] }; });
-  window.VMAP = { homeZoom: 0.5, footer: FOOTER, positions: positions, clusters: clusters, home: true, spread: 1.1, title: "All studies", eyebrow: "15 studies, mapped by theme", backLabel: "See all studies →", homeNote: "Studies that share a theme sit closer together.", start: today ? today.u.replace("/", "") : "", nodes: nodes, edges: EDGES };
+  window.VMAP = { homeZoom: 0.5, search: "search.json", footer: FOOTER, positions: positions, clusters: clusters, home: true, spread: 1.1, title: "All studies", eyebrow: "15 studies, mapped by theme", backLabel: "See all studies →", homeNote: "Studies that share a theme sit closer together.", start: today ? today.u.replace("/", "") : "", nodes: nodes, edges: EDGES };
   await add("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js");
   await add("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js");
-  await add("../visual-map.js?v=7");
+  await add("../visual-map.js?v=8");
   await add("../analytics.js");
 })();
 </script>

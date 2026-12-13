@@ -15,16 +15,18 @@ ${CFG.home ? `<header class="hdr"><a class="hlogo" href="../"><img src="../pug-r
   </div>`}
 </div>`}
 
+${CFG.home ? `<div class="mtools" id="mtools"><div class="msearch"><input id="msq" type="search" placeholder="Search studies and charts…" aria-label="Search studies and charts" autocomplete="off" spellcheck="false"><ul id="mres" class="mres" hidden></ul></div><div class="mchips" id="mchips" role="group" aria-label="Zoom to a theme"></div></div>` : ""}
 ${CFG.footer ? `<footer class="hfoot">${CFG.footer}</footer>` : ""}
 <div class="mz" role="group" aria-label="Zoom the map"><button type="button" id="mzin" aria-label="Zoom the map in">+</button><button type="button" id="mzout" aria-label="Zoom the map out">−</button><button type="button" id="mzfit" aria-label="Reset the map view">⟲</button></div>
 <canvas id="scene" tabindex="0" aria-label="A 3D map of ${CFG.nodes.length} charts. Drag to turn it, scroll or pinch to zoom, press a chart to open it."></canvas>
 <div class="tip" id="tip"></div>
-<p class="hint" id="hint">${CFG.home && innerWidth < 700 ? "<b>The Pug factor:</b> the right amount of random thinking and creativity that makes life and data a lot more interesting." : "Drag to turn the map · scroll or pinch to zoom · tap a chart to open it"}</p>
+<p class="hint" id="hint">${innerWidth < 700 ? "Drag to turn · pinch to zoom · tap a chart" : "Drag to turn the map · scroll or pinch to zoom · tap a chart to open it"}</p>
 <nav class="sr" id="srlist" aria-label="Charts"></nav>
 <div id="fallback"><ul id="fblist"></ul></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ov-h">
   <div class="panel">
     <div class="ph"><button type="button" class="back" id="back">${CFG.backLabel || "← Back to map"}</button><span class="where" id="where"></span><a class="go" id="go" hidden></a></div>
+    <p class="ctx" id="ctx" hidden></p>
     <h1 id="ov-h"></h1>
     <p class="sub" id="ov-sub"></p>
     <div class="rel" id="rel"><h2>Linked on the map to</h2><ul id="rel-l"></ul></div>
@@ -220,6 +222,7 @@ function openNode(n, fromList) {
 function showPanel(n) {
   if (current !== n) return;
   const idx = NODES.indexOf(n) + 1;
+  const cx = $("#ctx"); if (n.ctx) { cx.hidden = false; cx.innerHTML = n.ctx; } else cx.hidden = true;
   $("#ov-h").textContent = n.panelTitle || n.title; $("#ov-sub").textContent = n.sub; $("#ov-src").textContent = n.src;
   $("#where").textContent = n.where || `Chart ${idx} of ${NODES.length} · one of the connected charts on this map`;
   const go = $("#go"); if (n.href) { go.hidden = false; go.href = n.href; go.textContent = n.hrefLabel || "Open this study"; } else go.hidden = true;
@@ -272,6 +275,46 @@ const zoomBy = (f) => { const k = userK == null ? fitK : userK; userK = Math.max
 $("#zin").addEventListener("click", () => zoomBy(1.25)); $("#zout").addEventListener("click", () => zoomBy(.8)); $("#zfit").addEventListener("click", () => { userK = null; applyFit(); });
 addEventListener("resize", () => { fitK = 1; userK = null; lastHZ = 0; applyFit(); });
 
+/* home map: theme chips (zoom to a theme) + open search over studies and the charts inside them */
+let activeTheme = null, searchIdx = null;
+function dimTo(match) { NODES.forEach((n) => { n.mesh.material.opacity = !match || match(n) ? 1 : .18; n.mesh.material.needsUpdate = true; }); }
+function flyToTheme(t) {
+  if (current || tween) return; controls.autoRotate = false; moved = true; activeTheme = t;
+  document.querySelectorAll("#mchips button").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.t || null) === t || (!b.dataset.t && !t))));
+  if (!t) { dimTo(null); fly(home.pos.clone(), home.target.clone(), 700); moved = false; return; }
+  const m = NODES.filter((n) => n.theme === t); dimTo((n) => n.theme === t);
+  const c = new THREE.Vector3(); m.forEach((n) => c.add(n.pos)); c.multiplyScalar(1 / m.length);
+  const tn = Math.tan(camera.fov * Math.PI / 360), asp = camera.aspect, d = Math.max(6.2 / tn, 6.8 / (tn * asp)) * 1.2;
+  const dir = home.pos.clone().sub(home.target).normalize();
+  fly(c.clone().addScaledVector(dir, Math.max(d, controls.minDistance)), c, 800);
+}
+if (CFG.home) {
+  const chips = $("#mchips"), themes = []; NODES.forEach((n) => { if (n.theme && themes.indexOf(n.theme) < 0) themes.push(n.theme); });
+  [["All", ""]].concat(themes.map((t) => [t, t])).forEach(([label, t]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.dataset.t = t; b.setAttribute("aria-pressed", String(!t)); b.addEventListener("click", () => flyToTheme(t || null)); chips.appendChild(b); });
+  const q = $("#msq"), res = $("#mres");
+  const norm = (x) => (x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const load = () => { if (searchIdx || !CFG.search) return; searchIdx = []; fetch(CFG.search).then((r) => r.json()).then((j) => { searchIdx = j; if (q.value) run(); }).catch(() => {}); };
+  function run() {
+    const terms = norm(q.value).split(/\s+/).filter(Boolean);
+    if (!terms.length) { res.hidden = true; res.innerHTML = ""; dimTo(activeTheme ? (n) => n.theme === activeTheme : null); return; }
+    const hit = (txt) => terms.every((w) => txt.indexOf(w) >= 0), list = [], pages = {};
+    NODES.forEach((n) => { const txt = norm([n.title, n.panelTitle, n.sub, n.short, n.theme].join(" ")); if (hit(txt)) { list.push({ k: "s", n, sc: 0 }); pages[n.page] = 1; } });
+    (searchIdx || []).forEach((e) => { const txt = norm([e.t, e.s, e.st].join(" ")); if (hit(txt)) { const st = NODES.find((n) => n.page === e.p); list.push({ k: "c", e, st, sc: 1 }); if (st) pages[st.page] = 1; } });
+    dimTo((n) => pages[n.page]);
+    res.innerHTML = ""; list.slice(0, 8).forEach((r) => {
+      const li = document.createElement("li"), b = document.createElement("button"); b.type = "button";
+      if (r.k === "s") { b.innerHTML = `<b></b><i></i>`; b.firstChild.textContent = r.n.title; b.lastChild.textContent = "Study · " + (r.n.theme || ""); b.addEventListener("click", () => { q.value = ""; run(); openNode(r.n); }); }
+      else { b.innerHTML = `<b></b><i></i>`; b.firstChild.textContent = r.e.t; b.lastChild.textContent = "Chart in " + r.e.st; b.addEventListener("click", () => { location.href = `../${r.e.p}/visual/#${r.e.id}`; }); }
+      li.appendChild(b); res.appendChild(li);
+    });
+    if (!list.length) { const li = document.createElement("li"); li.className = "none"; li.textContent = "No match. Try a topic like “bears”, “flights” or “schools”."; res.appendChild(li); }
+    res.hidden = false;
+  }
+  q.addEventListener("focus", () => { load(); controls.autoRotate = false; });
+  q.addEventListener("input", () => { load(); run(); });
+  q.addEventListener("keydown", (ev) => { if (ev.key === "Escape") { q.value = ""; run(); q.blur(); } else if (ev.key === "Enter") { const f = res.querySelector("button"); if (f) { ev.preventDefault(); f.click(); } } });
+}
+
 /* map zoom buttons */
 function dolly(f) {
   if (current || tween) return; controls.autoRotate = false; moved = true;
@@ -279,7 +322,7 @@ function dolly(f) {
   camera.position.copy(controls.target).addScaledVector(v.normalize(), L);
 }
 $("#mzin").addEventListener("click", () => dolly(.72)); $("#mzout").addEventListener("click", () => dolly(1.39));
-$("#mzfit").addEventListener("click", () => { if (current) return; moved = false; controls.autoRotate = false; fly(home.pos.clone(), home.target.clone(), 600); });
+$("#mzfit").addEventListener("click", () => { if (current) return; if (CFG.home && activeTheme) { flyToTheme(null); return; } moved = false; controls.autoRotate = false; fly(home.pos.clone(), home.target.clone(), 600); });
 
 /* pointer: open on tap, not on drag */
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let down = null;
