@@ -6,7 +6,7 @@
 <title>The Pugs’ Data Viz Studies · Map</title>
 <meta name="description" content="Today’s viz of the day, and every study mapped by theme: closer studies share a theme, lines say how they connect.">
 <link rel="stylesheet" href="../pug-header.css">
-<link rel="stylesheet" href="../visual-map.css?v=8">
+<link rel="stylesheet" href="../visual-map.css?v=9">
 </head>
 <body>
 <script>
@@ -221,7 +221,7 @@ function add(src){return new Promise(function(ok){var s=document.createElement("
   window.VMAP = { homeZoom: 0.5, search: "search.json", footer: FOOTER, positions: positions, clusters: clusters, home: true, spread: 1.1, title: "All studies", eyebrow: "15 studies, mapped by theme", backLabel: "See all studies →", homeNote: "Studies that share a theme sit closer together.", start: today ? today.u.replace("/", "") : "", nodes: nodes, edges: EDGES };
   await add("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js");
   await add("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js");
-  await add("../visual-map.js?v=8");
+  await add("../visual-map.js?v=9");
   await add("../analytics.js");
 })();
 </script>

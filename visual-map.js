@@ -29,10 +29,9 @@ ${CFG.footer ? `<footer class="hfoot">${CFG.footer}</footer>` : ""}
     <p class="ctx" id="ctx" hidden></p>
     <h1 id="ov-h"></h1>
     <p class="sub" id="ov-sub"></p>
-    <div class="rel" id="rel"><h2>Linked on the map to</h2><ul id="rel-l"></ul></div>
     <div class="zoom" id="zoom" role="group" aria-label="Zoom the chart"><span>Zoom</span><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zfit" aria-label="Fit to screen">Fit</button><button type="button" id="zin" aria-label="Zoom in">+</button></div>
     <div class="frame"><iframe id="fr" title=""></iframe></div>
-    <p class="src" id="ov-src"></p>
+    <div class="foot"><p class="src" id="ov-src"></p><div class="rel" id="rel"><h2>Linked on the map to</h2><ul id="rel-l"></ul></div></div>
   </div>
 </div>`);
 if (!CFG.home) { try { localStorage.setItem("pug-view", "visual"); } catch (e) {} document.getElementById("go-words").addEventListener("click", () => { try { localStorage.setItem("pug-view", "words"); } catch (e) {} }); }
@@ -256,7 +255,7 @@ let lastH = 0, fitK = 1, fitT = 0;
 let userK = null, lastHZ = 0, zoomedLayout = false;
 function applyFit() {
   const fr = $("#fr"), box = $(".frame"); if (!lastH) return;
-  const A = innerHeight - box.getBoundingClientRect().top - 66 - (CFG.home ? 30 : 0);
+  const A = innerHeight - box.getBoundingClientRect().top - 76 - (CFG.home ? 30 : 0);
   /* the fit scale is always worked out from the chart's natural-width height (lastH), never from a zoomed layout's height */
   if (innerWidth < 700) fitK = 1;
   else { const vis = lastH * fitK; if (vis > A || (fitK < 1 && vis < A * .93)) fitK = Math.max(.33, Math.min(1, fitK * A / vis)); }

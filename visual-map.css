@@ -135,3 +135,11 @@ body.open .mtools { display: none; }
   .mchips button { height: 32px; font-size: 11.5px; }
   .mz { top: auto; bottom: calc(var(--fh) + 44px); transform: none; }
 }
+
+.panel .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin-top: 6px; min-height: 38px; }
+.panel .foot .src { margin: 0; }
+.panel .foot .rel { display: flex; align-items: center; gap: 8px; margin: 0; }
+.panel .foot .rel h2 { margin: 0; font-size: 10.5px; white-space: nowrap; }
+.panel .foot .rel ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.panel .foot .chip { min-height: 32px; padding: 4px 10px; border-radius: 99px; font-size: 12px; display: inline-flex; gap: 6px; align-items: baseline; }
+.panel .foot .chip i { font-size: 10.5px; }
