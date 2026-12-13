@@ -81,3 +81,4 @@ body.open .hint { opacity: 0; }
   .hlogo img { height: 40px; } .hlogo b { font-size: 16px; } .hlogo .htag, .hnote { display: none; }
   .home-map .ov { padding-top: calc(var(--hh) + 8px); }
 }
+.panel .go[hidden] { display: none; }
