@@ -58,7 +58,7 @@ body.open .hint { opacity: 0; }
 .panel .go { display: inline-block; margin-left: auto; padding: 10px 16px; border-radius: 99px; background: var(--ink); color: var(--panel); font: 600 13px/1 Sora, system-ui, sans-serif; text-decoration: none; }
 .panel .go:focus-visible { outline: 2px solid #ffb347; outline-offset: 2px; }
 
-.zoom { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin: 4px 0 6px; font: 600 11.5px/1 Sora, system-ui, sans-serif; color: var(--pmuted); }
+.zoom { flex-wrap: wrap; display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin: 4px 0 6px; font: 600 11.5px/1 Sora, system-ui, sans-serif; color: var(--pmuted); }
 .zoom button { min-width: 36px; min-height: 32px; padding: 0 10px; border-radius: 99px; border: 1px solid var(--pline); background: var(--panel); color: var(--ink); font: 700 15px/1 Sora, system-ui, sans-serif; cursor: pointer; }
 .zoom button#zfit { font-size: 12px; }
 .zoom button:disabled { opacity: .4; cursor: default; }
@@ -143,3 +143,15 @@ body.open .mtools { display: none; }
 .panel .foot .rel ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .panel .foot .chip { min-height: 32px; padding: 4px 10px; border-radius: 99px; font-size: 12px; display: inline-flex; gap: 6px; align-items: baseline; }
 .panel .foot .chip i { font-size: 10.5px; }
+
+.zoom .act { display: inline-flex; gap: 6px; margin-right: auto; flex-wrap: wrap; }
+.zoom .act:empty { display: none; }
+.zoom button.actb { font: 600 12px/1 Sora, system-ui, sans-serif; white-space: nowrap; }
+.zoom button.actb[aria-pressed=true] { background: var(--ink); color: var(--panel); }
+
+.alts { display: flex; gap: 6px; margin: 0 0 10px; flex-wrap: wrap; }
+.alts[hidden] { display: none; }
+.alts button { min-height: 34px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--pline); background: var(--panel); color: var(--ink); font: 600 12.5px Sora, system-ui, sans-serif; cursor: pointer; }
+.alts button[aria-pressed=true] { background: var(--ink); color: var(--panel); }
+.alts button:focus-visible { outline: 2px solid #ffb347; outline-offset: 2px; }
+@media (max-width: 700px) { .zoom .act { flex: 1 1 100%; margin-right: 0; } .zoom { justify-content: flex-start; } }

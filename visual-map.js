@@ -27,9 +27,10 @@ ${CFG.footer ? `<footer class="hfoot">${CFG.footer}</footer>` : ""}
   <div class="panel">
     <div class="ph"><button type="button" class="back" id="back">${CFG.backLabel || "← Back to map"}</button><span class="where" id="where"></span><a class="go" id="go" hidden></a></div>
     <p class="ctx" id="ctx" hidden></p>
+    <div class="alts" id="alts" role="group" aria-label="Choose a view" hidden></div>
     <h1 id="ov-h"></h1>
     <p class="sub" id="ov-sub"></p>
-    <div class="zoom" id="zoom" role="group" aria-label="Zoom the chart"><span>Zoom</span><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zfit" aria-label="Fit to screen">Fit</button><button type="button" id="zin" aria-label="Zoom in">+</button></div>
+    <div class="zoom" id="zoom" role="group" aria-label="Zoom the chart"><span class="act" id="act"></span><span>Zoom</span><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zfit" aria-label="Fit to screen">Fit</button><button type="button" id="zin" aria-label="Zoom in">+</button></div>
     <div class="frame"><iframe id="fr" title=""></iframe></div>
     <div class="foot"><p class="src" id="ov-src"></p><div class="rel" id="rel"><h2>Linked on the map to</h2><ul id="rel-l"></ul></div></div>
   </div>
@@ -219,16 +220,57 @@ function openNode(n, fromList) {
   setTimeout(() => showPanel(n), reduce ? 0 : 650);
   history.replaceState(null, "", "#" + n.id);
 }
+/* animation, music and sound buttons for charts that have them (same behavior as the home page's viz of the day) */
+const ANIMK = {
+  replay: ["ap-map","ap-mapv","hk-dots","vm-hm-c5","lk-matrix","vm-lp-c4","da-skulls","vm-da-c2","pz-ai","vm-pz-ai","cf-scatter","vm-cf-fl","bb-stops","vm-bb-yarddots","tn-map","vm-tn-map","tn-offseason","cc-map","vm-cc-map","hb-surv","vm-hb-surv","mc-trend","vm-mc-trend"],
+  music: ["cc-map","vm-cc-map","hb-surv","vm-hb-surv","da-skulls","vm-da-c2"],
+  sound: ["mc-trend","vm-mc-trend"]
+};
+const SPK = '<svg viewBox="0 0 16 16" aria-hidden="true" style="width:13px;height:13px;vertical-align:-2px;margin-right:5px;fill:currentColor"><path d="M2 6h3l4-3v10l-4-3H2z"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12.6 3.6a6 6 0 0 1 0 8.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+let actSnd = null, actMus = null;
+function buildActs(n) {
+  const box = $("#act"); box.innerHTML = ""; actSnd = actMus = null; const k = n.key, fw = () => $("#fr").contentWindow;
+  const mk = (cls, html, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = "actb " + cls; b.innerHTML = html; b.addEventListener("click", fn); box.appendChild(b); return b; };
+  if (ANIMK.sound.indexOf(k) >= 0) {
+    let on = false; const sb = mk("snd", SPK + "Play with sound", () => {
+      if (on) { try { fw().postMessage({ type: "pug-mute" }, "*"); } catch (e) {} lab(false); return; }
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      if (!window.pugAudioCtx) window.pugAudioCtx = new AC(); const ac = window.pugAudioCtx;
+      try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+      try { const fb = fw().PugBeat; if (fb) fb.unlock(ac); } catch (e) {}
+      try { const bs = ac.createBufferSource(); bs.buffer = ac.createBuffer(1, 1, 22050); bs.connect(ac.destination); bs.start(0); } catch (e) {}
+      ac.resume();
+      try { if (fw().__pugSoundTap) { fw().__pugSoundTap(); return; } } catch (e) {}
+      try { fw().postMessage({ type: "pug-replay", sound: true }, "*"); } catch (e) {}
+    });
+    const lab = (v) => { on = v; sb.innerHTML = v ? "Mute" : SPK + "Play with sound"; sb.setAttribute("aria-pressed", String(v)); }; lab(false); actSnd = lab;
+  }
+  if (ANIMK.music.indexOf(k) >= 0) {
+    const mb = mk("mus", "\u25B6 Play with music", () => { try { if (fw().__pugMusicTap) { fw().__pugMusicTap(); return; } } catch (e) {} try { fw().postMessage({ type: "pug-music" }, "*"); } catch (e) {} });
+    mb.setAttribute("aria-pressed", "false"); actMus = (v, t) => { mb.textContent = (v ? "\u275A\u275A " : "\u25B6 ") + t; mb.setAttribute("aria-pressed", String(v)); };
+  }
+  if (ANIMK.replay.indexOf(k) >= 0) mk("rep", "\u21BB Replay", () => { try { fw().postMessage({ type: "pug-replay" }, "*"); } catch (e) {} });
+}
+addEventListener("message", (e) => {
+  const fr = $("#fr"); if (!fr || e.source !== fr.contentWindow || !e.data) return;
+  if (e.data.type === "pug-sound" && actSnd) actSnd(!!e.data.on);
+  if (e.data.type === "pug-music-state" && actMus) actMus(!!e.data.on, e.data.label || "music");
+});
 function showPanel(n) {
   if (current !== n) return;
   const idx = NODES.indexOf(n) + 1;
   const cx = $("#ctx"); if (n.ctx) { cx.hidden = false; cx.innerHTML = n.ctx; } else cx.hidden = true;
-  $("#ov-h").textContent = n.panelTitle || n.title; $("#ov-sub").textContent = n.sub; $("#ov-src").textContent = n.src;
+  const al = $("#alts"); al.innerHTML = ""; al.hidden = !n.alts;
+  const setAlt = (i) => { const a = n.alts[i]; $("#ov-h").textContent = a.t; $("#ov-sub").textContent = a.o; al.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", String(j === i))); };
+  if (n.alts) n.alts.forEach((a, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = a.l; b.addEventListener("click", () => setAlt(i)); al.appendChild(b); });
+  $("#ov-h").textContent = n.panelTitle || n.title; $("#ov-sub").textContent = n.sub;
+  if (n.alts) setAlt(0); $("#ov-src").textContent = n.src;
   $("#where").textContent = n.where || `Chart ${idx} of ${NODES.length} · one of the connected charts on this map`;
   const go = $("#go"); if (n.href) { go.hidden = false; go.href = n.href; go.textContent = n.hrefLabel || "Open this study"; } else go.hidden = true;
   const fr = $("#fr"); fr.title = "Interactive chart: " + n.title;
   lastH = 0; lastHZ = 0; zoomedLayout = false; fitK = 1; userK = null; fr.style.width = "100%"; fr.style.transform = ""; $(".frame").style.height = ""; fr.style.height = "420px"; fr.src = `../${n.page || ""}${n.page ? "/" : ""}?potd=${n.key}&v=1`;
   fr.onload = () => { try { fr.contentWindow.postMessage({ type: "pug-live" }, "*"); } catch (e) {} };
+  buildActs(n);
   const ul = $("#rel-l"); ul.innerHTML = "";
   n.links.forEach((l) => { const li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.className = "chip";
     b.innerHTML = `${l.other.short}<i>${l.label}</i>`; b.addEventListener("click", () => switchTo(l.other)); li.appendChild(b); ul.appendChild(li); });
