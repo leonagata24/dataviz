@@ -8,7 +8,7 @@ P("bears-will-be-boys","Source: Kids book animals (MakeoverMonday dataset), comp
  ("c1c","Luck line","5 of 19 animals stray past the luck line, where chance predicts about one","None is a sure outlier.",None),
  ("c2","Decades","The gap narrowed in the 1980s and 90s, then widened again","Female characters went from 24% in the 1950s to a high of 40% in the 1980s, then fell back to 27% in the 2010s.",None),
  ("c3","Goodreads","Goodreads rating and popularity, one dot per book","Readers do not seem to mind either way.","Source: Kids book animals (MakeoverMonday dataset), compiled by The Pudding for “Bears Will Be Boys.” Ratings and rating counts: Goodreads, as collected by The Pudding."),
-],[("c1","c1b",.85,"same animals"),("c1b","c1c",.85,"luck check"),("c1","c1c",.6,"chance"),("c2","c3",.7,"same books"),("c1","c2",.4,"over time")])
+],[("c1","c1b",.85,"the cast, then the gender split"),("c1b","c1c",.85,"is the split real, or luck?"),("c1","c1c",.6,"which animals beat chance?"),("c2","c3",.7,"does it change the rating?"),("c1","c2",.4,"the gap, decade by decade")])
 
 P("bigs-backyard","Source: Big’s Backyard Ultramarathon World Team Championships (MakeoverMonday dataset), race results from the World Team Championships.",[
  ("attrition","Still running","Who's still running?","Dashed lines mark every 24 yards, which is 100 miles and one full day.",None),
@@ -19,14 +19,14 @@ P("bigs-backyard","Source: Big’s Backyard Ultramarathon World Team Championshi
  ("stops","How it ends","How 2026 runners stopped, by how far they got","Share of non-winners in each band of final yards.",None),
  ("depth","Stars or depth","Stars or depth?","A team's score is the total yards of all 15 runners.",None),
  ("rest","Rest","The minutes between loops","Minutes left in the hour after each lap, counted back from the runner's last completed yard.",None),
-],[("attrition","yarddots",.9,"same runners"),("attrition","yardhaz",.9,"as a chance"),("yarddots","yardhaz",.8,"same yards"),("attrition","stops",.6,"how it ends"),("hazard","lap",.8,"the night"),("hazard","yarddots",.45,"by hour"),("stops","rest",.6,"last yards"),("depth","attrition",.35,"teams"),("rest","lap",.6,"pace")])
+],[("attrition","yarddots",.9,"from the crowd to each runner"),("attrition","yardhaz",.9,"the dropout as a chance"),("yarddots","yardhaz",.8,"where each stop lands"),("attrition","stops",.6,"and how the race ends"),("hazard","lap",.8,"the clock and the pace"),("hazard","yarddots",.45,"stops by hour of day"),("stops","rest",.6,"rest before the end"),("depth","attrition",.35,"from runners to teams of 15"),("rest","lap",.6,"pace buys rest time")])
 
 P("census-century","Source: U.S. Census Bureau decennial counts, 1790–1900, via the MakeoverMonday dataset.",[
  ("rank","Rank","Rank, redrawn","Every state’s rank from 1790 to 1900, colored by region.","Source: U.S. Census Bureau decennial counts, 1790–1900, via the MakeoverMonday dataset. Original chart: Hewes and Gannett, Scribner’s Statistical Atlas of the United States, Plate 18 (1883)."),
  ("map","Dots","How the country filled in, and where its middle went","Each dot is 100,000 people, colored by region.","Source: U.S. Census Bureau decennial counts, 1790–1900, via the MakeoverMonday dataset. Map outlines: U.S. Census Bureau cartographic boundaries, via us-atlas. Center of population: state-centroid estimate from these counts."),
  ("share","Balance","The balance shifts","By 1900 the Midwest, which had no counted people in 1790, is the largest region at 34.7%.",None),
  ("growth","Frontier","Frontier waves","Growth over each decade, one row per state: darker means faster growth.",None),
-],[("rank","map",.6,"same census"),("map","share",.8,"regions"),("share","growth",.6,"westward"),("rank","share",.5,"by region"),("map","growth",.5,"frontier")])
+],[("rank","map",.6,"ranks, then the map"),("map","share",.8,"from dots to regional shares"),("share","growth",.6,"the frontier moves west"),("rank","share",.5,"states rise, regions follow"),("map","growth",.5,"where each wave landed")])
 
 P("cfb-budgets","Source: CFB roster spending 2026 (MakeoverMonday dataset): estimated 2026 roster budgets and AP Top 25 rankings.",[
  ("kf","Budget vs rank","Ranked teams spend about $13M more than everyone else","Each football is a program: further right means a bigger budget, higher up means a better AP rank.",None),
@@ -35,14 +35,14 @@ P("cfb-budgets","Source: CFB roster spending 2026 (MakeoverMonday dataset): esti
  ("gp","Gaps","Georgia, Indiana and BYU ranked far above their budgets. Oregon ranked far below.","Georgia is the 15th-biggest spender of the 25 and ranks 2nd.",None),
  ("cf","Conferences","Of the four conferences, the SEC spends the most and puts the most teams in the poll","Nine of 16 SEC teams are ranked, against 7 of 18 in the Big Ten.",None),
  ("pt","Nicknames","Dog, cat or neither: no sign that a nickname matters for making the poll","The pugs sorted the 68 teams by nickname: 4 dog-family, 13 cat-family and 51 neither.","Source: CFB roster spending 2026 (MakeoverMonday dataset). Nicknames: Wikipedia, List of NCAA Division I FBS football programs, grouped by the pugs."),
-],[("kf","fl",.85,"same teams"),("kf","pr",.85,"odds"),("fl","gp",.7,"rank gaps"),("kf","gp",.55,"outliers"),("kf","cf",.55,"by conference"),("cf","pt",.4,"by nickname"),("fl","pr",.45,"who got in")])
+],[("kf","fl",.85,"the biggest spenders up close"),("kf","pr",.85,"a bigger budget, better odds"),("fl","gp",.7,"who beat or missed their budget"),("kf","gp",.55,"the stars of the scatter"),("kf","cf",.55,"budgets by conference"),("cf","pt",.4,"does a dog nickname help?"),("fl","pr",.45,"spending vs. getting in")])
 
 P("deadliest-animals","Source: Our World in Data, “What are the world’s deadliest animals” (Mar 9, 2026) and its technical page; via MakeoverMonday Week 37. Estimates for 2023, about three years old.",[
  ("c1","Most wanted","Which animal should a pug actually be afraid of?","A “>” marks a lower bound: OWID says the true number is likely higher.",None),
  ("c2","100 skulls","If the case file had only 100 victims, whose paw prints are at the scene?","","Source: Our World in Data (2023 estimates, about three years old); skulls assigned by the largest-remainder method so the total is exactly 100."),
  ("c3","Groups","Wait, the human is on the list? And what do the dogs have to say?","","Source: Our World in Data (2023 estimates, about three years old); grouping by the pugs."),
  ("c4","Precision","Do the pugs trust numbers that look this precise?","Only the eight animals whose deaths come from one clearly named cause are shown, so the estimates compare like with like.","Source: Our World in Data technical page, “Deadliest animals” (figures read Dec 12, 2026); IHME Global Burden of Disease; WHO; CDC. Data about three to five years old."),
-],[("c1","c2",.9,"same deaths"),("c1","c3",.8,"grouped"),("c2","c3",.6,"who kills"),("c1","c4",.5,"how sure")])
+],[("c1","c2",.9,"from rankings to 100 victims"),("c1","c3",.8,"the human makes the list"),("c2","c3",.6,"paw prints, and the human"),("c1","c4",.5,"how precise are the numbers?")])
 
 P("himalayan-climbing","Source: The Himalayan Database via TidyTuesday (2020-09-22); records through spring 2019, about seven years old.",[
  ("c1","Peaks","Does the tallest peak bite the hardest?","Everest has the biggest crowd by far: 15,083 climber-trips.",None),
@@ -50,7 +50,7 @@ P("himalayan-climbing","Source: The Himalayan Database via TidyTuesday (2020-09-
  ("c3","After the top","Wait, they made it to the top first?","74 of 5,126 summit climber-trips (1.4%) ended in a death.",None),
  ("c4","Safer?","Safer, or just better equipped?","About 30 climber deaths for every 100 summit trips in the 1980s against about 2 in the 2010s.",None),
  ("c5","Heights","Where on the mountain did Everest’s deaths happen?","Each dot is one death, placed by expedition year and recorded height.",None),
-],[("c1","c2a",.6,"Everest"),("c2a","c3",.5,"who dies"),("c1","c4",.55,"over time"),("c4","c5",.8,"Everest deaths"),("c3","c5",.7,"where"),("c2a","c5",.6,"who, where")])
+],[("c1","c2a",.6,"Everest’s crowd and its staff"),("c2a","c3",.5,"who carries, who summits"),("c1","c4",.55,"peak risk over the decades"),("c4","c5",.8,"safer, but where are the deaths?"),("c3","c5",.7,"summit deaths by height"),("c2a","c5",.6,"who died, and where")])
 
 P("hot-air-balloons","Source: The Hot Air Balloon Database, via the Hot Air Balloon dataset on Kaggle (MakeoverMonday 2026 Week 45).",[
  ("surv","Survival","How long before a toy ends up in the closet?","Share of balloons still listed as in service, by year built.",None),
@@ -58,26 +58,26 @@ P("hot-air-balloons","Source: The Hot Air Balloon Database, via the Hot Air Ball
  ("size","Size","Is the bed getting bigger?","Balloon size by decade built: the standard settles in, then the big end grows.",None),
  ("ani","Animal names","Are there any dogs up there? And do rescues keep their name?","Animal words in balloon names.",None),
  ("seen","Sightings","Has anyone actually sniffed these?","Balloons seen in person, by year of sighting.",None),
-],[("surv","mk",.6,"by decade"),("mk","size",.6,"by decade"),("surv","size",.5,"built"),("ani","mk",.4,"names"),("seen","surv",.5,"records"),("seen","ani",.3,"who looked")])
+],[("surv","mk",.6,"who built the survivors"),("mk","size",.6,"builders and size by decade"),("surv","size",.5,"do bigger balloons last?"),("ani","mk",.4,"the names behind the makers"),("seen","surv",.5,"sightings of the survivors"),("seen","ani",.3,"sighted, and named")])
 
 P("likely-phrases","Source: pairwise comparisons file (Zenodo 18750055, article by Adam Kucharski).",[
  ("c1","Likely vs rest","Is “likely” just “probable” in a nicer collar?","The chart pits “Likely” against each of the other 18 phrases.","Source: pairwise comparisons file (Zenodo 18750055, article by Adam Kucharski). Share of respondents choosing “Likely” as the higher probability, per matchup, with 95% Wilson ranges."),
  ("c2","Coin flips","When the crowd splits 53 to 47, is everyone flipping coins?","Each of 5,174 respondents saw their first pair again as their tenth.","Source: pairwise comparisons file. Each of 5,174 respondents saw their first pair again as their tenth, with the phrases swapped."),
  ("c3","Ladder","How many different things can a pug actually say?","Strength scores are fitted to all 51,740 answers.","Source: pairwise comparisons file. Bradley–Terry strength scores fitted to all 51,740 answers; ranges are from 1,000 resamples of respondents."),
  ("c4","Matrix","Can the pugs draw a clean line from “almost no chance” to “will happen”?","Each cell shows how often the row phrase was picked over the column phrase.","Source: pairwise comparisons file. Cell = share of people who picked the row phrase as higher than the column phrase."),
-],[("c1","c3",.7,"same answers"),("c3","c4",.85,"ranked order"),("c1","c4",.6,"pairs"),("c2","c3",.5,"agreement"),("c1","c2",.5,"same pairs")])
+],[("c1","c3",.7,"pairs become a strength score"),("c3","c4",.85,"scores line up the phrases"),("c1","c4",.6,"head to head, phrase by phrase"),("c2","c3",.5,"do the scores agree?"),("c1","c2",.5,"when a pair splits 53 to 47")])
 
 P("mn-turkey","Source: Minnesota Department of Agriculture, Minnesota Turkey Fact Sheet (2023). The year of the shares is not labeled, so the data is about three years old.",[
  ("waffle","Poultry","What fraction of Minnesota's poultry is turkey?","Each square is 1% of Minnesota's poultry production.",None),
  ("states","States","Minnesota leads, by a nose and a half","Share of U.S. turkeys raised, by state: Minnesota 18%.",None),
  ("markets","Markets","One customer is doing most of the shopping","Mexico takes 71% of Minnesota's turkey export value.",None),
  ("flow","Stress test","The Mexico stress test: how far would the turkeys have to go?","Streams run in a straight line from Minnesota, and their width is proportional to estimated dollars.",None),
-],[("waffle","states",.6,"turkey"),("states","markets",.5,"to export"),("markets","flow",.9,"same dollars"),("waffle","markets",.4,"sector")])
+],[("waffle","states",.6,"the sector, then the state"),("states","markets",.5,"raised here, sold abroad"),("markets","flow",.9,"follow the dollars to Mexico"),("waffle","markets",.4,"turkey’s export story")])
 
 P("more-cowbell","Source: Cowbell Songs, “The List”, via the MakeoverMonday dataset.",[
  ("rank","Artists","Who reaches for the cowbell most","Artists with four or more cowbell songs on the list.",None),
  ("trend","Years","When the cowbell had rizz","Each year is a channel, and every lit light is one song.","Source: Cowbell Songs, “The List”, via the MakeoverMonday dataset. Release years: MusicBrainz (CC0)."),
-],[("rank","trend",.85,"same songs")])
+],[("rank","trend",.85,"who reaches, and when")])
 
 P("pisa-2025","Source: OECD (2026), PISA 2025 Results (Volume I), Tables I.1 and I.6 (CC BY 4.0), via the MakeoverMonday dataset.",[
  ("ai","AI vs math","Did the chatbot do the homework?","Across countries, weekly AI use shows no detectable link with math scores (−0.05).",None),
@@ -85,7 +85,7 @@ P("pisa-2025","Source: OECD (2026), PISA 2025 Results (Volume I), Tables I.1 and
  ("bm","Bans, math","Phone bans against math score","No detectable link with math scores (−0.15).",None),
  ("cor","Six measures","So does anything digital line up with scores?","Only schools’ capacity to use digital devices tracks math scores (+0.67).",None),
  ("aa","Doubt the robot","Are schools teaching kids to doubt the robot?","In all 85 countries, more students were taught to assess AI output than use AI weekly: a median 66% against 48%.",None),
-],[("ai","aa",.8,"AI use"),("bd","bm",.9,"phone bans"),("ai","cor",.6,"math"),("bm","cor",.6,"math"),("bd","cor",.4,"digital"),("ai","bm",.4,"math score")])
+],[("ai","aa",.8,"using AI vs. doubting it"),("bd","bm",.9,"bans: distraction, then scores"),("ai","cor",.6,"does AI line up with math?"),("bm","cor",.6,"bans, math, and the one signal"),("bd","cor",.4,"what digital does track"),("ai","bm",.4,"two tech habits, one score")])
 
 P("tourism-nights","Source: Eurostat, tourism nights booked through online platforms (Airbnb, Booking, Expedia), 2025, via the MakeoverMonday dataset.",[
  ("map","Map","Q4 put Andalucía on top. Pick another month and the map moves","Each EU region is shaded by the nights guests spent in rentals booked through Airbnb, Booking.com and Expedia.",None),
@@ -94,7 +94,7 @@ P("tourism-nights","Source: Eurostat, tourism nights booked through online platf
  ("heat","Seasons","Every region has its own high season","Darker cells are busier months; the outlined cell is the peak.",None),
  ("scatter","Off-season","Cities stay busy after summer. A few Christmas regions jump in December","Each bubble is a region, sized by its 2025 nights.",None),
  ("perres","Per resident","Big totals, small footprints: islands carry the heaviest load","EU average: 2.1 nights per resident.","Source: Eurostat, tourism nights booked through online platforms (Airbnb, Booking, Expedia), 2025, via the MakeoverMonday dataset. Population: Eurostat, 1 January 2025."),
-],[("map","monthly",.6,"same year"),("map","slope",.7,"regions"),("monthly","heat",.7,"by month"),("heat","scatter",.7,"seasons"),("slope","heat",.4,"ranks"),("map","perres",.5,"regions"),("scatter","monthly",.5,"Q4")])
+],[("map","monthly",.6,"the map, month by month"),("map","slope",.7,"Q4 rank vs. the full year"),("monthly","heat",.7,"the peaks, region by region"),("heat","scatter",.7,"high seasons, cities, Christmas"),("slope","heat",.4,"ranks shift with the season"),("map","perres",.5,"big totals, small footprints"),("scatter","monthly",.5,"December’s jump")])
 
 P("ufo-sightings","Source: NUFORC reports with images, via the MakeoverMonday 2026 Week 25 dataset.",[
  ("map","Map","Location of UFO sightings","1,317 reports in the United States.","Source: NUFORC reports with images, via the MakeoverMonday 2026 Week 25 dataset. Map outlines: U.S. Census Bureau cartographic boundaries, via us-atlas."),
@@ -103,7 +103,7 @@ P("ufo-sightings","Source: NUFORC reports with images, via the MakeoverMonday 20
  ("hour","Hour","Time of day","Peak hour: 7 pm.",None),
  ("shape","Shapes","Reported shape","NUFORC’s 22 shape labels grouped into 7.",None),
  ("dur","Duration","How long it lasted","",None),
-],[("map","rate",.8,"per million"),("map","fun",.6,"same reports"),("fun","rate",.9,"same states"),("hour","shape",.6,"same reports"),("shape","dur",.6,"same reports"),("hour","dur",.6,"same reports"),("map","hour",.35,"when")])
+],[("map","rate",.8,"dots become rates per million"),("map","fun",.6,"is it more than luck?"),("fun","rate",.9,"outside the funnel, ranked"),("hour","shape",.6,"when, and what shape"),("shape","dur",.6,"shape, and how long"),("hour","dur",.6,"the hour and the duration"),("map","hour",.35,"where, then when")])
 
 P("world-population","Source: World Bank, SP.POP.TOTL, 1960 to 2025 (2025 estimated).",[
  ("c0","Dog park","The dog park, resized","Each circle is one of the 217 economies: first its area, then its 2025 population.","Source: population from World Bank, SP.POP.TOTL, 2025 (estimate). Area and map position: mledoze/countries; country borders: Natural Earth."),
@@ -111,4 +111,4 @@ P("world-population","Source: World Bank, SP.POP.TOTL, 1960 to 2025 (2025 estima
  ("c2b","Ranks","Who took the leash?","Rank among all 217 economies, 1960 against 2025.","Source: World Bank, SP.POP.TOTL, 1960 and 2025. West Bank and Gaza has no values before 1990 and is not ranked in 1960."),
  ("c3a","Growth","The pack’s growth rate more than halved, so why do we still add 74.5 million a year?","",None),
  ("c4","Regions","Where are the puppies, and who is shrinking?","By World Bank region, as a percent of the world total.",None),
-],[("c0","c1",.9,"same economies"),("c0","c2b",.6,"ranks"),("c2b","c4",.5,"who grows"),("c3a","c4",.6,"growth"),("c0","c4",.5,"regions"),("c1","c3a",.5,"over time")])
+],[("c0","c1",.9,"from circles to half the park"),("c0","c2b",.6,"who moved up since 1960"),("c2b","c4",.5,"the ranks, by region"),("c3a","c4",.6,"slower growth, still adding"),("c0","c4",.5,"economies by region"),("c1","c3a",.5,"the half, then the growth")])

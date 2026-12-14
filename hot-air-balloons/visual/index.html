@@ -30,12 +30,12 @@ window.VMAP = {
     src: "Source: The Hot Air Balloon Database, via the Hot Air Balloon dataset on Kaggle (MakeoverMonday 2026 Week 45)." }
 ],
   edges: [
-  ["surv", "mk", 0.6, "by decade"],
-  ["mk", "size", 0.6, "by decade"],
-  ["surv", "size", 0.5, "built"],
-  ["ani", "mk", 0.4, "names"],
-  ["seen", "surv", 0.5, "records"],
-  ["seen", "ani", 0.3, "who looked"]
+  ["surv", "mk", 0.6, "who built the survivors"],
+  ["mk", "size", 0.6, "builders and size by decade"],
+  ["surv", "size", 0.5, "do bigger balloons last?"],
+  ["ani", "mk", 0.4, "the names behind the makers"],
+  ["seen", "surv", 0.5, "sightings of the survivors"],
+  ["seen", "ani", 0.3, "sighted, and named"]
 ]
 };
 </script>

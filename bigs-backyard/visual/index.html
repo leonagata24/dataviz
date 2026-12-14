@@ -39,15 +39,15 @@ window.VMAP = {
     src: "Source: Big’s Backyard Ultramarathon World Team Championships (MakeoverMonday dataset), race results from the World Team Championships." }
 ],
   edges: [
-  ["attrition", "yarddots", 0.9, "same runners"],
-  ["attrition", "yardhaz", 0.9, "as a chance"],
-  ["yarddots", "yardhaz", 0.8, "same yards"],
-  ["attrition", "stops", 0.6, "how it ends"],
-  ["hazard", "lap", 0.8, "the night"],
-  ["hazard", "yarddots", 0.45, "by hour"],
-  ["stops", "rest", 0.6, "last yards"],
-  ["depth", "attrition", 0.35, "teams"],
-  ["rest", "lap", 0.6, "pace"]
+  ["attrition", "yarddots", 0.9, "from the crowd to each runner"],
+  ["attrition", "yardhaz", 0.9, "the dropout as a chance"],
+  ["yarddots", "yardhaz", 0.8, "where each stop lands"],
+  ["attrition", "stops", 0.6, "and how the race ends"],
+  ["hazard", "lap", 0.8, "the clock and the pace"],
+  ["hazard", "yarddots", 0.45, "stops by hour of day"],
+  ["stops", "rest", 0.6, "rest before the end"],
+  ["depth", "attrition", 0.35, "from runners to teams of 15"],
+  ["rest", "lap", 0.6, "pace buys rest time"]
 ]
 };
 </script>

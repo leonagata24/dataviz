@@ -33,13 +33,13 @@ window.VMAP = {
     src: "Source: Eurostat, tourism nights booked through online platforms (Airbnb, Booking, Expedia), 2025, via the MakeoverMonday dataset. Population: Eurostat, 1 January 2025." }
 ],
   edges: [
-  ["map", "monthly", 0.6, "same year"],
-  ["map", "slope", 0.7, "regions"],
-  ["monthly", "heat", 0.7, "by month"],
-  ["heat", "scatter", 0.7, "seasons"],
-  ["slope", "heat", 0.4, "ranks"],
-  ["map", "perres", 0.5, "regions"],
-  ["scatter", "monthly", 0.5, "Q4"]
+  ["map", "monthly", 0.6, "the map, month by month"],
+  ["map", "slope", 0.7, "Q4 rank vs. the full year"],
+  ["monthly", "heat", 0.7, "the peaks, region by region"],
+  ["heat", "scatter", 0.7, "high seasons, cities, Christmas"],
+  ["slope", "heat", 0.4, "ranks shift with the season"],
+  ["map", "perres", 0.5, "big totals, small footprints"],
+  ["scatter", "monthly", 0.5, "December’s jump"]
 ]
 };
 </script>
