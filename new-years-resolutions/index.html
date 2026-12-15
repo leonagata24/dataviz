@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dear 2015: the pugs read 4,950 resolutions · New Year’s Resolutions</title>
+<meta name="description" content="MakeoverMonday 2026 Week 50: 5,002 tweets of New Year’s resolutions from Dec 2014 and Jan 2015. One in five is a joke, men joke 11 points more often than women, a pug’s agenda barely shows up, and a single tweet holds 46% of the retweets. With a full data quality audit.">
+<script src="../visual-toggle.js?v=1"></script>
+<script src="../embed.js?v=17"></script>
+<script defer src="../analytics.js"></script>
+<script defer src="../stat-info.js?v=1"></script>
+<script defer src="../feedback.js?v=2"></script>
+<link rel="stylesheet" href="../pug-header.css">
+<style>
+:root {
+  color-scheme: light;
+  --disp: "Sora", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --fg: #2a1f14; --muted: #6b5844; --second: #46372a; --bg: #f7ecd9; --panel: #fffcf5; --line: #e6d4b6;
+  --grid: #efe2c9; --axis: #b9a58a;
+  --or: #e0701a; --or-l: #f3a95e; --or-d: #a8480c;
+  --gr: #2e7d3c; --gr-l: #86c27c; --gr-d: #1b5628;
+  --band: #f7d3a8; --sheet: #fffcf5; --ring: #8d7a62; --hero-a: #f0a24a; --hero-b: #e0701a;
+  --ok: #1f6b2f; --warn: #8a5800; --bad: #a3420c; --shadow: 0 6px 20px rgba(80,50,10,.16);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --fg: #f6ebda; --muted: #cdbb9f; --second: #e4d4ba; --bg: #16120d; --panel: #211a13; --line: #3b2f22;
+  --grid: #2d241a; --axis: #6f5f4a;
+  --or: #ff9a3c; --or-l: #ffc07a; --or-d: #e0701a;
+  --gr: #5fd16f; --gr-l: #9fe29f; --gr-d: #36a64a;
+  --band: #5a3414; --sheet: #2a2117; --ring: #cdbb9f; --hero-a: #7a3f10; --hero-b: #3d2208;
+  --ok: #6fd07f; --warn: #e0a020; --bad: #ffb070; --shadow: 0 6px 20px rgba(0,0,0,.55);
+} }
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--disp); font-size: 14.5px; line-height: 1.55; }
+b, strong { font-weight: 600; }
+a { color: inherit; }
+.wrap { max-width: 70rem; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { padding-top: 16px; display: grid; gap: 10px; }
+.credits { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; align-items: center; }
+.disclaimer { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+/* hero: a tear-off wall calendar */
+.hero { position: relative; margin-top: 14px; border-radius: 22px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  background: linear-gradient(150deg, var(--hero-a), var(--hero-b)); color: #fffaf0; border: 2px solid var(--or-d); }
+.hero-t, .hero-art { position: relative; z-index: 1; }
+.hero-t { padding: clamp(22px, 4vw, 44px); display: grid; gap: 14px; align-content: start; }
+.eyebrow { font: 500 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; margin: 0; color: #fff1d6; }
+.title { font-family: var(--disp); font-weight: 700; font-size: clamp(2rem, 5.2vw, 3.4rem); line-height: 1.05; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+.lede { line-height: 1.6; margin: 0; font-size: 15px; }
+.lede a { font-weight: 600; }
+.reading { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; font: 500 12px var(--mono); max-width: 38rem; border-top: 1.5px dashed rgba(255,250,240,.55); padding-top: 10px; }
+.reading dt { text-transform: uppercase; letter-spacing: .08em; color: #fff1d6; } .reading dd { margin: 0; }
+.hero-art { display: grid; place-items: center; padding: 22px 18px 14px; }
+.hero-art svg { width: 100%; max-width: 330px; height: auto; overflow: visible; }
+.conf { position: absolute; top: 0; right: 0; bottom: 0; left: 52%; z-index: 0; pointer-events: none; overflow: hidden; }
+.conf i { position: absolute; top: -14px; width: 8px; height: 14px; border-radius: 2px; opacity: .85; }
+@media (prefers-reduced-motion: no-preference) { .conf i { animation: fall var(--d, 9s) linear var(--w, 0s) infinite; } }
+@keyframes fall { to { transform: translateY(560px) rotate(var(--r, 360deg)); } }
+@media (prefers-reduced-motion: reduce) { .conf i { top: var(--y, 20%); } }
+@media (max-width: 760px) { .conf { left: 0; bottom: auto; height: 250px; } .hero { grid-template-columns: minmax(0, 1fr); } .hero-art { order: -1; padding-bottom: 0; } .hero-art svg { max-width: 220px; } }
+
+main { display: grid; gap: 22px; padding-block: 22px 64px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: 12px; }
+.tile { display: grid; align-content: start; gap: 4px; background: var(--panel); border-radius: 16px; padding: 16px 16px 14px; border-top: 5px solid var(--tc, var(--or)); }
+.tile-l, .tile-s { font-size: 12.5px; color: var(--muted); }
+.tile-v { font-weight: 700; letter-spacing: -.03em; font-size: 1.9rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+.sec { position: relative; background: var(--panel); border-radius: 20px; padding: clamp(16px, 3vw, 28px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; border: 1px solid var(--line); }
+.fh { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: center; }
+.fb { grid-row: span 2; width: 58px; height: 74px; border-radius: 8px; background: var(--sheet); color: var(--fg); border: 1.5px solid var(--axis); border-top: 14px solid var(--or); display: grid; place-items: center; text-align: center; font: 600 10.5px/1.1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 2px 0 4px; }
+.fb b { display: block; font: 700 24px var(--disp); letter-spacing: 0; }
+.qn { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); align-self: end; }
+.fh h2 { margin: 0; font-weight: 700; font-size: clamp(1.15rem, 2.6vw, 1.6rem); line-height: 1.2; letter-spacing: -.02em; align-self: start; text-wrap: balance; }
+.sec p { margin: 0; }
+.ans { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; background: var(--bg); border-radius: 12px; padding: 10px 14px; }
+.stamp { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; border: 1.5px solid var(--gr); color: var(--gr); padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+.pen { font-style: italic; color: var(--muted); font-size: 13.5px; border-left: 3px solid var(--or); padding-left: 10px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 10px; position: relative; }
+.card svg { width: 100%; height: auto; display: block; overflow: visible; }
+.cap { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--second); margin: 2px 0 8px; align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.sw.sq { border-radius: 3px; }
+.sw.or { background: var(--or); } .sw.gr { background: var(--gr); } .sw.grl { background: var(--gr-l); } .sw.ln { width: 18px; height: 3px; border-radius: 2px; }
+.replay { position: absolute; right: 12px; top: 8px; font: 600 12px var(--disp); background: var(--panel); color: var(--fg); border: 1.5px solid var(--axis); border-radius: 99px; padding: 4px 12px; cursor: pointer; }
+.replay:hover, .replay:focus-visible { border-color: var(--or); outline: none; }
+.cav { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; }
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; min-width: 760px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { background: var(--bg); font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--second); }
+tr:last-child td { border-bottom: 0; }
+.v { font: 600 11px var(--mono); padding: 2px 7px; border-radius: 6px; white-space: nowrap; border: 1.5px solid currentColor; }
+.v.ok { color: var(--ok); } .v.warn { color: var(--warn); } .v.bad { color: var(--bad); }
+.pug-note { display: flex; gap: 14px; align-items: center; background: var(--panel); border: 1px dashed var(--or); border-radius: 16px; padding: 14px 18px; }
+.pug-note img { width: 56px; height: auto; flex: none; }
+.pug-note b { display: block; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.foot { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; font-size: 12px; color: var(--muted); }
+
+/* chart text and marks (colors follow light and dark mode through the variables) */
+.ax text, .lab { fill: var(--second); font: 500 12px var(--disp); }
+.ax .t { fill: var(--muted); font: 600 11.5px var(--disp); }
+.ax line.g { stroke: var(--grid); stroke-width: 1; }
+.ax line.a { stroke: var(--axis); stroke-width: 1.2; }
+.val { fill: var(--fg); font: 600 12px var(--mono); }
+.mk-or { fill: var(--or); } .mk-gr { fill: var(--gr); } .mk-grl { fill: var(--gr-l); fill-opacity: .55; } .mk-orl { fill: var(--or-l); fill-opacity: .35; }
+.wh { stroke: var(--fg); stroke-opacity: .55; stroke-width: 1.4; fill: none; }
+.wh-or { stroke: var(--or-d); stroke-width: 1.6; fill: none; stroke-opacity: .8; } .wh-gr { stroke: var(--gr-d); stroke-width: 1.6; fill: none; stroke-opacity: .8; }
+.link { stroke: var(--axis); stroke-width: 2; }
+.lab.b { font-weight: 700; fill: var(--fg); }
+.note-t { fill: var(--fg); font: 500 12px var(--disp); }
+.curve { stroke: var(--or); stroke-width: 3.2; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.fade { opacity: 0; transition: opacity .5s ease; } .fade.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .fade { transition: none; } }
+.tip { position: fixed; z-index: 20; pointer-events: none; background: var(--fg); color: var(--bg); font: 500 12px var(--disp); padding: 6px 9px; border-radius: 8px; max-width: 260px; opacity: 0; transition: opacity .12s; }
+.tip.on { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="credits pug-hdr">
+      <a class="home pug-home" href="https://leonagata24.github.io/dataviz/">The Pugs’ Data Viz Studies</a>
+      <span class="pug-ai">Pugs do use AI assistants for science.</span>
+      <span><b>MakeoverMonday 2026 · Week 50</b></span>
+      <span>Project: <a href="https://makeovermonday.vercel.app/dataset/new-year-s-resolution" target="_blank" rel="noopener">MakeoverMonday</a></span>
+      <span>Article: <a href="https://www.kaggle.com/datasets/andrewmvd/new-years-resolutions/data" target="_blank" rel="noopener">New Year’s Resolutions on Kaggle</a></span>
+      <span>Data: <a href="https://www.kaggle.com/datasets/andrewmvd/new-years-resolutions/data" target="_blank" rel="noopener">Kaggle, andrewmvd</a></span>
+    </div>
+    <p class="disclaimer">Every figure on this page is computed from the Kaggle file and was recomputed with separately written code. The tweets are from December 2014 and January 2015, almost twelve years old. The dataset belongs to its Kaggle author; this page is not affiliated with him.</p>
+  </div>
+
+  <header class="hero">
+    <div class="conf" id="conf" aria-hidden="true"></div>
+    <div class="hero-t">
+      <p class="eyebrow">Dec 21, 2014 to Jan 2, 2015 · tweets about resolutions</p>
+      <h1 class="title">Dear 2015: the pugs read 4,950 resolutions</h1>
+      <p class="lede">A Kaggle file of 5,002 tweets, each labeled with a gender, a U.S. state and one of ten resolution categories. The pugs removed 52 repeats and asked four questions: <b>what do people resolve, who jokes about it, what would a pug resolve to, and which resolutions travel?</b> The answers are in four calendar entries. The full <a href="#audit" style="color:inherit">data quality audit</a> is at the bottom, and it changes what the file can claim.</p>
+      <dl class="reading">
+        <dt>Question</dt><dd>Is a resolution just a joke with a gym membership?</dd>
+        <dt>Crowd</dt><dd>2,457 tweets labeled female, 2,493 male</dd>
+        <dt>Team</dt><dd>Three pugs, zero resolutions, one standing nap</dd>
+      </dl>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 300 340" role="img" aria-label="Illustration of a tear-off wall calendar showing December 31 with a pug in a party hat">
+        <g stroke="var(--ring)" stroke-width="5" stroke-linecap="round"><line x1="80" y1="14" x2="80" y2="42"/><line x1="150" y1="14" x2="150" y2="42"/><line x1="220" y1="14" x2="220" y2="42"/></g>
+        <rect x="24" y="30" width="252" height="286" rx="16" fill="var(--sheet)" stroke="var(--or-d)" stroke-width="2.5"/>
+        <path d="M24 46a16 16 0 0 1 16-16h220a16 16 0 0 1 16 16v44H24z" fill="var(--or)"/>
+        <text x="150" y="68" text-anchor="middle" font-family="var(--mono)" font-weight="600" font-size="15" letter-spacing="3" fill="#fffaf0">DECEMBER 2014</text>
+        <text x="150" y="184" text-anchor="middle" font-family="var(--disp)" font-weight="700" font-size="104" letter-spacing="-4" fill="var(--fg)">31</text>
+        <text x="150" y="212" text-anchor="middle" font-family="var(--mono)" font-size="12" letter-spacing="2" fill="var(--muted)">NEW YEAR’S EVE</text>
+        <g font-family="var(--disp)" font-size="13" fill="var(--second)">
+          <rect x="44" y="232" width="13" height="13" rx="3" fill="none" stroke="var(--axis)" stroke-width="1.6"/><text x="64" y="243">lose weight</text>
+          <rect x="44" y="254" width="13" height="13" rx="3" fill="none" stroke="var(--axis)" stroke-width="1.6"/><text x="64" y="265">read more books</text>
+          <rect x="44" y="276" width="13" height="13" rx="3" fill="none" stroke="var(--gr)" stroke-width="1.6"/><path d="M46.5 283l3.5 3.5 6-8" stroke="var(--gr)" stroke-width="2.2" fill="none" stroke-linecap="round"/><text x="64" y="287">nap (already done)</text>
+        </g>
+        <image href="../pug-head.png" x="190" y="236" width="92" height="84" preserveAspectRatio="xMidYMid meet"/>
+        <path d="M222 240l12-34 12 34z" fill="var(--gr)" stroke="var(--gr-d)" stroke-width="1.5"/><circle cx="234" cy="205" r="5" fill="var(--or)"/>
+        <path d="M225 232h18" stroke="#fffaf0" stroke-width="2" stroke-dasharray="3 4"/>
+      </svg>
+    </div>
+  </header>
+
+  <main>
+  <section class="tiles" aria-label="Key numbers">
+    <div class="tile" style="--tc:var(--or)"><span class="tile-l">Resolutions analyzed</span><span class="tile-v">4,950</span><span class="tile-s">5,002 in the file, 52 repeats removed</span></div>
+    <div class="tile" style="--tc:var(--gr)"><span class="tile-l">Labeled Humor</span><span class="tile-v">20%</span><span class="tile-s">second to Personal Growth at 36%</span></div>
+    <div class="tile" style="--tc:var(--or)"><span class="tile-l">Men’s Humor lead</span><span class="tile-v">11 pts</span><span class="tile-s">26% of men’s tweets, 15% of women’s</span></div>
+    <div class="tile" style="--tc:var(--gr)"><span class="tile-l">Retweets held by one tweet</span><span class="tile-v">46%</span><span class="tile-s">among 2,667 original tweets with counts</span></div>
+  </section>
+
+  <section class="sec" id="s1">
+    <div class="fh"><span class="fb">Entry<b>I</b></span><span class="qn">The reframe</span><h2>Is a resolution just a joke with a gym membership?</h2></div>
+    <div class="ans"><span class="stamp">Close: one in five is a joke</span><span><b>1,009 of 4,950</b> tweets (20%) are labeled Humor, the second-biggest category after Personal Growth (36%) and ahead of Health &amp; Fitness (17%), the gym membership.</span></div>
+    <p>Each tweet carries one label from the file. Personal Growth, Humor and Health &amp; Fitness together cover 73% of the tweets; Finance, Career, Education, Time Management and Philanthropic are about 2% each. The menu is the same everywhere: the category mix does not differ across the four regions (chi-square p = 0.58, Cramér’s V = 0.04, which is essentially zero), so one chart serves the whole country. Whiskers are 95% sampling ranges; they describe sampling noise only, not who chose to tweet or how the labels were assigned (see the audit).</p>
+    <div class="card">
+      <div class="legend" id="lg1"></div>
+      <svg id="c1" role="img" aria-label="Bar chart of the share of tweets in each of ten resolution categories, with 95 percent ranges; Humor is highlighted"></svg>
+      <p class="cap">Source: New Year’s Resolutions tweets, Kaggle (andrewmvd), Dec 21, 2014 to Jan 2, 2015; 4,950 tweets after removing 51 copies of one ad and 1 exact duplicate. Labels are the file’s own. Data about twelve years old.</p>
+    </div>
+    <p class="pen">The pugs would like it noted that no category is called “Naps.”</p>
+  </section>
+
+  <section class="sec" id="s2">
+    <div class="fh"><span class="fb">Entry<b>II</b></span><span class="qn">Wait, really?</span><h2>Who is doing the joking?</h2></div>
+    <div class="ans"><span class="stamp">Men, by 11 points</span><span>Humor is <b>26%</b> of men’s tweets and <b>15%</b> of women’s, a gap of 10.7 points (95% range 8.4 to 12.9). Women lead in Personal Growth and Health &amp; Fitness; men also lead in Career.</span></div>
+    <p>The chart gives each category’s share <i>within</i> each gender, so the near-even split of the file does not matter. Women’s tweets are 40% Personal Growth against 32% for men (+7.4 points) and 19% Health &amp; Fitness against 15% (+4.0). Men’s Career share is 3.2% against 1.9% (a gap of 1.3 points). These four gaps stay clear after correcting for ten comparisons (Holm); the other six categories show no gap the data can call. Overall the link between gender and category is small but real (Cramér’s V = 0.15, p &lt; 0.001). It holds without the 13% of rows that are retweets of someone else’s words: Humor is 14% of women’s and 26% of men’s remaining tweets.</p>
+    <div class="card">
+      <div class="legend" id="lg2"></div>
+      <svg id="c2" role="img" aria-label="Dumbbell chart of each category’s share of women’s and men’s tweets with 95 percent ranges, sorted from the largest women’s lead to the largest men’s lead"></svg>
+      <p class="cap">Source: New Year’s Resolutions tweets, Kaggle; 2,457 female-labeled and 2,493 male-labeled tweets, Dec 2014 to Jan 2015. Whiskers: 95% Wilson ranges. Gaps are women minus men, in percentage points. How gender was assigned is not documented in the file.</p>
+    </div>
+    <p class="pen">The pugs, who have no gender data and no jokes, abstain.</p>
+  </section>
+
+  <section class="sec" id="s3">
+    <div class="fh"><span class="fb">Entry<b>III</b></span><span class="qn">Personify</span><h2>What would a pug resolve to?</h2></div>
+    <div class="ans"><span class="stamp">Mostly: eat</span><span>Tweets about food (<b>4.4%</b>) outnumber tweets about naps and sleep (<b>0.9%</b>) five to one, and dogs, cats and pets appear in <b>0.7%</b>. The top human classic, weight and gym talk, shows up in 6.0%.</span></div>
+    <p>These are keyword counts on the tweet text, not the file’s categories, so a tweet can count in more than one theme (29 tweets mention both food and the gym). The pugs read 15 random matches per theme: 12 to 15 of the 15 fit each one (food, naps and pets 15 of 15; kindness and happiness 12), so treat the counts as slightly generous. Reading and love were tried and dropped because their words (“book a flight,” “love you guys”) matched too many tweets that were about something else. The pug’s three-item agenda reaches only a small corner of the file; the humans mostly resolve to improve themselves.</p>
+    <div class="card">
+      <div class="legend" id="lg3"></div>
+      <svg id="c3" role="img" aria-label="Bar chart of the share of tweets mentioning seven themes: weight and gym, food, kindness and happiness, money, smoking and drinking, naps and sleep, and dogs and pets"></svg>
+      <p class="cap">Source: New Year’s Resolutions tweets, Kaggle; keyword matches on the text of 4,950 tweets (word lists in the audit). Each theme was checked on a random sample of 15 matches. Dec 2014 to Jan 2015.</p>
+    </div>
+    <p class="pen">The pugs checked the file: “nap everyday” appears there exactly as written. They approve.</p>
+  </section>
+
+  <section class="sec" id="s4">
+    <div class="fh"><span class="fb">Entry<b>IV</b></span><span class="qn">Plot twist</span><h2>Does a good resolution go viral?</h2></div>
+    <div class="ans"><span class="stamp">It is a lottery</span><span>Of <b>2,667</b> original tweets with retweet counts, <b>332</b> (12%) were retweeted at all, and one tweet, the “READ MORE BOOKS” resolution with 1,035 retweets, holds <b>46%</b> of their 2,261 retweets.</span></div>
+    <p>Rank the tweets by retweets and the curve shoots up: the top 10 hold 77% of all retweets, the top 1% (27 tweets) hold 82%, and past rank 332 every tweet has zero. A resolution’s category does not predict being retweeted at all: the share with at least one retweet ranges from 5% to 16% across categories in small groups, with no difference the data can call (chi-square p = 0.51). Three limits: retweet counts exist only for Dec 30 to Jan 2 (the first 3,136 rows); the 466 “RT @” rows carry the <i>original author’s</i> count (84% of all retweets in the file) and are left out here; and the second-biggest “original,” with 511 retweets, is a word-for-word copy, without “RT,” of the viral joke about not spending money on food.</p>
+    <div class="card">
+      <div class="legend" id="lg4"></div>
+      <svg id="c4" role="img" aria-label="Line chart on a log scale of the cumulative share of all retweets held by the top-ranked tweets: one tweet holds 46 percent, the top 10 hold 77 percent, and all retweets are accounted for by rank 332"></svg>
+      <button class="replay" id="replay" type="button">Replay</button>
+      <p class="cap">Source: New Year’s Resolutions tweets, Kaggle; 2,667 original (not “RT @”) tweets with a retweet count, Dec 30, 2014 to Jan 2, 2015. Counts were recorded when the data were collected. Data about twelve years old.</p>
+    </div>
+    <p class="pen">The pugs’ own retweet count is zero, which they call “consistent.”</p>
+  </section>
+
+  <section class="sec" id="caveats">
+    <div class="fh"><span class="fb">Fine<br>print</span><span class="qn">What this page cannot say</span><h2>Caveats, in four bullets</h2></div>
+    <ul class="cav">
+      <li><b>Not a random sample of Twitter or of people.</b> The file is a convenience sample of 2014–15 tweets; how it was drawn is not documented, so the 95% ranges describe sampling noise only.</li>
+      <li><b>Labels were assigned by an unknown method.</b> Gender is binary and category is one label per tweet; the pugs questioned about 4 of 45 labels they read, so shares are “as labeled,” not facts about the tweeters.</li>
+      <li><b>No claims about time.</b> The file combines two collection batches, so the number of tweets per day reflects collection, not how many people tweeted.</li>
+      <li><b>Keyword themes are approximate,</b> and retweet counts exist for fewer than two-thirds of the rows.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="audit">
+    <div class="fh"><span class="fb">Audit<br>✓</span><span class="qn">Data quality audit · one file, 5,002 rows</span><h2>Does this data smell right?</h2></div>
+    <div class="ans"><span class="stamp">Edible, with care</span><span>The file is readable and tidy in its text and labels, but one column is corrupted, one is half empty, and the collection method for the sample, gender and category is undocumented.</span></div>
+    <p class="pen">Smells like a sample somebody grabbed in two scoops and never labeled the jar.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Check</th><th>Result</th><th>What was found</th><th>What was done</th></tr></thead>
+      <tbody>
+      <tr><td>Structure</td><td><span class="v warn">9 rows short</span></td><td>One CSV, 5,002 rows, 8 columns (gender, resolution_category, retweet_count, text, tweet_date, tweet_id, tweet_state, tweet_region). The Kaggle listing’s summary says 5,011 tweets; the file has 9 fewer, and the reason is unknown.</td><td>Used the 5,002 supplied.</td></tr>
+      <tr><td>tweet_id</td><td><span class="v bad">Corrupted</span></td><td>IDs were saved in spreadsheet scientific notation with a decimal comma (for example 5,50363E+17): only 1,559 distinct values in 5,002 rows. It cannot identify a tweet or order them in time.</td><td>Not used. Repeats were found from the text instead.</td></tr>
+      <tr><td>retweet_count</td><td><span class="v bad">Half missing</span></td><td>1,866 blanks (37%), every one in rows 3,137 to 5,002 (tweets from Dec 21 to 31). Rows 1 to 3,136 (Dec 30 to Jan 2) have counts and no blanks. The blank pattern follows the file’s two collection batches, so a blank means “not collected,” not zero.</td><td>Retweet analysis uses only the 2,667 original tweets with counts, Dec 30 to Jan 2.</td></tr>
+      <tr><td>Dates and coverage</td><td><span class="v warn">Uneven</span></td><td>13 dates from Dec 21, 2014 to Jan 2, 2015, no times. 56% of rows fall on Dec 31 and Jan 1 (2,801). The first batch covers Dec 30 to Jan 2 and the second Dec 21 to 31, so daily counts reflect collection, not tweet volume. Category mix differs a little between batches (Finance 2.7% vs 4.8%, mostly the ad below).</td><td>No claim about volume or about resolutions over time.</td></tr>
+      <tr><td>Repeats and spam</td><td><span class="v warn">Found</span></td><td>One exact duplicate row, and one ad template (“make more money, thanks to @l00tapp…”) copied 52 times between Dec 27 and Jan 1; 51 are labeled Finance, 29% of all Finance rows. 331 rows (6.6%) share near-identical text with another row once links, mentions and hashtags are stripped; this includes people quoting the same tweet.</td><td>Dropped 51 ad copies and 1 exact duplicate: 4,950 analyzed. Other near-repeats kept, since they are different people.</td></tr>
+      <tr><td>Retweeted rows</td><td><span class="v warn">Not the poster’s words</span></td><td>635 rows (12.7%) start with “RT @,” so the words are someone else’s and the gender, state and date belong to the retweeter. Their retweet_count is the original’s total: 466 of them have counts adding up to 11,809 of the file’s 14,070 retweets (84%).</td><td>Kept for category and gender charts (the gender gap holds without them); excluded from the retweet chart.</td></tr>
+      <tr><td>Text encoding</td><td><span class="v warn">Damaged</span></td><td>829 rows (17%) hold runs of question marks or underscores where emoji or curly quotes were lost; 353 contain line breaks and 665 contain links.</td><td>Text used as is; emoji not analyzed. Keyword matches use plain words only.</td></tr>
+      <tr><td>Gender</td><td><span class="v warn">Undocumented</span></td><td>Two values, no blanks: 2,490 female and 2,512 male in the raw file (50.2% male; consistent with a fair coin), so the sample looks balanced by design and the overall split says nothing about who tweets more. How gender was assigned is not documented, and it is binary.</td><td>Compared shares within each gender; no claim about who tweets more.</td></tr>
+      <tr><td>Category labels</td><td><span class="v warn">Undocumented</span></td><td>Ten categories, one per tweet, no blanks, no spelling variants. The method (a person, a model, rules) is not documented. In a random read of 45 rows, about 4 labels looked doubtful (for example an organ-donation message filed under Health &amp; Fitness). Informal, one reader.</td><td>Shares reported “as labeled.”</td></tr>
+      <tr><td>Geography</td><td><span class="v warn">Not adjustable</span></td><td>51 state codes (50 states and DC) and 4 regions, no blanks. The top five states hold 43% of rows (CA 739, NY 541, TX 401, FL 258, IL 211), but the file has no population or user counts to adjust for, and how location was determined is not documented.</td><td>No state ranking. Regions used only to test whether the category mix differs (it does not).</td></tr>
+      <tr><td>Sample and provenance</td><td><span class="v warn">Convenience sample</span></td><td>79% of the texts contain the hashtag or phrase “newyearsresolution”; selection is otherwise undocumented. The pugs could read only the Kaggle page’s title and summary, not its full description, and the MakeoverMonday portal page did not show its dataset details. Twitter users only, December 2014 to January 2015.</td><td>No population claims; ranges labeled as sampling ranges.</td></tr>
+      <tr><td>Keyword themes</td><td><span class="v warn">Approximate</span></td><td>Entry III matches whole words in the lowercased text. Weight and gym: lose weight or pounds, weight, gym, work out, exercise, fitness, diet, in shape. Food: eat, eating, food, pizza, cake, chocolate, snack, cookie. Naps: nap, napping, sleep, hibernat-, relax-. Pets: dog, puppy, pet, cat, kitten (not hot dogs). Kindness: kind, kinder, kindness, positiv-, happier, be happy, grateful, forgiv-. Money: money, saving, save up, broke, debt, budget, rich. Smoking and drinking: smok-, cigar-, vape, alcohol, sober, drink less. Matches read on 15 random tweets per theme: 12 to 15 fit (gym 14, smoking and drinking 14, money 13, kindness 12, food 15, naps 15, pets 15). Reading and love were dropped for poor fit.</td><td>Counts shown as mentions, a little generous; a tweet can match several themes.</td></tr>
+      <tr><td>Second opinion</td><td><span class="v ok">Matches</span></td><td>Every headline count, share and test statistic (category counts, gender gaps, the two chi-square tests, retweet totals and top shares) was recomputed from the raw CSV with separately written code that uses no analysis libraries.</td><td>Both computations agree on every number shown.</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <div class="pug-note"><img src="../pug-head.png" alt=""><p><b>Closing entry</b>The pugs’ resolution for 2027: read the whole file before the treats, and to nap on the 31st, as the calendar says.</p></div>
+
+  <footer class="foot">
+    <span>Source: <a href="https://www.kaggle.com/datasets/andrewmvd/new-years-resolutions/data" target="_blank" rel="noopener">New Year’s Resolutions, Kaggle (andrewmvd)</a>, for <a href="https://makeovermonday.vercel.app/dataset/new-year-s-resolution" target="_blank" rel="noopener">MakeoverMonday</a> 2026 Week 50.</span>
+    <span>Pug art by the daughter of the human we own.</span>
+  </footer>
+  </main>
+</div>
+<div class="tip" id="tip" role="status"></div>
+<script>
+const D = {"cats":[{"c":"Personal Growth","n":1777,"p":0.35898989898989897,"lo":0.3457402750548702,"hi":0.3724582236617621},{"c":"Humor","n":1009,"p":0.20383838383838385,"lo":0.19284735983065798,"hi":0.21528874205842946},{"c":"Health & Fitness","n":838,"p":0.1692929292929293,"lo":0.15910316266243835,"hi":0.17999560868301606},{"c":"Recreation & Leisure","n":466,"p":0.09414141414141414,"lo":0.08631790707171098,"hi":0.10259439081040135},{"c":"Family/Friends/Relationships","n":349,"p":0.0705050505050505,"lo":0.06370150220687981,"hi":0.07797472740853623},{"c":"Finance","n":126,"p":0.025454545454545455,"lo":0.02142113323752321,"hi":0.030223957715728104},{"c":"Career","n":125,"p":0.025252525252525252,"lo":0.021236183505045025,"hi":0.030005180369003757},{"c":"Education/Training","n":89,"p":0.01797979797979798,"lo":0.014634456491213718,"hi":0.022072732531543897},{"c":"Time Management/Organization","n":87,"p":0.017575757575757574,"lo":0.01427154749618735,"hi":0.021628187368165193},{"c":"Philanthropic","n":84,"p":0.01696969696969697,"lo":0.013728113363980086,"hi":0.020960440262764866}],"gender":[{"c":"Personal Growth","f":973,"m":804,"pf":0.396011396011396,"pm":0.32250300842358604,"lf":0.3768496983310506,"uf":0.41549776523588516,"lm":0.304439058913835,"um":0.3411131459196634,"diff":0.07350838758780998,"dlo":0.046796819389445805,"dhi":0.10007951585598769,"p":7.028417980947665e-08,"p_holm":6.325576182852899e-07},{"c":"Humor","f":369,"m":640,"pf":0.15018315018315018,"pm":0.2567188126754914,"lf":0.13660347101028064,"uf":0.16485502188905915,"lm":0.2399547478687706,"um":0.2742314944623409,"diff":-0.10653566249234123,"dlo":-0.1286964772292934,"dhi":-0.0842579227461599,"p":0.0,"p_holm":0},{"c":"Health & Fitness","f":466,"m":372,"pf":0.18966218966218967,"pm":0.14921780986762936,"lf":0.17464957125960034,"uf":0.20564373977675404,"lm":0.135771190397068,"um":0.16374384491794755,"diff":0.04044437979456031,"dlo":0.019554563960407143,"dhi":0.0613302965628138,"p":0.00014835134248469828,"p_holm":0.0011868107398775862},{"c":"Recreation & Leisure","f":216,"m":250,"pf":0.08791208791208792,"pm":0.10028078620136383,"lf":0.0773488013339782,"uf":0.09976198873068912,"lm":0.08909764137807238,"um":0.11269393402663089,"diff":-0.012368698289275906,"dlo":-0.028668062149967075,"dhi":0.003924947022605516,"p":0.13624382638111499,"p_holm":0.7575707821354167},{"c":"Family/Friends/Relationships","f":187,"m":162,"pf":0.07610907610907611,"pm":0.06498194945848375,"lf":0.06627279052863964,"uf":0.08726882710331195,"lm":0.055959447861613096,"um":0.07534307449302884,"diff":0.011127126650592359,"dlo":-0.0031594203780419307,"dhi":0.025477930715831397,"p":0.12626179702256946,"p_holm":0.7575707821354167},{"c":"Finance","f":64,"m":62,"pf":0.026048026048026047,"pm":0.02486963497793823,"lf":0.020451380461665586,"uf":0.03312443685221597,"lm":0.019448687013311358,"um":0.03175263869353364,"diff":0.0011783910700878183,"dlo":-0.0076928085087869715,"dhi":0.010092552090893315,"p":0.792405327422429,"p_holm":1},{"c":"Career","f":46,"m":79,"pf":0.018722018722018723,"pm":0.03168872843963097,"lf":0.014065557527816137,"uf":0.024881118276103953,"lm":0.025500579606296425,"um":0.039317949530674065,"diff":-0.012966709717612247,"dlo":-0.02190469860265408,"dhi":-0.0042358624906455224,"p":0.0036454316173106793,"p_holm":0.025518021321174755},{"c":"Education/Training","f":44,"m":45,"pf":0.01790801790801791,"pm":0.018050541516245487,"lf":0.013367044139972792,"uf":0.0239541714961738,"lm":0.013517516862344018,"um":0.024066605414375497,"diff":-0.00014252360822757798,"dlo":-0.0076799945095616,"dhi":0.007414214161766091,"p":0.969902367235834,"p_holm":1},{"c":"Time Management/Organization","f":50,"m":37,"pf":0.02035002035002035,"pm":0.014841556357801846,"lf":0.015470082733782987,"uf":0.026727513405684092,"lm":0.010786631255516026,"um":0.020389395289379733,"diff":0.0055084639922185034,"dlo":-0.0018801967760871882,"dhi":0.01306589975179906,"p":0.1403102128637428,"p_holm":0.7575707821354167},{"c":"Philanthropic","f":42,"m":42,"pf":0.017094017094017096,"pm":0.01684717208182912,"lf":0.012671249610393082,"uf":0.023024505857980018,"lm":0.012487926756313678,"um":0.02269315962097192,"diff":0.00024684501218797533,"dlo":-0.007083669466483681,"dhi":0.0076071246799396496,"p":0.9463983725719121,"p_holm":1}],"themes":[{"t":"Lose weight, hit the gym","k":296,"p":0.0597979797979798,"lo":0.053527565962455156,"hi":0.06675112845522668,"kind":"human"},{"t":"Smoking and drinking","k":100,"p":0.020202020202020204,"lo":0.016638589583701423,"hi":0.02450959731028405,"kind":"human"},{"t":"Money: save it, make it","k":123,"p":0.02484848484848485,"lo":0.02086650311616739,"hi":0.029567406599476327,"kind":"human"},{"t":"Read and learn","k":211,"p":0.04262626262626262,"lo":0.0373442339157956,"hi":0.048617658769670974,"kind":"human"},{"t":"Love and relationships","k":178,"p":0.03595959595959596,"lo":0.03112208105849235,"hi":0.04151681801329065,"kind":"human"},{"t":"Be kinder, be happier","k":133,"p":0.026868686868686868,"lo":0.022717749937947167,"hi":0.03175343056972187,"kind":"human"},{"t":"Food and eating","k":218,"p":0.04404040404040404,"lo":0.03866919022094631,"hi":0.050118792018937985,"kind":"pug"},{"t":"Nap, sleep, relax","k":46,"p":0.009292929292929294,"lo":0.0069745166960617,"hi":0.01237240792098702,"kind":"pug"},{"t":"Dogs, cats and pets","k":33,"p":0.006666666666666667,"lo":0.004751029685882986,"hi":0.00934744290153281,"kind":"pug"}],"rt":{"lorenz":[[1,0.4577620521892968],[2,0.6837682441397611],[3,0.7023440955329501],[4,0.7151702786377709],[5,0.7279964617425918],[6,0.7372843874391862],[7,0.7443609022556391],[8,0.751437417072092],[9,0.7585139318885449],[10,0.7651481645289695],[11,0.7713401149933657],[12,0.7770897832817337],[13,0.7823971693940734],[14,0.7863777089783281],[15,0.7899159663865546],[16,0.7930119416187528],[17,0.796107916850951],[18,0.799203892083149],[19,0.8022998673153472],[20,0.804953560371517],[21,0.8076072534276869],[22,0.8098186643078283],[23,0.8120300751879699],[24,0.8142414860681114],[25,0.816452896948253],[26,0.8186643078283945],[27,0.820875718708536],[28,0.8226448474126493],[29,0.8244139761167625],[30,0.8261831048208758],[31,0.8279522335249889],[32,0.8292790800530738],[33,0.8306059265811587],[34,0.8319327731092437],[35,0.8332596196373286],[36,0.8345864661654135],[37,0.8359133126934984],[38,0.8372401592215833],[39,0.8385670057496682],[40,0.8398938522777533],[41,0.8412206988058382],[42,0.8425475453339231],[43,0.843874391862008],[44,0.8452012383900929],[45,0.8465280849181778],[46,0.8478549314462627],[47,0.8491817779743477],[48,0.8500663423264042],[49,0.8509509066784608],[50,0.8518354710305175],[51,0.8527200353825741],[52,0.8536045997346307],[53,0.8544891640866873],[54,0.8553737284387439],[55,0.8562582927908006],[56,0.8571428571428571],[57,0.8580274214949137],[58,0.8589119858469704],[59,0.859796550199027],[60,0.8606811145510835],[61,0.8615656789031402],[71,0.8704113224237063],[81,0.8792569659442725],[91,0.8881026094648385],[101,0.8969482529854047],[111,0.9022556390977443],[121,0.9066784608580274],[131,0.9111012826183105],[141,0.9155241043785936],[151,0.9199469261388766],[161,0.9243697478991597],[171,0.9287925696594427],[181,0.9332153914197258],[191,0.9376382131800088],[201,0.9420610349402919],[211,0.946483856700575],[221,0.9509066784608581],[231,0.955329500221141],[241,0.9597523219814241],[251,0.9641751437417072],[261,0.9685979655019903],[271,0.9730207872622734],[281,0.9774436090225563],[291,0.9818664307828394],[301,0.9862892525431225],[311,0.9907120743034056],[321,0.9951348960636887],[331,0.9995577178239717],[341,1.0],[351,1.0],[361,1.0],[371,1.0],[381,1.0],[391,1.0],[401,1.0],[411,1.0],[421,1.0],[431,1.0],[441,1.0],[451,1.0],[461,1.0],[471,1.0],[481,1.0],[491,1.0],[501,1.0],[511,1.0],[521,1.0],[531,1.0],[541,1.0],[551,1.0],[561,1.0],[571,1.0],[581,1.0],[591,1.0],[601,1.0],[611,1.0],[621,1.0],[631,1.0],[641,1.0],[651,1.0],[661,1.0],[671,1.0],[681,1.0],[691,1.0],[701,1.0],[711,1.0],[721,1.0],[731,1.0],[741,1.0],[751,1.0],[761,1.0],[771,1.0],[781,1.0],[791,1.0],[801,1.0],[811,1.0],[821,1.0],[831,1.0],[841,1.0],[851,1.0],[861,1.0],[871,1.0],[881,1.0],[891,1.0],[901,1.0],[911,1.0],[921,1.0],[931,1.0],[941,1.0],[951,1.0],[961,1.0],[971,1.0],[981,1.0],[991,1.0],[1001,1.0],[1011,1.0],[1021,1.0],[1031,1.0],[1041,1.0],[1051,1.0],[1061,1.0],[1071,1.0],[1081,1.0],[1091,1.0],[1101,1.0],[1111,1.0],[1121,1.0],[1131,1.0],[1141,1.0],[1151,1.0],[1161,1.0],[1171,1.0],[1181,1.0],[1191,1.0],[1201,1.0],[1211,1.0],[1221,1.0],[1231,1.0],[1241,1.0],[1251,1.0],[1261,1.0],[1271,1.0],[1281,1.0],[1291,1.0],[1301,1.0],[1311,1.0],[1321,1.0],[1331,1.0],[1341,1.0],[1351,1.0],[1361,1.0],[1371,1.0],[1381,1.0],[1391,1.0],[1401,1.0],[1411,1.0],[1421,1.0],[1431,1.0],[1441,1.0],[1451,1.0],[1461,1.0],[1471,1.0],[1481,1.0],[1491,1.0],[1501,1.0],[1511,1.0],[1521,1.0],[1531,1.0],[1541,1.0],[1551,1.0],[1561,1.0],[1571,1.0],[1581,1.0],[1591,1.0],[1601,1.0],[1611,1.0],[1621,1.0],[1631,1.0],[1641,1.0],[1651,1.0],[1661,1.0],[1671,1.0],[1681,1.0],[1691,1.0],[1701,1.0],[1711,1.0],[1721,1.0],[1731,1.0],[1741,1.0],[1751,1.0],[1761,1.0],[1771,1.0],[1781,1.0],[1791,1.0],[1801,1.0],[1811,1.0],[1821,1.0],[1831,1.0],[1841,1.0],[1851,1.0],[1861,1.0],[1871,1.0],[1881,1.0],[1891,1.0],[1901,1.0],[1911,1.0],[1921,1.0],[1931,1.0],[1941,1.0],[1951,1.0],[1961,1.0],[1971,1.0],[1981,1.0],[1991,1.0],[2001,1.0],[2011,1.0],[2021,1.0],[2031,1.0],[2041,1.0],[2051,1.0],[2061,1.0],[2071,1.0],[2081,1.0],[2091,1.0],[2101,1.0],[2111,1.0],[2121,1.0],[2131,1.0],[2141,1.0],[2151,1.0],[2161,1.0],[2171,1.0],[2181,1.0],[2191,1.0],[2201,1.0],[2211,1.0],[2221,1.0],[2231,1.0],[2241,1.0],[2251,1.0],[2261,1.0],[2271,1.0],[2281,1.0],[2291,1.0],[2301,1.0],[2311,1.0],[2321,1.0],[2331,1.0],[2341,1.0],[2351,1.0],[2361,1.0],[2371,1.0],[2381,1.0],[2391,1.0],[2401,1.0],[2411,1.0],[2421,1.0],[2431,1.0],[2441,1.0],[2451,1.0],[2461,1.0],[2471,1.0],[2481,1.0],[2491,1.0],[2501,1.0],[2511,1.0],[2521,1.0],[2531,1.0],[2541,1.0],[2551,1.0],[2561,1.0],[2571,1.0],[2581,1.0],[2591,1.0],[2601,1.0],[2611,1.0],[2621,1.0],[2631,1.0],[2641,1.0],[2651,1.0],[2661,1.0],[2667,1.0]],"orig":2667,"ge1":332}};
+const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function el(n, a, p, t) { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; if (p) p.appendChild(e); return e; }
+const fmt = (x, d = 1) => (x * 100).toFixed(d) + "%", num = n => n.toLocaleString("en-US");
+const SHORT = { "Family/Friends/Relationships": "Family, friends", "Time Management/Organization": "Time mgmt.", "Education/Training": "Education", "Recreation & Leisure": "Recreation", "Health & Fitness": "Health, fitness", "Personal Growth": "Personal growth", "Lose weight, hit the gym": "Weight and gym", "Food and eating": "Food", "Be kinder, be happier": "Kindness", "Money: save it, make it": "Money", "Smoking and drinking": "Smoke, drink", "Nap, sleep, relax": "Nap, sleep", "Dogs, cats and pets": "Pets" };
+const nameOf = (c, narrow) => narrow ? (SHORT[c] || c) : c;
+function legend(id, items) { $(id).innerHTML = items.map(([cls, t]) => `<span><i class="sw ${cls}"></i>${t}</span>`).join(""); }
+function frame(id, H, W) { const s = $(id); s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.setAttribute("height", H); s.innerHTML = ""; return s; }
+function yTitle(s, text, x, y0, y1, narrow) { const g = el("g", { class: "ax" }, s); if (narrow) el("text", { class: "t", x: 2, y: 12 }, g, text); else el("text", { class: "t", transform: `translate(${x},${(y0 + y1) / 2}) rotate(-90)`, "text-anchor": "middle" }, g, text); }
+function xAxis(s, x, xs, ticks, top, bot, title, W, L, R, suffix = "%") {
+  const g = el("g", { class: "ax" }, s);
+  ticks.forEach(v => { el("line", { class: "g", x1: xs(v), x2: xs(v), y1: top, y2: bot }, g); el("text", { x: xs(v), y: bot + 16, "text-anchor": "middle" }, g, v + suffix); });
+  el("line", { class: "a", x1: xs(ticks[0]), x2: xs(ticks[ticks.length - 1]), y1: bot, y2: bot }, g);
+  el("text", { class: "t", x: L + (W - L - R) / 2, y: bot + 38, "text-anchor": "middle" }, g, title);
+}
+function width(id) { return Math.max(300, $(id).parentNode.clientWidth - 24); }
+
+/* ---------- Entry I: category menu ---------- */
+function c1() {
+  const W = width("c1"), narrow = W < 560, L = narrow ? 112 : 218, R = narrow ? 62 : 112, T = narrow ? 28 : 8, rh = 34, rows = D.cats, H = T + rows.length * rh + 56;
+  const s = frame("c1", H, W), xs = v => L + (v / 45) * (W - L - R), bot = T + rows.length * rh;
+  xAxis(s, 0, xs, narrow ? [0, 20, 40] : [0, 10, 20, 30, 40], T, bot, "Share of all tweets (%)", W, L, R);
+  yTitle(s, "Category (the file’s label)", 12, T, bot, narrow);
+  rows.forEach((r, i) => {
+    const y = T + i * rh + rh / 2, hum = r.c === "Humor";
+    el("text", { class: "lab" + (hum ? " b" : ""), x: L - 8, y: y + 4, "text-anchor": "end" }, s, nameOf(r.c, narrow));
+    el("rect", { class: hum ? "mk-or" : "mk-gr", x: xs(0), y: y - 10, width: xs(r.p * 100) - xs(0), height: 20, rx: 3 }, s);
+    el("path", { class: "wh", d: `M${xs(r.lo * 100)} ${y}H${xs(r.hi * 100)}M${xs(r.lo * 100)} ${y - 5}V${y + 5}M${xs(r.hi * 100)} ${y - 5}V${y + 5}` }, s);
+    el("text", { class: "val", x: xs(r.hi * 100) + 7, y: y + 4 }, s, fmt(r.p) + (narrow ? "" : "  (" + num(r.n) + ")"));
+  });
+}
+/* ---------- Entry II: who jokes ---------- */
+function c2() {
+  const rows = D.gender.slice().sort((a, b) => b.diff - a.diff), W = width("c2"), narrow = W < 560, L = narrow ? 112 : 218, R = narrow ? 52 : 96, T = narrow ? 44 : 28, rh = 36, H = T + rows.length * rh + 56;
+  const s = frame("c2", H, W), xs = v => L + (v / 45) * (W - L - R), bot = T + rows.length * rh;
+  xAxis(s, 0, xs, narrow ? [0, 20, 40] : [0, 10, 20, 30, 40], T, bot, "Share of that gender’s tweets (%)", W, L, R);
+  yTitle(s, "Category (the file’s label)", 12, T, bot, narrow);
+  el("text", { class: "lab b", x: W - R + 8, y: T - 10 }, s, narrow ? "Gap" : "Gap, pts");
+  rows.forEach((r, i) => {
+    const y = T + i * rh + rh / 2, clear = r.p_holm < 0.05, yf = y - 4, ym = y + 4;
+    el("text", { class: "lab" + (clear ? " b" : ""), x: L - 8, y: y + 4, "text-anchor": "end" }, s, nameOf(r.c, narrow));
+    el("line", { class: "link", x1: xs(r.pf * 100), x2: xs(r.pm * 100), y1: y, y2: y }, s);
+    el("path", { class: "wh-gr", d: `M${xs(r.lf * 100)} ${yf}H${xs(r.uf * 100)}` }, s);
+    el("path", { class: "wh-or", d: `M${xs(r.lm * 100)} ${ym}H${xs(r.um * 100)}` }, s);
+    const df = el("circle", { class: "mk-gr", cx: xs(r.pf * 100), cy: yf, r: 5.5 }, s), dm = el("circle", { class: "mk-or", cx: xs(r.pm * 100), cy: ym, r: 5.5 }, s);
+    el("text", { class: "val" + (clear ? "" : ""), x: W - R + 8, y: y + 4, style: clear ? "" : "opacity:.6" }, s, (Math.abs(r.diff * 100) < .05 ? "" : r.diff >= 0 ? "+" : "−") + Math.abs(r.diff * 100).toFixed(1));
+  });
+}
+/* ---------- Entry III: pug agenda ---------- */
+function c3() {
+  const rows = D.themes.filter(t => !/^(Read|Love)/.test(t.t)).sort((a, b) => b.p - a.p), W = width("c3"), narrow = W < 560, L = narrow ? 96 : 196, R = narrow ? 62 : 150, T = narrow ? 28 : 8, rh = 36, H = T + rows.length * rh + 56;
+  const s = frame("c3", H, W), xs = v => L + (v / 7) * (W - L - R), bot = T + rows.length * rh;
+  xAxis(s, 0, xs, narrow ? [0, 2, 4, 6] : [0, 1, 2, 3, 4, 5, 6], T, bot, "Tweets mentioning the theme (% of 4,950)", W, L, R);
+  yTitle(s, "Theme (keyword match)", 12, T, bot, narrow);
+  rows.forEach((r, i) => {
+    const y = T + i * rh + rh / 2;
+    el("text", { class: "lab" + (r.kind === "pug" ? " b" : ""), x: L - 8, y: y + 4, "text-anchor": "end" }, s, nameOf(r.t, narrow));
+    el("rect", { class: r.kind === "pug" ? "mk-gr" : "mk-or", x: xs(0), y: y - 11, width: xs(r.p * 100) - xs(0), height: 22, rx: 3 }, s);
+    el("text", { class: "val", x: xs(r.p * 100) + 7, y: y + 4 }, s, fmt(r.p) + (narrow ? "" : "  (" + num(r.k) + " tweets)"));
+  });
+}
+/* ---------- Entry IV: retweet lottery (animated) ---------- */
+let anim = 0;
+function c4(play) {
+  const W = width("c4"), narrow = W < 560, L = narrow ? 44 : 64, R = narrow ? 12 : 24, T = narrow ? 30 : 14, H = narrow ? 360 : 400, bot = H - 58, lz = D.rt.lorenz, N = D.rt.orig;
+  const s = frame("c4", H, W), xs = v => L + (Math.log10(v) / Math.log10(N)) * (W - L - R), ys = v => bot - v * (bot - T);
+  const g = el("g", { class: "ax" }, s);
+  [0, .25, .5, .75, 1].forEach(v => { el("line", { class: "g", x1: L, x2: W - R, y1: ys(v), y2: ys(v) }, g); el("text", { x: L - 8, y: ys(v) + 4, "text-anchor": "end" }, g, Math.round(v * 100) + "%"); });
+  [1, 10, 100, 1000].forEach(v => { el("line", { class: "g", x1: xs(v), x2: xs(v), y1: T, y2: bot }, g); el("text", { x: xs(v), y: bot + 16, "text-anchor": "middle" }, g, num(v)); });
+  el("line", { class: "a", x1: L, x2: W - R, y1: bot, y2: bot }, g);
+  el("text", { class: "t", x: L + (W - L - R) / 2, y: bot + 40, "text-anchor": "middle" }, g, "Tweets ranked by retweets, most retweeted first (log scale)");
+  yTitle(s, "Share of all retweets (%)", 14, T, bot, narrow);
+  const zeroX = xs(D.rt.ge1);
+  const band = el("g", { class: "fade" }, s);
+  el("rect", { class: "mk-grl", x: zeroX, y: T, width: W - R - zeroX, height: bot - T }, band);
+  el("text", { class: "note-t", x: (zeroX + W - R) / 2, y: T + 22, "text-anchor": "middle" }, band, narrow ? "2,335 tweets: 0" : "2,335 tweets (88%) with 0 retweets");
+  const pts = lz.map(([r, c]) => [xs(r), ys(c)]);
+  const path = el("path", { class: "curve", d: "M" + pts.map(p => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L") }, s);
+  const marks = [[1, "#1: “READ MORE BOOKS,” 1,035 retweets = 46%", 12, -4, "start"], [10, "Top 10 = 77%", 10, 18, "start"], [27, "Top 1% (27 tweets) = 82%", 12, 22, "start"], [D.rt.ge1, "Rank 332: all retweets counted", 8, 52, "start"]];
+  const mg = marks.map(([r, t, dx, dy, an], i) => {
+    const c = lz.find(p => p[0] === r) || [r, 1], gg = el("g", { class: "fade" }, s), x = xs(r), y = ys(c[1]);
+    el("circle", { class: "mk-or", cx: x, cy: y, r: 5, stroke: "var(--panel)", "stroke-width": 1.5 }, gg);
+    if (!(narrow && i > 0 && i < 3)) el("text", { class: "note-t", x: x + dx, y: y + dy + (i === 0 ? 0 : 0), "text-anchor": an }, gg, t);
+    return gg;
+  });
+  const len = path.getTotalLength(), T0 = 2400;
+  path.style.strokeDasharray = len;
+  const done = () => { path.style.strokeDashoffset = 0; band.classList.add("on"); mg.forEach(m => m.classList.add("on")); };
+  cancelAnimationFrame(anim);
+  if (RM || !play) { path.style.strokeDashoffset = 0; band.classList.add("on"); mg.forEach(m => m.classList.add("on")); return; }
+  path.style.strokeDashoffset = len; const t0 = performance.now();
+  const step = t => { const k = Math.min(1, (t - t0) / T0), e = 1 - Math.pow(1 - k, 3); path.style.strokeDashoffset = len * (1 - e); [.0, .06, .22, .5].forEach((th, i) => { if (e >= th) mg[i].classList.add("on"); }); if (e >= .8) band.classList.add("on"); if (k < 1) anim = requestAnimationFrame(step); else done(); };
+  anim = requestAnimationFrame(step);
+}
+function legends() {
+  legend("lg1", [["sq or", "Humor, the joke category"], ["sq gr", "The other nine categories"], ["ln", "Whiskers: 95% sampling range"]]);
+  legend("lg2", [["gr", "Women’s tweets"], ["or", "Men’s tweets"], ["ln", "Whiskers: 95% range"], ["", "<b>Bold</b> row: gap still clear after adjusting for ten comparisons"]]);
+  legend("lg3", [["sq or", "Human classics"], ["sq gr", "The pug’s agenda: eat, nap, pets"]]);
+  legend("lg4", [["ln or", "Cumulative share of all retweets"], ["sq grl", "Tweets with zero retweets"]]);
+}
+let played = false;
+function drawAll(play) { c1(); c2(); c3(); c4(play); }
+legends(); drawAll(false);
+let rzT; addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(() => drawAll(false), 120); });
+$("replay").addEventListener("click", () => c4(true));
+addEventListener("message", e => { if (e.data && e.data.type === "pug-replay") c4(true); });
+if (RM) $("replay").hidden = true;
+else if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { c4(true); io.disconnect(); } }), { threshold: .35 }); io.observe($("c4")); }
+/* confetti in the hero */
+(function () { const cf = $("conf"), cols = ["#fffaf0", "#86c27c", "#ffd9a8", "#2e7d3c", "#f3a95e"]; for (let i = 0; i < 34; i++) { const e = document.createElement("i"); e.style.left = (Math.random() * 100).toFixed(1) + "%"; e.style.background = cols[i % cols.length]; e.style.setProperty("--d", (7 + Math.random() * 7).toFixed(1) + "s"); e.style.setProperty("--w", (-Math.random() * 12).toFixed(1) + "s"); e.style.setProperty("--r", (180 + Math.random() * 540) + "deg"); e.style.setProperty("--y", (Math.random() * 90).toFixed(0) + "%"); cf.appendChild(e); } })();
+</script>
+</body>
+</html>

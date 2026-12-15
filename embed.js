@@ -102,6 +102,10 @@
     "vm-wp-c2b": ["#c2b",".card"],
     "vm-wp-c3a": ["#c3a",".card"],
     "vm-wp-c4": ["#c4",".card"],
+    "vm-ny-c1": ["#c1",".card"],
+    "vm-ny-c2": ["#c2",".card"],
+    "vm-ny-c3": ["#c3",".card"],
+    "vm-ny-c4": ["#c4",".card"],
     /*VM-END*/
   };
 

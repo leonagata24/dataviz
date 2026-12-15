@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dear 2015: the pugs read 4,950 resolutions · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  spread: 1.4, title: "Dear 2015: the pugs read 4,950 resolutions", eyebrow: "MakeoverMonday 2026 · Week 50",
+  nodes: [
+  { id: "c1", key: "vm-ny-c1", short: "Menu", title: "Is a resolution just a joke with a gym membership?",
+    sub: "Close: 20% of tweets are labeled Humor, second only to Personal Growth at 36%.",
+    src: "Source: New Year’s Resolutions tweets, Kaggle (andrewmvd), Dec 21, 2014 to Jan 2, 2015; 4,950 tweets after removing 52 repeats. Labels are the file’s own, and the data are about twelve years old." },
+  { id: "c2", key: "vm-ny-c2", short: "Who jokes", title: "Who is doing the joking?",
+    sub: "Men, by 11 points: Humor is 26% of men’s tweets and 15% of women’s.",
+    src: "Source: New Year’s Resolutions tweets, Kaggle; 2,457 female-labeled and 2,493 male-labeled tweets, Dec 2014 to Jan 2015. How gender was assigned is not documented." },
+  { id: "c3", key: "vm-ny-c3", short: "Pug agenda", title: "What would a pug resolve to?",
+    sub: "Mostly eat: food appears in 4.4% of tweets, naps in 0.9% and pets in 0.7%.",
+    src: "Source: New Year’s Resolutions tweets, Kaggle; keyword matches on 4,950 tweets, each theme checked on 15 random matches. Dec 2014 to Jan 2015." },
+  { id: "c4", key: "vm-ny-c4", short: "Lottery", title: "Does a good resolution go viral?",
+    sub: "It is a lottery: one tweet holds 46% of the retweets, and 88% of original tweets got none.",
+    src: "Source: New Year’s Resolutions tweets, Kaggle; 2,667 original tweets with retweet counts, Dec 30, 2014 to Jan 2, 2015." }
+],
+  edges: [
+  ["c1", "c2", 0.9, "the menu, split by gender"],
+  ["c1", "c3", 0.6, "categories vs. keywords"],
+  ["c1", "c4", 0.4, "which categories travel"]
+]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../visual-map.js"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>
