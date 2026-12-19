@@ -128,7 +128,7 @@ function labelSprite(text) {
   const x = (CW - w) / 2; c.beginPath(); c.roundRect ? c.roundRect(x, 12, w, 72, 36) : c.rect(x, 12, w, 72); c.fill(); c.stroke();
   c.fillStyle = "#F3E8D9"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(text, CW / 2, 49);
   const t = new THREE.CanvasTexture(cv), sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false }));
-  sp.scale.set(2.6 * CW / 520, 2.6 * 96 / 520, 1); return sp;
+  const LK = innerWidth <= 700 ? 1.3 : 1.2; sp.scale.set(LK * 2.6 * CW / 520, LK * 2.6 * 96 / 520, 1); return sp;
 }
 function build() {
   scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x15100c, 40, 130);
@@ -358,7 +358,12 @@ if (CFG.home) {
 }
 
 /* study summary sits right under the title bar */
-function placeSum() { const b = $(".bar"), m = $("#sum"); if (b && m) m.style.top = b.offsetHeight + "px"; }
+function placeSum() {
+  const b = $(".bar"), m = $("#sum"); if (b && m) m.style.top = b.offsetHeight + "px";
+  // On phones the summary box would sit on top of the charts, so the map starts below it instead.
+  const off = b && m && innerWidth <= 700 && !CFG.home ? Math.ceil(m.getBoundingClientRect().bottom + 4) : 0;
+  if (off !== placeSum.off) { placeSum.off = off; document.documentElement.style.setProperty("--st", off + "px"); if (renderer && camera) resize(); }
+}
 placeSum(); addEventListener("resize", placeSum); document.fonts && document.fonts.ready.then(placeSum);
 
 /* map zoom buttons */

@@ -169,3 +169,5 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-event
 .bgcredit { position: fixed; z-index: 2; right: max(8px, env(safe-area-inset-right)); bottom: 2px; font: 400 9.5px var(--mono, ui-monospace, monospace); color: rgba(243,232,217,.7); pointer-events: none; }
 
 .hint { text-shadow: 0 0 6px #15100c, 0 0 3px #15100c; color: #E8DCC8; }
+
+@media (max-width: 700px) { body:not(.home-map) #scene { top: var(--st, 0px); height: calc(100% - var(--st, 0px)); inset: var(--st, 0px) 0 0 0; } }
