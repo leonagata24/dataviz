@@ -19,7 +19,7 @@ ${CFG.summary && !CFG.home ? `<aside class="sum" id="sum" aria-label="About this
 ${CFG.home ? `<div class="mtools" id="mtools"><div class="msearch"><input id="msq" type="search" placeholder="Search studies and charts…" aria-label="Search studies and charts" autocomplete="off" spellcheck="false"><ul id="mres" class="mres" hidden></ul></div><div class="mchips" id="mchips" role="group" aria-label="Zoom to a theme"></div></div>` : ""}
 ${CFG.footer ? `<footer class="hfoot">${CFG.footer}</footer>` : ""}
 <div class="mz" role="group" aria-label="Zoom the map"><button type="button" id="mzin" aria-label="Zoom the map in">+</button><button type="button" id="mzout" aria-label="Zoom the map out">−</button><button type="button" id="mzfit" aria-label="Reset the map view">⟲</button></div>
-${CFG.home ? "" : `<div class="bgcredit">Background photo: Hana Nagata</div>`}
+${CFG.home ? "" : `<div class="bgcredit">Background photo: Hana Nagata, Fort Funston pioneer explorer</div>`}
 <canvas id="scene" tabindex="0" aria-label="A 3D map of ${CFG.nodes.length} charts. Drag to turn it, scroll or pinch to zoom, press a chart to open it."></canvas>
 <div class="tip" id="tip"></div>
 <p class="hint" id="hint">${innerWidth < 700 ? "Drag to turn · pinch to zoom · tap a chart" : "Drag to turn the map · scroll or pinch to zoom · tap a chart to open it"}</p>
