@@ -38,6 +38,14 @@ ${CFG.home ? "" : `<div class="bgcredit">${CFG.bg ? CFG.bg.credit : "Background 
     <div class="foot"><p class="src" id="ov-src"></p><div class="rel" id="rel"><h2>Linked on the map to</h2><ul id="rel-l"></ul></div></div>
   </div>
 </div>`);
+/* Optional video dock (CFG.video = {id, title}): a small YouTube player, bottom left, for tablets and larger screens only (never created on phones). */
+if (CFG.video && !CFG.home && Math.max(screen.width || 0, innerWidth) >= 768 && innerWidth >= 768) {
+  const v = CFG.video, d = document.createElement("aside"); d.className = "vdock"; d.setAttribute("aria-label", "Video");
+  d.innerHTML = `<button type="button" class="vtog" aria-expanded="true" aria-controls="vdbody"><span>${v.label || "Watch"}</span><i aria-hidden="true">−</i></button><div class="vbody" id="vdbody"><iframe title="${(v.title || "Video").replace(/"/g, "&quot;")}" src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0&modestbranding=1&playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+  document.body.appendChild(d);
+  const tg = d.querySelector(".vtog"), bd = d.querySelector(".vbody"), ic = tg.querySelector("i");
+  tg.addEventListener("click", () => { const on = tg.getAttribute("aria-expanded") !== "true"; tg.setAttribute("aria-expanded", on); bd.hidden = !on; ic.textContent = on ? "−" : "+"; });
+}
 if (!CFG.home) { try { localStorage.setItem("pug-view", "visual"); } catch (e) {} document.getElementById("go-words").addEventListener("click", () => { try { localStorage.setItem("pug-view", "words"); } catch (e) {} }); }
 const NODES = CFG.nodes; NODES.forEach((n) => { n.img = n.img || n.id; });
 const EDGES = CFG.edges.map((e) => [e[0], e[1], e[2], e[3], e[4]]);
@@ -222,7 +230,7 @@ function openNode(n, fromList) {
 }
 /* animation, music and sound buttons for charts that have them (same behavior as the home page's viz of the day) */
 const ANIMK = {
-  replay: ["ap-map","ap-mapv","hk-dots","vm-hm-c5","lk-matrix","vm-lp-c4","da-skulls","vm-da-c2","pz-ai","vm-pz-ai","cf-scatter","vm-cf-fl","bb-stops","vm-bb-yarddots","tn-map","vm-tn-map","tn-offseason","cc-map","vm-cc-map","hb-surv","vm-hb-surv","mc-trend","vm-mc-trend","vm-ny-c4","vm-sl-map","vm-sq-map","vm-ut-ts","vm-wp-c0","vm-mt-flow"],
+  replay: ["vm-cr-c1","vm-cr-c2","vm-cr-c3","vm-cr-grid","vm-cr-map","cr-grid","ap-map","ap-mapv","hk-dots","vm-hm-c5","lk-matrix","vm-lp-c4","da-skulls","vm-da-c2","pz-ai","vm-pz-ai","cf-scatter","vm-cf-fl","bb-stops","vm-bb-yarddots","tn-map","vm-tn-map","tn-offseason","cc-map","vm-cc-map","hb-surv","vm-hb-surv","mc-trend","vm-mc-trend","vm-ny-c4","vm-sl-map","vm-sq-map","vm-ut-ts","vm-wp-c0","vm-mt-flow"],
   music: ["cc-map","vm-cc-map","hb-surv","vm-hb-surv","da-skulls","vm-da-c2"],
   sound: ["mc-trend","vm-mc-trend"]
 };

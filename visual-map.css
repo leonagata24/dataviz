@@ -177,3 +177,12 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-event
 .mbtn:focus-visible { outline: 2px solid #ffb347; outline-offset: 2px; }
 .mbtn span { font-size: 10px; }
 @media (max-width: 700px) { .mbtn { bottom: calc(var(--fh, 0px) + 42px); } }
+/* video dock: tablets and larger only (the script never creates it on phones) */
+.vdock { position: fixed; z-index: 3; left: max(14px, env(safe-area-inset-left)); bottom: max(34px, calc(env(safe-area-inset-bottom) + 24px)); width: clamp(240px, 24vw, 340px); border-radius: 12px; overflow: hidden; background: rgba(21,16,12,.88); border: 1px solid rgba(226,197,155,.35); box-shadow: 0 8px 26px rgba(0,0,0,.45); transition: opacity .25s; }
+.vdock .vtog { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; border: 0; background: transparent; color: #F3E8D9; font: 600 11px var(--mono, ui-monospace, monospace); letter-spacing: .08em; text-transform: uppercase; padding: 8px 12px; cursor: pointer; min-height: 32px; }
+.vdock .vtog:focus-visible { outline: 2px solid #E2C59B; outline-offset: -2px; }
+.vdock .vtog i { font-style: normal; font-size: 16px; line-height: 1; }
+.vdock .vbody { aspect-ratio: 16 / 9; background: #000; }
+.vdock .vbody iframe { width: 100%; height: 100%; border: 0; display: block; }
+body.open .vdock { opacity: 0; visibility: hidden; pointer-events: none; }
+@media (max-width: 767px) { .vdock { display: none !important; } }
