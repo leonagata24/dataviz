@@ -170,7 +170,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-event
 
 .hint { text-shadow: 0 0 6px #15100c, 0 0 3px #15100c; color: #E8DCC8; }
 
-@media (max-width: 700px) { body:not(.home-map) #scene { top: var(--st, 0px); height: calc(100% - var(--st, 0px)); inset: var(--st, 0px) 0 0 0; } }
+@media (max-width: 700px) { body:not(.home-map) #scene { top: var(--st, 0px); height: calc(100% - var(--st, 0px) - var(--sb, 0px)); inset: var(--st, 0px) 0 auto 0; } }
 
 .mbtn { position: fixed; z-index: 6; left: max(12px, env(safe-area-inset-left)); bottom: calc(var(--fh, 0px) + 12px); display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; min-height: 36px; border-radius: 99px; border: 1px solid rgba(226,197,155,.5); background: rgba(21,16,12,.86); color: #F3E8D9; font: 600 12px/1 var(--sans, Sora, system-ui, sans-serif); cursor: pointer; }
 .mbtn:hover { background: rgba(43,33,25,.95); }

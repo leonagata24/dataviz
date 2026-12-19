@@ -51,7 +51,7 @@ if (CFG.video && !CFG.home) {
     d.innerHTML = `<button type="button" class="vtog" aria-expanded="false" aria-controls="vdbody"><span>\u25B6 ${v.label || "Watch"}</span></button><div class="vbody" id="vdbody" hidden></div>`;
     const tg = d.querySelector(".vtog"), bd = d.querySelector(".vbody");
     tg.addEventListener("click", () => {
-      const on = tg.getAttribute("aria-expanded") !== "true"; tg.setAttribute("aria-expanded", on); bd.hidden = !on; d.classList.toggle("openv", on); document.body.classList.toggle("vplay", on);
+      const on = tg.getAttribute("aria-expanded") !== "true"; tg.setAttribute("aria-expanded", on); bd.hidden = !on; d.classList.toggle("openv", on); document.body.classList.toggle("vplay", on); [30, 250, 700].forEach((t) => setTimeout(() => typeof placeSum === "function" && placeSum(), t));
       tg.firstElementChild.textContent = on ? "\u2715 Close" : "\u25B6 " + (v.label || "Watch");
       bd.innerHTML = on ? frame() : "";
     });
@@ -401,7 +401,9 @@ function placeSum() {
   const b = $(".bar"), m = $("#sum"); if (b && m) m.style.top = b.offsetHeight + "px";
   // On phones the summary box would sit on top of the charts, so the map starts below it instead.
   const off = b && m && innerWidth <= 700 && !CFG.home ? Math.ceil(m.getBoundingClientRect().bottom + 4) : 0;
-  if (off !== placeSum.off) { placeSum.off = off; document.documentElement.style.setProperty("--st", off + "px"); if (renderer && camera) resize(); }
+  // While the phone video plays, the map also stops above the small player so nothing is hidden behind it.
+  const dk = document.querySelector(".vdock.openv"), sb = dk && !CFG.home ? Math.max(0, Math.ceil(innerHeight - dk.getBoundingClientRect().top + 6)) : 0;
+  if (off !== placeSum.off || sb !== placeSum.sb) { placeSum.off = off; placeSum.sb = sb; const rs = document.documentElement.style; rs.setProperty("--st", off + "px"); rs.setProperty("--sb", sb + "px"); if (renderer && camera) resize(); }
 }
 placeSum(); addEventListener("resize", placeSum); document.fonts && document.fonts.ready.then(placeSum);
 
