@@ -132,9 +132,6 @@ function labelSprite(text) {
 function build() {
   scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x15100c, 40, 130);
   camera = new THREE.PerspectiveCamera(42, 1, .1, 200);
-  const stars = new Float32Array(900); for (let i = 0; i < 900; i++) stars[i] = (Math.random() - .5) * 70;
-  const sg = new THREE.BufferGeometry(); sg.setAttribute("position", new THREE.BufferAttribute(stars, 3));
-  scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xE2C59B, size: .06, transparent: true, opacity: .45 })));
   meshGroup = new THREE.Group(); scene.add(meshGroup);
   NODES.forEach((n) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 4.4), new THREE.MeshBasicMaterial({ map: textureFor(n), transparent: true }));
