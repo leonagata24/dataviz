@@ -33,6 +33,7 @@
     "ap-mapv": ["#vd .card"],
     "sq-map": ["#run", ".card"],
     "da-skulls": ["#c2", ".card"],
+    "ut-ts": ["#c-ts", ".card"],
     /*VM-BEGIN*/
     "vm-bw-c1": ["#c1",".card"],
     "vm-bw-c1b": ["#c1b",".card"],
@@ -112,6 +113,11 @@
     "vm-sq-app": ["#c-app",".card"],
     "vm-sq-fur": ["#c-fur",".card"],
     "vm-sq-abv": ["#c-abv",".card"],
+    "vm-ut-ts": ["#c-ts",".card"],
+    "vm-ut-c1": ["#c-1",".card"],
+    "vm-ut-c2": ["#c-2",".card"],
+    "vm-ut-c3": ["#c-3",".card"],
+    "vm-ut-c4": ["#c-4",".card"],
     /*VM-END*/
   };
 
@@ -154,7 +160,7 @@
     var CTRL = {
       "mn-dist": [".ctrl", ".note"], "hb-surv": [".replay", ".note", ".chart-src"], "cc-map": [".slider", ".ticks", ".note-s", ".why", ".chart-src"],
       "lk-matrix": [".cap"], "sq-map": ["#sel", ".cap"], "pz-ai": [".chart-src"], "mc-trend": [".hint", ".chart-src"], "tn-offseason": [".chart-src"], "tn-map": [".controls", ".anim", ".chart-src"],
-      "bb-stops": [".bb-chips", ".bb-note", ".chart-src"], "bw-animals": [".controls", ".cstat", ".sec-p", ".chart-src", ".tbl"], "uf-rate": [".controls", ".cstat", ".sec-p", ".chart-src"], "cf-scatter": [".fp", ".chart-src"], "hk-dots": [".nB"], "ap-map": [".dchips", ".mcap"], "ap-c1": [".cap"], "ap-c2": [".cap"], "ap-c3": [".cap"], "ap-mapv": [".mcap"], "da-skulls": [".mag"]
+      "bb-stops": [".bb-chips", ".bb-note", ".chart-src"], "bw-animals": [".controls", ".cstat", ".sec-p", ".chart-src", ".tbl"], "uf-rate": [".controls", ".cstat", ".sec-p", ".chart-src"], "cf-scatter": [".fp", ".chart-src"], "hk-dots": [".nB"], "ap-map": [".dchips", ".mcap"], "ap-c1": [".cap"], "ap-c2": [".cap"], "ap-c3": [".cap"], "ap-mapv": [".mcap"], "da-skulls": [".mag"], "ut-ts": [".ctl", ".replay-row", ".chart-src"]
     }[key] || (/^vm-/.test(key) ? [".chart-src", ".replay", ".replay-row", ".swipe"] : []); /*VMCTRL*/
     for (var c = 0; c < CTRL.length; c++) {
       var hits = el.querySelectorAll(CTRL[c]);

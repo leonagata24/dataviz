@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs Take the UK’s Temperature: 142 years of the Met Office thermometer · UK Mean Temperature</title>
+<meta name="description" content="MakeoverMonday 2026 Week 32: the Met Office’s UK mean temperature for every month, season and year from 1884 to July 2026, redrawn as an animated time series. Is a pug’s year really hotter, which month warmed fastest, whatever happened to a proper freeze, and when did “normal” stop being normal? With a full data quality audit.">
+<script src="../visual-toggle.js?v=1"></script><script src="../embed.js?v=19">
+</script>
+<script defer src="../analytics.js"></script>
+<script defer src="../stat-info.js?v=1"></script>
+<script defer src="../feedback.js?v=2"></script>
+<link rel="stylesheet" href="../pug-header.css">
+<style>
+:root {
+  color-scheme: light;
+  --disp: "Sora", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --fg: #2a1d17; --muted: #6b5546; --second: #46342a; --bg: #f5ede2; --panel: #fffaf2; --line: #e5d5bf;
+  --grid: #efe3d1; --axis: #a58e78;
+  --or: #e0701a; --or-l: #f3a95e; --or-d: #a8480c;
+  --rd: #c63a2b; --rd-d: #8c0b2b;
+  --gr: #2e7d3c; --gr-l: #86c27c; --gr-d: #1b5628;
+  --hot-a: #7a1a12; --hot-b: #3a0d0a; --sheet: #fffaf2; --ring: #8a7360;
+  --ok: #1f6b2f; --warn: #8a5800; --bad: #a3420c; --shadow: 0 6px 20px rgba(70,30,10,.16);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --fg: #f6ebdf; --muted: #c9b19d; --second: #e3d1bf; --bg: #18100d; --panel: #231916; --line: #3a2b25;
+  --grid: #2f231e; --axis: #7d6757;
+  --or: #ff9a3c; --or-l: #ffc07a; --or-d: #e0701a;
+  --rd: #ff6a55; --rd-d: #ff9a8a;
+  --gr: #5fd16f; --gr-l: #9fe29f; --gr-d: #36a64a;
+  --hot-a: #5a120c; --hot-b: #260806; --sheet: #2b1f1a; --ring: #c9b19d;
+  --ok: #6fd07f; --warn: #e0a020; --bad: #ffb070; --shadow: 0 6px 20px rgba(0,0,0,.55);
+} }
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--disp); font-size: 14.5px; line-height: 1.55; }
+b, strong { font-weight: 600; }
+a { color: inherit; }
+.wrap { max-width: 70rem; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { padding-top: 16px; display: grid; gap: 10px; }
+.credits { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; align-items: center; }
+.disclaimer { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+/* hero: a thermometer-red weather log, with the 142 annual "warming stripes" as its picture */
+.hero { position: relative; margin-top: 14px; border-radius: 22px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  background: radial-gradient(120% 140% at 85% 10%, var(--hot-a), var(--hot-b)); color: #fff1e4; border: 2px solid var(--rd-d); }
+.hero-t, .hero-art { position: relative; z-index: 1; }
+.hero-t { padding: clamp(22px, 4vw, 44px); display: grid; gap: 14px; align-content: start; }
+.eyebrow { font: 500 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; margin: 0; color: #ffcfa8; }
+.title { font-family: var(--disp); font-weight: 700; font-size: clamp(2rem, 5.2vw, 3.4rem); line-height: 1.05; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+.lede { line-height: 1.6; margin: 0; font-size: 15px; }
+.lede a { font-weight: 600; }
+.reading { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; font: 500 12px var(--mono); max-width: 38rem; border-top: 1.5px dashed rgba(255,241,228,.5); padding-top: 10px; margin: 0; }
+.reading dt { text-transform: uppercase; letter-spacing: .08em; color: #ffcfa8; } .reading dd { margin: 0; }
+.hero-art { position: relative; min-height: 340px; display: grid; }
+.hero-art svg.stripes { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--hot-b) 0%, rgba(58,13,10,.5) 18%, rgba(58,13,10,0) 50%); pointer-events: none; }
+.hero-art .badge { position: absolute; right: 14px; top: 14px; z-index: 2; width: 62px; height: 62px; border-radius: 50%; background: var(--hot-b); border: 2px solid #ffcfa8; display: grid; place-items: center; }
+.hero-art .badge img { width: 46px; height: auto; display: block; }
+.hero-art .credit { position: absolute; right: 12px; bottom: 8px; max-width: calc(100% - 24px); z-index: 2; margin: 0; font: 500 10.5px/1.35 var(--mono); color: #fff1e4; background: rgba(58,13,10,.82); padding: 4px 10px; border-radius: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.hero-art .credit i { display: inline-block; width: 70px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--s0), var(--s1), var(--s2), var(--s3), var(--s4)); }
+@media (max-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr); } .hero-art { order: -1; min-height: 220px; } .hero-art::after { background: linear-gradient(0deg, var(--hot-b) 0%, rgba(58,13,10,0) 45%); } }
+
+main { display: grid; gap: 22px; padding-block: 22px 64px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: 12px; }
+.tile { display: grid; align-content: start; gap: 4px; background: var(--panel); border-radius: 16px; padding: 16px 16px 14px; border-top: 5px solid var(--tc, var(--or)); }
+.tile-l, .tile-s { font-size: 12.5px; color: var(--muted); }
+.tile-v { font-weight: 700; letter-spacing: -.03em; font-size: 1.9rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+.sec { position: relative; background: var(--panel); border-radius: 20px; padding: clamp(16px, 3vw, 28px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; border: 1px solid var(--line); }
+.fh { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: center; }
+.fb { grid-row: span 2; width: 58px; height: 74px; border-radius: 8px; background: var(--sheet); color: var(--fg); border: 1.5px solid var(--axis); border-top: 14px solid var(--rd); display: grid; place-items: center; text-align: center; font: 600 10.5px/1.1 var(--mono); text-transform: uppercase; letter-spacing: .04em; padding: 4px 2px 2px; }
+.fb b { display: block; font: 700 24px var(--disp); letter-spacing: 0; }
+.qn { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); align-self: end; }
+.fh h2 { margin: 0; font-weight: 700; font-size: clamp(1.15rem, 2.6vw, 1.6rem); line-height: 1.2; letter-spacing: -.02em; align-self: start; text-wrap: balance; }
+.sec p { margin: 0; }
+.ans { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; background: var(--bg); border-radius: 12px; padding: 10px 14px; }
+.stamp { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; border: 1.5px solid var(--or); color: var(--or-d); padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stamp { color: var(--or); } }
+.pen { font-style: italic; color: var(--muted); font-size: 13.5px; border-left: 3px solid var(--or); padding-left: 10px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 10px; position: relative; }
+.card > svg, .host > svg { width: 100%; height: auto; display: block; overflow: visible; }
+.cap { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--second); margin: 2px 0 8px; align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.sw.sq { border-radius: 3px; }
+.sw.or { background: var(--or); } .sw.orl { background: var(--or-l); } .sw.rd { background: var(--rd); } .sw.rdd { background: var(--rd-d); } .sw.gr { background: var(--gr); } .sw.grd { background: var(--gr-d); }
+.sw.ln { width: 18px; height: 3px; border-radius: 2px; background: var(--second); opacity: .75; }
+.sw.dash { width: 18px; height: 0; border-radius: 0; border-top: 2px dashed var(--gr); background: none; }
+.sw.dash2 { width: 18px; height: 0; border-radius: 0; border-top: 2px dashed var(--gr-d); background: none; }
+.sw.grad { width: 90px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, var(--r0), var(--r1), var(--r2), var(--r3), var(--r4)); }
+.cav { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; }
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; min-width: 760px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { background: var(--bg); font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--second); }
+tr:last-child td { border-bottom: 0; }
+.v { font: 600 11px var(--mono); padding: 2px 7px; border-radius: 6px; white-space: nowrap; border: 1.5px solid currentColor; }
+.v.ok { color: var(--ok); } .v.warn { color: var(--warn); } .v.bad { color: var(--bad); }
+.pug-note { display: flex; gap: 14px; align-items: center; background: var(--panel); border: 1px dashed var(--or); border-radius: 16px; padding: 14px 18px; }
+.pug-note img { width: 56px; height: auto; flex: none; }
+.pug-note b { display: block; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.foot { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; font-size: 12px; color: var(--muted); }
+
+/* the animated time series */
+.ctl { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 12.5px; color: var(--second); margin: 0 0 8px; }
+.ctl label { display: inline-flex; align-items: center; gap: 8px; }
+.ctl input[type=range] { width: 150px; accent-color: var(--rd); }
+.ctl output { font: 600 12px var(--mono); min-width: 3.2em; color: var(--fg); }
+.replay-row { display: flex; justify-content: flex-end; margin-top: 8px; }
+.replay { font: 600 12px var(--disp); background: var(--panel); color: var(--fg); border: 1.5px solid var(--axis); border-radius: 99px; padding: 5px 13px; cursor: pointer; }
+.replay:hover, .replay:focus-visible { border-color: var(--or); outline: none; }
+.host { width: 100%; }
+#tt { position: fixed; z-index: 20; pointer-events: none; background: var(--fg); color: var(--bg); font: 500 12px var(--disp); padding: 6px 9px; border-radius: 8px; max-width: 260px; opacity: 0; transition: opacity .12s; white-space: nowrap; }
+#tt.on { opacity: 1; }
+
+/* chart text and marks (colors follow light and dark mode through the variables) */
+.ax text, .lab { fill: var(--second); font: 500 12px var(--disp); }
+.ax .t { fill: var(--muted); font: 600 11.5px var(--disp); }
+.ax line.g { stroke: var(--grid); stroke-width: 1; }
+.ax line.a { stroke: var(--axis); stroke-width: 1.2; }
+.pl { fill: var(--second); font: 600 11px var(--disp); }
+.yr { fill: var(--fg); font: 700 26px var(--mono); letter-spacing: -.03em; }
+.val { fill: var(--fg); font: 600 11.5px var(--mono); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
+.lab.b { font-weight: 700; fill: var(--fg); }
+.lab.halo { paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
+.ref { stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+html.pug-embed .replay-row, html.pug-embed .ctl { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="credits pug-hdr">
+      <a class="home pug-home" href="https://leonagata24.github.io/dataviz/">The Pugs’ Data Viz Studies</a>
+      <span class="pug-ai">Pugs do use AI assistants for science.</span>
+      <span><b>MakeoverMonday 2026 · Week 32</b></span>
+      <span>Project: <a href="https://makeovermonday.vercel.app/dataset/met-office-average-air-temperatures" target="_blank" rel="noopener">MakeoverMonday</a></span>
+      <span>Article: <a href="https://www.theguardian.com/uk-news/2026/jan/02/2025-uk-warmest-and-sunniest-year-on-record-met-office" target="_blank" rel="noopener">The Guardian</a></span>
+      <span>Data: <a href="https://www.metoffice.gov.uk/pub/data/weather/uk/climate/datasets/Tmean/date/UK.txt" target="_blank" rel="noopener">Met Office, UK mean temperature</a></span>
+    </div>
+    <p class="disclaimer">Every figure on this page is computed from the MakeoverMonday file (the Met Office UK mean temperature series, 1884 to July 2026) and was recomputed with separately written code. The data belong to the Met Office; this page is not affiliated with it. The file has no sunshine data, so the Guardian article’s “sunniest” claim cannot be checked here.</p>
+  </div>
+
+  <header class="hero">
+    <div class="hero-t">
+      <p class="eyebrow">Met Office · UK mean temperature · 1884 to July 2026</p>
+      <h1 class="title">The pugs take the UK’s temperature</h1>
+      <p class="lede">Since 1884 the Met Office has logged one number for the whole country: the <b>UK’s average temperature</b>, for every month, season and year. The file holds <b>2,422 values</b>. The pugs redrew the original Tableau chart as <b>17 animated time series</b>, then asked four questions: is a pug’s year really hotter than a Victorian pug’s, <b>which month warmed fastest</b>, whatever happened to a proper freeze, and when did “normal” stop being normal. A pug, with that nose, overheats easily, so the pugs have a personal stake.</p>
+      <dl class="reading">
+        <dt>Question</dt><dd>Is the UK getting hotter, and in which months?</dd>
+        <dt>Crowd</dt><dd>142 complete years, 17 periods each</dd>
+        <dt>Team</dt><dd>Three pugs, one very warm sofa</dd>
+      </dl>
+    </div>
+    <div class="hero-art">
+      <svg class="stripes" id="stripes" role="img" aria-label="Warming stripes: one stripe for each year from 1884 to 2025, colored from pale peach for the coolest years to deep crimson for the warmest, with the darkest stripes at the right-hand end" preserveAspectRatio="none"></svg>
+      <span class="badge" aria-hidden="true"><img src="../pug-head.png" alt=""></span>
+      <p class="credit">Each stripe is one year, 1884 to 2025 <i id="stripe-leg"></i> annual mean 7.0 to 10.1 °C. Source: Met Office.</p>
+    </div>
+  </header>
+
+  <main>
+  <section class="tiles" aria-label="Key numbers">
+    <div class="tile" style="--tc:var(--rd)"><span class="tile-l">Warmest year in the file</span><span class="tile-v">10.1 °C</span><span class="tile-s">2025, ahead of 2022 (10.03) and 2023 (9.97)</span></div>
+    <div class="tile" style="--tc:var(--or)"><span class="tile-l">Then and now</span><span class="tile-v">+1.7 °C</span><span class="tile-s">2016–2025 average (9.65) against 1884–1900 (7.96)</span></div>
+    <div class="tile" style="--tc:var(--rd)"><span class="tile-l">Fastest-warming month</span><span class="tile-v">October</span><span class="tile-s">+0.15 °C per decade, 95% range 0.12 to 0.19</span></div>
+    <div class="tile" style="--tc:var(--gr)"><span class="tile-l">Months below 0 °C since 2011</span><span class="tile-v">0</span><span class="tile-s">the last was December 2010 (−0.9 °C)</span></div>
+  </section>
+
+  <section class="sec" id="s0">
+    <div class="fh"><span class="fb">The<br>original<b>★</b></span><span class="qn">The makeover</span><h2>One bar per year, 17 times, set in motion</h2></div>
+    <div class="ans"><span class="stamp">Every panel climbs</span><span>The pugs kept the original’s design: 12 months, the year and four seasons, one bar per year from 1884 to 2026, colored by temperature, with a smooth trend line. Then they let the bars <b>grow year by year</b>, so each panel visibly climbs. In all 17, recent bars sit higher than the Victorian ones.</span></div>
+    <p>Hover over a panel to read a year’s value, and use the sliders to narrow the years (the trend line refits to the years shown). Bars start at 0 °C, as in the original. The pugs kept the original’s red color scale but swapped the pale blue for below-zero bars for the palest peach, in line with the site’s palette: the 13 months below freezing are the shortest, palest bars on the page.</p>
+    <div class="card" id="c-ts">
+      <div class="legend"><span><i class="sw grad"></i>Mean temperature, <span id="rl0">−2.3</span> to <span id="rl1">17.8</span> °C</span><span><i class="sw ln"></i>Cubic trend line, fitted to the years shown, as in the original</span><span>Each bar is one year</span></div>
+      <div class="ctl"><label>From year <input type="range" id="yf" min="1884" max="2026" value="1884" aria-label="First year shown"><output id="yfo">1884</output></label><label>To year <input type="range" id="yt" min="1884" max="2026" value="2026" aria-label="Last year shown"><output id="yto">2026</output></label></div>
+      <div class="host" id="ts-host"></div>
+      <div class="replay-row"><button class="replay" id="replay" type="button" aria-label="Replay the time series animation">↻ Replay</button></div>
+      <p class="cap chart-src">Source: Met Office, UK mean temperature series (MakeoverMonday file), 1884 to July 2026. 2026 has January to July, Winter and Spring only, so Summer, Autumn and Annual end in 2025; Winter starts in 1885. Panels are in the original chart’s order.</p>
+    </div>
+    <p class="pen">The pugs note that a chart with 2,400 bars is the closest thing they have ever seen to a good pile of kibble.</p>
+  </section>
+
+  <section class="sec" id="s1">
+    <div class="fh"><span class="fb">Entry<b>I</b></span><span class="qn">The reframe</span><h2>Is a pug’s year really hotter than a Victorian pug’s?</h2></div>
+    <div class="ans"><span class="stamp">About 1.7 °C hotter</span><span>The UK’s average annual temperature in <b>2016–2025 was 9.65 °C</b>, against <b>7.96 °C in 1884–1900</b>. <b>2025</b> is the warmest of the 142 complete years at <b>10.1 °C</b>, and all ten warmest years are 2006 or later.</span></div>
+    <p>The file agrees with the Guardian’s headline that 2025 was a record year: it tops the annual list, ahead of 2022 (10.03 °C) and 2023 (9.97 °C). Only 4 of the 28 years that beat the 1991–2020 average of 9.14 °C came before 1990 (1921, 1949, 1959 and 1989), and since 2000 only one year, 2010, fell below the 1961–1990 average of 8.31 °C. The dots are single years, so one cold year can sit below the line; the dark line averages ten years to show the drift.</p>
+    <div class="card" id="c-1">
+      <div class="legend" id="lg1"></div>
+      <div class="host" id="h1"></div>
+      <p class="cap">Source: Met Office, UK mean temperature series (MakeoverMonday file), annual means, 1884 to 2025 (2026 is incomplete). Dashed lines: the 1961–1990 and 1991–2020 averages stored in the file, which match the file’s own annual values to two decimals.</p>
+    </div>
+    <p class="pen">The pugs insist that, whatever the thermometer says, the sofa was always the warmest spot in the house.</p>
+  </section>
+
+  <section class="sec" id="s2">
+    <div class="fh"><span class="fb">Entry<b>II</b></span><span class="qn">Wait, really?</span><h2>Which month do the pugs sweat through the most?</h2></div>
+    <div class="ans"><span class="stamp">October, but it’s close</span><span><b>October</b> warmed fastest, <b>+0.15 °C per decade</b> (95% range 0.12 to 0.19), then <b>March</b> at +0.14 (0.09 to 0.18). The slowest are <b>June</b> at +0.07 (0.03 to 0.12) and <b>January</b> at +0.08 (0.01 to 0.14). All 17 ranges sit above zero.</span></div>
+    <p>The straight-line trend across all periods is +0.10 °C per decade (0.07 to 0.13), about 1.3 °C between 1884–1913 and 1996–2025. Comparing those two 30-year spans, October gained 1.8 °C and June 0.9 °C. But the ranges overlap heavily, so the order of the middle months is not meaningful: the safe reading is that every month and every season warmed, and October and March may have warmed a little more than June and January. Trends are least-squares slopes for 1884–2025; the ranges come from a block bootstrap (4,000 resamples, 10-year blocks) that allows for neighboring years being alike.</p>
+    <div class="card" id="c-2">
+      <div class="legend" id="lg2"></div>
+      <div class="host" id="h2"></div>
+      <p class="cap">Source: Met Office, UK mean temperature series (MakeoverMonday file), 1884 to 2025 for every period (Winter from 1885). Whiskers: 95% block-bootstrap ranges.</p>
+    </div>
+    <p class="pen">The pugs refuse to name a favorite month. They are, however, in favor of the one in which the garden hose is out.</p>
+  </section>
+
+  <section class="sec" id="s3">
+    <div class="fh"><span class="fb">Entry<b>III</b></span><span class="qn">Weirdest outlier</span><h2>Whatever happened to a proper freeze?</h2></div>
+    <div class="ans"><span class="stamp">Last one: December 2010</span><span>Only <b>13 months</b> in the file averaged below 0 °C: 3 before 1940, <b>9 between 1940 and 1989</b>, and 1 since, <b>December 2010 (−0.9 °C)</b>. The coldest month of each year averaged <b>1.9 °C</b> in 1884–1913 and <b>3.3 °C</b> in 1996–2025.</span></div>
+    <p>The hot end moved too: the warmest month of the year averaged 14.6 °C in 1884–1913 and 15.8 °C in 1996–2025. The two ends shifted by about the same amount (+1.3 °C and +1.2 °C), and their trends, +0.09 and +0.10 °C per decade, cannot be told apart. The coldest month on record is February 1895 (−2.3 °C) and the warmest July is 2006 (17.8 °C); July 2026 (17.4 °C, file ends in July) is already second, ahead of 2018 (17.2 °C).</p>
+    <div class="card" id="c-3">
+      <div class="legend" id="lg3"></div>
+      <div class="host" id="h3"></div>
+      <p class="cap">Source: Met Office, UK mean temperature series (MakeoverMonday file), 1884 to 2025: the warmest and the coldest of the 12 monthly means in each year. 2026 is excluded because the year is incomplete.</p>
+    </div>
+    <p class="pen">The pugs have never seen a month below freezing and plan to keep it that way, indoors.</p>
+  </section>
+
+  <section class="sec" id="s4">
+    <div class="fh"><span class="fb">Entry<b>IV</b></span><span class="qn">Plot twist</span><h2>When did “normal” stop being normal?</h2></div>
+    <div class="ans"><span class="stamp">Around the 1990s</span><span>In <b>2016–2025, 81 of 120 months (68%)</b> were warmer than the same month’s 1991–2020 average, and <b>107 of 120 (89%)</b> were warmer than its 1961–1990 average. In the 1960s only <b>16 of 120 (13%)</b> beat the 1991–2020 normal.</span></div>
+    <p>A normal should be beaten by about half the months in its own era, and 1991–2020 is: 43% in the 1990s, 59% in the 2000s and 53% in the 2010s. The older 1961–1990 normal stopped being normal sooner: in the 2000s, <b>100 of 120 months (83%)</b> were warmer than it. Months are counted as warmer only if strictly above the file’s average for that calendar month; the first and last bars hold six years (72 months) each.</p>
+    <div class="card" id="c-4">
+      <div class="legend" id="lg4"></div>
+      <div class="host" id="h4"></div>
+      <p class="cap">Source: Met Office, UK mean temperature series (MakeoverMonday file), monthly means 1884 to 2025 against the file’s 1961–1990 and 1991–2020 monthly averages; 120 months per decade, 72 in the two six-year periods.</p>
+    </div>
+    <p class="pen">The pugs say a normal is whatever the sofa temperature was when they last checked.</p>
+  </section>
+
+  <section class="sec" id="caveats">
+    <div class="fh"><span class="fb">Fine<br>print</span><span class="qn">What this page cannot say</span><h2>Caveats, in five bullets</h2></div>
+    <ul class="cav">
+      <li><b>One number for a whole country.</b> The series is a UK average: no stations, no regions, no day-to-day heat or cold, and no uncertainty range. A hot month on average can still hide a cold week.</li>
+      <li><b>2026 is incomplete.</b> The file has January to July plus Winter and Spring, but no Summer, Autumn or Annual. 2026 appears in the animated chart, as in the original, and is left out of every annual comparison, trend and count; the latest months may be revised.</li>
+      <li><b>Trend lines are descriptions.</b> The animated chart’s cubic line bends at both ends, as in the original, and says nothing about the future. Entry II’s straight lines come with block-bootstrap ranges, but 142 neighboring years are still one history, not 142 independent tries.</li>
+      <li><b>“Warmer than normal” uses the file’s own normals.</b> Ties do not count as warmer, and the 1991–2020 normal contains the warm decades it is compared with.</li>
+      <li><b>“Warmest” means warmest in this file.</b> The page makes no claim about earlier centuries or about sunshine, and the pugs’ remarks about sofas are unscientific.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="audit">
+    <div class="fh"><span class="fb">Audit<br>✓</span><span class="qn">Data quality audit · one file, 2,422 rows</span><h2>Does this data smell right?</h2></div>
+    <div class="ans"><span class="stamp">Fresh and clean</span><span>The file is complete and consistent apart from two known gaps: 2026 stops in July, and Winter 1884 needs a December that is not in the series. Every annual and seasonal value agrees with its monthly values to rounding.</span></div>
+    <p class="pen">Smells like a well-kept weather log written down by a very tidy committee.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Check</th><th>Result</th><th>What was found</th><th>What was done</th></tr></thead>
+      <tbody>
+      <tr><td>Structure</td><td><span class="v ok">Clean</span></td><td>One CSV, 2,422 rows and 6 columns (year, period, value type, mean temperature, two baseline columns). No blank values and no duplicate year and period pairs. Value types: 1,711 monthly, 569 seasonal, 142 annual.</td><td>None needed.</td></tr>
+      <tr><td>Coverage</td><td><span class="v ok">142 full years</span></td><td>1884 to 2025 each hold 17 values (12 months, 4 seasons, the year), except 1884, which has no Winter. 2026 holds 9: January to July, Winter and Spring.</td><td>Annual comparisons and trends use 1884–2025; 2026 appears only in the animated chart.</td></tr>
+      <tr><td>Winter 1884</td><td><span class="v warn">1 missing</span></td><td>A UK winter is December of the previous year plus January and February, and December 1883 is not in the series, so Winter starts in 1885.</td><td>Winter trends run 1885–2025.</td></tr>
+      <tr><td>2026 is partial</td><td><span class="v warn">No Summer, Autumn, Annual</span></td><td>The file stops after July 2026, so there is no 2026 Summer, Autumn or Annual value. The latest months of a climate series may be revised.</td><td>Stated in the caveats and every chart source line; July 2026 is called “second warmest July” only as of the file.</td></tr>
+      <tr><td>Annual and seasons against months</td><td><span class="v ok">Consistent</span></td><td>The mean of the 12 monthly values differs from the file’s Annual by at most 0.07 °C (1895), and Spring, Summer and Autumn differ from the mean of their three months by at most 0.06 °C (Summer 1997). Winter cannot be rebuilt from the file because it needs the previous December.</td><td>The file’s published seasonal and annual values are used as given.</td></tr>
+      <tr><td>Value range</td><td><span class="v ok">Plausible</span></td><td>Monthly means run from −2.3 °C (February 1895) to 17.8 °C (July 2006). The 13 months below 0 °C include the well-known cold winters of 1947 and 1963.</td><td>None needed.</td></tr>
+      <tr><td>Baselines</td><td><span class="v ok">Match</span></td><td>The two baseline columns hold one value per period (17 periods each). The mean of the annual values over 1961–1990 is 8.31 °C and over 1991–2020 is 9.14 °C, the same as the file’s Annual baselines.</td><td>Used as given for Entries I and IV.</td></tr>
+      <tr><td>Precision</td><td><span class="v ok">As published</span></td><td>Monthly values have one decimal; seasonal and annual values have two (trailing zeros are dropped in the file).</td><td>Tiles and text round further; shares are computed from the unrounded counts.</td></tr>
+      <tr><td>Provenance</td><td><span class="v warn">Reshaped file</span></td><td>The file is a long-format reshape of the Met Office’s UK.txt table. It carries no station counts, area weighting notes or uncertainty.</td><td>Stated in the caveats.</td></tr>
+      <tr><td>Data age</td><td><span class="v ok">Current</span></td><td>The file runs to July 2026.</td><td>Labeled “to July 2026” in the chart sources.</td></tr>
+      <tr><td>Second opinion</td><td><span class="v ok">Matches</span></td><td>Every count, mean, share and trend on the page (annual records, 30-year means, the 13 months below 0 °C, the monthly shares against both normals, and the 17 trend ranges) was recomputed with separately written code; the trend ranges use a fixed random seed.</td><td>None needed.</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <div class="pug-note"><img src="../pug-head.png" alt=""><p><b>Closing entry</b>The pugs’ field report: found one very warm country, measured it 2,422 times, and would like it entered that the sofa is still the best thermometer in the house.</p></div>
+
+  <footer class="foot">
+    <span>Source: <a href="https://www.metoffice.gov.uk/pub/data/weather/uk/climate/datasets/Tmean/date/UK.txt" target="_blank" rel="noopener">Met Office</a>, for <a href="https://makeovermonday.vercel.app/dataset/met-office-average-air-temperatures" target="_blank" rel="noopener">MakeoverMonday</a> 2026 Week 32.</span>
+    <span>Pug art by the daughter of the human we own.</span>
+  </footer>
+  </main>
+</div>
+<div id="tt" role="status"></div>
+<script>
+(function () {
+"use strict";
+const D = {"v":{"January":[5.0,2.0,1.1,2.1,2.8,3.0,4.8,1.3,1.5,1.6,2.4,-0.7,3.9,0.9,5.7,3.4,3.5,2.9,3.6,3.0,3.4,3.4,4.3,3.0,2.2,2.9,2.5,3.3,2.8,3.4,2.8,3.0,6.3,1.1,2.6,2.3,3.8,5.7,2.9,4.9,3.8,4.5,3.8,3.7,4.2,1.0,4.2,2.6,5.4,1.9,3.9,4.0,2.6,4.2,4.7,3.0,-1.1,-0.2,1.0,3.9,5.1,-0.2,2.5,1.8,3.7,4.5,3.8,2.9,1.6,3.2,2.6,1.8,2.6,4.5,2.5,0.9,3.1,2.7,3.5,-1.8,3.2,2.4,2.2,3.7,3.5,4.4,2.9,3.9,3.1,3.9,5.1,5.3,4.6,1.9,2.3,-0.5,1.7,3.8,2.1,5.4,2.3,0.4,2.5,0.7,4.1,5.8,5.5,2.5,3.4,4.7,4.0,3.5,4.0,2.1,4.3,4.5,4.3,2.5,5.0,3.7,4.4,5.3,3.8,5.9,5.3,2.8,0.9,3.1,4.6,3.3,4.7,3.7,4.5,3.8,4.0,3.4,5.6,2.2,4.7,4.4,3.8,3.0,3.4],"February":[4.2,4.2,0.8,3.5,1.1,2.2,2.7,4.4,2.5,3.6,3.8,-2.3,4.2,4.5,3.6,4.0,1.2,1.6,0.8,5.7,2.4,4.1,2.2,2.1,4.4,2.7,3.8,3.8,4.1,3.9,5.5,3.1,2.7,1.0,5.4,1.1,5.0,4.2,3.6,4.5,2.8,3.9,5.5,3.7,4.8,0.3,1.7,2.9,3.1,3.2,3.8,4.6,1.9,4.0,4.1,4.8,2.0,2.3,0.1,5.2,2.9,5.9,4.8,-2.1,3.8,4.8,4.0,2.6,2.7,3.8,1.8,0.3,-0.2,3.9,3.5,3.8,2.6,5.8,3.7,-1.1,3.7,2.6,4.0,4.5,1.1,0.2,1.8,4.0,3.4,3.4,4.5,3.8,3.8,3.6,1.4,0.6,4.5,2.5,4.2,1.3,3.1,2.0,-1.1,2.9,3.9,4.9,5.9,1.3,4.8,4.6,2.4,5.0,2.0,5.3,6.8,4.2,5.1,3.4,5.5,3.4,4.3,3.7,3.4,5.1,4.9,3.7,1.8,5.3,4.2,2.7,5.2,3.5,3.8,5.2,2.3,6.0,5.1,4.1,5.6,5.8,6.3,4.6,5.6],"March":[5.1,3.5,2.9,3.3,2.1,3.8,5.0,2.9,1.9,6.2,5.6,4.2,5.4,5.2,3.5,4.2,2.7,3.4,5.5,5.5,3.4,5.6,3.9,5.4,3.3,2.5,5.2,4.2,6.0,4.8,4.8,4.2,2.4,2.4,4.9,2.5,5.8,5.8,4.0,5.6,3.1,4.1,5.4,6.1,4.9,5.6,4.0,3.0,4.1,6.3,4.0,5.7,5.8,2.4,8.0,5.0,4.8,3.9,4.0,5.9,4.5,7.2,4.5,2.1,7.3,4.3,6.5,3.2,5.5,5.1,4.7,2.6,5.3,7.9,2.6,6.2,5.3,7.2,1.8,4.9,3.6,4.1,5.6,5.8,5.2,2.6,3.0,4.4,5.4,5.4,4.6,3.9,4.0,5.8,5.5,3.4,3.7,6.3,5.0,5.5,3.9,3.7,4.3,3.3,5.1,6.0,7.2,6.6,6.1,5.6,6.0,4.2,3.7,7.1,6.7,6.2,6.5,4.0,6.4,6.7,5.7,6.4,3.9,6.3,5.1,6.1,5.1,5.8,7.7,2.2,6.7,5.5,5.3,7.3,3.8,6.8,5.6,6.4,6.7,5.7,6.7,7.0,7.0],"April":[6.2,6.6,6.3,5.4,5.3,6.0,6.2,5.1,6.2,8.9,8.5,7.1,7.9,5.8,7.3,6.5,7.1,7.2,6.5,5.4,7.5,6.0,6.1,6.5,5.0,7.3,5.9,6.5,7.8,6.7,8.6,6.8,7.0,4.3,5.9,6.2,6.8,7.3,4.6,6.3,6.0,6.3,8.1,6.7,7.1,5.6,7.1,6.6,5.6,7.9,6.5,6.8,5.4,7.9,6.8,7.3,7.2,5.5,7.8,9.1,8.7,8.6,8.5,7.2,7.8,8.6,6.3,5.5,8.3,6.1,6.7,8.2,5.7,7.6,6.4,8.0,8.0,8.4,6.5,7.2,7.6,6.9,5.8,6.8,6.9,6.3,5.5,6.7,7.3,5.9,7.1,7.1,7.0,6.0,5.5,6.4,7.7,6.8,7.6,5.5,7.2,7.2,4.8,8.7,7.1,5.5,7.0,6.9,7.4,8.2,6.9,7.6,7.5,7.9,6.6,8.3,6.7,6.6,8.2,8.8,8.5,7.9,7.4,10.2,7.0,8.9,7.9,10.7,6.3,6.3,9.2,7.9,6.5,8.0,8.4,8.4,9.1,5.7,8.1,7.8,8.3,9.6,9.0],"May":[9.7,7.6,8.8,8.7,9.2,11.4,10.5,8.2,9.9,11.5,7.9,10.9,11.0,8.6,9.1,8.5,9.1,10.4,7.5,9.6,9.4,9.7,8.9,9.1,10.9,9.5,9.9,11.4,10.4,10.0,9.4,9.3,9.9,10.8,11.3,11.6,10.2,10.0,10.8,8.0,9.7,10.1,8.9,9.4,9.6,9.9,9.5,9.9,9.1,10.5,9.8,9.0,10.1,10.7,9.3,10.1,11.2,8.2,9.6,10.3,9.8,10.5,9.5,11.4,9.9,9.7,9.9,8.7,11.6,11.2,10.1,8.4,10.5,9.2,9.4,11.2,11.4,9.7,8.9,9.1,11.5,10.0,9.7,8.8,8.4,9.7,11.2,10.3,9.4,9.8,9.7,8.6,10.3,9.2,10.4,8.4,10.0,10.2,10.1,8.9,8.9,9.6,9.8,9.0,10.5,11.3,11.2,9.9,11.9,10.0,9.3,10.2,8.0,10.2,11.5,11.5,10.8,11.3,10.7,10.7,11.0,10.0,10.7,10.6,12.1,10.8,9.7,11.0,10.5,9.5,11.2,9.5,11.3,12.0,12.0,10.0,11.4,9.1,11.8,11.6,13.1,12.0,12.0],"June":[12.5,12.3,11.9,14.3,11.8,14.0,12.4,13.2,11.7,14.1,12.3,13.1,14.2,13.3,12.3,14.0,13.2,12.3,12.1,11.6,12.2,13.5,12.9,11.1,12.8,11.0,13.1,13.0,12.4,12.7,13.1,12.8,10.6,13.2,11.9,12.5,12.9,13.0,12.2,11.2,12.3,13.4,12.3,10.8,11.2,11.8,13.6,12.5,12.7,14.0,13.4,13.2,13.2,12.6,12.6,12.9,14.9,13.3,12.6,12.9,12.1,12.9,11.8,13.7,12.2,13.4,14.3,12.2,12.5,12.9,12.1,12.3,11.7,13.4,12.3,13.5,14.4,12.8,12.2,13.3,12.3,12.8,13.8,12.7,13.2,12.6,14.6,11.1,10.5,13.3,12.3,13.0,14.9,11.2,12.3,12.7,12.5,12.0,13.6,12.7,13.1,11.3,13.2,11.3,13.3,12.9,12.4,11.0,14.3,13.3,12.8,12.9,12.9,12.6,12.7,12.4,13.2,12.6,13.1,14.5,13.9,14.1,14.5,13.7,12.9,13.7,14.1,12.6,12.3,12.8,14.2,12.6,13.9,14.4,14.8,13.2,14.0,14.2,13.9,15.8,12.9,15.2,15.6],"July":[14.5,14.5,14.2,15.6,12.3,13.6,13.0,13.7,12.8,14.8,14.6,13.7,14.6,14.9,13.8,15.5,15.7,16.3,13.0,13.6,15.1,15.6,14.1,13.0,14.3,13.3,13.1,16.0,14.4,13.5,14.6,13.4,13.9,14.6,14.0,12.9,12.9,16.2,12.3,15.6,13.8,15.3,15.4,14.5,14.3,14.4,14.0,14.0,14.6,16.3,16.3,15.4,14.1,14.5,13.6,13.9,13.6,15.4,14.0,14.6,14.9,15.2,14.5,15.2,14.2,15.6,14.6,14.7,15.0,14.1,12.9,15.9,14.2,14.7,14.4,15.4,13.8,13.6,13.2,13.5,14.3,12.5,13.5,14.8,13.5,15.1,13.5,15.1,14.1,14.3,13.5,15.5,16.5,14.6,13.3,14.4,13.3,14.1,15.1,17.1,15.2,14.5,14.2,14.5,13.5,16.4,15.2,15.9,14.7,13.7,16.0,16.6,14.7,15.3,14.1,15.9,14.1,15.2,14.4,16.2,14.4,15.3,17.8,14.2,15.3,15.1,15.6,14.2,14.1,17.0,16.3,14.4,15.3,15.1,17.2,16.4,14.3,16.6,16.5,15.0,14.8,16.8,17.4],"August":[15.3,12.4,14.1,14.0,12.8,13.4,13.1,13.0,13.6,15.8,13.2,14.3,13.0,14.9,14.7,16.3,13.8,14.4,12.8,12.8,13.7,13.4,15.2,12.8,13.3,14.1,14.0,16.3,11.7,14.0,14.8,14.1,14.9,14.4,14.6,14.2,12.5,13.8,12.3,13.6,13.0,14.2,14.9,14.4,13.9,13.8,14.3,13.1,15.4,15.9,13.9,15.1,14.8,15.2,14.5,15.0,14.1,13.4,14.8,14.0,15.4,14.5,13.2,17.0,13.5,15.2,14.2,13.5,14.4,14.6,13.2,16.4,12.1,14.0,14.4,15.7,13.7,13.9,13.0,12.9,13.8,13.4,13.2,14.1,14.1,14.9,14.6,14.2,13.5,14.9,13.7,16.7,15.7,13.9,13.7,13.3,14.4,14.8,14.4,15.9,15.8,13.3,12.2,14.1,13.9,14.8,16.1,15.6,13.8,13.1,14.3,17.3,15.1,17.1,14.5,14.8,15.2,15.2,15.6,16.5,16.1,14.8,14.9,14.3,15.1,15.3,14.2,14.1,15.3,15.6,13.9,14.7,15.5,14.5,15.2,15.8,15.9,15.0,16.6,15.3,15.4,16.3,null],"September":[13.0,10.9,12.0,10.6,11.2,11.5,13.6,12.8,10.7,11.6,10.6,14.2,11.7,10.9,13.8,12.0,12.4,12.8,11.8,11.8,11.6,11.3,12.8,12.5,11.8,10.9,11.6,12.5,10.2,12.6,12.2,12.2,11.9,12.7,10.4,11.6,11.8,12.8,11.0,11.1,11.9,10.4,13.0,11.2,11.5,13.9,12.4,10.7,11.7,13.6,13.0,12.1,13.1,12.0,12.5,13.0,11.4,13.5,12.2,11.8,11.2,13.1,12.6,13.3,12.4,14.6,11.6,12.8,9.9,12.8,11.3,13.1,12.9,11.2,13.8,13.5,11.9,13.5,11.4,11.7,12.6,11.2,12.7,12.4,12.5,12.6,12.9,13.1,10.7,12.8,10.7,11.8,12.0,11.7,12.6,11.9,13.3,13.1,12.6,12.1,12.1,12.8,10.3,12.2,12.1,12.8,11.7,13.1,11.9,11.2,11.5,12.4,12.6,12.7,13.4,14.2,13.5,12.2,13.1,13.1,13.4,13.8,15.2,12.6,12.5,13.2,12.8,13.8,11.9,12.7,13.9,11.9,14.6,12.5,12.4,13.1,12.8,14.7,13.4,15.2,12.7,12.8,null],"October":[8.3,6.2,9.9,6.4,7.6,7.6,8.9,8.4,6.0,8.7,8.0,6.2,5.9,9.1,10.2,8.6,8.2,8.3,8.5,9.1,8.8,6.4,9.5,8.7,11.2,9.0,9.7,8.2,7.5,9.9,9.4,8.2,9.3,6.5,8.3,7.1,9.7,11.6,7.6,8.6,9.1,9.4,6.9,9.3,9.0,8.4,9.3,8.1,7.7,9.2,9.1,8.3,8.5,9.2,9.3,7.5,8.7,9.3,9.3,9.8,8.2,10.6,8.7,9.9,9.0,10.6,8.7,9.2,8.0,9.2,10.4,8.2,8.7,9.6,9.8,11.4,9.3,9.6,9.6,9.7,8.0,9.8,8.9,9.3,11.1,11.7,9.5,10.3,9.6,8.2,6.9,9.2,9.3,10.6,10.7,10.1,7.8,6.8,9.1,9.2,9.7,9.9,9.7,8.3,9.4,10.5,10.5,9.0,6.7,7.3,9.0,11.6,10.4,9.2,9.1,9.8,9.3,12.2,8.7,8.1,9.3,11.6,11.6,10.2,8.7,10.4,9.4,11.2,8.2,11.2,11.0,10.0,9.8,11.2,9.5,8.9,9.4,10.9,11.6,10.7,10.5,10.4,null],"November":[4.6,4.8,5.7,3.9,6.5,6.1,5.0,4.6,5.8,4.1,6.9,6.1,4.2,6.6,6.0,7.8,5.9,4.5,6.3,5.5,4.7,4.3,6.6,5.6,6.6,4.0,2.7,4.9,5.3,7.2,5.8,2.6,6.0,6.9,4.8,2.3,6.4,4.4,5.3,2.7,6.4,3.3,5.0,5.2,6.6,5.7,5.1,6.8,5.7,5.0,5.3,5.6,4.9,4.9,7.8,7.2,5.8,5.6,4.7,5.5,5.0,6.7,6.9,6.0,6.7,5.9,4.7,7.2,3.4,7.5,5.9,6.5,5.6,5.7,5.9,6.2,6.0,5.2,4.7,6.6,6.4,3.6,4.5,4.8,5.5,4.0,6.3,5.3,5.2,5.1,5.6,5.4,5.2,5.1,7.3,5.6,5.5,6.5,6.5,6.6,6.8,3.1,6.7,5.8,5.0,5.7,5.8,5.7,6.1,4.1,8.8,6.9,4.7,7.7,5.3,6.8,5.8,6.8,7.5,7.3,7.0,5.6,7.2,6.8,6.1,7.3,4.3,8.7,5.7,5.5,7.6,8.1,4.9,5.7,7.3,5.3,7.7,7.0,8.2,6.3,6.7,7.2,null],"December":[3.3,3.0,1.2,2.1,4.3,3.1,-0.1,3.5,1.4,4.1,4.2,3.0,3.0,3.9,6.1,1.8,6.1,2.5,3.8,2.5,3.5,4.7,2.5,3.8,3.6,2.6,5.3,5.1,5.3,4.1,3.4,3.8,1.9,1.9,5.5,4.1,3.4,5.7,4.8,3.0,6.0,2.0,3.8,1.5,3.1,4.7,3.8,5.0,4.8,1.8,6.8,2.1,4.5,2.2,3.5,2.8,3.3,4.9,5.7,3.4,3.2,4.5,2.6,4.3,4.9,4.7,0.6,4.6,2.6,6.0,5.6,4.5,5.2,3.8,3.7,4.8,2.9,1.6,2.0,2.3,2.7,3.3,4.1,3.6,2.6,2.7,3.6,6.0,4.8,4.0,6.5,4.6,1.3,5.1,3.3,4.4,4.7,0.0,3.4,5.0,4.6,5.1,4.8,4.8,6.6,3.6,3.7,4.2,3.1,3.9,5.3,1.6,2.5,5.1,4.9,3.6,4.6,3.1,4.7,4.2,5.0,4.1,5.5,4.4,3.1,2.1,-0.9,4.8,3.8,5.7,4.4,7.9,5.9,4.1,5.8,5.1,4.3,5.3,2.9,5.8,6.2,5.8,null],"Annual":[8.48,7.36,7.45,7.51,7.28,8.01,7.96,7.6,7.01,8.78,8.19,7.55,8.26,8.23,8.88,8.57,8.28,8.08,7.73,8.02,7.99,8.19,8.29,7.83,8.31,7.52,8.09,8.81,8.17,8.59,8.7,7.81,8.11,7.52,8.33,7.42,8.45,9.24,7.63,7.96,8.19,8.12,8.58,8.06,8.35,7.98,8.29,7.98,8.35,8.82,8.87,8.52,8.26,8.33,8.92,8.57,8.01,7.96,8.03,8.88,8.44,9.13,8.35,8.37,8.81,9.34,8.3,8.11,7.99,8.91,8.13,8.23,7.9,8.84,8.25,9.24,8.54,8.67,7.56,7.41,8.31,7.76,8.19,8.47,8.16,8.12,8.31,8.73,8.1,8.43,8.38,8.77,8.74,8.27,8.23,7.6,8.26,8.1,8.65,8.83,8.58,7.79,7.68,8.0,8.73,9.23,9.38,8.54,8.69,8.33,8.88,9.18,8.19,9.41,9.16,9.37,9.1,8.8,9.44,9.47,9.44,9.41,9.7,9.56,9.02,9.14,7.94,9.61,8.74,8.74,9.88,9.18,9.29,9.53,9.45,9.39,9.62,9.28,10.03,9.97,9.79,10.1,null],"Autumn":[8.62,7.28,9.2,6.97,8.43,8.41,9.17,8.59,7.49,8.17,8.5,8.83,7.27,8.87,9.98,9.43,8.83,8.51,8.85,8.79,8.38,7.33,9.65,8.93,9.88,7.99,8.01,8.56,7.65,9.9,9.11,7.67,9.1,8.68,7.83,7.0,9.29,9.6,7.94,7.48,9.11,7.73,8.29,8.57,9.04,9.31,8.91,8.56,8.36,9.27,9.15,8.69,8.84,8.69,9.86,9.22,8.64,9.5,8.72,9.03,8.14,10.13,9.4,9.72,9.35,10.37,8.33,9.72,7.12,9.83,9.17,9.26,9.06,8.86,9.84,10.38,9.04,9.44,8.57,9.33,8.98,8.23,8.69,8.83,9.74,9.46,9.56,9.56,8.49,8.65,7.7,8.78,8.87,9.16,10.21,9.23,8.86,8.79,9.43,9.32,9.54,8.63,8.91,8.78,8.82,9.68,9.35,9.26,8.22,7.52,9.76,10.3,9.23,9.88,9.25,10.27,9.52,10.4,9.76,9.5,9.92,10.34,11.35,9.9,9.08,10.29,8.83,11.22,8.61,9.8,10.84,9.99,9.75,9.84,9.73,9.1,9.98,10.84,11.05,10.74,9.93,10.15,null],"Winter":[null,3.14,1.68,2.23,2.03,3.21,3.54,1.76,2.5,2.16,3.43,0.5,3.68,2.72,4.39,4.52,2.19,3.56,2.34,4.13,2.78,3.63,3.78,2.56,3.45,3.1,2.93,4.15,4.0,4.23,4.09,3.15,4.32,1.34,3.25,3.06,4.31,4.47,4.08,4.73,3.23,4.85,3.72,3.72,3.44,1.5,3.62,3.11,4.54,3.32,3.17,5.15,2.21,4.25,3.63,3.73,1.22,1.78,2.04,4.92,3.82,2.87,3.92,0.84,3.97,4.74,4.16,2.0,3.01,3.18,3.52,2.62,2.37,4.53,3.26,2.75,3.52,3.74,2.92,-0.27,3.03,2.59,3.12,4.09,2.77,2.47,2.5,3.84,4.2,4.05,4.51,5.26,4.34,2.2,2.98,1.15,3.53,3.7,2.0,3.41,3.49,2.35,2.28,2.76,4.27,5.79,4.97,2.57,4.11,4.13,3.43,4.6,2.56,3.24,5.35,4.54,4.29,3.51,4.49,3.96,4.32,4.68,3.81,5.54,4.84,3.18,1.62,2.41,4.54,3.31,5.19,3.89,5.46,4.97,3.52,5.06,5.28,3.51,5.18,4.32,5.3,4.62,4.94],"Spring":[6.98,5.92,6.01,5.8,5.56,7.1,7.28,5.42,5.99,8.86,7.32,7.41,8.11,6.54,6.65,6.42,6.28,6.99,6.5,6.84,6.76,7.11,6.31,7.0,6.43,6.41,7.01,7.35,8.08,7.17,7.59,6.75,6.44,5.84,7.36,6.78,7.64,7.69,6.49,6.64,6.28,6.84,7.45,7.4,7.16,7.06,6.87,6.52,6.26,8.22,6.77,7.15,7.12,6.98,8.04,7.5,7.77,5.85,7.15,8.44,7.65,8.75,7.47,6.9,8.32,7.55,7.6,5.78,8.47,7.48,7.16,6.38,7.18,8.26,6.14,8.48,8.22,8.44,5.73,7.06,7.56,7.01,7.04,7.16,6.82,6.18,6.56,7.12,7.34,7.05,7.16,6.5,7.12,7.03,7.12,6.04,7.09,7.78,7.54,6.65,6.66,6.84,6.29,6.98,7.57,7.64,8.49,7.84,8.51,7.9,7.38,7.33,6.38,8.42,8.29,8.65,8.03,7.35,8.45,8.74,8.39,8.08,7.32,9.02,8.1,8.59,7.57,9.12,8.18,5.98,9.02,7.66,7.69,9.12,8.08,8.38,8.68,7.07,8.87,8.38,9.38,9.53,9.33],"Summer":[14.11,13.09,13.42,14.62,12.31,13.66,12.82,13.31,12.73,14.88,13.35,13.73,13.92,14.39,13.65,15.29,14.26,14.37,12.65,12.68,13.67,14.18,14.06,12.32,13.49,12.83,13.39,15.14,12.84,13.4,14.14,13.41,13.18,14.09,13.55,13.23,12.77,14.34,12.23,13.52,13.08,14.33,14.17,13.26,13.18,13.35,13.98,13.22,14.24,15.38,14.57,14.61,14.01,14.1,13.59,13.95,14.18,14.05,13.81,13.84,14.16,14.23,13.17,15.29,13.34,14.71,14.38,13.49,14.0,13.88,12.73,14.9,12.71,14.07,13.7,14.88,13.94,13.42,12.79,13.25,13.5,12.89,13.5,13.88,13.6,14.24,14.22,13.5,12.73,14.17,13.18,15.08,15.7,13.25,13.11,13.47,13.42,13.65,14.37,15.24,14.71,13.06,13.24,13.35,13.59,14.73,14.57,14.2,14.27,13.39,14.36,15.62,14.25,15.06,13.74,14.39,14.15,14.34,14.38,15.74,14.83,14.74,15.75,14.1,14.45,14.71,14.62,13.63,13.9,15.15,14.8,13.91,14.89,14.69,15.76,15.14,14.76,15.28,15.71,15.36,14.38,16.12,null]},"trend":[["January",0.075,0.008,0.1427],["February",0.0951,0.0254,0.1633],["March",0.1354,0.0935,0.179],["April",0.1072,0.0528,0.1597],["May",0.0965,0.0535,0.1392],["June",0.0701,0.0249,0.1156],["July",0.0987,0.0557,0.1422],["August",0.1082,0.0643,0.151],["September",0.096,0.0561,0.1365],["October",0.1534,0.1147,0.1922],["November",0.1043,0.0555,0.1503],["December",0.0912,0.0394,0.1422],["Annual",0.1027,0.0731,0.1327],["Autumn",0.1181,0.0869,0.1502],["Winter",0.0896,0.0407,0.1413],["Spring",0.1126,0.0737,0.1512],["Summer",0.0924,0.0558,0.1273]],"share":[["1884\u201389",18,72,12,72],["1890s",57,120,26,120],["1900s",41,120,14,120],["1910s",56,120,18,120],["1920s",55,120,27,120],["1930s",65,120,33,120],["1940s",69,120,41,120],["1950s",64,120,32,120],["1960s",53,120,16,120],["1970s",60,120,24,120],["1980s",68,120,31,120],["1990s",84,120,51,120],["2000s",100,120,71,120],["2010s",88,120,63,120],["2020\u201325",65,72,52,72]],"b6190":8.31,"b9120":9.14};
+const NS = "http://www.w3.org/2000/svg";
+const $ = (s, r = document) => r.querySelector(s);
+const el = (n, a, p, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; if (p) p.appendChild(e); return e; };
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const MN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const MS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const TSO = [...MN, "Annual", "Autumn", "Winter", "Spring", "Summer"];
+const Y0 = 1884, Y1 = 2026, NY = Y1 - Y0 + 1;
+const dark = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+const SL = [[-2.3, "#fbd9bb"], [3, "#f7ad7c"], [8, "#ee7140"], [13, "#d33a2f"], [17.8, "#8c0b2b"]];
+const SD = [[-2.3, "#ffe1c6"], [3, "#ffb47e"], [8, "#ff7a3f"], [13, "#f2303a"], [17.8, "#c8003c"]];
+const hx = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+function ramp(v) {
+  const S = dark() ? SD : SL;
+  if (v <= S[0][0]) return S[0][1]; if (v >= S[4][0]) return S[4][1];
+  let i = 0; while (v > S[i + 1][0]) i++;
+  const t = (v - S[i][0]) / (S[i + 1][0] - S[i][0]), a = hx(S[i][1]), b = hx(S[i + 1][1]);
+  return "rgb(" + a.map((x, k) => Math.round(x + (b[k] - x) * t)).join(",") + ")";
+}
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const val = (p, y) => D.v[p][y - Y0];
+const C = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const tt = $("#tt");
+function tip(e, html) { tt.innerHTML = html; tt.classList.add("on"); const w = tt.offsetWidth; tt.style.left = Math.min(innerWidth - w - 8, Math.max(8, e.clientX + 12)) + "px"; tt.style.top = (e.clientY + 14) + "px"; }
+function untip() { tt.classList.remove("on"); }
+function fmt(p, v) { return (MN.includes(p) ? v.toFixed(1) : v.toFixed(2)).replace("-", "−") + " °C"; }
+
+/* legend gradient and hero stripes */
+function setRampVars() {
+  const S = dark() ? SD : SL, r = document.documentElement.style;
+  S.forEach((s, i) => { r.setProperty("--r" + i, s[1]); r.setProperty("--s" + i, s[1]); });
+}
+function stripes() {
+  const s = $("#stripes"), W = 142, H = 100; s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.innerHTML = "";
+  for (let y = 1884; y <= 2025; y++) {
+    const v = val("Annual", y), t = -2.3 + (v - 7.0) / (10.1 - 7.0) * (17.8 + 2.3);
+    el("rect", { x: y - 1884, y: 0, width: 1.02, height: H, fill: ramp(t) }, s);
+  }
+  $("#stripe-leg").style.background = "linear-gradient(90deg," + [0, 1, 2, 3, 4].map(i => (dark() ? SD : SL)[i][1]).join(",") + ")";
+}
+
+/* ---------- the animated time series (the clone) ---------- */
+const host = $("#ts-host");
+let yf = Y0, yt = Y1, cy = Y1 + 6, raf = 0, layout = null, bars = [], byYear = {}, clipRects = [], yrText = null, lastCy = 0, played = false;
+function polyfit(xs, ys, deg) {
+  const n = deg + 1, A = Array.from({ length: n }, () => new Array(n + 1).fill(0));
+  for (let i = 0; i < xs.length; i++) for (let r = 0; r < n; r++) { for (let c = 0; c < n; c++) A[r][c] += Math.pow(xs[i], r + c); A[r][n] += ys[i] * Math.pow(xs[i], r); }
+  for (let i = 0; i < n; i++) {
+    let m = i; for (let r = i + 1; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[m][i])) m = r;
+    [A[i], A[m]] = [A[m], A[i]];
+    for (let r = i + 1; r < n; r++) { const f = A[r][i] / A[i][i]; for (let c = i; c <= n; c++) A[r][c] -= f * A[i][c]; }
+  }
+  const x = new Array(n).fill(0);
+  for (let i = n - 1; i >= 0; i--) { let s = A[i][n]; for (let c = i + 1; c < n; c++) s -= A[i][c] * x[c]; x[i] = s / A[i][i]; }
+  return x;
+}
+function drawTS() {
+  cancelAnimationFrame(raf);
+  const W = Math.max(300, Math.floor(host.clientWidth)), cols = W >= 980 ? 17 : W >= 620 ? 6 : 3, rows = Math.ceil(17 / cols);
+  const mL = 46, mR = 6, gx = cols === 17 ? 4 : 12, pw = (W - mL - mR - gx * (cols - 1)) / cols;
+  const ph = rows === 1 ? 380 : (W >= 620 ? 170 : 150), top = 52, labH = 18, tickH = 16, rowGap = 14, rowH = labH + ph + tickH + rowGap;
+  const H = top + rows * rowH + 20;
+  host.innerHTML = "";
+  const s = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": "Seventeen small bar charts of the UK mean temperature, one bar per year from " + yf + " to " + yt + ", for each month, the year and each season, with a trend line in each" }, host);
+  s.style.height = "auto";
+  const g = el("g", { class: "ax" }, s), vmin = -3, vmax = 18.5;
+  const yy = v => ph - (v - vmin) / (vmax - vmin) * ph;
+  const n = yt - yf + 1, bw = pw / n;
+  yrText = el("text", { class: "yr", x: mL, y: 30 }, s, "");
+  el("text", { class: "t", x: mL + 138, y: 30, "font-size": 12 }, g, "");
+  bars = []; byYear = {}; clipRects = [];
+  const defs = el("defs", {}, s);
+  layout = [];
+  TSO.forEach((p, i) => {
+    const c = i % cols, r = Math.floor(i / cols), px = mL + c * (pw + gx), py = top + r * rowH + labH;
+    layout.push({ p, px, py, pw });
+    const pg = el("g", { transform: `translate(${px},${py})` }, s);
+    [0, 4, 8, 12, 16].forEach(t => el("line", { class: "g", x1: 0, x2: pw, y1: yy(t), y2: yy(t), stroke: C("--grid"), "stroke-width": t === 0 ? 0 : 1 }, pg));
+    el("text", { class: "pl", x: pw / 2, y: -5, "text-anchor": "middle" }, pg, (MN.includes(p) && pw < 74) ? MS[MN.indexOf(p)] : p);
+    const bg = el("g", {}, pg);
+    const xs = [], ys = [];
+    for (let y = yf; y <= yt; y++) {
+      const v = val(p, y); if (v == null) continue;
+      const bx = (y - yf) * bw, bwid = bw >= 4 ? bw * .82 : bw * 1.04;
+      const rect = el("rect", { x: bx.toFixed(2), y: yy(0), width: bwid.toFixed(2), height: 0, fill: ramp(v) }, bg);
+      const b = { rect, y, v, y0: yy(0), k: ph / (vmax - vmin) };
+      bars.push(b); (byYear[y] = byYear[y] || []).push(b);
+      xs.push((y - (yf + yt) / 2) / Math.max(1, (yt - yf) / 2)); ys.push(v);
+    }
+    el("line", { x1: 0, x2: pw, y1: yy(0), y2: yy(0), stroke: C("--fg"), "stroke-width": 1, opacity: .8 }, pg);
+    if (xs.length > 5) {
+      const co = polyfit(xs, ys, 3), pts = [];
+      for (let y = yf; y <= yt; y++) { if (val(p, y) == null) continue; const x = (y - (yf + yt) / 2) / Math.max(1, (yt - yf) / 2); pts.push([((y - yf) + .5) * bw, yy(co[0] + co[1] * x + co[2] * x * x + co[3] * x * x * x)]); }
+      const id = "cl" + i; const cp = el("clipPath", { id }, defs), cr = el("rect", { x: 0, y: -4, width: 0, height: ph + 8 }, cp); clipRects.push({ cr, pw });
+      el("path", { d: "M" + pts.map(q => q[0].toFixed(1) + "," + q[1].toFixed(1)).join("L"), fill: "none", stroke: C("--second"), "stroke-width": 1.7, "stroke-linejoin": "round", opacity: .85, "clip-path": `url(#${id})` }, pg);
+    } else clipRects.push({ cr: null, pw });
+    const xt = py - py + ph + 12;
+    el("text", { x: 0, y: xt, "font-size": 10, "text-anchor": "start" }, g, "").remove();
+    const fs = pw < 62 ? 9 : 10;
+    el("text", { x: 0, y: ph + 12, "text-anchor": "start", style: `font:500 ${fs}px var(--disp);fill:${C("--muted")}` }, pg, String(yf));
+    el("text", { x: pw, y: ph + 12, "text-anchor": "end", style: `font:500 ${fs}px var(--disp);fill:${C("--muted")}` }, pg, String(yt));
+    if (c === 0) {
+      [0, 4, 8, 12, 16].forEach(t => el("text", { x: -6, y: yy(t) + 4, "text-anchor": "end", style: `font:500 11px var(--disp);fill:${C("--second")}` }, pg, String(t)));
+    }
+  });
+  const ylab = el("text", { transform: `translate(11,${top + (rows * rowH) / 2}) rotate(-90)`, "text-anchor": "middle", style: `font:600 11.5px var(--disp);fill:${C("--muted")}` }, s, "Mean temperature (°C)");
+  el("text", { x: mL + (W - mL - mR) / 2, y: H - 4, "text-anchor": "middle", style: `font:600 11.5px var(--disp);fill:${C("--muted")}` }, s, "Year (each bar is one year, " + yf + " to " + yt + ")");
+  s.addEventListener("pointermove", e => {
+    const r = s.getBoundingClientRect(), sc = W / r.width, x = (e.clientX - r.left) * sc, yv = (e.clientY - r.top) * sc;
+    const L = layout.find(l => x >= l.px && x <= l.px + l.pw && yv >= top - labH && yv <= H);
+    if (!L) return untip();
+    const y = clamp(Math.floor((x - L.px) / bw) + yf, yf, yt), v = val(L.p, y);
+    tip(e, v == null ? `${L.p} ${y}: not in the file` : `<b>${L.p} ${y}</b>: ${fmt(L.p, v)}`);
+  });
+  s.addEventListener("pointerleave", untip);
+  $("#rl0").textContent = "−2.3"; $("#rl1").textContent = "17.8";
+}
+function setCy(c) {
+  const lo = Math.floor(Math.min(lastCy, c)) - 6, hi = Math.ceil(c);
+  for (let y = Math.max(yf, lo); y <= Math.min(yt, hi); y++) (byYear[y] || []).forEach(b => {
+    const p = clamp((c - y) / 5, 0, 1), e = 1 - Math.pow(1 - p, 3), h = Math.abs(b.v) * b.k * e;
+    b.rect.setAttribute("height", h.toFixed(2)); b.rect.setAttribute("y", (b.v >= 0 ? b.y0 - h : b.y0).toFixed(2));
+  });
+  const x = (c - yf + 1) / (yt - yf + 1);
+  clipRects.forEach(q => { if (q.cr) q.cr.setAttribute("width", clamp(x, 0, 1.02) * q.pw); });
+  yrText.textContent = c >= yt + 5 ? yf + "–" + yt : String(clamp(Math.floor(c), yf, yt));
+  lastCy = c;
+}
+function finalTS() { lastCy = yf - 10; setCy(yt + 6); }
+function play() {
+  drawTS(); lastCy = yf - 10; setCy(yf - 1);
+  if (RM) { finalTS(); return; }
+  const t0 = performance.now(), dur = 8000;
+  const step = now => {
+    const p = clamp((now - t0) / dur, 0, 1), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    setCy(yf - 1 + e * (yt - yf + 7));
+    if (p < 1) raf = requestAnimationFrame(step); else finalTS();
+  };
+  raf = requestAnimationFrame(step);
+}
+function redraw() { drawTS(); finalTS(); }
+["yf", "yt"].forEach(id => $("#" + id).addEventListener("input", e => {
+  let a = +$("#yf").value, b = +$("#yt").value;
+  if (b - a < 10) { if (e.target.id === "yf") a = b - 10; else b = a + 10; if (a < Y0) { a = Y0; b = Y0 + 10; } if (b > Y1) { b = Y1; a = Y1 - 10; } $("#yf").value = a; $("#yt").value = b; }
+  yf = a; yt = b; $("#yfo").textContent = a; $("#yto").textContent = b; redraw();
+}));
+$("#replay").addEventListener("click", () => { played = true; play(); });
+addEventListener("message", e => { if (e.data && e.data.type === "pug-replay") { played = true; play(); } });
+if (RM) $("#replay").hidden = true;
+
+/* ---------- shared helpers for the four study charts ---------- */
+const renders = [];
+function chart(id, fn) { renders.push(() => { const h = $("#" + id); h.innerHTML = ""; fn(h, Math.max(300, Math.floor(h.clientWidth))); }); }
+function legend(id, items) { $("#" + id).innerHTML = items.map(([cls, t]) => `<span><i class="sw ${cls}"></i>${t}</span>`).join(""); }
+function axes(s, o) {
+  const g = el("g", { class: "ax" }, s);
+  o.yt.forEach(t => { el("line", { class: "g", x1: o.l, x2: o.r, y1: o.y(t), y2: o.y(t) }, g); el("text", { x: o.l - 7, y: o.y(t) + 4, "text-anchor": "end" }, g, o.yf ? o.yf(t) : String(t).replace("-", "−")); });
+  el("line", { class: "a", x1: o.l, x2: o.r, y1: o.b, y2: o.b }, g);
+  o.xt.forEach(t => { el("line", { class: "g", x1: o.x(t), x2: o.x(t), y1: o.t, y2: o.b }, g); el("text", { x: o.x(t), y: o.b + 17, "text-anchor": "middle" }, g, o.xf ? o.xf(t) : String(t)); });
+  el("text", { class: "t", x: (o.l + o.r) / 2, y: o.b + 38, "text-anchor": "middle" }, g, o.xTitle);
+  el("text", { class: "t", transform: `translate(14,${(o.t + o.b) / 2}) rotate(-90)`, "text-anchor": "middle" }, g, o.yTitle);
+}
+function nudge(texts, minGap = 13) {
+  texts.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < texts.length; i++) if (texts[i].y - texts[i - 1].y < minGap) texts[i].y = texts[i - 1].y + minGap;
+  texts.forEach(t => t.node.setAttribute("y", t.y));
+}
+
+/* Entry I: annual mean, baselines, ten-year average */
+const AN = []; for (let y = 1884; y <= 2025; y++) AN.push([y, val("Annual", y)]);
+chart("h1", (h, W) => {
+  const narrow = W < 640, mL = 56, mR = narrow ? 14 : 150, mT = 14, mB = 46, H = narrow ? 340 : 400;
+  const s = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": "Dot chart of the UK annual mean temperature from 1884 to 2025 with a ten-year average line and dashed lines at the 1961 to 1990 and 1991 to 2020 averages; recent years sit above both lines" }, h); s.style.height = "auto";
+  const x = y => mL + (y - 1884) / (2025 - 1884) * (W - mL - mR), y = v => H - mB - (v - 6.5) / (10.6 - 6.5) * (H - mT - mB);
+  axes(s, { l: mL, r: W - mR, t: mT, b: H - mB, x, y, yt: [7, 8, 9, 10], xt: [1900, 1920, 1940, 1960, 1980, 2000, 2020], xTitle: "Year", yTitle: "Annual mean temperature (°C)", yf: t => t.toFixed(0) });
+  [[D.b6190, "gr", "1961–1990 average, 8.3 °C"], [D.b9120, "grd", "1991–2020 average, 9.1 °C"]].forEach(([v, c, t], i) => {
+    el("line", { x1: mL, x2: W - mR, y1: y(v), y2: y(v), class: "ref", stroke: C(i ? "--gr-d" : "--gr") }, s);
+    if (!narrow) el("text", { class: "lab", x: W - mR + 6, y: y(v) + 4, style: `fill:${C(i ? "--gr-d" : "--gr")};font-weight:600;font-size:11px` }, s, t);
+  });
+  AN.forEach(([yr, v]) => el("circle", { cx: x(yr), cy: y(v), r: 2.8, fill: C("--or") }, s));
+  const roll = []; for (let i = 9; i < AN.length; i++) { let a = 0; for (let k = 0; k < 10; k++) a += AN[i - k][1]; roll.push([AN[i][0], a / 10]); }
+  el("path", { d: "M" + roll.map(q => x(q[0]).toFixed(1) + "," + y(q[1]).toFixed(1)).join("L"), fill: "none", stroke: C("--rd-d"), "stroke-width": 2.6, "stroke-linejoin": "round" }, s);
+  el("text", { class: "lab b halo", x: x(2025) - 7, y: y(10.1) - 3, "text-anchor": "end" }, s, "2025: 10.1 °C, the warmest");
+  el("text", { class: "lab b halo", x: x(1892) + 7, y: y(7.01) + 15, "text-anchor": "start" }, s, "1892: 7.0 °C, the coolest");
+});
+legend("lg1", [["or", "One year"], ["rdd", "Average of the latest 10 years"], ["dash", "1961–1990 average (8.31 °C)"], ["dash2", "1991–2020 average (9.14 °C)"]]);
+
+/* Entry II: trend per decade with ranges */
+chart("h2", (h, W) => {
+  const rows = D.trend.slice().sort((a, b) => b[1] - a[1]), rh = 24, mL = 100, mR = 52, mT = 10, mB = 50, H = mT + rows.length * rh + mB;
+  const s = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": "Dot and whisker chart of the warming trend per decade, 1884 to 2025, for each month, season and the year; all 17 ranges are above zero, October is the highest and June the lowest" }, h); s.style.height = "auto";
+  const x = v => mL + v / 0.22 * (W - mL - mR), yy = i => mT + i * rh + rh / 2;
+  const g = el("g", { class: "ax" }, s);
+  [0, .05, .1, .15, .2].forEach(t => { el("line", { class: "g", x1: x(t), x2: x(t), y1: mT, y2: H - mB }, g); el("text", { x: x(t), y: H - mB + 17, "text-anchor": "middle" }, g, t.toFixed(2)); });
+  el("line", { class: "a", x1: mL, x2: mL, y1: mT, y2: H - mB }, g);
+  el("text", { class: "t", x: (mL + W - mR) / 2, y: H - 8, "text-anchor": "middle" }, g, "Warming trend, 1884–2025 (°C per decade; whiskers: 95% range)");
+  el("text", { class: "t", transform: `translate(14,${(mT + H - mB) / 2}) rotate(-90)`, "text-anchor": "middle" }, g, "Month, season or year");
+  rows.forEach(([p, sl, lo, hi], i) => {
+    const kind = p === "Annual" ? "rd" : MN.includes(p) ? "or" : "rdd", col = C({ rd: "--rd", or: "--or", rdd: "--or-d" }[kind]);
+    el("text", { class: "lab" + (p === "Annual" ? " b" : ""), x: mL - 8, y: yy(i) + 4, "text-anchor": "end" }, s, p);
+    el("line", { x1: x(lo), x2: x(hi), y1: yy(i), y2: yy(i), stroke: col, "stroke-width": 2, opacity: .75 }, s);
+    el("circle", { cx: x(sl), cy: yy(i), r: p === "Annual" ? 6 : 5, fill: col }, s);
+    el("text", { class: "val", x: x(hi) + 6, y: yy(i) + 4 }, s, "+" + sl.toFixed(2));
+  });
+});
+legend("lg2", [["or", "Month"], ["rdd", "Season"], ["rd", "Whole year"]]);
+
+/* Entry III: warmest and coldest month of each year */
+const HOT = [], COLD = [];
+for (let y = 1884; y <= 2025; y++) { let hi = [-99, ""], lo = [99, ""]; MN.forEach(m => { const v = val(m, y); if (v > hi[0]) hi = [v, m]; if (v < lo[0]) lo = [v, m]; }); HOT.push([y, hi[0], hi[1]]); COLD.push([y, lo[0], lo[1]]); }
+chart("h3", (h, W) => {
+  const narrow = W < 640, mL = 52, mR = 16, mT = 14, mB = 46, H = narrow ? 360 : 430;
+  const s = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": "Dot chart of the warmest and the coldest month of each year from 1884 to 2025; 13 coldest months are below zero, and only one of them, December 2010, is after 1986" }, h); s.style.height = "auto";
+  const x = y => mL + (y - 1884) / (2025 - 1884) * (W - mL - mR), y = v => H - mB - (v + 4) / 23 * (H - mT - mB);
+  axes(s, { l: mL, r: W - mR, t: mT, b: H - mB, x, y, yt: [-2, 0, 5, 10, 15], xt: [1900, 1920, 1940, 1960, 1980, 2000, 2020], xTitle: "Year", yTitle: "Monthly mean temperature (°C)" });
+  el("line", { x1: mL, x2: W - mR, y1: y(0), y2: y(0), stroke: C("--fg"), "stroke-width": 1.3, opacity: .75 }, s);
+  HOT.forEach(([yr, v]) => el("circle", { cx: x(yr), cy: y(v), r: 2.9, fill: C("--rd") }, s));
+  COLD.forEach(([yr, v]) => v < 0 ? el("circle", { cx: x(yr), cy: y(v), r: 4.6, fill: C("--rd-d") }, s) : el("circle", { cx: x(yr), cy: y(v), r: 2.9, fill: C("--or-l") }, s));
+  const tx = [];
+  const L = (yr, v, txt, dx, dy, anc) => { const n = el("text", { class: "lab b halo", x: x(yr) + dx, y: y(v) + dy, "text-anchor": anc }, s, txt); return n; };
+  L(1895, -2.3, "Feb 1895: −2.3", 9, 4, "start"); L(1947, -2.1, "Feb 1947: −2.1", -9, 4, "end"); L(1963, -1.8, "Jan 1963: −1.8", 9, 4, "start");
+  L(2010, -0.9, "Dec 2010: −0.9, the last below 0", 0, 20, "end");
+  L(2006, 17.8, "Jul 2006: 17.8, the warmest", -8, -6, "end");
+  el("text", { class: "lab", x: mL + 6, y: y(0) - 6, style: `fill:${C("--muted")};font-size:11px` }, s, "0 °C");
+});
+legend("lg3", [["rd", "Warmest month of the year"], ["orl", "Coldest month of the year"], ["rdd", "A coldest month below 0 °C (13 in all)"]]);
+
+/* Entry IV: share of months warmer than the normal */
+chart("h4", (h, W) => {
+  const rows = D.share, gh = 24, mL = 96, mR = 60, mT = 10, mB = 50, H = mT + rows.length * gh + mB;
+  const s = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": "Grouped bar chart of the share of months warmer than the 1961 to 1990 and the 1991 to 2020 monthly averages for each decade; the 2000s and 2010s are mostly above both, and the 1960s are mostly below" }, h); s.style.height = "auto";
+  const x = v => mL + v * (W - mL - mR), yy = i => mT + i * gh;
+  const g = el("g", { class: "ax" }, s);
+  [0, .25, .5, .75, 1].forEach(t => { el("line", { class: "g", x1: x(t), x2: x(t), y1: mT, y2: H - mB }, g); el("text", { x: x(t), y: H - mB + 17, "text-anchor": "middle" }, g, Math.round(t * 100) + "%"); });
+  el("line", { class: "a", x1: mL, x2: mL, y1: mT, y2: H - mB }, g);
+  el("text", { class: "t", x: (mL + W - mR) / 2, y: H - 8, "text-anchor": "middle" }, g, "Share of months warmer than the normal for that calendar month (%)");
+  el("text", { class: "t", transform: `translate(14,${(mT + H - mB) / 2}) rotate(-90)`, "text-anchor": "middle" }, g, "Period");
+  el("line", { x1: x(.5), x2: x(.5), y1: mT, y2: H - mB, stroke: C("--fg"), "stroke-width": 1.4, "stroke-dasharray": "5 4", opacity: .8 }, s);
+  rows.forEach(([lab, a6190, t6190, a9120, t9120], i) => {
+    el("text", { class: "lab", x: mL - 8, y: yy(i) + gh / 2 + 4, "text-anchor": "end" }, s, lab);
+    const f1 = a6190 / t6190, f2 = a9120 / t9120;
+    el("rect", { x: mL, y: yy(i) + 3, width: f1 * (W - mL - mR), height: 8, fill: C("--or-l") }, s);
+    el("rect", { x: mL, y: yy(i) + 12, width: f2 * (W - mL - mR), height: 8, fill: C("--rd-d") }, s);
+    el("text", { class: "val", x: x(f2) + 6, y: yy(i) + 20 }, s, Math.round(f2 * 100) + "%");
+  });
+});
+legend("lg4", [["orl", "Warmer than the 1961–1990 normal"], ["rdd", "Warmer than the 1991–2020 normal"], ["ln", "Dashed line: 50%, what a normal should score"]]);
+
+function renderAll() { setRampVars(); stripes(); renders.forEach(f => f()); if (played || RM) redraw(); else { drawTS(); setCy(yf - 1); } }
+renderAll();
+let rt = 0; const onResize = () => { clearTimeout(rt); rt = setTimeout(() => { const wasDone = lastCy >= yt + 5; renderAll(); if (!wasDone && played) play(); }, 150); };
+addEventListener("resize", onResize);
+matchMedia("(prefers-color-scheme: dark)").addEventListener && matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderAll);
+if (RM || !("IntersectionObserver" in window)) { played = true; redraw(); }
+else new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); played = true; setTimeout(play, 300); } }, { threshold: .3 }).observe(host);
+})();
+</script>
+</body>
+</html>

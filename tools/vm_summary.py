@@ -17,6 +17,7 @@ SUM={
 "pisa-2025":"Across countries in the PISA data, the pugs ask whether AI use or phone bans line up with math scores, which digital factor does, and whether schools teach kids to doubt the robot.",
 "squirrel-census":"A squirrel census of New York City parks: where sightings were logged, which parks logged the most, and how squirrel behavior and color differ from park to park.",
 "tourism-nights":"How EU regions fill up with nights booked through Airbnb, Booking.com and Expedia: the top regions by month, each region’s high season, how Q4 ranks differ from the year, and which islands carry the heaviest load per resident.",
+"uk-temperatures":"The Met Office’s UK mean temperature since 1884: every month, season and year as an animated time series, then how much warmer recent years are, which month warmed fastest, what happened to freezing months, and when normal stopped being normal.",
 "ufo-sightings":"A map of 1,317 U.S. UFO reports: which states stand out per million residents once chance is accounted for, what time of day, what shape, and how long sightings lasted.",
 "world-population":"The world’s 217 economies as circles in a dog park: how few countries make up half of the 8.2 billion people, who moved up since 1960, why growth slows yet still adds millions, and which regions grow or shrink.",
 }

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs Take the UK’s Temperature · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  summary: "The Met Office’s UK mean temperature since 1884: every month, season and year as an animated time series, then how much warmer recent years are, which month warmed fastest, what happened to freezing months, and when normal stopped being normal.",
+  spread: 1.4, title: "The Pugs Take the UK’s Temperature", eyebrow: "MakeoverMonday 2026 · Week 32",
+  nodes: [
+  { id: "ts", key: "vm-ut-ts", short: "Time series", title: "Every month, season and year of the UK’s temperature climbed since 1884",
+    sub: "The pugs’ makeover of the Tableau original: 17 panels, one bar per year, trend lines refit as you narrow the years.",
+    src: "Source: Met Office, UK mean temperature series (MakeoverMonday 2026 Week 32 file), 1884 to July 2026. Data current to July 2026." },
+  { id: "c1", key: "vm-ut-c1", short: "Then and now", title: "2016–2025 averaged 9.65 °C against 7.96 °C in 1884–1900, about 1.7 °C warmer",
+    sub: "2025 is the warmest of 142 complete years (10.1 °C) and all ten warmest years are 2006 or later.",
+    src: "Source: Met Office, UK mean temperature series (MakeoverMonday 2026 Week 32 file), 1884 to July 2026. Data current to July 2026." },
+  { id: "c2", key: "vm-ut-c2", short: "Months", title: "October warmed fastest (+0.15 °C per decade), June slowest (+0.07), but every range is above zero",
+    sub: "The middle months overlap heavily, so their order is not meaningful.",
+    src: "Source: Met Office, UK mean temperature series (MakeoverMonday 2026 Week 32 file), 1884 to July 2026. Data current to July 2026." },
+  { id: "c3", key: "vm-ut-c3", short: "Freezes", title: "Only 13 months in the file averaged below 0 °C, and the last was December 2010 (−0.9 °C)",
+    sub: "Warmest and coldest months of the year both shifted up by about 1.2 to 1.3 °C.",
+    src: "Source: Met Office, UK mean temperature series (MakeoverMonday 2026 Week 32 file), 1884 to July 2026. Data current to July 2026." },
+  { id: "c4", key: "vm-ut-c4", short: "Normals", title: "In 2016–2025, 81 of 120 months beat the 1991–2020 normal and 107 of 120 beat the 1961–1990 normal",
+    sub: "In the 1960s only 16 of 120 months beat the 1991–2020 normal.",
+    src: "Source: Met Office, UK mean temperature series (MakeoverMonday 2026 Week 32 file), 1884 to July 2026. Data current to July 2026." }
+],
+  edges: [
+  ["ts", "c1", 0.9, "the whole series, then the headline"],
+  ["ts", "c2", 0.9, "17 panels, month by month"],
+  ["c1", "c2", 0.5, "which months did the heavy lifting?"],
+  ["c1", "c4", 0.7, "warmer years, shifted normals"],
+  ["c2", "c3", 0.5, "winter months, summer months"],
+  ["c3", "c4", 0.5, "fewer freezes, more warm months"]
+]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../visual-map.js"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>
