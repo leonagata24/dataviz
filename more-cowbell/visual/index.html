@@ -19,9 +19,14 @@ window.VMAP = {
     src: "Source: Cowbell Songs, “The List”, via the MakeoverMonday dataset." },
   { id: "trend", key: "vm-mc-trend", short: "Years", title: "When the cowbell had rizz",
     sub: "Each year is a channel, and every lit light is one song.",
-    src: "Source: Cowbell Songs, “The List”, via the MakeoverMonday dataset. Release years: MusicBrainz (CC0)." }
+    src: "Source: Cowbell Songs, “The List”, via the MakeoverMonday dataset. Release years: MusicBrainz (CC0)." },
+  { id: "words", key: "vm-mc-words", short: "Love", title: "The most common word in a cowbell song title is “love”",
+    sub: "Top words across all titles, leaving out small words such as “the”, “you” and “me”. “Love” leads with 35.",
+    src: "Source: Cowbell Songs, “The List”, via the MakeoverMonday dataset." }
 ],
   edges: [
+  ["rank", "words", 0.5, "artists, then title words"],
+  ["trend", "words", 0.45, "years, then words"],
   ["rank", "trend", 0.85, "who reaches, and when"]
 ]
 };

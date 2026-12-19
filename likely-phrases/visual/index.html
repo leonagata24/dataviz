@@ -25,9 +25,14 @@ window.VMAP = {
     src: "Source: pairwise comparisons file. Bradley–Terry strength scores fitted to all 51,740 answers; ranges are from 1,000 resamples of respondents." },
   { id: "c4", key: "vm-lp-c4", short: "Matrix", title: "Can the pugs draw a clean line from “almost no chance” to “will happen”?",
     sub: "Each cell shows how often the row phrase was picked over the column phrase.",
-    src: "Source: pairwise comparisons file. Cell = share of people who picked the row phrase as higher than the column phrase." }
+    src: "Source: pairwise comparisons file. Cell = share of people who picked the row phrase as higher than the column phrase." },
+  { id: "c5", key: "vm-lp-c5", short: "Agreement", title: "How many places apart before the crowd agrees?",
+    sub: "Each dot is one of the 171 pairings: how much of the crowd orders the two phrases the same way, by how far apart they sit on the ladder.",
+    src: "Source: pairwise comparisons file. Share of people who ordered the two phrases the way most people did, by ladder distance." }
 ],
   edges: [
+  ["c4", "c5", 0.8, "the matrix, boiled down"],
+  ["c3", "c5", 0.5, "gaps on the ladder"],
   ["c1", "c3", 0.7, "pairs become a strength score"],
   ["c3", "c4", 0.85, "scores line up the phrases"],
   ["c1", "c4", 0.6, "head to head, phrase by phrase"],

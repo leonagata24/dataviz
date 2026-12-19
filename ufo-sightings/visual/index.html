@@ -31,9 +31,14 @@ window.VMAP = {
     src: "Source: NUFORC reports with images, via the MakeoverMonday 2026 Week 25 dataset." },
   { id: "dur", key: "vm-uf-dur", short: "Duration", title: "How long it lasted",
     sub: "How long each sighting lasted, as reported.",
+    src: "Source: NUFORC reports with images, via the MakeoverMonday 2026 Week 25 dataset." },
+  { id: "lag", key: "vm-uf-lag", short: "Posting delay", title: "Time from sighting to posting",
+    sub: "How long after a sighting its report was posted.",
     src: "Source: NUFORC reports with images, via the MakeoverMonday 2026 Week 25 dataset." }
 ],
   edges: [
+  ["hour", "lag", 0.4, "when, and how fast it was posted"],
+  ["dur", "lag", 0.4, "how long it lasted, how long it waited"],
   ["map", "rate", 0.8, "dots become rates per million"],
   ["map", "fun", 0.6, "is it more than luck?"],
   ["fun", "rate", 0.9, "outside the funnel, ranked"],
