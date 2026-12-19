@@ -6,11 +6,11 @@
 <title>The Pugs’ Data Viz Studies · Map</title>
 <meta name="description" content="Today’s viz of the day, and every study mapped by theme: closer studies share a theme, lines say how they connect.">
 <link rel="stylesheet" href="../pug-header.css">
-<link rel="stylesheet" href="../visual-map.css?v=20">
+<link rel="stylesheet" href="../visual-map.css?v=21">
 </head>
 <body>
 <script>
-const FOOTER = '<a href="https://makeovermonday.vercel.app/" target="_blank" rel="noopener">MakeoverMonday</a>&nbsp;community project<span class="sep">·</span><a href="https://www.edwardtufte.com/books/" target="_blank" rel="noopener">We venerate Edward Tufte, supreme priest of Data Visualization</a>&nbsp;(not affiliated)<span class="sep">·</span><a href="https://humphreypugcartoon.weebly.com/" target="_blank" rel="noopener">Inspiration: Humphrey the Pug cartoon by Mark Wood</a>&nbsp;(not affiliated)<span class="sep">·</span>Pug art by the daughter of the human we own<span class="sep">·</span>Background photo: Hana Nagata, Fort Funston pioneer explorer';
+const FOOTER = '<a href="https://makeovermonday.vercel.app/" target="_blank" rel="noopener">MakeoverMonday</a>&nbsp;community project<span class="sep">·</span><a href="https://www.edwardtufte.com/books/" target="_blank" rel="noopener">We venerate Edward Tufte, supreme priest of Data Visualization</a>&nbsp;(not affiliated)<span class="sep">·</span><a href="https://humphreypugcartoon.weebly.com/" target="_blank" rel="noopener">Inspiration: Humphrey the Pug cartoon by Mark Wood</a>&nbsp;(not affiliated)<span class="sep">·</span>Pug art by the daughter of the human we own<span class="sep">·</span>Background photo: Hana Nagata, Fort Funston pioneer explorer<span class="sep">·</span>Music: our human’s piano recital, “Somewhere Over the Rainbow”, by <a href="https://en.wikipedia.org/wiki/Harold_Arlen" target="_blank" rel="noopener">Harold Arlen</a>';
 const STUDIES = [
  {
   "id": "airline-grounding",
@@ -269,10 +269,10 @@ function add(src){return new Promise(function(ok){var s=document.createElement("
     TH[t].forEach(function(id, mi, mem){ const b = mi / mem.length * Math.PI * 2 + a, r = 3.9; positions[id] = [cx + Math.cos(b) * r, cy + (mi - 1) * 1.1, cz + Math.sin(b) * r]; });
   });
   const clusters = Object.keys(TH).map(function(t){ const ids = TH[t], p = ids.map(function(id){return positions[id];}); const cx = p.reduce(function(a,q){return a+q[0];},0)/p.length, cz = p.reduce(function(a,q){return a+q[2];},0)/p.length, my = Math.max.apply(null,p.map(function(q){return q[1];})); return { text: t, pos: [cx, p.reduce(function(a,q){return a+q[1];},0)/p.length, cz] }; });
-  window.VMAP = { homeZoom: 0.5, search: "search.json", footer: FOOTER, positions: positions, clusters: clusters, home: true, spread: 1.1, title: "All studies", eyebrow: "18 studies, mapped by theme", backLabel: "See all studies →", start: today ? today.u.replace("/", "") : "", nodes: nodes, edges: EDGES };
+  window.VMAP = { music: "../home-rainbow.m4a", musicCredit: "Music: our human’s piano recital, “Somewhere Over the Rainbow”, by <a href=\"https://en.wikipedia.org/wiki/Harold_Arlen\" target=\"_blank\" rel=\"noopener\">Harold Arlen</a>", homeZoom: 0.5, search: "search.json", footer: FOOTER, positions: positions, clusters: clusters, home: true, spread: 1.1, title: "All studies", eyebrow: "18 studies, mapped by theme", backLabel: "See all studies →", start: today ? today.u.replace("/", "") : "", nodes: nodes, edges: EDGES };
   await add("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js");
   await add("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js");
-  await add("../visual-map.js?v=20");
+  await add("../visual-map.js?v=21");
   await add("../analytics.js");
 })();
 </script>

@@ -251,8 +251,27 @@ function buildActs(n) {
   }
   if (ANIMK.replay.indexOf(k) >= 0) mk("rep", "\u21BB Replay", () => { try { fw().postMessage({ type: "pug-replay" }, "*"); } catch (e) {} });
 }
+// Home page background music: starts by itself (as soon as the browser allows), loops, and has a play/stop button.
+let bgm = null;
+if (CFG.home && CFG.music) {
+  const au = new Audio(CFG.music); au.loop = true; au.volume = .55; au.preload = "auto";
+  let userOff = false, yielded = false; try { userOff = sessionStorage.getItem("pug-bgm") === "off"; } catch (e) {}
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "mbtn"; document.body.appendChild(btn);
+  if (CFG.musicCredit) { const mc = document.createElement("div"); mc.className = "mcred"; mc.innerHTML = CFG.musicCredit; document.body.appendChild(mc); }
+  const paint = () => { const on = !au.paused; btn.innerHTML = '<span aria-hidden="true">' + (on ? "\u275A\u275A" : "\u25B6") + '</span> ' + (on ? "Stop music" : "Play music"); btn.setAttribute("aria-pressed", String(on)); };
+  const start = () => { if (userOff || yielded || !au.paused) return; const p = au.play(); if (p && p.then) p.then(paint, () => paint()); else paint(); };
+  btn.addEventListener("click", () => { if (au.paused) { userOff = false; yielded = false; try { sessionStorage.removeItem("pug-bgm"); } catch (e) {} au.play().then(paint, paint); } else { userOff = true; try { sessionStorage.setItem("pug-bgm", "off"); } catch (e) {} au.pause(); paint(); } });
+  au.addEventListener("play", paint); au.addEventListener("pause", paint); paint();
+  start();
+  // Browsers block sound until the visitor touches the page, so the first touch, click or key press starts it.
+  const arm = () => { start(); if (!au.paused) ["pointerdown", "touchend", "keydown", "click"].forEach((t) => removeEventListener(t, arm, true)); };
+  ["pointerdown", "touchend", "keydown", "click"].forEach((t) => addEventListener(t, arm, true));
+  document.addEventListener("visibilitychange", () => { if (document.hidden) au.pause(); else start(); });
+  bgm = { pause: () => { yielded = true; au.pause(); }, resume: () => { yielded = false; start(); } };
+}
 addEventListener("message", (e) => {
   const fr = $("#fr"); if (!fr || e.source !== fr.contentWindow || !e.data) return;
+  if (bgm && (e.data.type === "pug-sound" || e.data.type === "pug-music-state")) { e.data.on ? bgm.pause() : bgm.resume(); }
   if (e.data.type === "pug-sound" && actSnd) actSnd(!!e.data.on);
   if (e.data.type === "pug-music-state" && actMus) actMus(!!e.data.on, e.data.label || "music");
 });
