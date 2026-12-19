@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs Go Squirrel Spotting · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  spread: 1.4, title: "The Pugs Go Squirrel Spotting", eyebrow: "MakeoverMonday 2026 · Week 30",
+  nodes: [
+  { id: "map", key: "vm-sq-map", short: "Satellite map", title: "283 of 375 Manhattan sightings can be placed on satellite imagery",
+    sub: "Tompkins Square (59) and Riverside Park (28) have no coordinates, so they never appear.",
+    src: "Source: The Squirrel Census, 2020 multi-park sample (MakeoverMonday 2026 Week 30 file), March 1, 2020. Data almost seven years old. Imagery: Esri World Imagery." },
+  { id: "bars", key: "vm-sq-bars", short: "Parks", title: "Tompkins Square logged the most sightings (59), then Washington Square (51)",
+    sub: "Counts are sightings logged on one day, not squirrels per acre.",
+    src: "Source: The Squirrel Census, 2020 multi-park sample (MakeoverMonday 2026 Week 30 file), March 1, 2020. Data almost seven years old." },
+  { id: "app", key: "vm-sq-app", short: "Approach", title: "City Hall Park: 6 of 14 squirrels approached people, against 10% across the file",
+    sub: "Only City Hall and Tompkins Square have ranges entirely above the file-wide rate.",
+    src: "Source: The Squirrel Census, 2020 multi-park sample (MakeoverMonday 2026 Week 30 file), March 1, 2020. Data almost seven years old." },
+  { id: "fur", key: "vm-sq-fur", short: "Fur color", title: "Stuyvesant Square: 6 of 25 sightings were black squirrels, against 10 of 408 elsewhere",
+    sub: "Cinnamon squirrels clump too: 15 of 44 in McCarren Park and 5 of 16 in Union Square.",
+    src: "Source: The Squirrel Census, 2020 multi-park sample (MakeoverMonday 2026 Week 30 file), March 1, 2020. Data almost seven years old." },
+  { id: "abv", key: "vm-sq-abv", short: "Above ground", title: "In Marcus Garvey Park 32 of 34 sightings (94%) were above ground, against 32% in the other parks",
+    sub: "Without its 13 hawk rows it is still 19 of 21 (90%).",
+    src: "Source: The Squirrel Census, 2020 multi-park sample (MakeoverMonday 2026 Week 30 file), March 1, 2020. Data almost seven years old." }
+],
+  edges: [
+  ["map", "bars", 0.9, "where, and how many"],
+  ["map", "abv", 0.5, "park by park"],
+  ["bars", "app", 0.5, "busy parks, bold squirrels?"],
+  ["bars", "fur", 0.4, "busy parks, odd colors?"],
+  ["app", "fur", 0.4, "who they are, how they act"],
+  ["fur", "abv", 0.4, "color, and altitude"]
+]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../visual-map.js"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>

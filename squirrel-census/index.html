@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Pugs Go Squirrel Spotting: Manhattan from above · Squirrel Census 2020</title>
 <meta name="description" content="MakeoverMonday 2026 Week 30: 433 squirrel sightings from one day in March 2020, 283 of them placed on satellite maps of Manhattan. Which park's squirrels walk up to people, why one square has black squirrels, and whether a hawk sent a park up the trees. With a full data quality audit.">
-<script src="../embed.js?v=17">
+<script src="../visual-toggle.js?v=1"></script><script src="../embed.js?v=18">
 </script>
 <script defer src="../analytics.js"></script>
 <script defer src="../stat-info.js?v=1"></script>
@@ -186,7 +186,7 @@ html.pug-embed .maps { grid-template-columns: repeat(4, minmax(0, 1fr)) !importa
     <div class="fh"><span class="fb">Entry<b>I</b></span><span class="qn">The reframe</span><h2>Where would a pug stake out a bench?</h2></div>
     <div class="ans"><span class="stamp">Wherever the volunteers stood</span><span><b>Tompkins Square</b> logged the most sightings in Manhattan (<b>59</b>), then <b>Washington Square (51)</b> and <b>Marcus Garvey Park (34)</b>. Tompkins Square and Riverside Park (28) came with no coordinates, so neither can be placed on the map.</span></div>
     <p>The four maps show the same 283 sightings, colored by area. The wide map is all of Manhattan; the three tall ones zoom into each area. A bright or darker dot means several squirrels were logged at nearly the same spot. Click a bar below to light up one park on every map. These are sightings logged on one day, not squirrels per acre: the file has no park sizes and no hours spent per park, so a long bar can mean a busy park, a big park or a busy volunteer.</p>
-    <div class="card">
+    <div class="card" id="c-map">
       <div class="legend"><span><i class="sw up"></i>Upper Manhattan</span><span><i class="sw ce"></i>Central Manhattan</span><span><i class="sw lo"></i>Lower Manhattan</span><span>Each dot is one squirrel sighting</span></div>
       <div class="run" id="run" aria-live="off"><b id="run-n">283</b><span id="run-t"> of 283 mapped sightings</span></div>
       <div class="maps">
@@ -198,7 +198,7 @@ html.pug-embed .maps { grid-template-columns: repeat(4, minmax(0, 1fr)) !importa
       <div class="sel" id="sel" aria-live="polite"></div>
       <p class="cap">Source: The Squirrel Census, 2020 multi-park sample (MakeoverMonday file), March 1, 2020; 283 of 375 Manhattan sightings have coordinates. Imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics, and the GIS User Community). Data almost seven years old.</p>
     </div>
-    <div class="card">
+    <div class="card" id="c-bars">
       <div class="legend" id="lg1"></div>
       <svg id="c1" role="img" aria-label="Bar chart of squirrel sightings per Manhattan park, split into sightings with and without coordinates; click a bar to highlight its park on the maps"></svg>
       <p class="cap">Source: The Squirrel Census, 2020 multi-park sample, March 1, 2020; 375 Manhattan sightings in 18 parks. Hatched part: sightings with no coordinates. Brooklyn’s two parks (McCarren 44, Msgr. McGolrick 14) are in the file but not shown.</p>
@@ -211,7 +211,7 @@ html.pug-embed .maps { grid-template-columns: repeat(4, minmax(0, 1fr)) !importa
     <div class="fh"><span class="fb">Entry<b>II</b></span><span class="qn">Wait, really?</span><h2>Which park’s squirrels walk up to a pug?</h2></div>
     <div class="ans"><span class="stamp">City Hall Park, by a snout</span><span><b>6 of 14</b> City Hall Park sightings with an interaction record (43%) were squirrels that approached people, against <b>10%</b> across the file. Tompkins Square follows at 10 of 52 (19%).</span></div>
     <p>Across the 342 sightings with an interaction note, 36 squirrels approached people (10.5%) and 39 ran from them (11.4%); the rest were indifferent or noted something else. The chart shows each park’s approach rate with a 95% range, for the 11 parks with at least 10 records. Only City Hall and Tompkins have ranges entirely above the file-wide rate, and the pugs compared 11 parks without adjusting for it, so read them as leads, not rulings. Washington Square is the odd one: all 51 records say “Indifferent,” which is either the calmest crowd in New York or a logging habit (see the audit).</p>
-    <div class="card">
+    <div class="card" id="c-app">
       <div class="legend" id="lg2"></div>
       <svg id="c2" role="img" aria-label="Dot and whisker chart of the share of sightings in which the squirrel approached people, for 11 parks, with 95 percent ranges and a dashed line at the file-wide rate of 10.5 percent"></svg>
       <p class="cap">Source: The Squirrel Census, 2020 multi-park sample, March 1, 2020; 342 of 433 sightings have an interaction record. “Approached” means the record contains “Approaches.” Whiskers: 95% Wilson ranges. Data almost seven years old.</p>
@@ -223,7 +223,7 @@ html.pug-embed .maps { grid-template-columns: repeat(4, minmax(0, 1fr)) !importa
     <div class="fh"><span class="fb">Entry<b>III</b></span><span class="qn">Weirdest outlier</span><h2>Why is one square full of black squirrels?</h2></div>
     <div class="ans"><span class="stamp">Stuyvesant Square</span><span>Black squirrels are <b>16 of 433</b> sightings (4%), all in Manhattan. <b>Six</b> were in Stuyvesant Square: <b>6 of 25 (24%, 95% range 11% to 43%)</b> against 10 of 408 everywhere else.</span></div>
     <p>That gap is much bigger than luck would give for these sample sizes (Fisher’s exact test p &lt; 0.001). Cinnamon squirrels show the same kind of clumping: 15 of 44 in McCarren Park, Brooklyn (34%), and 5 of 16 in Union Square (31%), against 26 of 433 overall. The file cannot say why. Fur color is one volunteer’s eyeball call (one note reads “May be black with sunlight”), and the pugs picked these parks after seeing the data, so the p-values are flags worth investigating, not proof.</p>
-    <div class="card">
+    <div class="card" id="c-fur">
       <div class="legend" id="lg3"></div>
       <svg id="c3" role="img" aria-label="Stacked bar chart of the share of sightings that were cinnamon or black squirrels in each of 17 parks"></svg>
       <p class="cap">Source: The Squirrel Census, 2020 multi-park sample, March 1, 2020; the 17 parks with at least 10 sightings. Gray is the other 90% of squirrels. Fur color is the volunteer’s “primary fur color.” Data almost seven years old.</p>
@@ -235,7 +235,7 @@ html.pug-embed .maps { grid-template-columns: repeat(4, minmax(0, 1fr)) !importa
     <div class="fh"><span class="fb">Entry<b>IV</b></span><span class="qn">Plot twist</span><h2>Did a hawk send a whole park up the trees?</h2></div>
     <div class="ans"><span class="stamp">Partly: the hawk is a witness</span><span>In Marcus Garvey Park <b>32 of 34</b> sightings (94%) were above ground, against <b>116 of 365 (32%)</b> in the other parks. Thirteen of its rows mention a hawk, but without them it is still <b>19 of 21 (90%)</b>.</span></div>
     <p>The park’s notes read like a nature documentary (“HAWK. HAAAAAWK. All in 1 tree.”), so the pugs checked the obvious story. It does not fully hold: the squirrels without a hawk note were up in the trees too. The gap against the other parks is far beyond chance (Fisher’s exact test p &lt; 0.001), though the pugs picked this park after seeing it. Tompkins Square is the mirror image, with 3 of 59 above ground (5%). “Above ground” here means the location field contains it, so a squirrel that started on the ground and climbed counts as above.</p>
-    <div class="card">
+    <div class="card" id="c-abv">
       <div class="legend" id="lg4"></div>
       <svg id="c4" role="img" aria-label="Dot and whisker chart of the share of sightings above ground in 17 parks with 95 percent ranges; Marcus Garvey Park is highlighted, with a second marker for the park without its hawk rows"></svg>
       <p class="cap">Source: The Squirrel Census, 2020 multi-park sample, March 1, 2020; the 17 parks with at least 10 location records (399 of 433 sightings overall have one). Whiskers: 95% Wilson ranges. Data almost seven years old.</p>

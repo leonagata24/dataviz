@@ -107,6 +107,11 @@
     "vm-ny-c2": ["#c2",".card"],
     "vm-ny-c3": ["#c3",".card"],
     "vm-ny-c4": ["#c4",".card"],
+    "vm-sq-map": ["#c-map",".card"],
+    "vm-sq-bars": ["#c-bars",".card"],
+    "vm-sq-app": ["#c-app",".card"],
+    "vm-sq-fur": ["#c-fur",".card"],
+    "vm-sq-abv": ["#c-abv",".card"],
     /*VM-END*/
   };
 
