@@ -165,6 +165,7 @@ body.open .sum { opacity: 0; visibility: hidden; }
 body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(21,16,12,.55), rgba(21,16,12,.38) 45%, rgba(21,16,12,.6)); }
 #scene { z-index: 1; }
 @media (max-width: 700px) { html, body { background-image: url(bg-pug-dune-m.webp?v=2); background-position: 50% 62%; } }
+.bgcredit a { color: inherit; pointer-events: auto; }
 .bgcredit { position: fixed; z-index: 2; right: max(8px, env(safe-area-inset-right)); bottom: 2px; font: 400 9.5px var(--mono, ui-monospace, monospace); color: rgba(243,232,217,.7); pointer-events: none; }
 
 .hint { text-shadow: 0 0 6px #15100c, 0 0 3px #15100c; color: #E8DCC8; }

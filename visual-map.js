@@ -4,6 +4,7 @@
 (function () {
 "use strict";
 const CFG = window.VMAP;
+if (CFG.bg && !CFG.home) { const st = document.createElement("style"); st.textContent = "html,body{background-image:url(\"" + CFG.bg.img + "\") !important;background-position:" + (CFG.bg.pos || "center") + " !important;background-size:cover !important}"; document.head.appendChild(st); }
 if (CFG.home) document.documentElement.classList.add("home-map");
 document.body.insertAdjacentHTML("afterbegin", `
 ${CFG.home ? `<header class="hdr"><a class="hlogo" href="../"><img src="../pug-rock.png" alt=""><span class="ht"><b>The Pugs’ Data Viz Studies</b><i class="htag"><strong>The Pug factor:</strong> the right amount of random thinking and creativity that makes life and data a lot more interesting.</i></span></a><span class="hnote">${CFG.homeNote || ""}</span><span class="hview" role="group" aria-label="Home page view"><a href="../map/" aria-current="page">Visual</a><a href="../?view=cards" id="vcards" onclick="try{localStorage.setItem('pug-home-view','cards')}catch(e){}">Cards</a></span></header>` : `<div class="bar">
@@ -19,7 +20,7 @@ ${CFG.summary && !CFG.home ? `<aside class="sum" id="sum" aria-label="About this
 ${CFG.home ? `<div class="mtools" id="mtools"><div class="msearch"><input id="msq" type="search" placeholder="Search studies and charts…" aria-label="Search studies and charts" autocomplete="off" spellcheck="false"><ul id="mres" class="mres" hidden></ul></div><div class="mchips" id="mchips" role="group" aria-label="Zoom to a theme"></div></div>` : ""}
 ${CFG.footer ? `<footer class="hfoot">${CFG.footer}</footer>` : ""}
 <div class="mz" role="group" aria-label="Zoom the map"><button type="button" id="mzin" aria-label="Zoom the map in">+</button><button type="button" id="mzout" aria-label="Zoom the map out">−</button><button type="button" id="mzfit" aria-label="Reset the map view">⟲</button></div>
-${CFG.home ? "" : `<div class="bgcredit">Background photo: Hana Nagata, Fort Funston pioneer explorer</div>`}
+${CFG.home ? "" : `<div class="bgcredit">${CFG.bg ? CFG.bg.credit : "Background photo: Hana Nagata, Fort Funston pioneer explorer"}</div>`}
 <canvas id="scene" tabindex="0" aria-label="A 3D map of ${CFG.nodes.length} charts. Drag to turn it, scroll or pinch to zoom, press a chart to open it."></canvas>
 <div class="tip" id="tip"></div>
 <p class="hint" id="hint">${innerWidth < 700 ? "Drag to turn · pinch to zoom · tap a chart" : "Drag to turn the map · scroll or pinch to zoom · tap a chart to open it"}</p>
