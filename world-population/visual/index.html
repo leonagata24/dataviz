@@ -29,9 +29,19 @@ window.VMAP = {
     src: "Source: World Bank, SP.POP.TOTL, 1960 to 2025 (2025 estimated)." },
   { id: "c4", key: "vm-wp-c4", short: "Regions", title: "Where are the puppies, and who is shrinking?",
     sub: "By World Bank region, as a percent of the world total.",
-    src: "Source: World Bank, SP.POP.TOTL, 1960 to 2025 (2025 estimated)." }
+    src: "Source: World Bank, SP.POP.TOTL, 1960 to 2025 (2025 estimated)." },
+  { id: "c2a", key: "vm-wp-c2a", short: "Top 10", title: "Who is in the top 10, then and now",
+    sub: "Rank among all 217 economies, 1960 against 2025. Green lines climbed, orange slid, gray held.",
+    src: "Source: World Bank, World Development Indicators, SP.POP.TOTL, 2025 midyear estimate (a modeled estimate, not a count)." },
+  { id: "shrink", key: "vm-wp-shrink", short: "Shrinkers", title: "The shrinkers: economies at least 5% below their own peak",
+    sub: "Ten largest drops among the 160 economies with at least 1 million people in 2025; 22 qualify.",
+    src: "Source: World Bank, World Development Indicators, SP.POP.TOTL, 2025 midyear estimate (a modeled estimate, not a count)." }
 ],
   edges: [
+  ["c2b", "c2a", 0.8, "the crossover, then the top 10"],
+  ["c1", "c2a", 0.4, "the few, then the top 10"],
+  ["c4", "shrink", 0.6, "who is shrinking"],
+  ["c3a", "shrink", 0.4, "slower growth, some shrink"],
   ["c0", "c1", 0.9, "from circles to half the park"],
   ["c0", "c2b", 0.6, "who moved up since 1960"],
   ["c2b", "c4", 0.5, "the ranks, by region"],

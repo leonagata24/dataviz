@@ -29,9 +29,13 @@ window.VMAP = {
     src: "Source: The Hot Air Balloon Database, via the Hot Air Balloon dataset on Kaggle (MakeoverMonday 2026 Week 45)." },
   { id: "seen", key: "vm-hb-seen", short: "Sightings", title: "Has anyone actually sniffed these?",
     sub: "Balloons seen in person, by year of sighting.",
+    src: "Source: The Hot Air Balloon Database, via the Hot Air Balloon dataset on Kaggle (MakeoverMonday 2026 Week 45)." },
+  { id: "scale", key: "vm-hb-scale", short: "To scale", title: "Four balloons from the file, drawn to scale",
+    sub: "Width is proportional to the cube root of volume, so 6.7 times the volume is less than twice as wide.",
     src: "Source: The Hot Air Balloon Database, via the Hot Air Balloon dataset on Kaggle (MakeoverMonday 2026 Week 45)." }
 ],
   edges: [
+  ["size", "scale", 0.8, "size, drawn to scale"],
   ["surv", "mk", 0.6, "who built the survivors"],
   ["mk", "size", 0.6, "builders and size by decade"],
   ["surv", "size", 0.5, "do bigger balloons last?"],
