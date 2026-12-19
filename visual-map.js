@@ -19,6 +19,7 @@ ${CFG.summary && !CFG.home ? `<aside class="sum" id="sum" aria-label="About this
 ${CFG.home ? `<div class="mtools" id="mtools"><div class="msearch"><input id="msq" type="search" placeholder="Search studies and charts…" aria-label="Search studies and charts" autocomplete="off" spellcheck="false"><ul id="mres" class="mres" hidden></ul></div><div class="mchips" id="mchips" role="group" aria-label="Zoom to a theme"></div></div>` : ""}
 ${CFG.footer ? `<footer class="hfoot">${CFG.footer}</footer>` : ""}
 <div class="mz" role="group" aria-label="Zoom the map"><button type="button" id="mzin" aria-label="Zoom the map in">+</button><button type="button" id="mzout" aria-label="Zoom the map out">−</button><button type="button" id="mzfit" aria-label="Reset the map view">⟲</button></div>
+${CFG.home ? "" : `<div class="bgcredit">Background photo: Hana Nagata</div>`}
 <canvas id="scene" tabindex="0" aria-label="A 3D map of ${CFG.nodes.length} charts. Drag to turn it, scroll or pinch to zoom, press a chart to open it."></canvas>
 <div class="tip" id="tip"></div>
 <p class="hint" id="hint">${innerWidth < 700 ? "Drag to turn · pinch to zoom · tap a chart" : "Drag to turn the map · scroll or pinch to zoom · tap a chart to open it"}</p>
@@ -70,7 +71,7 @@ const dark = matchMedia("(prefers-color-scheme: dark)").matches;
 const $ = (s) => document.querySelector(s);
 const canvas = $("#scene");
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false }); } catch (e) { renderer = null; }
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { renderer = null; }
 
 /* plain list of the charts: for keyboard and screen-reader users, and if WebGL is missing */
 function buildLists() {
@@ -113,7 +114,7 @@ function textureFor(n) {
 }
 function clusterSprite(text) {
   const cv = document.createElement("canvas"); cv.width = 900; cv.height = 140; const c = cv.getContext("2d");
-  c.font = "700 64px Sora, system-ui, sans-serif"; c.lineWidth = 12; c.strokeStyle = "#15100c"; c.strokeText(text, 450, 72); c.fillStyle = "#F3E8D9"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(text, 450, 72);
+  c.font = "700 64px Sora, system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round"; c.lineWidth = 12; c.strokeStyle = "#15100c"; c.strokeText(text, 450, 72); c.fillStyle = "#F3E8D9"; c.fillText(text, 450, 72);
   const t = new THREE.CanvasTexture(cv), sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false }));
   sp.scale.set(4.6, 4.6 * 140 / 900, 1); sp.renderOrder = 6; return sp;
 }
@@ -129,7 +130,7 @@ function labelSprite(text) {
   sp.scale.set(2.6 * CW / 520, 2.6 * 96 / 520, 1); return sp;
 }
 function build() {
-  scene = new THREE.Scene(); scene.background = new THREE.Color(0x15100c); scene.fog = new THREE.Fog(0x15100c, 40, 130);
+  scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x15100c, 40, 130);
   camera = new THREE.PerspectiveCamera(42, 1, .1, 200);
   const stars = new Float32Array(900); for (let i = 0; i < 900; i++) stars[i] = (Math.random() - .5) * 70;
   const sg = new THREE.BufferGeometry(); sg.setAttribute("position", new THREE.BufferAttribute(stars, 3));
