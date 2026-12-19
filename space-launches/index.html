@@ -357,16 +357,41 @@ function noteOf(e) {
   return `${EN[e][0].toUpperCase() + EN[e].slice(1)}: ${num(tot)} launches from ${act} sites. Busiest: ${top.short}, ${num(val(top, e))} (${pct0(val(top, e) / tot)}).`;
 }
 function setEra(e, animate) {
-  MAPE.cur = e; cancelAnimationFrame(MAPE.raf);
+  MAPE.cur = e; cancelAnimationFrame(MAPE.raf); (MAPE.fx || []).forEach(f => f && f.g.remove()); MAPE.fx = null;
   document.querySelectorAll("#eras button").forEach(b => b.setAttribute("aria-pressed", b.dataset.e === e ? "true" : "false"));
   $("eranote").textContent = noteOf(e); $("run").innerHTML = `<b>${num(D.era[e].n)}</b><span> launches, ${EN[e]}</span>`;
   const from = bubs.map(b => b.r), to = bubs.map(b => rOf(val(b.s, e)));
   labG.style.opacity = 0; drawRank(e);
   const fin = () => { bubs.forEach((b, i) => { b.r = to[i]; b.c.setAttribute("r", to[i]); }); drawLabels(e); labG.style.opacity = 1; };
   if (!animate || RM) { fin(); return; }
-  const t0 = performance.now(), dur = 900;
-  const step = now => { const k = Math.max(0, Math.min(1, (now - t0) / dur)), z = ease(k); bubs.forEach((b, i) => b.c.setAttribute("r", (from[i] + (to[i] - from[i]) * z).toFixed(2))); if (k < 1) MAPE.raf = requestAnimationFrame(step); else fin(); };
-  MAPE.raf = requestAnimationFrame(step);
+  // Each launch site goes off like a firework: the bubble blasts well past its size, a shockwave ring and flash fly out, then it settles. Blast size scales with the count.
+  const BOOM = 1.6, RING = 2.3, dur = 1500, t0 = performance.now();
+  const order = bubs.map((b, i) => i).sort((p, q) => to[q] - to[p]);
+  const delay = bubs.map((b, i) => 40 + order.indexOf(i) * 26 + Math.random() * 120);
+  const fx = bubs.map((b, i) => {
+    if (!(to[i] > from[i] + 0.4)) return null;
+    const col = getComputedStyle(b.c).fill, g = el("g", { "pointer-events": "none" }, mapSvg);
+    const flash = el("circle", { cx: b.s.px, cy: b.s.py, r: 0, fill: col, opacity: 0 }, g), ring = el("circle", { cx: b.s.px, cy: b.s.py, r: 0, fill: "none", stroke: col, "stroke-width": 2, opacity: 0 }, g);
+    return { g, flash, ring };
+  });
+  const step = now => {
+    let live = false;
+    bubs.forEach((b, i) => {
+      const k = Math.max(0, Math.min(1, (now - t0 - delay[i]) / dur)), f = fx[i];
+      if (k < 1) live = true;
+      if (!f) { const z = ease(k); b.c.setAttribute("r", (from[i] + (to[i] - from[i]) * z).toFixed(2)); return; }
+      const peak = to[i] * BOOM, a = .3;
+      let r;
+      if (k < a) { const u = k / a; r = from[i] + (peak - from[i]) * (1 - Math.pow(1 - u, 3)); }
+      else { const u = (k - a) / (1 - a), s = u * u * (3 - 2 * u); r = peak + (to[i] - peak) * s; }
+      b.c.setAttribute("r", r.toFixed(2));
+      const kp = Math.min(1, k / .75), e2 = 1 - Math.pow(1 - kp, 3);
+      f.ring.setAttribute("r", (to[i] * RING * e2).toFixed(2)); f.ring.setAttribute("opacity", k > 0 && kp < 1 ? (0.85 * (1 - kp)).toFixed(2) : 0); f.ring.setAttribute("stroke-width", (1 + 3 * (1 - kp)).toFixed(2));
+      const kf = Math.min(1, k / .4); f.flash.setAttribute("r", (peak * (0.7 + 0.5 * kf)).toFixed(2)); f.flash.setAttribute("opacity", k > 0 && kf < 1 ? (0.45 * (1 - kf)).toFixed(2) : 0);
+    });
+    if (live) MAPE.raf = requestAnimationFrame(step); else { fx.forEach(f => f && f.g.remove()); fin(); }
+  };
+  MAPE.fx = fx; MAPE.raf = requestAnimationFrame(step);
 }
 function tour() {
   MAPE.timers.forEach(clearTimeout); MAPE.timers = [];
