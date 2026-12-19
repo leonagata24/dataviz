@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Pugs Go Squirrel Spotting: Manhattan from above · Squirrel Census 2020</title>
 <meta name="description" content="MakeoverMonday 2026 Week 30: 433 squirrel sightings from one day in March 2020, 283 of them placed on satellite maps of Manhattan. Which park's squirrels walk up to people, why one square has black squirrels, and whether a hawk sent a park up the trees. With a full data quality audit.">
-<script src="../embed.js?v=17"></script>
+<script src="../embed.js?v=17">
+</script>
 <script defer src="../analytics.js"></script>
 <script defer src="../stat-info.js?v=1"></script>
 <script defer src="../feedback.js?v=2"></script>
@@ -115,6 +116,9 @@ tr:last-child td { border-bottom: 0; }
 .leaflet-control-attribution { font-size: 9.5px; background: rgba(255,255,255,.7); }
 .leaflet-tooltip { font: 500 12px var(--disp); }
 @media (max-width: 900px) { .maps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .map { height: 360px; min-height: 0; } }
+.run { font: 600 13px var(--mono); color: var(--fg); min-height: 22px; margin: 0 0 8px; } .run b { font-size: 20px; color: var(--or-d); } .run span { color: var(--second); font-weight: 500; }
+html.pug-embed .maps { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px; } html.pug-embed .map { height: 400px; } html.pug-embed .leaflet-control-zoom { display: none; } html.pug-embed .mp h3 small { display: none; } html.pug-embed .leaflet-control-attribution { font-size: 9px; }
+.leaflet-overlay-pane path.leaflet-interactive { transition: fill-opacity .45s ease; }
 .sel { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 12.5px; color: var(--second); min-height: 28px; }
 .btn { font: 600 12px var(--disp); background: var(--panel); color: var(--fg); border: 1.5px solid var(--axis); border-radius: 99px; padding: 4px 12px; cursor: pointer; }
 .btn:hover, .btn:focus-visible { border-color: var(--or); outline: none; }
@@ -184,6 +188,7 @@ tr:last-child td { border-bottom: 0; }
     <p>The four maps show the same 283 sightings, colored by area. The wide map is all of Manhattan; the three tall ones zoom into each area. A bright or darker dot means several squirrels were logged at nearly the same spot. Click a bar below to light up one park on every map. These are sightings logged on one day, not squirrels per acre: the file has no park sizes and no hours spent per park, so a long bar can mean a busy park, a big park or a busy volunteer.</p>
     <div class="card">
       <div class="legend"><span><i class="sw up"></i>Upper Manhattan</span><span><i class="sw ce"></i>Central Manhattan</span><span><i class="sw lo"></i>Lower Manhattan</span><span>Each dot is one squirrel sighting</span></div>
+      <div class="run" id="run" aria-live="off"><b id="run-n">283</b><span id="run-t"> of 283 mapped sightings</span></div>
       <div class="maps">
         <div class="mp"><h3>All Manhattan <small id="n-all"></small></h3><div class="map" id="m-all" role="img" aria-label="Satellite map of Manhattan with a dot for each squirrel sighting that has coordinates"></div></div>
         <div class="mp"><h3><i class="sw up"></i>Upper <small id="n-upper"></small></h3><div class="map" id="m-upper" role="img" aria-label="Satellite map of Upper Manhattan parks with squirrel sightings"></div></div>
@@ -318,7 +323,7 @@ function mkMap(id, area) {
   pts.forEach(p => {
     const mk = L.circleMarker([p.la, p.lo], { radius: r, stroke: false, fillColor: AC[p.area], fillOpacity: .6 }).addTo(m);
     mk.bindTooltip(`${p.id} · ${p.park} · ${p.fur.toLowerCase()} squirrel`, { direction: "top" });
-    mk._park = p.park; mk._r = r; markers.push(mk);
+    mk._park = p.park; mk._r = r; mk._id = p.id; mk._p = p; markers.push(mk);
   });
   const b = L.latLngBounds(pts.map(p => [p.la, p.lo]));
   const fit = () => { m.invalidateSize(); m.fitBounds(b, { padding: [14, 14], animate: false }); };
@@ -428,6 +433,47 @@ legends();
 mapCounts(); $("sel").textContent = "Tip: click a bar below to light up one park on every map.";
 drawAll();
 let rzT; addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(drawAll, 120); });
+
+/* ---------- animated map: squirrels appear park by park, south to north ---------- */
+(function () {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const byPark = {}; D.pts.forEach(p => { (byPark[p.park] = byPark[p.park] || []).push(p); });
+  const seq = Object.keys(byPark).map(k => ({ park: k, pts: byPark[k], la: byPark[k].reduce((s, p) => s + p.la, 0) / byPark[k].length }));
+  const nogps = D.parks.filter(p => p.area !== "Brooklyn" && !byPark[p.park] && p.n > 0);
+  const APPROX = { "Tompkins Square Park": 40.7265, "Riverside Park": 40.80 };
+  nogps.forEach(p => seq.push({ park: p.park, pts: [], n: p.n, la: APPROX[p.park] || 40.77 }));
+  seq.sort((a, b) => a.la - b.la);
+  const short = n => n.replace(" (Grant section)", "");
+  const mk2 = {}; markers.forEach(m => { (mk2[m._id] = mk2[m._id] || []).push(m); });
+  const runN = $("run-n"), runT = $("run-t"), TOTAL = D.pts.length;
+  let timers = [], playing = false;
+  const setOp = (id, o) => (mk2[id] || []).forEach(m => m.setStyle({ fillOpacity: o }));
+  function finish() { playing = false; runN.textContent = TOTAL; runT.textContent = " of " + TOTAL + " mapped sightings"; markers.forEach(m => m.setStyle({ fillOpacity: selPark ? (m._park === selPark ? .95 : .08) : .6 })); }
+  function play() {
+    timers.forEach(clearTimeout); timers = []; playing = true; selPark = null;
+    const sel = $("sel"); if (sel) sel.textContent = "Tip: click a bar below to light up one park on every map.";
+    markers.forEach(m => m.setStyle({ fillOpacity: 0 }));
+    maps.forEach(m => m._fit && m._fit());
+    runN.textContent = "0"; runT.textContent = " of " + TOTAL + " mapped sightings";
+    let t = 250, c = 0; const per = 5500 / TOTAL;
+    seq.forEach(g => {
+      if (!g.pts.length) {
+        timers.push(setTimeout(() => { runT.textContent = " of " + TOTAL + " · " + short(g.park) + ": " + g.n + " sightings, no coordinates"; }, t)); t += 900; return;
+      }
+      timers.push(setTimeout(() => { runT.textContent = " of " + TOTAL + " · " + short(g.park) + ": " + g.pts.length; }, t));
+      g.pts.forEach(p => { const at = t; timers.push(setTimeout(() => { setOp(p.id, .6); runN.textContent = ++c; }, at)); t += per; });
+      t += 100;
+    });
+    timers.push(setTimeout(finish, t + 300));
+  }
+  window.playSquirrels = play;
+  addEventListener("message", e => { if (e.data && e.data.type === "pug-replay") play(); });
+  if (reduce) { finish(); return; }
+  const card = $("run").closest(".card"); let started = false;
+  const go = () => { if (started) return; started = true; setTimeout(play, 400); };
+  if ("IntersectionObserver" in window) new IntersectionObserver((es, o) => { if (es.some(x => x.isIntersecting)) { o.disconnect(); go(); } }, { threshold: .35 }).observe(card); else go();
+  markers.forEach(m => m.setStyle({ fillOpacity: 0 }));
+})();
 </script>
 </body>
 </html>
