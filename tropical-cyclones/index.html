@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Pugs Circle Three Times: Tropical Cyclones, 1842 to 2026 · IBTrACS</title>
 <meta name="description" content="MakeoverMonday 2026 Week 27: 13,553 tropical cyclone tracks from the IBTrACS archive. Is there ever a day with no storm on Earth, why storms speed up leaving the tropics, who broke the equator rule, and whether storms multiplied or the pugs learned to look. With a full data quality audit.">
-<script src="../visual-toggle.js?v=2"></script><script src="../embed.js?v=20">
+<script src="../visual-toggle.js?v=2"></script><script src="../embed.js?v=21">
 </script>
 <script defer src="../analytics.js"></script>
 <script defer src="../stat-info.js?v=1"></script>
@@ -133,6 +133,7 @@ tr:last-child td { border-bottom: 0; }
 .ctrl { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 8px 0 2px; }
 .btn { font: 600 12px var(--disp); background: var(--panel); color: var(--fg); border: 1.5px solid var(--axis); border-radius: 99px; padding: 6px 16px; cursor: pointer; min-height: 34px; }
 .btn:hover, .btn:focus-visible { border-color: var(--or); outline: none; }
+.yr output { min-width: 7.5em; text-align: right; font-weight: 700; color: var(--fg); font-variant-numeric: tabular-nums; } .yr .btn:disabled { opacity: .45; cursor: default; } .read .yr { color: var(--fg); }
 .sl { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; color: var(--second); flex: 1 1 14rem; } .sl input { flex: 1; accent-color: var(--or); min-width: 120px; }
 .read { font: 600 13px var(--mono); color: var(--fg); margin: 4px 0 0; min-height: 20px; } .read b { color: var(--or-d); font-size: 17px; }
 .sw.sz1 { width: 5px; height: 5px; } .sw.sz2 { width: 10px; height: 10px; } .sw.sz3 { width: 15px; height: 15px; } .sizes { gap: 5px; } .sizes i { background: var(--second); opacity: .75; margin-left: 4px; }
@@ -192,11 +193,12 @@ tr:last-child td { border-bottom: 0; }
       <svg id="c1b" role="img" aria-label="Line chart over the calendar year of the share of years from 1991 to 2025 that had at least one tropical storm somewhere on Earth on that day; it falls to 33.7% around April 30 and rises to 98.3% around September 9."></svg>
       <p class="cap">Source: IBTrACS v04r01 “lite” file (MakeoverMonday 2026 Week 27), 1991 to 2025, 35 seasons, February 29 dropped. A storm is active on a UTC day when it has at least one report with nature TS or NR and a wind of 34 knots or more (the higher of the U.S. and WMO-agency winds); each storm-day counts once, in one basin. Curves are smoothed with a 15-day circular window. Range for the 71.2%: bootstrap over years, 4,000 resamples, computed twice with different random draws (69.2% to 73.1% and 69.2% to 73.2%).</p>
     </div>
-    <p>To watch it happen, the next map lays all 35 seasons on one calendar. Each dot is one storm at tropical-storm strength on that date in one of the 35 years, so at the September peak the map holds close to a hundred dots. Press play, or drag the slider to any day.</p>
+    <p>To watch it happen, the next map lays all 35 seasons on one calendar. Each dot is one storm at tropical-storm strength on that date in one of the 35 years, so at the September peak the map holds close to a hundred dots. Press play, drag the slider to any day, or pick a single season with the season slider.</p>
     <div class="card" id="card1v">
       <div class="legend"><span><i class="sw dot or"></i>Northern Hemisphere storm</span><span><i class="sw dot gr"></i>Southern Hemisphere storm</span><span class="sizes"><i class="sw dot sz1"></i>35 kt <i class="sw dot sz2"></i>85 kt <i class="sw dot sz3"></i>135 kt</span></div>
       <div class="mapwrap" id="cmwrap"><svg id="cm" role="img" aria-label="Map of the tropics centered on the Pacific. Dots mark where tropical storms were on the selected day of the year, with all 35 seasons from 1991 to 2025 overlaid. The Northern Hemisphere fills from July to October and the Southern Hemisphere from January to March."></svg><canvas id="cmc" aria-hidden="true"></canvas></div>
       <div class="ctrl replay"><button class="btn" id="cmPlay" type="button">Play</button><label class="sl">Day of the year <input id="cmDay" type="range" min="0" max="364" value="0" aria-label="Day of the year"></label></div>
+      <div class="ctrl yr"><label class="sl">Season <input id="cmYear" type="range" min="1990" max="2025" step="1" value="1990" aria-label="Season (year), 1990 means all 35 seasons"><output id="cmYearOut" for="cmYear">All 35 seasons</output></label><button class="btn" id="cmYearAll" type="button">All 35</button></div>
       <p class="read" id="cmRead" aria-live="off"></p>
       <p class="cap">Source: IBTrACS v04r01 “lite” file, 1991 to 2025, 35 seasons overlaid, tropical set (nature TS or NR), reports at 00:00 and 12:00 UTC with a wind of 34 knots or more (higher of the U.S. and WMO-agency winds); February 29 dropped; positions rounded to half a degree. Dot area grows with wind speed. Land outline: Natural Earth via the world-atlas package. On narrow screens the map is stretched vertically.</p>
     </div>
@@ -459,7 +461,7 @@ function drawC4() {
 }
 function drawAll() { drawC1(); drawC2(); drawC2b(); drawC3(); drawC4(); mapLayout(); }
 /* ---------- Animated storm-year map ---------- */
-const MP = {data: null, W: 0, k: 0, mapW: 0, mapH: 0, idx: 0, playing: false, raf: 0, t0: 0, from: 0, col: {}, ready: false, loading: false};
+const MP = {yr: 0, data: null, W: 0, k: 0, mapW: 0, mapH: 0, idx: 0, playing: false, raf: 0, t0: 0, from: 0, col: {}, ready: false, loading: false};
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches, DUR = 26000, T = 8, LL = nr => nr ? 56 : 46;
 function mapColors() { const cs = getComputedStyle(document.documentElement); MP.col = {or: cs.getPropertyValue("--or").trim(), gr: cs.getPropertyValue("--gr").trim()}; }
 function mapLayout() {
@@ -480,23 +482,23 @@ function mapLayout() {
   mapColors(); mapDraw(MP.idx);
 }
 function mapDecode(raw) {
-  MP.segs = raw.s.map(([start, f]) => { const n = f.length / 3, la = new Float32Array(n), lo = new Float32Array(n), w = new Float32Array(n); let a = 0, b = 0;
-    for (let i = 0; i < n; i++) { a += f[3 * i]; b += f[3 * i + 1]; la[i] = a / 2; lo[i] = b / 2; w[i] = f[3 * i + 2] * 5; } return {start, n, la, lo, w}; });
+  MP.segs = raw.s.map(([start, f, y]) => { const n = f.length / 3, la = new Float32Array(n), lo = new Float32Array(n), w = new Float32Array(n); let a = 0, b = 0;
+    for (let i = 0; i < n; i++) { a += f[3 * i]; b += f[3 * i + 1]; la[i] = a / 2; lo[i] = b / 2; w[i] = f[3 * i + 2] * 5; } return {start, n, la, lo, w, y}; });
 }
 function mapDraw(idx) {
   const c = $("cmc"); if (!c || !MP.segs) { mapRead(idx, 0); return; } const ctx = c.getContext("2d"), k = MP.k, dpr = MP.dpr || 1;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, MP.mapW, MP.mapH);
   const dot = (seg, j, a, scale) => { const r = (1.8 + Math.max(0, seg.w[j] - 30) / 120 * 5) * scale; ctx.globalAlpha = a; ctx.fillStyle = seg.la[j] >= 0 ? MP.col.or : MP.col.gr; ctx.beginPath(); ctx.arc((seg.lo[j] + 180) * k, (55 - seg.la[j]) * k * MP.ky, r, 0, 6.2832); ctx.fill(); };
   let n = 0;
-  if (REDUCED && !MP.playing && MP.static) { for (const s of MP.segs) for (let j = 0; j < s.n; j++) dot(s, j, .22, .8); ctx.globalAlpha = 1; mapRead(idx, -1); return; }
+  if (REDUCED && !MP.playing && MP.static) { for (const s of MP.segs) { if (MP.yr && s.y !== MP.yr) continue; for (let j = 0; j < s.n; j++) dot(s, j, .22, .8); } ctx.globalAlpha = 1; mapRead(idx, -1); return; }
   const cur = Math.floor(idx);
-  for (const s of MP.segs) { const j = cur - s.start; if (j < 0 || j >= s.n) continue; n++;
+  for (const s of MP.segs) { if (MP.yr && s.y !== MP.yr) continue; const j = cur - s.start; if (j < 0 || j >= s.n) continue; n++;
     for (let q = Math.min(j, 8); q >= 1; q--) dot(s, j - q, .5 * (1 - q / 9), .7);
     dot(s, j, .9, 1); }
   ctx.globalAlpha = 1; mapRead(idx, n);
 }
-function mapRead(idx, n) { const r = $("cmRead"); if (!r) return; const d = Math.min(364, Math.floor(idx / 2)); r.innerHTML = n < 0 ? `Every storm position, <b>all 35 seasons</b>` : `${dayLabel(d)} · <b>${n}</b> dots` + (n >= 0 && MP.segs ? ` · ${(n / 35).toFixed(1)} storms per season on average` : ""); $("cmDay").value = d; }
-function mapFrame(ts) { if (!MP.playing) return; if (!MP.t0) MP.t0 = ts; const p = (ts - MP.t0) / DUR + MP.from; MP.idx = Math.min(729, p * 730); mapDraw(MP.idx);
+function mapRead(idx, n) { const r = $("cmRead"); if (!r) return; const d = Math.min(364, Math.floor(idx / 2)); r.innerHTML = n < 0 ? (MP.yr ? `Every storm position of the <b>${MP.yr}</b> season` : `Every storm position, <b>all 35 seasons</b>`) : MP.yr ? `${dayLabel(d)}, <b class="yr">${MP.yr}</b> · <b>${n}</b> ${n === 1 ? "dot" : "dots"}` : `${dayLabel(d)} · <b>${n}</b> dots` + (n >= 0 && MP.segs ? ` · ${(n / 35).toFixed(1)} storms per season on average` : ""); $("cmDay").value = d; }
+function mapFrame(ts) { if (!MP.playing) return; if (!MP.t0) MP.t0 = ts; const p = (ts - MP.t0) / (MP.yr ? 16000 : DUR) + MP.from; MP.idx = Math.min(729, p * 730); mapDraw(MP.idx);
   if (p >= 1) { MP.playing = false; $("cmPlay").textContent = "Replay"; MP.from = 0; return; } MP.raf = requestAnimationFrame(mapFrame); }
 function mapPlay(fromStart) { if (!MP.segs) return; cancelAnimationFrame(MP.raf); MP.static = false; if (fromStart || MP.idx >= 729) MP.idx = 0; MP.from = MP.idx / 730; MP.t0 = 0; MP.playing = true; $("cmPlay").textContent = "Pause"; MP.raf = requestAnimationFrame(mapFrame); }
 function mapPause() { MP.playing = false; cancelAnimationFrame(MP.raf); $("cmPlay").textContent = MP.idx >= 729 ? "Replay" : "Play"; }
@@ -504,8 +506,10 @@ function mapInit() {
   const wrap = $("cmwrap"); if (!wrap) return; mapLayout();
   $("cmPlay").addEventListener("click", () => { if (MP.playing) mapPause(); else mapPlay(MP.idx >= 729); });
   $("cmDay").addEventListener("input", e => { mapPause(); MP.static = false; MP.idx = +e.target.value * 2; mapDraw(MP.idx); });
+  const setYr = v => { MP.yr = v >= 1991 ? v : 0; $("cmYear").value = MP.yr || 1990; $("cmYearOut").textContent = MP.yr ? String(MP.yr) : "All 35 seasons"; $("cmYearAll").disabled = !MP.yr; $("cmYear").setAttribute("aria-valuetext", MP.yr ? "Season " + MP.yr : "All 35 seasons"); if (MP.segs) { if (REDUCED && MP.static) mapDraw(0); else mapDraw(MP.idx); } };
+  $("cmYear").addEventListener("input", e => setYr(+e.target.value)); $("cmYearAll").addEventListener("click", () => setYr(0)); setYr(0);
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { mapColors(); mapLayout(); });
-  const load = () => { if (MP.loading) return; MP.loading = true; fetch("year-tracks.json").then(r => r.json()).then(d => { MP.data = d; mapDecode(d); MP.ready = true; mapLayout();
+  const load = () => { if (MP.loading) return; MP.loading = true; fetch("year-tracks.json?v=2").then(r => r.json()).then(d => { MP.data = d; mapDecode(d); MP.ready = true; mapLayout();
     if (REDUCED) { MP.static = true; MP.idx = 0; mapDraw(0); } else { MP.idx = 0; mapPlay(true); } }).catch(() => { $("cmRead").textContent = "The map data could not be loaded."; }); };
   if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, {threshold: .35}); io.observe(wrap); } else load();
 }
