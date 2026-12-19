@@ -13,7 +13,8 @@ ${CFG.home ? `<header class="hdr"><a class="hlogo" href="../"><img src="../pug-r
     <span class="seg" role="group" aria-label="Page view"><a href="../" id="go-words">Words</a><a href="./" aria-current="page">Visual</a></span>
     <span class="note"><b>Words</b> has detailed explanations. <b>Visual</b> is mostly charts and headlines.</span>
   </div>`}
-</div>`}
+</div>
+${CFG.summary && !CFG.home ? `<aside class="sum" id="sum" aria-label="About this study"><b>About this study</b><span>${CFG.summary}</span></aside>` : ""}`}
 
 ${CFG.home ? `<div class="mtools" id="mtools"><div class="msearch"><input id="msq" type="search" placeholder="Search studies and charts…" aria-label="Search studies and charts" autocomplete="off" spellcheck="false"><ul id="mres" class="mres" hidden></ul></div><div class="mchips" id="mchips" role="group" aria-label="Zoom to a theme"></div></div>` : ""}
 ${CFG.footer ? `<footer class="hfoot">${CFG.footer}</footer>` : ""}
@@ -356,6 +357,10 @@ if (CFG.home) {
   q.addEventListener("input", () => { load(); run(); });
   q.addEventListener("keydown", (ev) => { if (ev.key === "Escape") { q.value = ""; run(); q.blur(); } else if (ev.key === "Enter") { const f = res.querySelector("button"); if (f) { ev.preventDefault(); f.click(); } } });
 }
+
+/* study summary sits right under the title bar */
+function placeSum() { const b = $(".bar"), m = $("#sum"); if (b && m) m.style.top = b.offsetHeight + "px"; }
+placeSum(); addEventListener("resize", placeSum); document.fonts && document.fonts.ready.then(placeSum);
 
 /* map zoom buttons */
 function dolly(f) {

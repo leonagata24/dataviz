@@ -1,0 +1,31 @@
+"""Adds/refreshes the 'About this study' summary in every <page>/visual/index.html (window.VMAP.summary).
+Edit SUM below, then run: python3 tools/vm_summary.py   (idempotent; safe to rerun after regenerating pages)"""
+import json,re,os
+SUM={
+"airline-grounding":"The pugs follow one week of U.S. flight cancellations and delays after a failure reported near Chicago: which days and airports took the hit, which airlines flinched, and whether the rest of the world noticed.",
+"bears-will-be-boys":"The pugs count the cast of children’s books: which animals appear most, how often the characters are boys or girls, whether luck alone explains the gap, how it changed by decade, and whether readers rate the books differently.",
+"bigs-backyard":"A last-one-standing endurance race, run in yards on the clock. The pugs look at who is still running, where and when runners stopped, how lap times and rest changed, and which nations had depth rather than stars.",
+"census-century":"Every U.S. census from 1790 to 1900 as a ranking and a map: how states changed rank, how the country filled in dot by dot, which region held the most people, and where growth surged decade by decade.",
+"cfb-budgets":"Does money buy a spot in the college football poll? The pugs compare the budgets of 68 teams with their AP rank, spot who ranks above or below their budget, and test conferences and dog-versus-cat nicknames.",
+"deadliest-animals":"Which animal should a pug actually fear? The pugs rank animals by human deaths, picture 100 victims, notice that humans are on the list too, and ask whether such precise-looking numbers deserve trust.",
+"himalayan-climbing":"Climbing deaths in the Himalaya, centered on Everest: where the crowds are, how hired staff are affected, the risk at the summit, how risk changed over the decades, and where on the mountain deaths happened.",
+"hot-air-balloons":"Hot-air balloons in the data: how long they stay in service, who builds them, how big they are, which carry animal names (any dogs?), and how often they are seen in person.",
+"likely-phrases":"How do people rank words like “likely” and “almost no chance”? The pugs pit 19 phrases against each other, check whether split votes are coin flips, score each phrase and draw the line from “almost no chance” to “will happen”.",
+"mn-turkey":"Minnesota’s turkey business: how much of its poultry is turkey, how it ranks among states, how much of its export value goes to Mexico, and a stress test of how far the turkeys would travel if Mexico said no.",
+"more-cowbell":"The pugs chart which artists reached for the cowbell most often, and when the cowbell songs lit up, year by year.",
+"new-years-resolutions":"The pugs read 4,950 New Year’s resolution tweets from 2014–15: what people resolved, who did the joking, what a pug would resolve to, and whether a good resolution goes viral.",
+"pisa-2025":"Across countries in the PISA data, the pugs ask whether AI use or phone bans line up with math scores, which digital factor does, and whether schools teach kids to doubt the robot.",
+"squirrel-census":"A squirrel census of New York City parks: where sightings were logged, which parks logged the most, and how squirrel behavior and color differ from park to park.",
+"tourism-nights":"How EU regions fill up with nights booked through Airbnb, Booking.com and Expedia: the top regions by month, each region’s high season, how Q4 ranks differ from the year, and which islands carry the heaviest load per resident.",
+"ufo-sightings":"A map of 1,317 U.S. UFO reports: which states stand out per million residents once chance is accounted for, what time of day, what shape, and how long sightings lasted.",
+"world-population":"The world’s 217 economies as circles in a dog park: how few countries make up half of the 8.2 billion people, who moved up since 1960, why growth slows yet still adds millions, and which regions grow or shrink.",
+}
+for d,s in SUM.items():
+    f=f"{d}/visual/index.html"
+    if not os.path.exists(f): print("missing",f); continue
+    t=open(f).read()
+    t=re.sub(r'\n  summary: "[^\n]*",(?=\n)','',t)
+    assert t.count('window.VMAP = {\n')==1,d
+    t=t.replace('window.VMAP = {\n','window.VMAP = {\n  summary: '+json.dumps(s,ensure_ascii=False)+',\n',1)
+    open(f,'w').write(t)
+print(len(SUM),"pages")
