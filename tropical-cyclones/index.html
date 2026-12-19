@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Pugs Circle Three Times: Tropical Cyclones, 1842 to 2026 · IBTrACS</title>
 <meta name="description" content="MakeoverMonday 2026 Week 27: 13,553 tropical cyclone tracks from the IBTrACS archive. Is there ever a day with no storm on Earth, why storms speed up leaving the tropics, who broke the equator rule, and whether storms multiplied or the pugs learned to look. With a full data quality audit.">
-<script src="../visual-toggle.js?v=2"></script><script src="../embed.js?v=19">
+<script src="../visual-toggle.js?v=2"></script><script src="../embed.js?v=20">
 </script>
 <script defer src="../analytics.js"></script>
 <script defer src="../stat-info.js?v=1"></script>
@@ -509,6 +509,7 @@ function mapInit() {
     if (REDUCED) { MP.static = true; MP.idx = 0; mapDraw(0); } else { MP.idx = 0; mapPlay(true); } }).catch(() => { $("cmRead").textContent = "The map data could not be loaded."; }); };
   if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, {threshold: .35}); io.observe(wrap); } else load();
 }
+addEventListener("message", e => { if (e.data && e.data.type === "pug-replay" && MP.ready) mapPlay(true); });
 drawAll(); mapInit(); let rzT; addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(drawAll, 120); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll);
 </script>

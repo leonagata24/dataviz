@@ -141,6 +141,7 @@
     "vm-cr-c3": ["#card3"],
     "vm-cr-grid": ["#grid-card"],
     "vm-tc-c1": ["#card1"],
+    "vm-tc-c1v": ["#card1v"],
     "vm-tc-c2": ["#card2"],
     "vm-tc-c2b": ["#card2b"],
     "vm-tc-c3": ["#card3"],

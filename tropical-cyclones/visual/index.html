@@ -18,6 +18,9 @@ window.VMAP = {
   { id: "c1", key: "vm-tc-c1", short: "Storm days", title: "On 71% of days from 1991 to 2025, at least one tropical storm was active somewhere on Earth",
     sub: "The planet’s longest storm-free stretch was 38 days in spring 2012; the stack peaks near September 2 at 2.95 storms at once.",
     src: "Source: IBTrACS v04r01 “lite” file (MakeoverMonday 2026 Week 27), NOAA NCEI. 1991 to 2025, storms of 34 knots or more. File ends July 5, 2026." },
+  { id: "c1v", key: "vm-tc-c1v", short: "Storm year", title: "Stacked onto one calendar year, 35 seasons of storms crowd the sky around September 2, when 2.95 are active at once",
+    sub: "The map plays the year once: dot area grows with wind speed, orange for the Northern Hemisphere, green for the Southern.",
+    src: "Source: IBTrACS v04r01 “lite” file (MakeoverMonday 2026 Week 27), NOAA NCEI. 1991 to 2025, storms of 34 knots or more, February 29 dropped." },
   { id: "c2", key: "vm-tc-c2", short: "Speed", title: "A storm’s center moves about four times faster beyond 45° of latitude than near the equator",
     sub: "Median 11.7 km/h within 5° of the equator, 50.1 km/h beyond 45° (95% range 42.9 to 54.9).",
     src: "Source: IBTrACS v04r01 “lite” file (MakeoverMonday 2026 Week 27), NOAA NCEI. 1980 to 2025, 241,104 six-hour moves by 4,863 storms." },
@@ -32,6 +35,8 @@ window.VMAP = {
     src: "Source: IBTrACS v04r01 “lite” file (MakeoverMonday 2026 Week 27), NOAA NCEI. Seasons 1851 to 2025." }
 ],
   edges: [
+  ["c1", "c1v", 0.9, "the same storm days, on a map"],
+  ["c1v", "c3", 0.5, "where storms live"],
   ["c1", "c3", 0.6, "when storms live, and where"],
   ["c2", "c2b", 0.9, "the typical speed, and the slowest"],
   ["c2", "c3", 0.5, "latitude sets the pace"],
