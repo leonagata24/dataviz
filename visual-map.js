@@ -227,6 +227,7 @@ const ANIMK = {
   sound: ["mc-trend","vm-mc-trend"]
 };
 const SPK = '<svg viewBox="0 0 16 16" aria-hidden="true" style="width:13px;height:13px;vertical-align:-2px;margin-right:5px;fill:currentColor"><path d="M2 6h3l4-3v10l-4-3H2z"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12.6 3.6a6 6 0 0 1 0 8.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+let spinHold = false;
 let actSnd = null, actMus = null;
 function buildActs(n) {
   const box = $("#act"); box.innerHTML = ""; actSnd = actMus = null; const k = n.key, fw = () => $("#fr").contentWindow;
@@ -340,7 +341,7 @@ addEventListener("resize", () => { fitK = 1; userK = null; lastHZ = 0; applyFit(
 let activeTheme = null, searchIdx = null;
 function dimTo(match) { NODES.forEach((n) => { n.mesh.material.opacity = !match || match(n) ? 1 : .18; n.mesh.material.needsUpdate = true; }); }
 function flyToTheme(t) {
-  if (current || tween) return; controls.autoRotate = false; moved = true; activeTheme = t;
+  if (current || tween) return; moved = true; activeTheme = t;
   document.querySelectorAll("#mchips button").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.t || null) === t || (!b.dataset.t && !t))));
   if (!t) { dimTo(null); fly(home.pos.clone(), home.target.clone(), 700); moved = false; return; }
   const m = NODES.filter((n) => n.theme === t); dimTo((n) => n.theme === t);
@@ -371,7 +372,7 @@ if (CFG.home) {
     if (!list.length) { const li = document.createElement("li"); li.className = "none"; li.textContent = "No match. Try a topic like “bears”, “flights” or “schools”."; res.appendChild(li); }
     res.hidden = false;
   }
-  q.addEventListener("focus", () => { load(); controls.autoRotate = false; });
+  q.addEventListener("focus", () => { load(); spinHold = true; }); q.addEventListener("blur", () => { spinHold = false; });
   q.addEventListener("input", () => { load(); run(); });
   q.addEventListener("keydown", (ev) => { if (ev.key === "Escape") { q.value = ""; run(); q.blur(); } else if (ev.key === "Enter") { const f = res.querySelector("button"); if (f) { ev.preventDefault(); f.click(); } } });
 }
@@ -387,12 +388,12 @@ placeSum(); addEventListener("resize", placeSum); document.fonts && document.fon
 
 /* map zoom buttons */
 function dolly(f) {
-  if (current || tween) return; controls.autoRotate = false; moved = true;
+  if (current || tween) return; moved = true;
   const v = camera.position.clone().sub(controls.target); const L = Math.max(controls.minDistance, Math.min(controls.maxDistance, v.length() * f));
   camera.position.copy(controls.target).addScaledVector(v.normalize(), L);
 }
 $("#mzin").addEventListener("click", () => dolly(.72)); $("#mzout").addEventListener("click", () => dolly(1.39));
-$("#mzfit").addEventListener("click", () => { if (current) return; if (CFG.home && activeTheme) { flyToTheme(null); return; } moved = false; controls.autoRotate = false; fly(home.pos.clone(), home.target.clone(), 600); });
+$("#mzfit").addEventListener("click", () => { if (current) return; if (CFG.home && activeTheme) { flyToTheme(null); return; } moved = false; fly(home.pos.clone(), home.target.clone(), 600); });
 
 /* pointer: open on tap, not on drag */
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let down = null;
@@ -401,7 +402,8 @@ function pick(ev) {
   ray.setFromCamera(mouse, camera); const hit = ray.intersectObjects(planes, false)[0]; return hit ? hit.object.userData.n : null;
 }
 function wire() {
-  canvas.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; controls.autoRotate = false; moved = true; });
+  canvas.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; spinHold = true; moved = true; });
+  ["pointerup", "pointercancel"].forEach((t) => addEventListener(t, () => { spinHold = false; }));
   canvas.addEventListener("pointerup", (e) => {
     if (!down || current) return; const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y); down = null;
     if (moved < 7) { const n = pick(e); if (n) openNode(n); }
@@ -416,6 +418,7 @@ function wire() {
 function loop(now) {
   requestAnimationFrame(loop);
   if (tween) tween.run(now);
+  controls.autoRotate = !reduce && !current && !tween && !spinHold; // keeps turning slowly after drags, zooms and fly-tos
   controls.update();
   const t = now / 1000;
   NODES.forEach((n) => {
