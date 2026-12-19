@@ -112,3 +112,10 @@ P("world-population","Source: World Bank, SP.POP.TOTL, 1960 to 2025 (2025 estima
  ("c3a","Growth","The pack’s growth rate more than halved, so why do we still add 74.5 million a year?","",None),
  ("c4","Regions","Where are the puppies, and who is shrinking?","By World Bank region, as a percent of the world total.",None),
 ],[("c0","c1",.9,"from circles to half the park"),("c0","c2b",.6,"who moved up since 1960"),("c2b","c4",.5,"the ranks, by region"),("c3a","c4",.6,"slower growth, still adding"),("c0","c4",.5,"economies by region"),("c1","c3a",.5,"the half, then the growth")])
+
+P("space-launches","Source: launch table of the MakeoverMonday Week 26 file (Voronoi), October 4, 1957 to June 26, 2026.",[
+ ("map","Launch map","Cape Canaveral leads 2016–26 with 509 of 1,809 launches; Plesetsk led 1957–91 with 1,383 of 3,683","Bubble area is the launches from a site in the period, on the same scale for every period.",None),
+ ("cad","Busy sky","330 launches in 2025, 2.4 times the Cold War peak of 139 in 1967","Without the file’s Starlink-flagged flights, 2025 still has 208.",None),
+ ("lat","Latitude","Plesetsk (63°N) logged 1,686 launches, the most of any site, while launches within 30° of the equator rose from 15% to 48%","The file has no mission or orbit columns, so it cannot say why.",None),
+ ("fail","Failures","5% of 2016–26 launches failed, down from 9% in 1957–91; Falcon 9 has 3 failures in 656","The small country groups have wide ranges, so this is not a ranking.",None),
+],[("map","lat",.9,"where, and how far north"),("map","cad",.6,"sites, then the surge"),("cad","fail",.6,"busier, but safer?"),("lat","cad",.4,"south, and busier"),("map","fail",.3,"which sites fail")])

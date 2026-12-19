@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs Watch the Rockets Go Up · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  summary: "The pugs follow every rocket launch in the file, 1957 to June 2026: which sites were busiest in each era, whether 2025 beat the Space Race, why the busiest site ever sat at 63°N, and whether launches still fail.",
+  spread: 1.4, title: "The Pugs Watch the Rockets Go Up", eyebrow: "MakeoverMonday 2026 · Week 26",
+  nodes: [
+  { id: "map", key: "vm-sl-map", short: "Launch map", title: "Cape Canaveral leads 2016–26 with 509 of 1,809 launches; Plesetsk led 1957–91 with 1,383 of 3,683",
+    sub: "Bubble area is the launches from a site in the period, on the same scale for every period.",
+    src: "Source: launch table of the MakeoverMonday Week 26 file (Voronoi), October 4, 1957 to June 26, 2026." },
+  { id: "cad", key: "vm-sl-cad", short: "Busy sky", title: "330 launches in 2025, 2.4 times the Cold War peak of 139 in 1967",
+    sub: "Without the file’s Starlink-flagged flights, 2025 still has 208.",
+    src: "Source: launch table of the MakeoverMonday Week 26 file (Voronoi), October 4, 1957 to June 26, 2026." },
+  { id: "lat", key: "vm-sl-lat", short: "Latitude", title: "Plesetsk (63°N) logged 1,686 launches, the most of any site, while launches within 30° of the equator rose from 15% to 48%",
+    sub: "The file has no mission or orbit columns, so it cannot say why.",
+    src: "Source: launch table of the MakeoverMonday Week 26 file (Voronoi), October 4, 1957 to June 26, 2026." },
+  { id: "fail", key: "vm-sl-fail", short: "Failures", title: "5% of 2016–26 launches failed, down from 9% in 1957–91; Falcon 9 has 3 failures in 656",
+    sub: "The small country groups have wide ranges, so this is not a ranking.",
+    src: "Source: launch table of the MakeoverMonday Week 26 file (Voronoi), October 4, 1957 to June 26, 2026." }
+],
+  edges: [
+  ["map", "lat", 0.9, "where, and how far north"],
+  ["map", "cad", 0.6, "sites, then the surge"],
+  ["cad", "fail", 0.6, "busier, but safer?"],
+  ["lat", "cad", 0.4, "south, and busier"],
+  ["map", "fail", 0.3, "which sites fail"]
+]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../visual-map.js"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>
