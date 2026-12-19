@@ -51,7 +51,7 @@ if (CFG.video && !CFG.home) {
     d.innerHTML = `<button type="button" class="vtog" aria-expanded="false" aria-controls="vdbody"><span>\u25B6 ${v.label || "Watch"}</span></button><div class="vbody" id="vdbody" hidden></div>`;
     const tg = d.querySelector(".vtog"), bd = d.querySelector(".vbody");
     tg.addEventListener("click", () => {
-      const on = tg.getAttribute("aria-expanded") !== "true"; tg.setAttribute("aria-expanded", on); bd.hidden = !on; d.classList.toggle("openv", on);
+      const on = tg.getAttribute("aria-expanded") !== "true"; tg.setAttribute("aria-expanded", on); bd.hidden = !on; d.classList.toggle("openv", on); document.body.classList.toggle("vplay", on);
       tg.firstElementChild.textContent = on ? "\u2715 Close" : "\u25B6 " + (v.label || "Watch");
       bd.innerHTML = on ? frame() : "";
     });
