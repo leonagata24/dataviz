@@ -106,7 +106,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
 .cr-sort button { font: 600 11.5px var(--disp); background: transparent; color: var(--fg); border: 1.5px solid var(--line); border-radius: 99px; padding: 6px 12px; cursor: pointer; }
 .cr-sort button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .cr-sort button:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
-.grid { --cols: 235px repeat(7, minmax(0, 1fr)); font-size: 12px; }
+.grid { --cols: 108px 235px repeat(7, minmax(0, 1fr)); font-size: 12px; }
 .g-head, .g-row { display: grid; grid-template-columns: var(--cols); gap: 0 12px; align-items: center; }
 .g-head { padding: 0 6px 8px; border-bottom: 2px solid var(--fg); }
 .g-head .h { font: 700 11.5px/1.25 var(--disp); color: var(--fg); }
@@ -145,19 +145,16 @@ td:first-child { font-weight: 600; white-space: nowrap; }
   .g-head { display: none; }
   .g-row { gap: 10px 12px; padding: 12px 6px; }
   .g-name { grid-column: 1 / -1; }
+  .g-row > .wm, .g-head .h.hm { display: none; }
+  .g-name .wm { display: block; flex: 0 0 auto; }
   .m .ml { display: block; }
 }
 @media (max-width: 560px) { .grid { --cols: repeat(2, minmax(0, 1fr)); } }
 
-/* map */
-.maps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
-.maps figure { margin: 0; background: var(--track); border-radius: 12px; overflow: hidden; position: relative; }
-.maps figcaption { position: absolute; left: 10px; top: 8px; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--on-track-m); }
-.maps svg { width: 100%; display: block; }
-.pinlist { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 12.5px; }
-.pinlist li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; }
-.pinlist .n { width: 22px; height: 22px; border-radius: 50%; background: var(--or); color: #fff; font: 700 11px/22px var(--mono); text-align: center; }
-@media (max-width: 760px) { .maps { grid-template-columns: minmax(0, 1fr); } }
+/* world-map column */
+.wm { width: 108px; height: 61px; border-radius: 7px; background: var(--track); overflow: hidden; display: block; }
+.wm svg { width: 100%; height: 100%; display: block; }
+.g-name .wm { display: none; }
 .cr-credit { margin: 8px 0 0; font-size: 11px; color: var(--muted); line-height: 1.45; }
 </style>
 <link rel="stylesheet" href="../pug-header.css">
@@ -241,32 +238,19 @@ td:first-child { font-weight: 600; white-space: nowrap; }
   </section>
 
   <section class="sec" id="s4">
-    <div class="fh"><span class="fb">Sector<b>IV</b></span><span class="qn">Wait, really? · the original Tableau view, with photos</span><h2>Eight cars, seven trophies: who wins what?</h2></div>
+    <div class="fh"><span class="fb">Sector<b>IV</b></span><span class="qn">Wait, really? · the original Tableau view, with photos and a map</span><h2>Eight cars, seven trophies: who wins what?</h2></div>
     <div class="ans"><span class="stamp">Rimac takes three</span><span>The <b>Rimac C Two</b> wins quickest 0 to 100 km/h, most horsepower and most torque, yet is last on top speed. The <b>Venom GT</b> is the cheapest and the rarest. The <b>Venom F5</b> wins top speed and the <b>Veyron Super Sport</b> wins speed per horsepower. <b>Four cars win nothing</b>: Chiron SS 300+, Tuatara, Jesko and Agera RS.</span></div>
-    <p>This is the pugs’ rebuild of the original Tableau view: one row per car, one bar per measure, one color ramp where <b>longer and darker means a larger value</b>. Three changes: each car now has its photo, the duplicate mph column is gone (it is km/h in other units) and list price joined the grid. Pick a column below and the grid re-ranks itself. A <b>best</b> tag marks the winner of each column: highest, except for 0 to 100 time, price and units, where it marks the lowest (quickest, cheapest, rarest).</p>
+    <p>This is the pugs’ rebuild of the original Tableau view: one row per car, one bar per measure, one color ramp where <b>longer and darker means a larger value</b>. Four changes: each car now has its photo, a small world map pins the maker’s workshop, the duplicate mph column is gone (it is km/h in other units) and list price joined the grid. Pick a column below and the grid re-ranks itself. A <b>best</b> tag marks the winner of each column: highest, except for 0 to 100 time, price and units, where it marks the lowest (quickest, cheapest, rarest).</p>
     <div class="card" id="grid-card">
       <div class="cr-sort" id="sortbar" role="group" aria-label="Sort the grid"><span>Sort the starting grid by</span></div>
       <div class="grid" id="grid"></div>
       <div class="g-legend" id="glegend"></div>
       <p class="trophy" id="trophy"></p>
       <p class="cr-credit" id="credit"></p>
-      <p class="cap chart-src">Source: RankRed (Jan 2026) via the MakeoverMonday workbook; original Tableau view by Leo Nagata on <a href="https://public.tableau.com/app/profile/leonagata/viz/MM_2026_03_16_Fastest_Cars/FastestCarsintheWorld" target="_blank" rel="noopener">Tableau Public</a>. Engine, manufacturer and country are as given in the workbook. Speeds are claims, targets or single runs, mostly from 2019 to 2020, about six years old. Units are planned production runs, not confirmed deliveries.</p>
+      <p class="cap chart-src">Source: RankRed (Jan 2026) via the MakeoverMonday workbook; original Tableau view by Leo Nagata on <a href="https://public.tableau.com/app/profile/leonagata/viz/MM_2026_03_16_Fastest_Cars/FastestCarsintheWorld" target="_blank" rel="noopener">Tableau Public</a>. Engine, manufacturer and country are as given in the workbook. Speeds are claims, targets or single runs, mostly from 2019 to 2020, about six years old. Units are planned production runs, not confirmed deliveries. Map pins show the maker’s workshop (Sealy and Richland, Molsheim, Ängelholm, Sveta Nedelja): the workbook lists only countries, so the pugs added the cities from each maker’s public information. Outlines: Natural Earth.</p>
       <button class="replay" id="rp4" type="button">Replay</button>
     </div>
     <p class="pen">Seven trophies, four winners. The pugs lined everyone up and gave the others a treat for showing up.</p>
-  </section>
-
-  <section class="sec" id="s5">
-    <div class="fh"><span class="fb">Sector<b>V</b></span><span class="qn">The pugs’ map</span><h2>Where do the pugs go to find them?</h2></div>
-    <div class="ans"><span class="stamp">Five workshops, two continents</span><span>Eight cars come from five makers: two in Texas and Washington (<b>3 cars</b>), one in Alsace, France (<b>2</b>), one in southern Sweden (<b>2</b>) and one near Zagreb, Croatia (<b>1</b>). The two fastest claims come from <b>different continents</b>: Texas (500 km/h) and Alsace (490.48).</span></div>
-    <p>The original Tableau map put one dot per country. The pugs moved each pin to the maker’s workshop (the file gives only countries), so the pins show where the cars are built. Counts are tiny, so no place “wins”: with one to three cars per country, a country’s average speed would only describe those cars.</p>
-    <div class="card" id="map-card">
-      <div class="maps"><figure><svg id="mapus" role="img" aria-label="Map of the United States with pins at Sealy, Texas and Richland, Washington"></svg><figcaption>United States</figcaption></figure><figure><svg id="mapeu" role="img" aria-label="Map of western Europe with pins at Molsheim in France, Ängelholm in Sweden and Sveta Nedelja in Croatia"></svg><figcaption>Europe</figcaption></figure></div>
-      <ul class="pinlist" id="pinlist"></ul>
-      <p class="cap">Source: countries and manufacturers from the MakeoverMonday workbook (RankRed, Jan 2026). Workshop cities (Sealy and Richland, Molsheim, Ängelholm, Sveta Nedelja) were added by the pugs from each maker’s public information; the file lists countries only. Pin size shows how many of the eight cars a maker has. Country outlines: Natural Earth.</p>
-      <button class="replay" id="rp5" type="button">Replay</button>
-    </div>
-    <p class="pen">The pugs checked the map twice. No pug was found in any of the workshops, which the pugs find suspicious.</p>
   </section>
 
   <section class="sec cav">
@@ -465,11 +449,18 @@ const MET = [
 const GM = {}; MET.forEach(m => { const v = CARS.map(c => c[m.k]); m.max = Math.max(...v); m.min = Math.min(...v); m.win = CARS.find(c => c[m.k] === (m.best === "max" ? m.max : m.min)).name; });
 let order = CARS.map((c, i) => i), sortKey = "rank";
 function ph(c, w) { return c.img.replace("@W@", w); }
+const WS = { "Hennessey": ["Sealy, Texas", 29.78, -96.16], "SSC North America": ["Richland, Washington", 46.28, -119.28], "Bugatti": ["Molsheim, France", 48.54, 7.49], "Koenigsegg": ["Ängelholm, Sweden", 56.24, 12.86], "Rimac Automobili": ["Sveta Nedelja, Croatia", 45.8, 15.8] };
+const PX = (lat, lon) => [500 + lon * 2.798 * Math.sqrt(1 - 3 * Math.pow(lat / 180, 2)), 308.37 - 3.246 * lat];
+function worldMap(c, where) {
+  const w = WS[c.mfr]; if (!w) return `<span class="wm"></span>`;
+  const [x, y] = PX(w[1], w[2]);
+  return `<span class="wm" title="Built in ${w[0]}" role="img" aria-label="World map: the ${c.short} is built in ${w[0]}"><svg viewBox="0 50 1000 445" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="${MAPD}" fill="#4a3b43"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="62" fill="#ff7a2f" opacity=".35"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="34" fill="#ff7a2f"/></svg></span>`;
+}
 function buildGrid() {
   const host = $("grid"); host.className = "grid" + (RM ? "" : " pre");
-  let h = `<div class="g-head"><div class="h">Car<small>photo, engine, maker, country</small></div>${MET.map(m => `<div class="h">${m.l}<small>${m.u}</small></div>`).join("")}</div><div class="g-rows" id="grows">`;
+  let h = `<div class="g-head"><div class="h hm">Made in<small>maker’s workshop</small></div><div class="h">Car<small>photo, engine, maker, country</small></div>${MET.map(m => `<div class="h">${m.l}<small>${m.u}</small></div>`).join("")}</div><div class="g-rows" id="grows">`;
   CARS.forEach((c, i) => {
-    h += `<div class="g-row" data-i="${i}"><div class="g-name"><a class="ph" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c.file.replace(/ /g, "_"))}" target="_blank" rel="noopener" title="Photo: ${c.author}, ${c.lic}, via Wikimedia Commons" aria-label="Photo of the ${c.name}, by ${c.author}"><img src="${ph(c, 330)}" alt="${c.name}" width="108" height="61" loading="eager" decoding="async" referrerpolicy="no-referrer"><span class="ini">${c.short.slice(0, 2)}</span></a><span class="nm"><span class="rk">#${c.rank} by article</span><b>${c.name}</b><span>${c.engine} · ${c.mfr}, ${c.country}</span></span></div>`;
+    h += `<div class="g-row" data-i="${i}">${worldMap(c, "")}<div class="g-name">${worldMap(c, "in")}<a class="ph" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c.file.replace(/ /g, "_"))}" target="_blank" rel="noopener" title="Photo: ${c.author}, ${c.lic}, via Wikimedia Commons" aria-label="Photo of the ${c.name}, by ${c.author}"><img src="${ph(c, 330)}" alt="${c.name}" width="108" height="61" loading="eager" decoding="async" referrerpolicy="no-referrer"><span class="ini">${c.short.slice(0, 2)}</span></a><span class="nm"><span class="rk">#${c.rank} by article</span><b>${c.name}</b><span>${c.engine} · ${c.mfr}, ${c.country}</span></span></div>`;
     MET.forEach((m, j) => {
       const v = c[m.k], isBest = v === (m.best === "max" ? m.max : m.min), t = (v - m.min) / (m.max - m.min || 1);
       h += `<div class="m" style="--c:${j}"><span class="ml">${m.l} (${m.u})</span><span class="mv">${m.f(v)}${isBest ? `<em class="best" style="font-style:normal">best</em>` : ""}</span><span class="bar" title="${c.short}: ${m.f(v)} ${m.u}"><i style="--w:${(v / m.max).toFixed(4)};--t:${t.toFixed(3)}"></i></span></div>`;
@@ -513,45 +504,15 @@ function play4() {
   requestAnimationFrame(() => requestAnimationFrame(() => { g.classList.remove("pre"); g.classList.add("go"); }));
 }
 
-/* ---------- Sector V: the map ---------- */
-const HQ = [
-  { n: 1, who: "Hennessey", place: "Sealy, Texas", lat: 29.78, lon: -96.16, cars: ["Hennessey Venom F5", "Hennessey Venom GT"], map: "us" },
-  { n: 2, who: "SSC North America", place: "Richland, Washington", lat: 46.28, lon: -119.28, cars: ["SSC Tuatara"], map: "us" },
-  { n: 3, who: "Bugatti", place: "Molsheim, France", lat: 48.54, lon: 7.49, cars: ["Bugatti Chiron Super Sport 300+", "Bugatti Veyron 16.4 Super Sport"], map: "eu" },
-  { n: 4, who: "Koenigsegg", place: "Ängelholm, Sweden", lat: 56.24, lon: 12.86, cars: ["Koenigsegg Jesko", "Koenigsegg Agera RS"], map: "eu" },
-  { n: 5, who: "Rimac Automobili", place: "Sveta Nedelja, Croatia", lat: 45.8, lon: 15.8, cars: ["Rimac C Two"], map: "eu" }
-];
-const PX = (lat, lon) => [500 + lon * 2.798 * Math.sqrt(1 - 3 * Math.pow(lat / 180, 2)), 308.37 - 3.246 * lat];
-function chartMap() {
-  const defs = { us: { svg: $("mapus"), b: [-128, -66, 24, 52] }, eu: { svg: $("mapeu"), b: [-11, 27, 41, 61] } };
-  Object.values(defs).forEach(d => {
-    const [l0, l1, a0, a1] = d.b, cs = [PX(a0, l0), PX(a0, l1), PX(a1, l0), PX(a1, l1)], xs = cs.map(c => c[0]), ys = cs.map(c => c[1]);
-    d.x0 = Math.min(...xs); d.x1 = Math.max(...xs); d.y0 = Math.min(...ys); d.y1 = Math.max(...ys);
-    d.svg.innerHTML = ""; d.svg.setAttribute("viewBox", `${d.x0} ${d.y0} ${d.x1 - d.x0} ${d.y1 - d.y0}`);
-    el("rect", { x: d.x0, y: d.y0, width: d.x1 - d.x0, height: d.y1 - d.y0, fill: "#15101a" }, d.svg);
-    el("path", { d: MAPD, fill: "#33282f", stroke: "#52434b", "stroke-width": .25 }, d.svg);
-  });
-  const or = css("--or");
-  HQ.forEach(h => {
-    const d = defs[h.map], [px, py] = PX(h.lat, h.lon), sc = (d.x1 - d.x0) / 500, r = (7 + 3.5 * h.cars.length) * sc, g = el("g", { class: "hq" }, d.svg);
-    el("circle", { cx: px, cy: py, r, fill: or, opacity: .95 }, g);
-    txt(g, h.n, { x: px, y: py + r * .36, "text-anchor": "middle", "font-size": r * 1.15, "font-weight": 700, fill: "#fff" });
-    bindTip(g, `<b>${h.who}</b>, ${h.place}<br>${h.cars.map(n => n.replace(/^(Hennessey|Bugatti|Koenigsegg|SSC|Rimac) /, "")).join(", ")}`);
-  });
-  $("pinlist").innerHTML = HQ.map(h => `<li><span class="n">${h.n}</span><span><b>${h.who}</b>, ${h.place}: ${h.cars.map(n => { const c = CARS.find(x => x.name === n); return `${c.short} (${c.kmh} km/h, ${c.status === "run" ? "recorded run" : c.status === "target" ? "target" : c.status === "claim" ? "claim" : "stated"})`; }).join(", ")}</span></li>`).join("");
-}
-function play5() { document.querySelectorAll(".hq").forEach((g, i) => { if (RM) return; g.style.transition = "none"; g.style.opacity = 0; g.getBoundingClientRect(); setTimeout(() => { g.style.transition = "opacity .5s"; g.style.opacity = 1; }, 200 + i * 220); }); }
-
 /* ---------- wiring ---------- */
-function drawAll() { chart1(); chart2(); chart3(); chartMap(); }
+function drawAll() { chart1(); chart2(); chart3(); }
 buildGrid(); drawAll();
 once("c1", $("c1"), play1); once("c2", $("c2"), play2); once("c3", $("c3"), play3);
 once("c4", $("grid"), () => { const g = $("grid"); g.classList.remove("pre"); g.classList.add("go"); });
-once("c5", $("mapus"), play5);
-$("rp1").onclick = () => { play1(); }; $("rp2").onclick = () => { play2(); }; $("rp3").onclick = () => { play3(); }; $("rp4").onclick = () => { play4(); }; $("rp5").onclick = () => { play5(); };
+$("rp1").onclick = () => { play1(); }; $("rp2").onclick = () => { play2(); }; $("rp3").onclick = () => { play3(); }; $("rp4").onclick = () => { play4(); };
 let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawAll, 150); });
 matchMedia("(prefers-color-scheme: dark)").addEventListener && matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => setTimeout(drawAll, 50));
-addEventListener("message", e => { if (e.data && e.data.type === "pug-replay") { if (document.documentElement.classList.contains('pug-embed')) { const k = ((location.search.match(/potd=([\w-]+)/) || [])[1] || "").replace(/^vm-/, ""); if (k === "cr-grid") play4(); else if (k === "cr-c1") play1(); else if (k === "cr-c2") play2(); else if (k === "cr-c3") play3(); else if (k === "cr-map") play5(); } else play4(); } });
+addEventListener("message", e => { if (e.data && e.data.type === "pug-replay") { if (document.documentElement.classList.contains('pug-embed')) { const k = ((location.search.match(/potd=([\w-]+)/) || [])[1] || "").replace(/^vm-/, ""); if (k === "cr-grid") play4(); else if (k === "cr-c1") play1(); else if (k === "cr-c2") play2(); else if (k === "cr-c3") play3(); } else play4(); } });
 $("go-v").addEventListener("click", () => { try { localStorage.setItem("pug-view", "visual"); } catch (e) {} });
 $("go-w").addEventListener("click", () => { try { localStorage.setItem("pug-view", "words"); } catch (e) {} });
 </script>

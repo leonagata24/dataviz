@@ -35,7 +35,6 @@
     "cr-c2": ["#card2"],
     "cr-c3": ["#card3"],
     "cr-grid": ["#grid-card"],
-    "cr-map": ["#map-card"],
     "sq-map": ["#run", ".card"],
     "da-skulls": ["#c2", ".card"],
     "ut-ts": ["#c-ts", ".card"],
@@ -140,7 +139,6 @@
     "vm-cr-c2": ["#card2"],
     "vm-cr-c3": ["#card3"],
     "vm-cr-grid": ["#grid-card"],
-    "vm-cr-map": ["#map-card"],
     /*VM-END*/
   };
 
@@ -183,7 +181,7 @@
     var CTRL = {
       "mn-dist": [".ctrl", ".note"], "hb-surv": [".replay", ".note", ".chart-src"], "cc-map": [".slider", ".ticks", ".note-s", ".why", ".chart-src"],
       "lk-matrix": [".cap"], "sq-map": ["#sel", ".cap"], "pz-ai": [".chart-src"], "mc-trend": [".hint", ".chart-src"], "tn-offseason": [".chart-src"], "tn-map": [".controls", ".anim", ".chart-src"],
-      "bb-stops": [".bb-chips", ".bb-note", ".chart-src"], "bw-animals": [".controls", ".cstat", ".sec-p", ".chart-src", ".tbl"], "uf-rate": [".controls", ".cstat", ".sec-p", ".chart-src"], "cf-scatter": [".fp", ".chart-src"], "hk-dots": [".nB"], "ap-map": [".dchips", ".mcap"], "ap-c1": [".cap"], "ap-c2": [".cap"], "ap-c3": [".cap"], "ap-mapv": [".mcap"], "cr-c1": [".cap"], "cr-c2": [".cap"], "cr-c3": [".cap"], "cr-map": [".cap"], "cr-grid": [".cr-sort", ".chart-src", ".trophy"], "da-skulls": [".mag"], "ut-ts": [".ctl", ".replay-row", ".chart-src"]
+      "bb-stops": [".bb-chips", ".bb-note", ".chart-src"], "bw-animals": [".controls", ".cstat", ".sec-p", ".chart-src", ".tbl"], "uf-rate": [".controls", ".cstat", ".sec-p", ".chart-src"], "cf-scatter": [".fp", ".chart-src"], "hk-dots": [".nB"], "ap-map": [".dchips", ".mcap"], "ap-c1": [".cap"], "ap-c2": [".cap"], "ap-c3": [".cap"], "ap-mapv": [".mcap"], "cr-c1": [".cap"], "cr-c2": [".cap"], "cr-c3": [".cap"], "cr-grid": [".cr-sort", ".chart-src", ".trophy"], "da-skulls": [".mag"], "ut-ts": [".ctl", ".replay-row", ".chart-src"]
     }[key] || (/^vm-/.test(key) ? [".chart-src", ".replay", ".replay-row", ".swipe"] : []); /*VMCTRL*/
     for (var c = 0; c < CTRL.length; c++) {
       var hits = el.querySelectorAll(CTRL[c]);

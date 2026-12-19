@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Pugs Run the Hypercar Zoomies · Visual map</title>
-<meta name="description" content="The five charts of the fastest cars study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<meta name="description" content="The four charts of the fastest cars study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
 <link rel="stylesheet" href="../../pug-header.css">
 <link rel="stylesheet" href="../../visual-map.css">
 </head>
@@ -26,19 +26,15 @@ window.VMAP = {
     sub: "No: the Rimac C Two is last on top speed and first to 100 km/h at 1.97 s; the Venom F5 is 4th at 2.6 s.",
     src: "Source: RankRed (Jan 2026) via the MakeoverMonday workbook: Top Speed and 0-100 km/h. The article gives 0 to 100 km/h for only one car." },
   { id: "c4", key: "vm-cr-grid", short: "Starting grid", title: "Eight cars, seven trophies: who wins what?",
-    sub: "Rimac takes three, Venom GT two, Venom F5 and Veyron one each. Four cars win nothing. Pick a column to re-rank the grid.",
-    src: "Source: RankRed (Jan 2026) via the MakeoverMonday workbook; original Tableau view by Leo Nagata. Car photos: Wikimedia Commons, credited under the grid." },
-  { id: "c5", key: "vm-cr-map", short: "Workshops", title: "Where do the pugs go to find them?",
-    sub: "Five workshops on two continents: Texas and Washington, Alsace, southern Sweden and Croatia.",
-    src: "Source: countries and makers from the MakeoverMonday workbook (RankRed, Jan 2026); workshop cities added by the pugs. Outlines: Natural Earth." }
+    sub: "Rimac takes three, Venom GT two, Venom F5 and Veyron one each. Four cars win nothing. Each car has a photo and a world-map pin for its workshop. Pick a column to re-rank the grid.",
+    src: "Source: RankRed (Jan 2026) via the MakeoverMonday workbook; original Tableau view by Leo Nagata. Car photos: Wikimedia Commons, credited under the grid. Map pins: workshop cities added by the pugs; outlines from Natural Earth." }
 ],
   edges: [
   ["c1", "c2", .8, "power, then price"],
   ["c1", "c3", .6, "top speed vs quick start"],
   ["c1", "c4", .7, "the same numbers, per car"],
   ["c2", "c4", .6, "price in the grid"],
-  ["c3", "c4", .6, "0 to 100 in the grid"],
-  ["c4", "c5", .5, "the cars, then the workshops"]
+  ["c3", "c4", .6, "0 to 100 in the grid"]
 ]
 };
 </script>
