@@ -221,7 +221,7 @@ function openNode(n, fromList) {
 }
 /* animation, music and sound buttons for charts that have them (same behavior as the home page's viz of the day) */
 const ANIMK = {
-  replay: ["ap-map","ap-mapv","hk-dots","vm-hm-c5","lk-matrix","vm-lp-c4","da-skulls","vm-da-c2","pz-ai","vm-pz-ai","cf-scatter","vm-cf-fl","bb-stops","vm-bb-yarddots","tn-map","vm-tn-map","tn-offseason","cc-map","vm-cc-map","hb-surv","vm-hb-surv","mc-trend","vm-mc-trend"],
+  replay: ["ap-map","ap-mapv","hk-dots","vm-hm-c5","lk-matrix","vm-lp-c4","da-skulls","vm-da-c2","pz-ai","vm-pz-ai","cf-scatter","vm-cf-fl","bb-stops","vm-bb-yarddots","tn-map","vm-tn-map","tn-offseason","cc-map","vm-cc-map","hb-surv","vm-hb-surv","mc-trend","vm-mc-trend","vm-ny-c4","vm-sl-map","vm-sq-map","vm-ut-ts","vm-wp-c0","vm-mt-flow"],
   music: ["cc-map","vm-cc-map","hb-surv","vm-hb-surv","da-skulls","vm-da-c2"],
   sound: ["mc-trend","vm-mc-trend"]
 };

@@ -160,7 +160,7 @@ a { color: inherit; }
 @keyframes roll { from { transform: translateX(0); } to { transform: translateX(-24px); } }
 </style>
 <link rel="stylesheet" href="../pug-header.css">
-<script src="../visual-toggle.js?v=1"></script><script src="../embed.js?v=16"></script><script defer src="../analytics.js"></script><script defer src="../stat-info.js?v=1"></script><script defer src="../feedback.js?v=2"></script>
+<script src="../visual-toggle.js?v=2"></script><script src="../embed.js?v=16"></script><script defer src="../analytics.js"></script><script defer src="../stat-info.js?v=1"></script><script defer src="../feedback.js?v=2"></script>
 </head>
 <body>
 <div class="wrap">
@@ -732,6 +732,7 @@ function cartPlay() {
 }
 document.querySelectorAll(".seg button[data-m]").forEach(b => b.addEventListener("click", () => { CART.started = true; clearTimeout(CART.to); const m = +b.dataset.m; if (m === 2) cartYears(); else cartMorph(m, 1600); }));
 document.querySelector(".seg .rp").addEventListener("click", () => { CART.started = true; cartPlay(); });
+addEventListener("message", e => { if (e.data && e.data.type === "pug-replay") { CART.started = true; cartPlay(); } });
 $("#yrs").addEventListener("input", e => { clearTimeout(CART.to); cancelAnimationFrame(CART.raf); CART.yearMode = true; CART.t = 1; CART.y = +e.target.value; CART.update(); });
 if (REDUCED()) { CART.t = 1; }
 new IntersectionObserver((es, ob) => { if (es[0].isIntersecting && !CART.started) { CART.started = true; if (!REDUCED()) cartPlay(); ob.disconnect(); } }, { threshold: .45 }).observe(document.querySelector("#c0"));

@@ -21,6 +21,15 @@
     d.className = "vtog";
     d.innerHTML = '<span class="seg" role="group" aria-label="Page view"><a href="./?view=words" aria-current="page" id="go-w">Words</a><a href="visual/" id="go-v">Visual</a></span><span class="note"><b>Words</b> has detailed explanations. <b>Visual</b> is mostly charts and headlines.</span>';
     h.parentNode.insertBefore(d, h.nextSibling);
+    // Take colors from the page itself so the pill is readable on any theme, light or dark.
+    try {
+      var cs = getComputedStyle(document.body), fg = cs.color, bg = cs.backgroundColor;
+      if (!bg || /rgba\(.*,\s*0\)$|transparent/.test(bg)) bg = getComputedStyle(document.documentElement).backgroundColor;
+      var n = (fg.match(/[\d.]+/g) || [35, 27, 19]).map(Number), lum = (0.299 * n[0] + 0.587 * n[1] + 0.114 * n[2]);
+      if (!bg || /rgba\(.*,\s*0\)$|transparent/.test(bg)) bg = lum > 140 ? "#10171A" : "#fbf8f2";
+      d.style.setProperty("--fg", fg); d.style.setProperty("--bg", bg); d.style.setProperty("--panel", bg);
+      d.style.setProperty("--muted", "color-mix(in srgb, " + fg + " 72%, transparent)");
+    } catch (e) {}
     d.querySelector("#go-v").addEventListener("click", function () { try { localStorage.setItem("pug-view", "visual"); } catch (e) {} });
     d.querySelector("#go-w").addEventListener("click", function () { try { localStorage.setItem("pug-view", "words"); } catch (e) {} });
   });

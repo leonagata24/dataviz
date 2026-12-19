@@ -6,10 +6,10 @@
 <title>Money gets you in the poll</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F5F6F0;--ink:#16211C;--muted:#5C6962;--line:#D9DDD3;--up:#1E8A5A;--dn:#C0392B;--sec:#1F5FA8;--b10:#D98E04;--acc:#2A9D78;--b12:#C2453B;--ind:#6B6F76;
+:root{--bg:#F5F6F0;--ink:#16211C;--fg:#16211C;--panel:#F5F6F0;--muted:#5C6962;--line:#D9DDD3;--up:#1E8A5A;--dn:#C0392B;--sec:#1F5FA8;--b10:#D98E04;--acc:#2A9D78;--b12:#C2453B;--ind:#6B6F76;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171A;--ink:#E9EEE9;--muted:#9AA7A0;--line:#2A3631;--up:#3FBF86;--dn:#EF6B5B;--sec:#5B9BE6;--b10:#F0B03A;--acc:#4CC9A0;--b12:#EF7A6F;--ind:#9AA0A8}}
-:root[data-theme="dark"]{--bg:#10171A;--ink:#E9EEE9;--muted:#9AA7A0;--line:#2A3631;--up:#3FBF86;--dn:#EF6B5B;--sec:#5B9BE6;--b10:#F0B03A;--acc:#4CC9A0;--b12:#EF7A6F;--ind:#9AA0A8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171A;--ink:#E9EEE9;--fg:#E9EEE9;--panel:#10171A;--muted:#9AA7A0;--line:#2A3631;--up:#3FBF86;--dn:#EF6B5B;--sec:#5B9BE6;--b10:#F0B03A;--acc:#4CC9A0;--b12:#EF7A6F;--ind:#9AA0A8}}
+:root[data-theme="dark"]{--bg:#10171A;--ink:#E9EEE9;--fg:#E9EEE9;--panel:#10171A;--muted:#9AA7A0;--line:#2A3631;--up:#3FBF86;--dn:#EF6B5B;--sec:#5B9BE6;--b10:#F0B03A;--acc:#4CC9A0;--b12:#EF7A6F;--ind:#9AA0A8}
 html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Serif 4",Georgia,serif}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
@@ -79,7 +79,7 @@ footer{padding:28px 18px 36px;color:var(--muted);font:14px/1.5 system-ui,sans-se
 .chart-src a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 </style>
 <link rel="stylesheet" href="../pug-header.css">
-<script src="../visual-toggle.js?v=1"></script><script src="../embed.js?v=16"></script><script defer src="../analytics.js"></script><script defer src="../stat-info.js?v=1"></script><script defer src="../feedback.js?v=2"></script>
+<script src="../visual-toggle.js?v=2"></script><script src="../embed.js?v=16"></script><script defer src="../analytics.js"></script><script defer src="../stat-info.js?v=1"></script><script defer src="../feedback.js?v=2"></script>
 </head>
 <body>
 <aside class="cr"><div class="pug-hdr">
