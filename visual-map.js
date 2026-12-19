@@ -266,7 +266,7 @@ if (CFG.home && CFG.music) {
   const au = new Audio(CFG.music); au.loop = true; au.volume = .55; au.preload = "auto";
   let userOff = false, yielded = false; try { userOff = sessionStorage.getItem("pug-bgm") === "off"; } catch (e) {}
   const btn = document.createElement("button"); btn.type = "button"; btn.className = "mbtn"; document.body.appendChild(btn);
-  const paint = () => { const on = !au.paused; btn.innerHTML = '<span aria-hidden="true">' + (on ? "\u275A\u275A" : "\u25B6") + '</span> ' + (on ? "Stop music" : "Play music"); btn.setAttribute("aria-pressed", String(on)); };
+  const paint = () => { const on = !au.paused; btn.classList.toggle("wait", !on && !userOff); btn.innerHTML = '<span aria-hidden="true">' + (on ? "\u275A\u275A" : "\u25B6") + '</span> ' + (on ? "Stop music" : "Play music"); btn.setAttribute("aria-pressed", String(on)); };
   const start = () => { if (userOff || yielded || !au.paused) return; const p = au.play(); if (p && p.then) p.then(paint, () => paint()); else paint(); };
   btn.addEventListener("click", () => { if (au.paused) { userOff = false; yielded = false; try { sessionStorage.removeItem("pug-bgm"); } catch (e) {} au.play().then(paint, paint); } else { userOff = true; try { sessionStorage.setItem("pug-bgm", "off"); } catch (e) {} au.pause(); paint(); } });
   au.addEventListener("play", paint); au.addEventListener("pause", paint); paint();
