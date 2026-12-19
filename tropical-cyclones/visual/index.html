@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs Circle Three Times · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  bg: {"img": "../bg-bw.webp?v=1", "pos": "center", "credit": "Background photo: <a href=\"https://unsplash.com/@usgs?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText\" target=\"_blank\" rel=\"noopener\">USGS</a> on <a href=\"https://unsplash.com/photos/a-blue-and-white-photo-of-a-swirl-in-the-sky-eFbxYl9M_lc?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText\" target=\"_blank\" rel=\"noopener\">Unsplash</a>"},
+  summary: "Tropical cyclones since 1842 from the IBTrACS archive: how often the planet has a storm, how fast storms move, who dared the equator, and whether storms multiplied or record-keeping improved.",
+  spread: 1.4, title: "The Pugs Circle Three Times", eyebrow: "MakeoverMonday 2026 · Week 27",
+  nodes: [
+  { id: "c1", key: "vm-tc-c1", short: "Storm days", title: "On 71% of days from 1991 to 2025, at least one tropical storm was active somewhere on Earth",
+    sub: "The planet’s longest storm-free stretch was 38 days in spring 2012; the stack peaks near September 2 at 2.95 storms at once.",
+    src: "Source: IBTrACS v04r01 “lite” file (MakeoverMonday 2026 Week 27), NOAA NCEI. 1991 to 2025, storms of 34 knots or more. File ends July 5, 2026." },
+  { id: "c2", key: "vm-tc-c2", short: "Speed", title: "A storm’s center moves about four times faster beyond 45° of latitude than near the equator",
+    sub: "Median 11.7 km/h within 5° of the equator, 50.1 km/h beyond 45° (95% range 42.9 to 54.9).",
+    src: "Source: IBTrACS v04r01 “lite” file (MakeoverMonday 2026 Week 27), NOAA NCEI. 1980 to 2025, 241,104 six-hour moves by 4,863 storms." },
+  { id: "c2b", key: "vm-tc-c2b", short: "Stalls", title: "The longest stalls at hurricane strength were far from land: Alibera, 129 hours",
+    sub: "Dorian’s stall adds up to 27 hours in this file, and 83 storms stalled longer.",
+    src: "Source: IBTrACS v04r01 “lite” file (MakeoverMonday 2026 Week 27), NOAA NCEI. 1980 to 2025, U.S. winds of 64 knots or more, 24-hour mean speed of 5 km/h or less." },
+  { id: "c3", key: "vm-tc-c3", short: "Equator", title: "Only 0.37% of storm points sit within 5° of the equator",
+    sub: "Per degree of latitude, storms spend 62 times more days at 10° to 15° than at 0° to 5°.",
+    src: "Source: IBTrACS v04r01 “lite” file (MakeoverMonday 2026 Week 27), NOAA NCEI. Every year 1842 to July 2026, 610,398 reports on the 3-hourly grid." },
+  { id: "c4", key: "vm-tc-c4", short: "Looking", title: "Tracked storms grew from 18 a year in the 1850s to 124 in the 1970s; since the 1990s those at storm strength are flat near 89",
+    sub: "In the 1910s only 10% of storms had any wind recorded; from the 1990s on, 98% to 99%.",
+    src: "Source: IBTrACS v04r01 “lite” file (MakeoverMonday 2026 Week 27), NOAA NCEI. Seasons 1851 to 2025." }
+],
+  edges: [
+  ["c1", "c3", 0.6, "when storms live, and where"],
+  ["c2", "c2b", 0.9, "the typical speed, and the slowest"],
+  ["c2", "c3", 0.5, "latitude sets the pace"],
+  ["c1", "c4", 0.5, "the 35-year window"],
+  ["c3", "c4", 0.3, "old records are thin"]
+]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../visual-map.js"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>

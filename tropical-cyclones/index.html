@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs Circle Three Times: Tropical Cyclones, 1842 to 2026 · IBTrACS</title>
+<meta name="description" content="MakeoverMonday 2026 Week 27: 13,553 tropical cyclone tracks from the IBTrACS archive. Is there ever a day with no storm on Earth, why storms speed up leaving the tropics, who broke the equator rule, and whether storms multiplied or the pugs learned to look. With a full data quality audit.">
+<script src="../visual-toggle.js?v=2"></script><script src="../embed.js?v=19">
+</script>
+<script defer src="../analytics.js"></script>
+<script defer src="../stat-info.js?v=1"></script>
+<script defer src="../feedback.js?v=2"></script>
+<link rel="stylesheet" href="../pug-header.css">
+<style>
+:root {
+  color-scheme: light;
+  --disp: "Sora", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --fg: #12202c; --muted: #4a5b69; --second: #2b3b48; --bg: #e5ecf1; --panel: #f8fbfd; --line: #cbd8e2;
+  --grid: #dbe5ec; --axis: #8399a9; --soft: #eaf0f5;
+  --or: #e0701a; --or-l: #f3a95e; --or-d: #a8480c;
+  --gr: #2e7d3c; --gr-l: #86c27c; --gr-d: #1b5628;
+  --b-wp: #a8480c; --b-na: #e0701a; --b-ep: #f3a95e; --b-ni: #fad7b0; --b-si: #1b5628; --b-sp: #86c27c;
+  --nav-a: #12385a; --nav-b: #07141f; --sheet: #eef3f7; --ring: #6f8798;
+  --ok: #1f6b2f; --warn: #8a5800; --bad: #a3420c;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --fg: #e8f1f8; --muted: #a9bccb; --second: #cfdde8; --bg: #0b131b; --panel: #121d27; --line: #263645;
+  --grid: #1c2a37; --axis: #5c7386; --soft: #172431;
+  --or: #ff9a3c; --or-l: #ffc07a; --or-d: #e0701a;
+  --gr: #5fd16f; --gr-l: #9fe29f; --gr-d: #36a64a;
+  --b-wp: #d0610f; --b-na: #ff8a2a; --b-ep: #ffb468; --b-ni: #ffd9ae; --b-si: #2f9a45; --b-sp: #8fe08f;
+  --nav-a: #0d2c49; --nav-b: #040b11; --sheet: #172431; --ring: #8fa7b8;
+  --ok: #6fd07f; --warn: #e0a020; --bad: #ffb070;
+} }
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--disp); font-size: 14.5px; line-height: 1.55; }
+b, strong { font-weight: 600; }
+a { color: inherit; }
+.wrap { max-width: 70rem; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { padding-top: 16px; display: grid; gap: 10px; }
+.credits { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; align-items: center; }
+.disclaimer { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+/* hero: a storm-watch weather desk, navy with isobar rings around the satellite swirl */
+.hero { position: relative; margin-top: 14px; border-radius: 22px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  background: radial-gradient(120% 140% at 85% 10%, var(--nav-a), var(--nav-b)); color: #eaf4fb; border: 2px solid #1c4a74; }
+.hero::before { content: ""; position: absolute; inset: 0; opacity: .2; pointer-events: none;
+  background: repeating-radial-gradient(circle at 80% 48%, transparent 0 26px, rgba(234,244,251,.9) 26px 27px); }
+.hero-t, .hero-art { position: relative; z-index: 1; }
+.hero-t { padding: clamp(22px, 4vw, 44px); display: grid; gap: 14px; align-content: start; }
+.eyebrow { font: 500 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; margin: 0; color: #a9d2ee; }
+.title { font-family: var(--disp); font-weight: 700; font-size: clamp(2rem, 5.2vw, 3.4rem); line-height: 1.05; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+.lede { line-height: 1.6; margin: 0; font-size: 15px; }
+.lede a { font-weight: 600; }
+.reading { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; font: 500 12px var(--mono); max-width: 38rem; border-top: 1.5px dashed rgba(234,244,251,.5); padding-top: 10px; }
+.reading dt { text-transform: uppercase; letter-spacing: .08em; color: #a9d2ee; } .reading dd { margin: 0; }
+.hero-art { position: relative; min-height: 340px; }
+.hero-art img.ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+.hero-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--nav-b) 0%, rgba(7,20,31,.5) 22%, rgba(7,20,31,0) 55%); pointer-events: none; }
+.hero-art .badge { position: absolute; right: 14px; bottom: 34px; z-index: 2; width: 62px; height: 62px; border-radius: 50%; background: var(--nav-b); border: 2px solid #a9d2ee; display: grid; place-items: center; }
+.hero-art .badge img { width: 46px; height: auto; display: block; }
+.hero-art .credit { position: absolute; right: 12px; bottom: 8px; max-width: calc(100% - 24px); z-index: 2; margin: 0; font: 500 10.5px var(--mono); color: #eaf4fb; background: rgba(7,20,31,.8); padding: 2px 9px; border-radius: 99px; }
+@media (max-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr); } .hero-art { order: -1; min-height: 240px; } .hero-art::after { background: linear-gradient(0deg, var(--nav-b) 0%, rgba(7,20,31,0) 45%); } }
+
+main { display: grid; gap: 22px; padding-block: 22px 64px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: 12px; }
+.tile { display: grid; align-content: start; gap: 4px; background: var(--panel); border-radius: 16px; padding: 16px 16px 14px; border-top: 5px solid var(--tc, var(--or)); }
+.tile-l, .tile-s { font-size: 12.5px; color: var(--muted); }
+.tile-v { font-weight: 700; letter-spacing: -.03em; font-size: 1.9rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+.sec { position: relative; background: var(--panel); border-radius: 20px; padding: clamp(16px, 3vw, 28px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; border: 1px solid var(--line); }
+.fh { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: center; }
+.fb { grid-row: span 2; width: 58px; height: 74px; border-radius: 8px; background: var(--sheet); color: var(--fg); border: 1.5px solid var(--axis); border-top: 14px solid var(--or); display: grid; place-items: center; text-align: center; font: 600 10.5px/1.1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 2px 0 4px; }
+.fb b { display: block; font: 700 24px var(--disp); letter-spacing: 0; }
+.qn { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); align-self: end; }
+.fh h2 { margin: 0; font-weight: 700; font-size: clamp(1.15rem, 2.6vw, 1.6rem); line-height: 1.2; letter-spacing: -.02em; align-self: start; text-wrap: balance; }
+.sec p { margin: 0; }
+.ans { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; background: var(--bg); border-radius: 12px; padding: 10px 14px; }
+.stamp { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; border: 1.5px solid var(--or); color: var(--or-d); padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stamp { color: var(--or); } }
+.pen { font-style: italic; color: var(--muted); font-size: 13.5px; border-left: 3px solid var(--or); padding-left: 10px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 10px; position: relative; }
+.card > svg { width: 100%; height: auto; display: block; overflow: visible; }
+.card > svg + svg { margin-top: 14px; }
+.cap { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--second); margin: 2px 0 8px; align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend .grp { font: 600 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.sw.dot { border-radius: 50%; }
+.sw.wp { background: var(--b-wp); } .sw.na { background: var(--b-na); } .sw.ep { background: var(--b-ep); } .sw.ni { background: var(--b-ni); } .sw.si { background: var(--b-si); } .sw.sp { background: var(--b-sp); }
+.sw.or { background: var(--or); } .sw.orl { background: var(--or-l); } .sw.ord { background: var(--or-d); } .sw.gr { background: var(--gr); } .sw.grd { background: var(--gr-d); } .sw.grl { background: var(--gr-l); }
+.sw.ln { width: 18px; height: 3px; border-radius: 2px; background: var(--second); opacity: .6; }
+.sw.ln.o { background: var(--or-d); opacity: 1; height: 4px; } .sw.ln.l { background: var(--or-l); opacity: 1; height: 4px; } .sw.ln.g { background: var(--gr); opacity: 1; height: 4px; }
+.sw.band { background: var(--or-l); opacity: .45; width: 16px; }
+.cav { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; }
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; min-width: 760px; }
+table.sm { min-width: 0; } table.sm th, table.sm td { padding: 7px 6px; } @media (max-width: 560px) { table.sm { font-size: 11.5px; } table.sm th { font-size: 9.5px; letter-spacing: 0; } }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { background: var(--bg); font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--second); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+.v { font: 600 11px var(--mono); padding: 2px 7px; border-radius: 6px; white-space: nowrap; border: 1.5px solid currentColor; }
+.v.ok { color: var(--ok); } .v.warn { color: var(--warn); } .v.bad { color: var(--bad); }
+.pug-note { display: flex; gap: 14px; align-items: center; background: var(--panel); border: 1px dashed var(--or); border-radius: 16px; padding: 14px 18px; }
+.pug-note img { width: 56px; height: auto; flex: none; }
+.pug-note b { display: block; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.foot { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.note-box { background: var(--bg); border-radius: 12px; padding: 10px 14px; font-size: 13px; }
+
+/* chart text and marks (colors follow light and dark mode through the variables) */
+.ax text, .lab { fill: var(--second); font: 500 12px var(--disp); }
+.ax .t { fill: var(--muted); font: 600 11.5px var(--disp); }
+.ax .m { fill: var(--fg); font: 600 11.5px var(--mono); }
+.ax line.g { stroke: var(--grid); stroke-width: 1; }
+.ax line.a { stroke: var(--axis); stroke-width: 1.2; }
+.val { fill: var(--fg); font: 600 12px var(--mono); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
+.lab.b { font-weight: 700; fill: var(--fg); }
+.note-t { fill: var(--fg); font: 500 12px var(--disp); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
+.ref { stroke: var(--second); stroke-width: 1.3; stroke-dasharray: 4 4; opacity: .8; }
+.lead { stroke: var(--second); stroke-width: 1; opacity: .7; }
+.mk-or { fill: var(--or); } .mk-orl { fill: var(--or-l); } .mk-ord { fill: var(--or-d); } .mk-gr { fill: var(--gr); } .mk-grd { fill: var(--gr-d); }
+.ln-or { stroke: var(--or-d); stroke-width: 2.4; fill: none; stroke-linejoin: round; } .ln-orl { stroke: var(--or-l); stroke-width: 2.4; fill: none; stroke-linejoin: round; } .ln-gr { stroke: var(--gr); stroke-width: 2.4; fill: none; stroke-linejoin: round; }
+.band-b { fill: var(--or-l); opacity: .35; } .fillb { fill: var(--or-l); opacity: .35; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .band-b, :root:not([data-theme="light"]) .fillb { fill: var(--or); opacity: .28; } :root:not([data-theme="light"]) .sw.band { background: var(--or); opacity: .35; } }
+.dorian-row .lab { fill: var(--fg); font-weight: 700; }
+.mapwrap { position: relative; margin-top: 4px; } .mapwrap svg { display: block; width: 100%; } .mapwrap canvas { position: absolute; pointer-events: none; }
+.ctrl { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 8px 0 2px; }
+.btn { font: 600 12px var(--disp); background: var(--panel); color: var(--fg); border: 1.5px solid var(--axis); border-radius: 99px; padding: 6px 16px; cursor: pointer; min-height: 34px; }
+.btn:hover, .btn:focus-visible { border-color: var(--or); outline: none; }
+.sl { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; color: var(--second); flex: 1 1 14rem; } .sl input { flex: 1; accent-color: var(--or); min-width: 120px; }
+.read { font: 600 13px var(--mono); color: var(--fg); margin: 4px 0 0; min-height: 20px; } .read b { color: var(--or-d); font-size: 17px; }
+.sw.sz1 { width: 5px; height: 5px; } .sw.sz2 { width: 10px; height: 10px; } .sw.sz3 { width: 15px; height: 15px; } .sizes { gap: 5px; } .sizes i { background: var(--second); opacity: .75; margin-left: 4px; }
+.ln-grat { stroke: var(--grid); stroke-width: 1; } .land { fill: var(--line); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .land { fill: var(--axis); opacity: .45; } }
+@media (prefers-reduced-motion: no-preference) { .grow { animation: grow .8s ease-out both; transform-origin: left center; transform-box: fill-box; } @keyframes grow { from { transform: scaleX(0); } } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="credits pug-hdr">
+      <a class="home pug-home" href="https://leonagata24.github.io/dataviz/">The Pugs’ Data Viz Studies</a>
+      <span class="pug-ai">Pugs do use AI assistants for science.</span>
+      <span><b>MakeoverMonday 2026 · Week 27</b></span>
+      <span>Project: <a href="https://makeovermonday.vercel.app/dataset/historical-tropical-cyclones" target="_blank" rel="noopener">MakeoverMonday</a></span>
+      <span>Article: <a href="https://www.ncei.noaa.gov/products/international-best-track-archive" target="_blank" rel="noopener">IBTrACS, NOAA NCEI</a></span>
+      <span>Data: <a href="https://www.kaggle.com/datasets/blakefeiza/mm-2026w27-historical-tropical-cyclones" target="_blank" rel="noopener">Historical Tropical Cyclones (Kaggle)</a></span>
+    </div>
+    <p class="disclaimer">Every figure on this page is computed from the MakeoverMonday file and was recomputed with separately written code. The file is a “lite” export of IBTrACS v04r01 and ends on July 5, 2026. The data belong to NOAA’s National Centers for Environmental Information and the agencies that contribute to IBTrACS; this page is not affiliated with them. It shows positions and winds only: nothing here measures damage or the people who lived through these storms.</p>
+  </div>
+
+  <header class="hero">
+    <div class="hero-t">
+      <p class="eyebrow">1842 to July 2026 · 13,553 storm tracks · 724,816 position reports</p>
+      <h1 class="title">The pugs circle three times before the storm settles</h1>
+      <p class="lede">Every tropical cyclone anyone has tracked since 1842, one report every three hours. The pugs asked four questions of the <b>IBTrACS</b> best-track archive: <b>is there ever a day with no storm anywhere on Earth</b>, why storms <b>get the zoomies</b> once they leave the tropics, which ones <b>broke the equator rule</b>, and whether storms multiplied or <b>the pugs just learned to look</b>. The data quality audit is the last section.</p>
+      <dl class="reading">
+        <dt>Question</dt><dd>Does the planet ever get a day off?</dd>
+        <dt>Crowd</dt><dd>13,553 storms, 7 basins, 179 seasons</dd>
+        <dt>Team</dt><dd>Three pugs, circling</dd>
+      </dl>
+    </div>
+    <div class="hero-art">
+      <img class="ph" src="hero.jpg" width="1400" height="1397" alt="A satellite photograph looking straight down at a white and blue spiral of cloud over the ocean, the shape of a cyclone" fetchpriority="high">
+      <span class="badge" aria-hidden="true"><img src="../pug-head.png" alt=""></span>
+      <p class="credit">Photo: <a href="https://unsplash.com/@usgs?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">USGS</a> on <a href="https://unsplash.com/photos/a-blue-and-white-photo-of-a-swirl-in-the-sky-eFbxYl9M_lc?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a></p>
+    </div>
+  </header>
+
+  <main>
+  <section class="tiles" aria-label="Key numbers">
+    <div class="tile" style="--tc:var(--or)"><span class="tile-l">Days with a storm somewhere</span><span class="tile-v">71.2%</span><span class="tile-s">9,092 of 12,775 days, 1991 to 2025</span></div>
+    <div class="tile" style="--tc:var(--gr)"><span class="tile-l">Longest day-off for the planet</span><span class="tile-v">38 days</span><span class="tile-s">April 7 to May 14, 2012, no storm at tropical-storm strength</span></div>
+    <div class="tile" style="--tc:var(--or)"><span class="tile-l">Median speed, equator vs. 45°+</span><span class="tile-v">12 → 50</span><span class="tile-s">km/h: 11.7 within 5° of the equator, 50.1 beyond 45° of latitude</span></div>
+    <div class="tile" style="--tc:var(--gr)"><span class="tile-l">Storm points within 5° of the equator</span><span class="tile-v">0.37%</span><span class="tile-s">2,282 of 610,398 points, all years, 3-hourly grid</span></div>
+  </section>
+
+  <section class="sec" id="s1">
+    <div class="fh"><span class="fb">Entry<b>I</b></span><span class="qn">The reframe</span><h2>Does the planet ever get a day off from tropical storms?</h2></div>
+    <div class="ans"><span class="stamp">Barely: 7 days in 10</span><span>On <b>71.2%</b> of the 12,775 days from 1991 to 2025 at least one tropical storm (winds of 34 knots, 39 mph, or more) was active somewhere (95% range <b>about 69% to 73%</b> across years). On the other <b>3,683 days</b> the whole planet had none.</span></div>
+    <p>The pugs pooled all 35 seasons onto one calendar. In <b>September</b>, 97.0% of days have a storm somewhere; in <b>May</b>, only 44.2% do. The quietest calendar day is <b>April 27</b>: just 9 of 35 years (25.7%) had a storm on it. The longest stretch with none anywhere was <b>38 days in spring 2012</b>, and the next four longest were 36, 32, 30 and 26 days. At any moment the planet averages <b>1.35 storms</b> active at once. The top chart stacks them by ocean basin, and the bottom one shows how reliably each day has a storm.</p>
+    <div class="card" id="card1">
+      <div class="legend"><span class="grp">Northern Hemisphere</span><span><i class="sw wp"></i>West Pacific</span><span><i class="sw na"></i>North Atlantic</span><span><i class="sw ep"></i>East Pacific</span><span><i class="sw ni"></i>North Indian</span><span class="grp">Southern Hemisphere</span><span><i class="sw si"></i>South Indian</span><span><i class="sw sp"></i>South Pacific</span></div>
+      <svg id="c1" role="img" aria-label="Stacked area chart over the calendar year of how many tropical storms are active at once on average, by ocean basin, 1991 to 2025. Northern Hemisphere basins swell from July to October and peak near September 2 at 2.95 storms; Southern Hemisphere basins peak from January to March; the total dips to 0.41 around May 1."></svg>
+      <div class="legend"><span><i class="sw ln o"></i>Share of the 35 years with at least one storm on that day, 15-day smoothed</span><span><i class="sw ln"></i>All days: 71.2%</span></div>
+      <svg id="c1b" role="img" aria-label="Line chart over the calendar year of the share of years from 1991 to 2025 that had at least one tropical storm somewhere on Earth on that day; it falls to 33.7% around April 30 and rises to 98.3% around September 9."></svg>
+      <p class="cap">Source: IBTrACS v04r01 “lite” file (MakeoverMonday 2026 Week 27), 1991 to 2025, 35 seasons, February 29 dropped. A storm is active on a UTC day when it has at least one report with nature TS or NR and a wind of 34 knots or more (the higher of the U.S. and WMO-agency winds); each storm-day counts once, in one basin. Curves are smoothed with a 15-day circular window. Range for the 71.2%: bootstrap over years, 4,000 resamples, computed twice with different random draws (69.2% to 73.1% and 69.2% to 73.2%).</p>
+    </div>
+    <p>To watch it happen, the next map lays all 35 seasons on one calendar. Each dot is one storm at tropical-storm strength on that date in one of the 35 years, so at the September peak the map holds close to a hundred dots. Press play, or drag the slider to any day.</p>
+    <div class="card" id="card1v">
+      <div class="legend"><span><i class="sw dot or"></i>Northern Hemisphere storm</span><span><i class="sw dot gr"></i>Southern Hemisphere storm</span><span class="sizes"><i class="sw dot sz1"></i>35 kt <i class="sw dot sz2"></i>85 kt <i class="sw dot sz3"></i>135 kt</span></div>
+      <div class="mapwrap" id="cmwrap"><svg id="cm" role="img" aria-label="Map of the tropics centered on the Pacific. Dots mark where tropical storms were on the selected day of the year, with all 35 seasons from 1991 to 2025 overlaid. The Northern Hemisphere fills from July to October and the Southern Hemisphere from January to March."></svg><canvas id="cmc" aria-hidden="true"></canvas></div>
+      <div class="ctrl replay"><button class="btn" id="cmPlay" type="button">Play</button><label class="sl">Day of the year <input id="cmDay" type="range" min="0" max="364" value="0" aria-label="Day of the year"></label></div>
+      <p class="read" id="cmRead" aria-live="off"></p>
+      <p class="cap">Source: IBTrACS v04r01 “lite” file, 1991 to 2025, 35 seasons overlaid, tropical set (nature TS or NR), reports at 00:00 and 12:00 UTC with a wind of 34 knots or more (higher of the U.S. and WMO-agency winds); February 29 dropped; positions rounded to half a degree. Dot area grows with wind speed. Land outline: Natural Earth via the world-atlas package. On narrow screens the map is stretched vertically.</p>
+    </div>
+    <p class="pen">The pugs would like it noted that a day with no storm is not a day with no weather, and that one pug has already filed this under “nap, interrupted.”</p>
+  </section>
+
+  <section class="sec" id="s2">
+    <div class="fh"><span class="fb">Entry<b>II</b></span><span class="qn">Wait, really?</span><h2>Do storms get the zoomies once they leave the tropics?</h2></div>
+    <div class="ans"><span class="stamp">About four times faster</span><span>The median storm center moves <b>11.7 km/h</b> within 5° of the equator, <b>14.8</b> at 10° to 15°, <b>28.6</b> at 35° to 40° and <b>50.1 km/h</b> beyond 45° of latitude (95% range 42.9 to 54.9). A brisk human walk is about 5 km/h.</span></div>
+    <p>The pugs measured how far each storm’s reported center moved over six hours, for 241,104 six-hour moves by 4,863 storms from 1980 to 2025. The overall median is 15.8 km/h (16.9 in the Northern Hemisphere, 13.5 in the Southern). Bars show the middle half of moves, the whisker reaches the fastest tenth of moves, and the green line is the 95% range of the median (bootstrap, resampling whole storms). The textbook explanation, which is outside this file, is that storms leaving the tropics get picked up by the faster westerly winds of the mid-latitudes.</p>
+    <div class="card" id="card2">
+      <div class="legend"><span><i class="sw orl"></i>Middle half of moves (25th to 75th percentile)</span><span><i class="sw ln o"></i>Whisker to the 90th percentile</span><span><i class="sw dot ord"></i>Median</span><span><i class="sw ln g"></i>95% range of the median</span></div>
+      <svg id="c2" role="img" aria-label="Chart of storm center speed in kilometers per hour by absolute latitude band, from 0 to 5 degrees up to 45 and beyond. The median rises from 11.7 near the equator to 14.8 at 10 to 15 degrees, 28.6 at 35 to 40 degrees and 50.1 beyond 45 degrees."></svg>
+      <p class="cap">Source: IBTrACS v04r01 “lite” file, tropical set (nature TS or NR), 1980 to 2025, 241,104 six-hour moves by 4,863 storms; regular 3-hourly grid only. Speed is the distance between reports six hours apart. Storms per band: 132 (0–5°), 1,032, 2,972, 3,557, 2,954, 1,903, 1,307, 861, 444 and 135 (45°+).</p>
+    </div>
+    <p><b>The couch-potato leaderboard.</b> Some storms barely move at all. Counting reports where a storm had hurricane-strength winds (64 knots or more in the U.S. agency’s numbers) and its 24-hour average speed was 5 km/h or less, <b>4.2%</b> of 58,700 such reports qualify, and <b>385 of 2,162</b> hurricane-strength storms had at least one. The twist: the longest stalls happened far from land. All nine on the leaderboard (three tie at 63 hours) sat at least 337 km from the nearest coast, and across all stalled reports 79.5% were 200 km or more from land, against 82.3% of moving ones. <b>Hurricane Dorian</b> (2019) devastated parts of the Bahamas while it crawled; in this file its stall adds up to 27 hours, and 83 other storms stalled longer.</p>
+    <div class="card" id="card2b">
+      <div class="legend"><span><i class="sw or"></i>Northern Hemisphere storm</span><span><i class="sw gr"></i>Southern Hemisphere storm</span></div>
+      <svg id="c2b" role="img" aria-label="Bar chart of total stalled hours at hurricane strength for the nine longest-stalling storms from 1980 to 2025, led by Alibera in 1990 at 129 hours, with Hurricane Dorian in 2019 shown for comparison at 27 hours; 83 storms stalled longer."></svg>
+      <p class="cap">Source: IBTrACS v04r01 “lite” file, 1980 to 2025, U.S. agency winds of 64 knots or more, 24-hour mean speed of 5 km/h or less, counted in 3-hour reports (so hours are a multiple of 3). 385 of 2,162 hurricane-strength storms stalled at least once. “Up to” is the top U.S. wind among the stalled reports, not the storm’s lifetime peak. Names and years are as in the file; the year is the season label.</p>
+    </div>
+    <p class="pen">The pugs would like it noted that the storm that stood still for 129 hours is the only one here with the pugs’ full professional respect.</p>
+  </section>
+
+  <section class="sec" id="s3">
+    <div class="fh"><span class="fb">Entry<b>III</b></span><span class="qn">The weirdest outlier</span><h2>Who broke the equator rule?</h2></div>
+    <div class="ans"><span class="stamp">Almost nobody dares</span><span>Only <b>0.37%</b> of the 610,398 storm points sit within 5° of the equator (<b>0.05%</b> within 3°). Per degree of latitude, storms spend <b>62 times</b> more days at 10° to 15° than at 0° to 5°.</span></div>
+    <p>The chart counts storm-days (3-hourly reports divided by eight) in each one-degree strip of latitude, for every year in the file. Storms pile up between 10° and 25° on both sides and thin out sharply toward zero: 28.5 storm-days per degree within 5° of the equator, 465.9 at 5° to 10°, 1,766 at 10° to 15° and 2,251 at 15° to 20°. Half of all storms first appear poleward of 14.4°, only 5% start below 7.0°, and the lowest first-report latitude in the file is 0.7°. The usual textbook reason, which is outside this file, is that the Coriolis effect, the spin the Earth gives moving air, fades to nothing at the equator.</p>
+    <div class="card" id="card3">
+      <div class="legend"><span><i class="sw or"></i>Northern Hemisphere</span><span><i class="sw gr"></i>Southern Hemisphere</span><span><i class="sw band"></i>Within 5° of the equator</span></div>
+      <svg id="c3" role="img" aria-label="Bar chart of storm-days by one-degree strip of latitude from 45 degrees south to 45 degrees north. Bars are tall between 10 and 25 degrees on both sides and nearly empty within 5 degrees of the equator."></svg>
+      <p class="cap">Source: IBTrACS v04r01 “lite” file, every year 1842 to July 5, 2026, tropical set (nature TS or NR), 610,398 reports on the 3-hourly grid, 76,300 storm-days; strips are 1° wide, labeled by their lower edge, and reports poleward of 45° are not drawn. Old reports are included, so recent decades carry most of the weight.</p>
+    </div>
+    <p>So who got closest? The table lists the six reports nearest the equator. The two nearest have no wind recorded at all, so the pugs treat them as bookkeeping, not as confirmed storms. The 2004 North Indian storm is unnamed in the file; NASA and Wikipedia know it as <b>Agni</b>, and they describe it as one of the nearest-equator storms on record. <b>Vamei</b> (2001), per the same sources, is the storm that formed closest to the equator; the file has it at 1.4°N on December 26, 2001, with 25-knot winds.</p>
+    <div class="tbl-wrap"><table class="sm">
+      <thead><tr><th>Report date</th><th>Storm (name in file)</th><th>Basin</th><th class="n">Lat.</th><th class="n">Wind then</th><th class="n">Peak</th></tr></thead>
+      <tbody>
+      <tr><td>Oct 26, 1944</td><td>UNNAMED</td><td>S. Indian</td><td class="n">0.4°S</td><td class="n">none</td><td class="n">none</td></tr>
+      <tr><td>Dec 21, 1973</td><td>UNNAMED</td><td>W. Pacific</td><td class="n">0.7°N</td><td class="n">none</td><td class="n">none</td></tr>
+      <tr><td>Nov 28, 2004</td><td>UNNAMED (Agni, per NASA)</td><td>N. Indian</td><td class="n">0.7°N</td><td class="n">38 kt</td><td class="n">65 kt</td></tr>
+      <tr><td>Jan 8, 1990</td><td>KORYN</td><td>W. Pacific</td><td class="n">1.3°N</td><td class="n">15 kt</td><td class="n">75 kt</td></tr>
+      <tr><td>Jan 12, 2003</td><td>YANYAN</td><td>W. Pacific</td><td class="n">1.3°N</td><td class="n">15 kt</td><td class="n">50 kt</td></tr>
+      <tr><td>Dec 26, 2001</td><td>VAMEI</td><td>W. Pacific</td><td class="n">1.4°N</td><td class="n">25 kt</td><td class="n">65 kt</td></tr>
+      </tbody></table></div>
+    <p><b>A second rule-breaker: the South Atlantic.</b> The file has exactly three storms in the South Atlantic basin (119 reports in 724,816). In March 2004 one reached <b>75 knots</b>, hurricane strength; the file leaves it unnamed, and it is the storm the world knows as <b>Catarina</b>, which struck southern Brazil and, per NASA, is the only hurricane-strength cyclone recorded in the South Atlantic. The other two, in March 2010 and March 2011, peaked at 45 knots and are labeled disturbances.</p>
+    <p class="pen">The pugs would like it noted that “the equator rule” is physics, not a leash, and that no pug has ever tested it.</p>
+  </section>
+
+  <section class="sec" id="s4">
+    <div class="fh"><span class="fb">Entry<b>IV</b></span><span class="qn">The plot twist</span><h2>Did storms multiply, or did the pugs learn to look?</h2></div>
+    <div class="ans"><span class="stamp">A lot of better looking</span><span>The tracks per year grew from <b>18</b> in the 1850s to <b>124</b> in the 1970s, and storms at tropical-storm strength grew from <b>6</b> to <b>72</b> a year. Since the 1990s the count has stayed flat: <b>89 a year</b> on average from 1991 to 2025 (range 72 to 107), with a trend of +0.15 a year that the data cannot tell apart from zero (95% range −0.18 to +0.43).</span></div>
+    <p>Look at the bottom chart: in the 1910s only <b>10%</b> of the year’s storms had any wind speed recorded, in the 1950s <b>46%</b>, and from the 1990s on <b>98% to 99%</b>. Counting storms that reached tropical-storm strength requires a measured wind, so early decades could only count what a ship, a station or a plane happened to report. The pugs read the rise as largely a record-keeping story. That is an interpretation: the file cannot separate more storms from better looking, and the 1991 to 2025 window is only 35 years, far too short to say anything about climate.</p>
+    <div class="card" id="card4">
+      <div class="legend"><span><i class="sw ln l"></i>Storms tracked in the file</span><span><i class="sw ln o"></i>Storms that reached 34 knots or more</span><span><i class="sw ln g"></i>Share of storms with any wind recorded</span><span><i class="sw band"></i>Entry I window, 1991 to 2025</span></div>
+      <svg id="c4" role="img" aria-label="Line chart by year, 1851 to 2025, of storms tracked per year and storms that reached tropical-storm strength per year. Both rise until the 1970s; tropical-storm-strength storms then stay between about 72 and 107 a year."></svg>
+      <svg id="c4b" role="img" aria-label="Line chart by year, 1851 to 2025, of the share of storms with any wind speed recorded: about 32 percent in the 1850s, 10 percent in the 1910s, 46 percent in the 1950s and 98 to 99 percent from the 1990s."></svg>
+      <p class="cap">Source: IBTrACS v04r01 “lite” file, seasons 1851 to 2025 (only 9 storms carry a season before 1851; 2026 excluded as incomplete), tropical set (nature TS or NR). Counts are by the season label in the file. “Reached 34 knots” uses the higher of the U.S. and WMO-agency winds. Pre-1950 tracks include some unmatched duplicates and miss storms nobody reported (NCEI notes this).</p>
+    </div>
+    <p class="note-box"><b>By decade:</b> tracked storms per year / reached 34 knots / share with any wind recorded. 1850s: 18 / 6 / 32%. 1880s: 48 / 9 / 18%. 1910s: 61 / 6 / 10%. 1940s: 86 / 23 / 26%. 1950s: 101 / 45 / 46%. 1970s: 124 / 72 / 72%. 1990s: 109 / 90 / 98%. 2010s: 100 / 88 / 99%. 2020 to 2025: 104 / 94 / 99%.</p>
+    <p class="pen">The pugs would like it noted that a pug who closes its eyes does not make the mailman disappear, and that the 1850s had a lot of closed eyes.</p>
+  </section>
+
+  <section class="sec" id="cav">
+    <div class="fh"><span class="fb">Fine<br>print</span><span class="qn">Caveats</span><h2>What these charts cannot say</h2></div>
+    <ul class="cav">
+      <li><b>Agencies disagree on what “wind” means.</b> The file mixes winds averaged over different periods. Where both are present, the WMO-agency number averages 0.88 of the U.S. number in the West Pacific, 0.89 in the North Indian, 0.93 in the South Indian and 0.97 in the South Pacific. The pugs use the higher of the two for every threshold; Entry I’s sensitivity to that choice is in the audit.</li>
+      <li><b>Speeds are bookkeeping.</b> A speed is the distance between two reported centers, and best-track positions of weak storms near the equator are uncertain; the 3-hourly reports are interpolated between observations. Medians and ranges, not extremes, are shown for that reason.</li>
+      <li><b>“Stalled” is a rule the pugs chose</b> (hurricane strength, 24-hour average of 5 km/h or less); a different cutoff would give a different leaderboard. The file’s distance-to-land field ignores some small islands.</li>
+      <li><b>Nothing here measures harm.</b> The file has positions, winds and pressure. How many people a storm affected is a different dataset.</li>
+      <li><b>“In this file” is the honest scope.</b> The file stops on July 5, 2026, so a storm after that date, including any that might have formed closer to the equator, is outside it.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="audit">
+    <div class="fh"><span class="fb">Audit<br>✓</span><span class="qn">Data quality audit · one file, 724,816 rows</span><h2>Does this data smell right?</h2></div>
+    <div class="ans"><span class="stamp">Solid, with traps</span><span>The file has no duplicate rows and a clean three-hour rhythm, but it hides three traps: two date formats, a North Atlantic that reads as missing, and longitudes that run past 180°. The older the storm, the less you can trust how many there were.</span></div>
+    <p class="pen">Smells like a very well kept archive that was passed through three different spreadsheets on its way here.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Check</th><th>Result</th><th>What was found</th><th>What was done</th></tr></thead>
+      <tbody>
+      <tr><td>File format</td><td><span class="v ok">Clean</span></td><td>One CSV, 724,816 rows and 17 columns (63.8 MB): storm ID, season, basin, subbasin, name, time, nature, position, winds and pressures from the WMO and U.S. agencies, distance to land and U.S. category. It is the “lite” export of IBTrACS v04r01, one row per report.</td><td>None needed. Variable meanings come from NCEI’s IBTrACS page; the MakeoverMonday page itself could not be read.</td></tr>
+      <tr><td>Time stamps</td><td><span class="v bad">Two formats</span></td><td>77,986 rows use year-month-day (2026-07-05 00:00:00) and the other 646,830 use day/month/year (05/07/2026 00:00). Read in one go, a tool guesses month/day order and invents gaps of about 700 hours.</td><td>Parsed the two formats separately. Afterwards every step within a storm is 3 hours or less, and there are 0 duplicate times.</td></tr>
+      <tr><td>The North Atlantic</td><td><span class="v bad">Reads as missing</span></td><td>The basin code for the North Atlantic is “NA”, which most CSV readers turn into a blank. 126,461 rows (17.4%) and 2,295 storms have a blank basin; their longitudes (−109.5° to 30°) and agencies (hurdat_atl) are the North Atlantic’s.</td><td>Blank basin recoded to “NA”. Without that fix, the North Atlantic disappears from Entry I.</td></tr>
+      <tr><td>Longitude</td><td><span class="v warn">Mixed convention</span></td><td>10,393 rows (South Pacific 6,607, East Pacific 3,786) use longitudes above 180° (up to 266.9°), the rest run −180° to 180°.</td><td>Values above 180° converted by subtracting 360°.</td></tr>
+      <tr><td>Duplicates and structure</td><td><span class="v ok">Clean</span></td><td>13,553 distinct storm IDs. 0 identical rows and 0 repeated (storm, time) pairs. 677 storms carry more than one basin label (for example, 396 cross between the East and West Pacific). The season label differs from the year in the storm ID for 49,163 rows (6.8%), which is expected for Southern Hemisphere seasons.</td><td>One basin per storm-day in Entry I. Season label used for Entry IV, calendar date for Entry I.</td></tr>
+      <tr><td>Time grid</td><td><span class="v warn">Mostly 3-hourly</span></td><td>96.5% of rows fall exactly on the 3-hour grid. The rest are extra reports, for example at landfall. The 3-hourly positions themselves are interpolated between observations.</td><td>Speeds and Entry III use the 3-hourly grid only. Entry I uses every report.</td></tr>
+      <tr><td>Wind and pressure coverage</td><td><span class="v bad">Patchy</span></td><td>WMO-agency wind is present in 23.2% of rows, U.S. wind in 55.4%, either in 57.6%. Before 1950 only 21.1% of rows have one. For 1991 to 2025 tropical reports, 93.8% do (88% in the North Indian, 92% West Pacific, 93% South Indian, 96% South Pacific, 100% in the Atlantic and East Pacific). Only 33 of 3,507 storms from that period have no wind at all.</td><td>Entries I and II are limited to 1991 and 1980 onward. Entry IV shows the share with wind explicitly.</td></tr>
+      <tr><td>Wind definitions differ</td><td><span class="v warn">Not comparable</span></td><td>Agencies average winds over different periods. Where both exist, the WMO number is 0.88 of the U.S. number in the West Pacific, 0.89 in the North Indian, 0.93 in the South Indian and 0.97 in the South Pacific (the Atlantic and East Pacific are the same source). NCEI also warns that one older agency uses placeholder winds of 25, 35 or 65 knots.</td><td>The higher of the two is used. Sensitivity of Entry I’s headline: 71.2% of days with a 34-knot storm (either wind); 69.2% with U.S. wind only; 66.9% with WMO wind only; 76.8% at 30 knots; 65.8% at 40 knots; 84.1% if any report counts, wind or not.</td></tr>
+      <tr><td>Nature of the report</td><td><span class="v warn">Mixed</span></td><td>By rows: tropical (TS) 75.9%, not reported (NR) 11.8%, extratropical 4.2%, disturbance 4.0%, mixed 3.7%, subtropical 0.5%. NR covers 22,967 of 77,556 reports before 1900 and about a third of reports since July 2025 (1,735 of 5,251).</td><td>The tropical set is TS plus NR; extratropical, disturbance, mixed and subtropical reports are excluded. Using TS alone would silently drop old and recent data and lower Entry I’s headline from 71.2% to 69.9%.</td></tr>
+      <tr><td>Names and categories</td><td><span class="v warn">Often missing</span></td><td>7,843 of 13,553 storms (57.9%) are UNNAMED, including the 2004 South Atlantic hurricane and Agni; 17.1% of storms in the 2010s still are. The U.S. category (USA_SSHS) is −5, meaning unknown, on 44.5% of rows.</td><td>Names are labels only, never used for matching. Categories are not used.</td></tr>
+      <tr><td>Extreme values</td><td><span class="v warn">Check</span></td><td>Winds run 3 to 185 knots and pressure 870 to 1,024 millibars. Four storms have a report of 180 knots or more: Ruth (1955), Nancy and Violet (1961) and Patricia (2015). Before 1980, two reports of the same storm sometimes jump so far that the implied speed reaches 263 km/h.</td><td>No intensity records are claimed. Speed is analyzed for 1980 to 2025 only, with medians and percentiles instead of maxima.</td></tr>
+      <tr><td>Old storms</td><td><span class="v bad">Incomplete</span></td><td>5,144 storms (38.0%) first appear before 1950. NCEI notes that some pre-1950 storms are unmatched duplicates, and storms nobody reported are simply absent. Basins start in different years: Atlantic 1851, Indian Ocean 1842 and 1848, East Pacific 1876, West Pacific 1884, South Pacific 1897, South Atlantic 2004.</td><td>Entry IV shows the record-keeping effect instead of correcting for it. No trend is claimed before the 1990s.</td></tr>
+      <tr><td>Currency</td><td><span class="v warn">Ends July 5, 2026</span></td><td>The last report is July 5, 2026, so the 2026 season is partial; 46 storms carry that label. The most recent months are provisional.</td><td>Entries I, II and IV stop at 2025. Entry III uses every report, including 2026.</td></tr>
+      <tr><td>Equator and “only” claims</td><td><span class="v warn">Scoped to the file</span></td><td>The names Agni and Catarina, and the “nearest to the equator” and “only South Atlantic hurricane” records for Agni, Vamei and Catarina, come from NASA and Wikipedia pages; those facts are not in the file. The Coriolis explanation and the mid-latitude westerlies are textbook, not tested here.</td><td>Marked as outside facts on the page. Every “nearest” and “only” statement says “in this file.”</td></tr>
+      <tr><td>Second opinion</td><td><span class="v ok">Matches</span></td><td>Every number in Entries I to IV (counts, shares, medians, percentiles, month shares, dry spells, stall totals, latitude shares and decade averages) was recomputed from the raw CSV with separately written code (plain Python, no pandas, different data structures and logic): 176 checks. The audit counts above come from a separate profiling script. The confidence ranges come from random draws, so the second run is allowed a 0.1-point difference (69.2% to 73.2% against 69.2% to 73.1%).</td><td>Both computations agree on every number shown.</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <div class="pug-note"><img src="../pug-head.png" alt=""><p><b>Closing entry</b>The pugs’ field report: 13,553 storms read, 3,683 storm-free days found, 0 storms caught, and three pugs who circled the couch three times and fell asleep on the one patch of floor where, per the data, nothing ever happens.</p></div>
+
+  <footer class="foot">
+    <span>Source: <a href="https://www.ncei.noaa.gov/products/international-best-track-archive" target="_blank" rel="noopener">IBTrACS, NOAA NCEI</a>, for <a href="https://makeovermonday.vercel.app/dataset/historical-tropical-cyclones" target="_blank" rel="noopener">MakeoverMonday</a> 2026 Week 27.</span>
+    <span>Pug art by the daughter of the human we own.</span>
+  </footer>
+  </main>
+</div>
+<script>
+const D = {"doy_basin":{"NA":[0.0286,0.0286,0.0286,0.0286,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0571,0.0286,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0286,0.0571,0.0286,0.0286,0.0286,0.0286,0.0,0.0,0.0,0.0571,0.0857,0.0286,0.0286,0.0286,0.0571,0.0857,0.1143,0.0857,0.1714,0.1429,0.0857,0.0286,0.0286,0.0286,0.0571,0.0571,0.0571,0.0857,0.0571,0.0571,0.0286,0.0,0.2286,0.2571,0.1143,0.1143,0.1429,0.1429,0.0571,0.0857,0.0286,0.1143,0.1714,0.1429,0.2571,0.2,0.2,0.1429,0.2857,0.2571,0.2286,0.2857,0.2571,0.2286,0.2286,0.2,0.2286,0.2286,0.1714,0.1714,0.2,0.2857,0.2571,0.3143,0.2286,0.2,0.1714,0.2286,0.2,0.1429,0.1143,0.0857,0.0857,0.1143,0.1714,0.2,0.2857,0.4,0.4,0.4,0.3714,0.2571,0.2571,0.2,0.2286,0.2286,0.2286,0.2857,0.4857,0.6286,0.7143,0.6857,0.6286,0.6,0.7429,0.7714,0.8857,0.8,0.8,0.8571,0.9143,0.9714,1.0571,0.9714,1.0857,1.0286,1.1714,1.2286,1.1714,0.9143,0.9143,0.8286,1.0571,1.1429,1.2286,1.2286,1.0857,1.0857,1.0571,1.2,1.2,1.1429,1.0286,0.9714,1.0286,1.0857,1.0286,1.1143,1.2,1.1714,1.0857,0.9143,0.9714,0.9714,1.0571,1.0,0.8286,0.7143,0.6857,0.6,0.8,0.7429,0.7429,0.6,0.4857,0.4,0.4571,0.5143,0.4571,0.4,0.3714,0.2857,0.3143,0.3429,0.3429,0.2286,0.3429,0.4,0.4,0.3429,0.4286,0.2857,0.4,0.3714,0.3429,0.2857,0.2286,0.2571,0.2286,0.2286,0.2571,0.2286,0.2,0.2286,0.2286,0.2286,0.2286,0.1714,0.0857,0.1143,0.1429,0.1714,0.1143,0.1143,0.1143,0.1429,0.1714,0.1429,0.0857,0.1143,0.1714,0.1429,0.1143,0.0857,0.0857,0.0857,0.1143,0.0857,0.0857,0.0571,0.0571,0.0571,0.0571,0.0571,0.0286,0.0286,0.0286,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0286],"EP":[0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0286,0.0286,0.0286,0.0286,0.0286,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0286,0.0286,0.0286,0.0286,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0571,0.0,0.0,0.0286,0.0286,0.0571,0.0571,0.0857,0.0571,0.0571,0.0571,0.0286,0.0857,0.1429,0.1143,0.1143,0.1429,0.1429,0.2,0.3143,0.2857,0.2286,0.2,0.2286,0.1714,0.1714,0.0571,0.0857,0.0571,0.1714,0.1429,0.2286,0.2,0.2,0.2571,0.2857,0.2857,0.2,0.3143,0.2857,0.4,0.3429,0.3143,0.2857,0.3143,0.3429,0.4,0.4286,0.4571,0.4286,0.3429,0.4,0.3143,0.3429,0.3714,0.3143,0.3429,0.3143,0.3429,0.4571,0.4571,0.4,0.5143,0.6857,0.6286,0.6571,0.7143,0.7714,0.6857,0.7429,0.7143,0.6857,0.6571,0.6571,0.6857,0.6286,0.6,0.6571,0.7143,0.6286,0.6571,0.6857,0.6571,0.7143,0.6857,0.6286,0.7143,0.7714,0.8571,0.9429,0.8857,0.9143,0.8,0.9143,0.8,0.7429,0.6286,0.6286,0.6286,0.5429,0.5714,0.6286,0.5714,0.6571,0.7143,0.7714,0.7143,0.8,0.8857,0.8857,0.8857,0.8286,0.7714,0.7429,0.7429,0.9143,0.7429,0.7143,0.7714,0.7143,0.6857,0.6571,0.5714,0.5143,0.4571,0.5429,0.6286,0.6571,0.6857,0.7714,0.6857,0.7714,0.6857,0.6,0.7714,0.7429,0.6571,0.5714,0.6571,0.5714,0.5429,0.5143,0.5714,0.6,0.5143,0.4857,0.6857,0.5714,0.5429,0.6286,0.6,0.5429,0.5143,0.5429,0.4,0.4,0.3714,0.3714,0.2857,0.2571,0.3143,0.2857,0.3143,0.4286,0.4571,0.5143,0.5429,0.4286,0.4,0.3143,0.2857,0.2,0.1429,0.1714,0.1429,0.1429,0.1714,0.2857,0.1714,0.1429,0.0286,0.1143,0.1429,0.0857,0.0571,0.0286,0.0,0.0286,0.0571,0.0571,0.0571,0.0571,0.0571,0.0857,0.0571,0.0571,0.0571,0.0286,0.0857,0.0857,0.0857,0.0286,0.0286,0.0,0.0,0.0,0.0286,0.0286,0.0286,0.0286,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"WP":[0.0571,0.0571,0.1143,0.0857,0.0286,0.0857,0.0857,0.0286,0.0286,0.0286,0.0571,0.0571,0.0857,0.0857,0.0571,0.0571,0.0857,0.1143,0.1143,0.0571,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0,0.0,0.0,0.0286,0.0,0.0,0.0286,0.0286,0.0286,0.0286,0.0571,0.0286,0.0571,0.0286,0.0,0.0,0.0286,0.0286,0.0571,0.0571,0.0857,0.0571,0.0286,0.0286,0.0286,0.0286,0.0571,0.0857,0.0571,0.0571,0.0571,0.0857,0.0857,0.0286,0.0571,0.0571,0.0286,0.0286,0.0571,0.0857,0.0857,0.0857,0.0857,0.0857,0.1143,0.0286,0.0286,0.0286,0.0571,0.0571,0.0571,0.0571,0.0857,0.0571,0.0571,0.0571,0.0857,0.1143,0.1429,0.1429,0.1143,0.1143,0.1714,0.1714,0.0857,0.1143,0.1429,0.1143,0.1143,0.0857,0.1143,0.1429,0.1714,0.1714,0.1429,0.1143,0.1143,0.1143,0.1143,0.1143,0.1429,0.1714,0.1143,0.1429,0.1429,0.1429,0.0857,0.0857,0.0857,0.0571,0.0571,0.0857,0.0857,0.0857,0.1143,0.2,0.2286,0.2286,0.2857,0.2571,0.3143,0.2857,0.2286,0.2286,0.3143,0.2857,0.2,0.2286,0.3143,0.2857,0.1714,0.1429,0.1143,0.1714,0.1714,0.2286,0.2,0.2,0.2286,0.1714,0.2286,0.2286,0.2,0.2,0.2571,0.2857,0.3143,0.2857,0.2571,0.2571,0.2857,0.2857,0.2286,0.2286,0.1714,0.1143,0.2286,0.2571,0.2571,0.2571,0.2286,0.2571,0.3714,0.3714,0.2857,0.2857,0.3143,0.2857,0.2857,0.3714,0.3429,0.4857,0.5429,0.5143,0.4286,0.4286,0.4286,0.5429,0.5714,0.5714,0.5714,0.4571,0.4286,0.4571,0.5143,0.6,0.6857,0.7143,0.7143,0.8857,1.0,0.9714,1.0857,1.0,1.0,0.8571,0.7714,0.8,0.8857,0.9429,0.8571,0.8571,1.0571,1.1143,1.0571,1.0571,1.0857,1.1714,1.2857,1.3429,1.1429,1.0286,0.9714,0.9429,0.9143,0.8,0.7714,0.9143,0.9714,1.0286,1.1143,1.1429,1.2286,1.2,1.0286,0.9714,0.9429,1.0286,1.3143,1.3143,1.3429,1.1714,1.1143,1.1714,1.0857,0.9714,1.0571,1.1429,1.1714,0.9714,0.8571,0.8857,0.9714,1.0,1.1429,1.0571,1.2286,1.2,1.1429,1.2,1.1714,1.1429,1.0,1.0286,1.0857,1.2,1.0857,1.1429,1.0857,1.1143,1.1429,1.0286,0.8857,0.8571,0.8286,0.7714,0.8857,0.8,0.6857,0.7714,0.8286,0.8286,0.7429,0.8,0.9429,0.8571,0.7429,0.7143,0.8286,0.8571,0.9143,0.9143,0.9143,0.8571,0.8286,0.8857,0.9143,0.8571,0.7714,0.6857,0.7714,0.7429,0.6857,0.7143,0.6857,0.6571,0.6857,0.6286,0.6286,0.5429,0.5429,0.5429,0.5143,0.5429,0.6286,0.4286,0.4857,0.4286,0.3714,0.4,0.3143,0.3714,0.4286,0.3714,0.3714,0.3429,0.4,0.3714,0.4,0.3714,0.3143,0.3714,0.3429,0.3429,0.2857,0.2571,0.2286,0.2857,0.2,0.2,0.2286,0.2571,0.2286,0.3143,0.2857,0.2286,0.2571,0.2286,0.2571,0.2571,0.3143,0.2286,0.2857,0.2857,0.2571,0.2571,0.2857,0.3143,0.2571,0.2286,0.1714,0.1143,0.0857,0.0571],"NI":[0.0,0.0,0.0,0.0286,0.0571,0.0571,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0571,0.0571,0.0286,0.0286,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0571,0.0571,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0286,0.0571,0.0571,0.1143,0.1143,0.1429,0.1143,0.0857,0.0857,0.0857,0.0286,0.0286,0.0571,0.1143,0.1143,0.0857,0.1714,0.1429,0.1143,0.1143,0.1714,0.1429,0.2,0.2857,0.2857,0.3143,0.2286,0.1714,0.0857,0.0571,0.1143,0.1429,0.1143,0.1143,0.0857,0.0857,0.0286,0.0286,0.1143,0.1429,0.1143,0.0857,0.1143,0.1714,0.1714,0.1714,0.1429,0.2,0.2,0.1714,0.1143,0.0857,0.0857,0.0857,0.1429,0.0571,0.0286,0.0,0.0,0.0,0.0,0.0,0.0286,0.0286,0.0286,0.0286,0.0286,0.0,0.0,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0286,0.0,0.0,0.0,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0286,0.0286,0.0286,0.0,0.0,0.0,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0571,0.0571,0.0286,0.0286,0.0286,0.0571,0.0571,0.0571,0.0857,0.1143,0.0857,0.0571,0.0286,0.0286,0.0571,0.1143,0.1429,0.1429,0.0571,0.0286,0.0286,0.0571,0.0857,0.2,0.1429,0.1143,0.1429,0.1143,0.0571,0.0857,0.1429,0.0857,0.0571,0.0286,0.0571,0.0857,0.0857,0.1714,0.2,0.2286,0.2,0.3143,0.2857,0.2571,0.2571,0.1714,0.0857,0.0857,0.1143,0.2,0.2286,0.2571,0.2286,0.2,0.2286,0.1714,0.2286,0.2,0.2571,0.2286,0.2571,0.2,0.1714,0.0857,0.0857,0.1143,0.1143,0.1143,0.1714,0.1143,0.1714,0.1714,0.1429,0.2,0.2286,0.2286,0.2571,0.2,0.3143,0.2286,0.1429,0.1714,0.1429,0.1429,0.1429,0.0857,0.0857,0.0571,0.1143,0.0857,0.1143,0.1429,0.1143,0.0571,0.0286,0.0571,0.0571,0.0286,0.0857,0.1143,0.0571,0.0571,0.0571,0.0571,0.0286,0.0571,0.0286],"SI":[0.4857,0.5714,0.5714,0.3714,0.4,0.3429,0.4571,0.5714,0.5143,0.5429,0.5143,0.5714,0.4571,0.4571,0.5143,0.5143,0.4571,0.5143,0.6,0.6857,0.7143,0.7143,0.6571,0.7429,0.8571,0.9143,1.0,1.1429,1.0286,0.8857,0.8286,0.7714,0.6857,0.6286,0.6857,0.7429,0.8857,0.8286,0.7429,0.7714,0.7714,0.7714,0.7714,0.7714,0.7714,0.7714,0.9143,0.8286,0.8,0.6857,0.6286,0.6,0.6571,0.6571,0.6571,0.7143,0.7714,0.8,0.7714,0.7714,0.7143,0.7143,0.7714,0.6286,0.6857,0.7714,0.8571,0.9143,0.9714,0.8286,0.6857,0.7143,0.5714,0.4857,0.4571,0.6,0.4857,0.4571,0.3714,0.3714,0.4857,0.6571,0.6286,0.5714,0.5714,0.5143,0.5429,0.4286,0.4571,0.3429,0.2571,0.3429,0.4286,0.5714,0.7429,0.8,0.7714,0.8,0.7143,0.6286,0.5429,0.4571,0.3714,0.4286,0.3429,0.3143,0.3143,0.3429,0.2857,0.2286,0.2286,0.3143,0.3143,0.2286,0.2286,0.1429,0.0857,0.1714,0.1429,0.1429,0.0857,0.0571,0.1429,0.1429,0.1429,0.1429,0.1143,0.1429,0.1714,0.2,0.0857,0.0857,0.0857,0.0857,0.0571,0.0857,0.0571,0.0857,0.0857,0.1143,0.0857,0.0571,0.0,0.0,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0286,0.0286,0.0,0.0286,0.0286,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0571,0.0571,0.0571,0.0571,0.0286,0.0286,0.0571,0.0286,0.0,0.0,0.0,0.0,0.0286,0.0571,0.0571,0.0286,0.0571,0.0286,0.0286,0.0,0.0,0.0,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0286,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0286,0.0286,0.0286,0.0,0.0286,0.0571,0.0286,0.0286,0.0286,0.0571,0.0286,0.0,0.0286,0.0286,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0571,0.0571,0.0286,0.0571,0.0571,0.1143,0.0571,0.0571,0.0286,0.0,0.0571,0.0571,0.0571,0.0571,0.0286,0.0,0.0286,0.0286,0.0571,0.0571,0.0857,0.0857,0.0857,0.1429,0.1143,0.1143,0.0286,0.0286,0.0286,0.0286,0.0857,0.1143,0.0571,0.0286,0.0857,0.0857,0.0571,0.0571,0.0857,0.0857,0.0286,0.1143,0.0857,0.1143,0.1714,0.2286,0.2,0.2,0.0857,0.1429,0.1714,0.1714,0.2571,0.2857,0.3429,0.2857,0.3714,0.3714,0.3714,0.2571,0.2571,0.1429,0.2,0.2286,0.2571,0.1714,0.1714,0.1714,0.1714,0.3143,0.2571,0.2857,0.4286,0.4571,0.4857,0.4571,0.4,0.3143,0.3429,0.3714,0.3714,0.3429,0.3714,0.5143,0.5143,0.5714,0.4571,0.4,0.4,0.4,0.4,0.4,0.3429,0.4857,0.4571,0.4571,0.6],"SP":[0.3429,0.4,0.4857,0.4286,0.4571,0.4,0.4286,0.3714,0.3714,0.4286,0.4286,0.4,0.3429,0.3429,0.2857,0.3429,0.3714,0.3143,0.2571,0.2857,0.3714,0.3143,0.4,0.4286,0.4571,0.4571,0.5429,0.4571,0.5714,0.5714,0.5714,0.5143,0.4,0.4,0.3143,0.3714,0.3714,0.4571,0.4571,0.4286,0.6,0.6286,0.5143,0.4,0.3143,0.4,0.5143,0.4286,0.4,0.3429,0.3714,0.3714,0.4,0.4,0.4,0.4571,0.5429,0.5429,0.5143,0.5429,0.4857,0.4286,0.4,0.5143,0.4857,0.4,0.4,0.4,0.5143,0.5143,0.5714,0.5429,0.5143,0.5429,0.5429,0.4571,0.4286,0.4286,0.4,0.3429,0.3714,0.4,0.4,0.3429,0.2857,0.3429,0.3143,0.2857,0.2,0.2,0.2286,0.2,0.2286,0.2857,0.3429,0.3429,0.1429,0.2,0.1714,0.2286,0.2,0.1429,0.0571,0.1143,0.1429,0.1429,0.1143,0.1714,0.1143,0.0857,0.1429,0.1429,0.1143,0.0857,0.0286,0.0286,0.0,0.0286,0.0857,0.0857,0.0857,0.0857,0.0857,0.0857,0.0857,0.0857,0.0571,0.0857,0.0857,0.0857,0.1429,0.1429,0.1143,0.1429,0.0857,0.0571,0.0571,0.0571,0.0571,0.0286,0.0286,0.0,0.0286,0.0286,0.0571,0.0571,0.0571,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0571,0.0286,0.0286,0.0286,0.0571,0.0286,0.0286,0.0286,0.0286,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0286,0.0571,0.0286,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0286,0.0286,0.0286,0.0286,0.0,0.0,0.0,0.0286,0.0286,0.0,0.0,0.0,0.0571,0.0571,0.0571,0.0571,0.0571,0.0286,0.0,0.0,0.0,0.0286,0.0286,0.0286,0.0286,0.0286,0.0286,0.0286,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0857,0.1143,0.1143,0.1143,0.0857,0.0857,0.0857,0.0571,0.0857,0.0286,0.0857,0.1143,0.0857,0.0857,0.0857,0.0571,0.0286,0.0571,0.0286,0.0286,0.0286,0.1143,0.2286,0.2,0.1714,0.2,0.2286,0.1714,0.2571,0.2857,0.3429,0.3143,0.2857,0.2,0.1429,0.1143,0.0857,0.0571,0.0571,0.0571,0.1714,0.1714,0.2,0.2286,0.2286,0.2571,0.3143,0.3429,0.3143]},"share":[0.6571,0.6286,0.6286,0.5429,0.6,0.6,0.6,0.6286,0.5429,0.6571,0.6857,0.6571,0.6,0.6286,0.6,0.6286,0.6,0.6286,0.6857,0.7143,0.7143,0.6571,0.6857,0.6857,0.6857,0.8,0.8,0.8857,0.8857,0.8286,0.8286,0.7714,0.7714,0.7429,0.7429,0.7429,0.7714,0.7429,0.7714,0.8,0.9143,0.8571,0.7429,0.7714,0.7714,0.7429,0.7714,0.8286,0.8,0.7714,0.7714,0.7143,0.8,0.6857,0.7143,0.7714,0.8,0.7429,0.7429,0.7143,0.7143,0.7429,0.7429,0.7143,0.6571,0.7714,0.8,0.8286,0.8571,0.8,0.8286,0.8286,0.7143,0.6857,0.6857,0.6571,0.5714,0.5714,0.5429,0.5429,0.5714,0.6,0.6286,0.6571,0.6286,0.6857,0.7143,0.6857,0.6286,0.4857,0.4571,0.4857,0.5143,0.6286,0.7714,0.8,0.7429,0.7143,0.6571,0.6286,0.6286,0.6286,0.5429,0.6286,0.6,0.5143,0.4571,0.4286,0.3714,0.3714,0.4286,0.4286,0.4,0.4,0.3429,0.2857,0.2571,0.3429,0.4,0.3714,0.3143,0.2857,0.3714,0.3143,0.2857,0.3143,0.3714,0.4286,0.4286,0.4857,0.4857,0.5714,0.5429,0.4857,0.4857,0.5429,0.6286,0.5714,0.6,0.6,0.4571,0.3429,0.3429,0.3143,0.4,0.3429,0.4571,0.5143,0.5429,0.4857,0.4,0.4571,0.4857,0.4857,0.4,0.5714,0.5714,0.5143,0.4571,0.4,0.4571,0.4571,0.5714,0.5714,0.5429,0.5143,0.4,0.5143,0.4857,0.6286,0.6,0.5429,0.5429,0.6571,0.6571,0.6,0.5714,0.6,0.6,0.5714,0.6286,0.5714,0.6286,0.6286,0.6,0.6571,0.6857,0.7143,0.8,0.7429,0.8,0.8,0.8571,0.8,0.8,0.7143,0.8286,0.8571,0.8286,0.8,0.8286,0.8286,0.8286,0.8571,0.8857,0.8286,0.8857,0.8286,0.7429,0.7714,0.8286,0.8571,0.8571,0.9143,0.9714,0.9143,0.9429,0.9143,0.9429,1.0,0.9429,0.9429,0.9429,0.8857,0.9143,0.9714,0.9714,0.8857,0.8571,0.8857,0.9143,0.9143,0.9714,1.0,0.9714,0.9143,0.8857,0.9143,0.9143,1.0,1.0,0.9714,0.9714,0.9429,1.0,1.0,0.9714,0.9714,1.0,1.0,0.9429,0.9714,1.0,0.9429,0.9714,0.9714,1.0,1.0,1.0,0.9714,0.9714,0.9714,1.0,0.9429,0.9143,1.0,0.9714,0.9429,0.9714,0.9429,0.9429,0.9429,0.9429,0.8571,0.8571,0.9143,0.8571,0.9429,0.9143,0.9429,0.8857,0.9143,0.8857,0.8571,0.9143,0.9143,0.8857,0.7429,0.7429,0.7429,0.7714,0.8857,0.8286,0.8857,0.9143,0.8857,0.9429,0.9143,0.8571,0.9429,0.9714,0.8571,0.8286,0.8,0.8,0.8571,0.8857,0.8857,0.7143,0.7143,0.6571,0.7143,0.6857,0.6857,0.7429,0.6286,0.4857,0.6286,0.6286,0.5714,0.6286,0.6571,0.7143,0.6571,0.7143,0.6571,0.7429,0.7429,0.7143,0.7429,0.7429,0.6571,0.6571,0.6286,0.6571,0.5714,0.6,0.6571,0.6857,0.6,0.7143,0.7429,0.7429,0.6857,0.7429,0.7429,0.6571,0.6571,0.6571,0.7143,0.6857,0.6857,0.6286,0.6857,0.6857,0.5429,0.6286,0.7429,0.7429,0.6571,0.6286,0.6286,0.6,0.6857,0.7143],"bands":[{"band":"0\u20135","n":1346,"storms":132,"p25":7.62,"med":11.71,"p75":18.23,"p90":25.17,"lo":10.79,"hi":13.1},{"band":"5\u201310","n":18339,"storms":1032,"p25":8.27,"med":13.94,"p75":20.36,"p90":26.73,"lo":13.31,"hi":14.72},{"band":"10\u201315","n":64711,"storms":2972,"p25":9.3,"med":14.85,"p75":21.16,"p90":27.18,"lo":14.63,"hi":15.06},{"band":"15\u201320","n":74125,"storms":3557,"p25":9.9,"med":14.93,"p75":20.81,"p90":26.37,"lo":14.66,"hi":15.31},{"band":"20\u201325","n":41434,"storms":2954,"p25":11.02,"med":16.22,"p75":22.08,"p90":28.28,"lo":15.69,"hi":16.46},{"band":"25\u201330","n":20222,"storms":1903,"p25":12.14,"med":18.41,"p75":25.47,"p90":34.15,"lo":17.79,"hi":18.68},{"band":"30\u201335","n":12326,"storms":1307,"p25":13.19,"med":20.58,"p75":30.16,"p90":41.56,"lo":19.75,"hi":21.36},{"band":"35\u201340","n":5943,"storms":861,"p25":18.35,"med":28.65,"p75":40.8,"p90":54.04,"lo":27.3,"hi":30.19},{"band":"40\u201345","n":1954,"storms":444,"p25":25.45,"med":38.97,"p75":52.94,"p90":66.85,"lo":35.59,"hi":41.83},{"band":"45+","n":704,"storms":135,"p25":31.41,"med":50.11,"p75":64.39,"p90":81.34,"lo":42.92,"hi":54.95}],"stalls":[{"name":"ALIBERA","year":1990,"hours":129,"peak":90,"basin":"SI","lat":-13.6},{"name":"HELINDA:PANCHO","year":1997,"hours":81,"peak":120,"basin":"SI","lat":-14.1},{"name":"NARI","year":2001,"hours":81,"peak":100,"basin":"WP","lat":26.6},{"name":"TRUDY","year":1990,"hours":78,"peak":105,"basin":"EP","lat":17.5},{"name":"FREDA","year":1987,"hours":69,"peak":118,"basin":"WP","lat":16.3},{"name":"RYAN","year":1992,"hours":66,"peak":98,"basin":"WP","lat":19.3},{"name":"BONNIE","year":1992,"hours":63,"peak":90,"basin":"NA","lat":36.5},{"name":"COLLEEN","year":1992,"hours":63,"peak":80,"basin":"WP","lat":13.6},{"name":"DORA","year":2007,"hours":63,"peak":115,"basin":"SI","lat":-17.3}],"dorian":{"sid":"2019236N10314","hours":27,"rank":88,"peak":120,"year":2019},"bins":[-45,-44,-43,-42,-41,-40,-39,-38,-37,-36,-35,-34,-33,-32,-31,-30,-29,-28,-27,-26,-25,-24,-23,-22,-21,-20,-19,-18,-17,-16,-15,-14,-13,-12,-11,-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44],"days":[10.6,13.8,16.1,21.5,24.5,43.8,48.2,48.2,55.2,69.6,83.0,104.0,128.4,168.1,196.6,225.6,290.1,352.1,435.0,567.5,671.8,808.9,948.9,1129.1,1268.9,1427.5,1565.0,1704.6,1746.1,1831.4,1807.8,1719.0,1572.5,1237.5,987.9,688.4,539.6,321.6,188.9,99.5,63.4,17.0,5.9,0.6,0.4,1.0,12.4,20.1,54.6,120.9,242.2,377.8,543.8,751.6,993.4,1398.0,1721.1,2167.0,2445.9,2720.0,2806.9,2932.0,2892.0,2809.8,2737.9,2683.1,2487.9,2158.8,1941.4,1709.9,1532.1,1318.0,1199.1,1049.5,961.4,872.0,800.5,713.8,620.1,554.1,498.1,421.0,363.2,301.1,250.0,198.2,153.8,119.6,87.5,66.8],"years":[1851,1852,1853,1854,1855,1856,1857,1858,1859,1860,1861,1862,1863,1864,1865,1866,1867,1868,1869,1870,1871,1872,1873,1874,1875,1876,1877,1878,1879,1880,1881,1882,1883,1884,1885,1886,1887,1888,1889,1890,1891,1892,1893,1894,1895,1896,1897,1898,1899,1900,1901,1902,1903,1904,1905,1906,1907,1908,1909,1910,1911,1912,1913,1914,1915,1916,1917,1918,1919,1920,1921,1922,1923,1924,1925,1926,1927,1928,1929,1930,1931,1932,1933,1934,1935,1936,1937,1938,1939,1940,1941,1942,1943,1944,1945,1946,1947,1948,1949,1950,1951,1952,1953,1954,1955,1956,1957,1958,1959,1960,1961,1962,1963,1964,1965,1966,1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"storms":[19,15,15,17,17,14,16,20,31,35,32,28,30,21,22,24,25,16,24,28,22,29,21,19,14,22,36,36,34,34,43,41,34,52,53,53,70,58,41,42,56,65,58,52,51,46,45,67,49,48,45,55,69,42,57,58,65,58,68,53,72,73,63,42,55,70,55,72,52,52,66,75,76,56,63,66,67,73,70,64,64,81,77,79,82,74,66,67,88,83,73,69,83,83,88,82,102,86,106,109,95,100,86,94,97,116,86,115,107,98,125,104,120,121,126,128,134,123,115,142,143,121,119,133,137,114,98,127,104,105,111,116,95,118,128,110,104,109,126,120,94,125,100,112,98,115,111,107,110,108,101,101,105,100,118,98,90,103,100,87,95,92,102,91,108,99,105,112,110,116,109,108,90,100,103],"named":[6,5,8,5,5,6,4,6,8,7,8,6,9,5,7,6,9,4,10,9,7,5,5,7,6,5,8,12,8,11,7,6,4,4,7,12,18,9,9,4,10,9,12,7,6,7,6,11,10,7,13,5,10,6,5,11,5,10,12,5,6,7,6,1,6,15,4,6,5,5,7,5,9,11,4,11,8,6,5,3,13,15,20,13,8,17,11,9,6,9,6,11,10,14,37,22,37,36,44,41,38,46,41,45,41,49,44,52,52,42,48,46,55,58,57,61,69,58,49,65,76,72,64,80,70,72,62,88,70,80,89,86,77,99,105,87,87,83,96,93,74,107,83,94,79,95,98,88,84,91,86,83,88,86,104,82,79,95,85,72,79,87,93,83,92,89,87,98,101,102,101,93,81,87,97],"haswind":[6,5,8,5,5,6,4,6,8,7,8,6,9,5,7,6,9,4,10,9,7,5,5,7,6,5,8,12,8,11,7,6,4,4,7,12,18,9,9,4,10,9,12,7,6,7,6,11,10,7,13,5,10,6,5,11,5,10,12,5,6,7,6,1,6,15,4,6,5,5,7,5,9,11,4,11,8,6,5,3,13,15,20,13,8,17,11,9,6,9,6,11,10,14,37,22,37,36,44,41,39,46,41,45,41,50,49,56,54,43,52,47,62,61,57,66,79,67,60,75,88,89,76,100,92,87,82,112,94,95,100,114,91,111,118,98,100,103,120,114,92,122,100,111,98,114,111,106,106,106,98,98,103,99,116,97,90,103,98,86,94,92,102,90,108,98,104,112,109,114,108,107,89,99,102]};
+const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+function el(n, a, p, t) { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; if (p) p.appendChild(e); return e; }
+const num = n => n.toLocaleString("en-US");
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], MSTART = [0,31,59,90,120,151,181,212,243,273,304,334,365];
+const BCOL = {WP:"var(--b-wp)", NA:"var(--b-na)", EP:"var(--b-ep)", NI:"var(--b-ni)", SI:"var(--b-si)", SP:"var(--b-sp)"};
+function frame(id, H) { const s = $(id), W = Math.max(300, Math.floor(s.parentNode.clientWidth - 24)); s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.setAttribute("height", H); s.setAttribute("width", W); s.innerHTML = ""; s.style.height = H + "px"; return [s, W]; }
+const narrow = W => W < 560;
+function smooth(a, k) { const n = a.length, h = (k - 1) / 2, o = new Array(n); for (let i = 0; i < n; i++) { let s = 0; for (let j = -h; j <= h; j++) s += a[(i + j + n) % n]; o[i] = s / k; } return o; }
+function axisTitle(g, W, H, x, y, txt, rot) { const t = el("text", {class: "t", x, y, "text-anchor": "middle"}, g, txt); if (rot) t.setAttribute("transform", `rotate(-90 ${x} ${y})`); return t; }
+const dayLabel = d => { const m = MSTART.findIndex((s, i) => d < MSTART[i + 1]); return MONTHS[m] + " " + (d - MSTART[m] + 1); };
+
+/* ---------- Chart 1: stacked area + share of years ---------- */
+function drawC1() {
+  const [s, W] = frame("c1", narrow(W0("c1")) ? 270 : 320); const H = +s.getAttribute("height"), nr = narrow(W);
+  const m = {l: nr ? 54 : 58, r: 12, t: 12, b: 44}, pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const order = ["WP","NA","EP","NI","SI","SP"], sm = {}; order.forEach(b => sm[b] = smooth(D.doy_basin[b], 15));
+  const tot = Array.from({length: 365}, (_, i) => order.reduce((a, b) => a + sm[b][i], 0)), yMax = 3.4;
+  const X = d => m.l + pw * d / 364, Y = v => m.t + ph * (1 - v / yMax);
+  const g = el("g", {class: "ax"}, s);
+  [0,1,2,3].forEach(v => { el("line", {class: "g", x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v)}, g); el("text", {x: m.l - 7, y: Y(v) + 4, "text-anchor": "end"}, g, v); });
+  let base = new Array(365).fill(0);
+  order.forEach(b => {
+    const top = base.map((v, i) => v + sm[b][i]);
+    let d = "M" + X(0) + "," + Y(base[0]); for (let i = 0; i < 365; i++) d += " L" + X(i).toFixed(1) + "," + Y(top[i]).toFixed(1);
+    for (let i = 364; i >= 0; i--) d += " L" + X(i).toFixed(1) + "," + Y(base[i]).toFixed(1); d += "Z";
+    el("path", {d, fill: BCOL[b]}, s); base = top;
+  });
+  el("line", {class: "a", x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0)}, g);
+  for (let i = 0; i < 12; i++) { const c = (MSTART[i] + MSTART[i + 1]) / 2; el("text", {x: X(c), y: H - m.b + 16, "text-anchor": "middle"}, g, nr ? MONTHS[i][0] : MONTHS[i]); }
+  axisTitle(g, W, H, m.l + pw / 2, H - 6, "Day of the year (UTC), 1991–2025 pooled");
+  axisTitle(g, W, H, 13, m.t + ph / 2, "Storms active at once (average)", true);
+  const pk = tot.indexOf(Math.max(...tot)), mn = tot.indexOf(Math.min(...tot));
+  const t1 = el("text", {class: "note-t", x: X(pk) - 8, y: Y(3.22), "text-anchor": "end"}, s, nr ? `${dayLabel(pk)}: ${tot[pk].toFixed(2)}` : `${dayLabel(pk)}: ${tot[pk].toFixed(2)} storms on average, the busiest day`);
+  el("line", {class: "lead", x1: X(pk), x2: X(pk), y1: Y(3.3), y2: Y(tot[pk])}, s);
+  el("text", {class: "note-t", x: X(mn), y: Y(1.55), "text-anchor": nr ? "start" : "middle"}, s, nr ? `${dayLabel(mn)}: ${tot[mn].toFixed(2)}` : `${dayLabel(mn)}: only ${tot[mn].toFixed(2)}`);
+  el("line", {class: "lead", x1: X(mn), x2: X(mn), y1: Y(1.45), y2: Y(tot[mn]) - 1}, s);
+  // panel B
+  const [s2] = frame("c1b", nr ? 190 : 210); const H2 = +s2.getAttribute("height"), ph2 = H2 - m.t - m.b;
+  const sh = smooth(D.share, 15).map(v => v * 100), Y2 = v => m.t + ph2 * (1 - v / 100);
+  const g2 = el("g", {class: "ax"}, s2);
+  [0,25,50,75,100].forEach(v => { el("line", {class: "g", x1: m.l, x2: W - m.r, y1: Y2(v), y2: Y2(v)}, g2); el("text", {x: m.l - 7, y: Y2(v) + 4, "text-anchor": "end"}, g2, v + "%"); });
+  let d = "M" + X(0) + "," + Y2(0); for (let i = 0; i < 365; i++) d += " L" + X(i).toFixed(1) + "," + Y2(sh[i]).toFixed(1); d += " L" + X(364) + "," + Y2(0) + "Z";
+  el("path", {d, class: "fillb"}, s2);
+  let dl = ""; for (let i = 0; i < 365; i++) dl += (i ? " L" : "M") + X(i).toFixed(1) + "," + Y2(sh[i]).toFixed(1);
+  el("path", {d: dl, class: "ln-or"}, s2);
+  el("line", {class: "ref", x1: m.l, x2: W - m.r, y1: Y2(71.17), y2: Y2(71.17)}, s2);
+  el("line", {class: "a", x1: m.l, x2: W - m.r, y1: Y2(0), y2: Y2(0)}, g2);
+  for (let i = 0; i < 12; i++) { const c = (MSTART[i] + MSTART[i + 1]) / 2; el("text", {x: X(c), y: H2 - m.b + 16, "text-anchor": "middle"}, g2, nr ? MONTHS[i][0] : MONTHS[i]); }
+  axisTitle(g2, W, H2, m.l + pw / 2, H2 - 6, "Day of the year (UTC)");
+  axisTitle(g2, W, H2, 13, m.t + ph2 / 2, nr ? "Years with a storm" : "Share of years with a storm", true);
+  const lo = sh.indexOf(Math.min(...sh)), hi = sh.indexOf(Math.max(...sh));
+  el("text", {class: "note-t", x: X(lo), y: Y2(sh[lo]) + 22, "text-anchor": "middle"}, s2, `${dayLabel(lo)}: ${sh[lo].toFixed(1)}%`);
+  el("text", {class: "note-t", x: X(hi), y: Y2(80), "text-anchor": "middle"}, s2, `${dayLabel(hi)}: ${sh[hi].toFixed(1)}%`);
+  el("line", {class: "lead", x1: X(hi), x2: X(hi), y1: Y2(80) - 14, y2: Y2(sh[hi]) + 2}, s2);
+  if (!nr) el("text", {class: "note-t", x: W - m.r - 4, y: Y2(71.17) - 6, "text-anchor": "end"}, s2, "All days: 71.2%");
+}
+let _w = {}; function W0(id) { const s = $(id); return Math.max(300, s.parentNode.clientWidth - 24); }
+
+/* ---------- Chart 2: speed by latitude band ---------- */
+function drawC2() {
+  const [s, W] = frame("c2", W0("c2") < 560 ? 300 : 340), H = +s.getAttribute("height"), nr = narrow(W);
+  const m = {l: nr ? 44 : 58, r: 10, t: 12, b: nr ? 80 : 76}, pw = W - m.l - m.r, ph = H - m.t - m.b, B = D.bands, n = B.length, bw = pw / n, yMax = 90;
+  const Y = v => m.t + ph * (1 - v / yMax), g = el("g", {class: "ax"}, s);
+  [0,20,40,60,80].forEach(v => { el("line", {class: "g", x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v)}, g); el("text", {x: m.l - 7, y: Y(v) + 4, "text-anchor": "end"}, g, v); });
+  B.forEach((b, i) => {
+    const cx = m.l + bw * (i + .5), w = Math.min(34, bw * .56);
+    el("rect", {x: cx - w / 2, y: Y(b.p75), width: w, height: Y(b.p25) - Y(b.p75), rx: 3, fill: "var(--or-l)"}, s);
+    el("line", {x1: cx, x2: cx, y1: Y(b.p75), y2: Y(b.p90), stroke: "var(--or-d)", "stroke-width": 2}, s);
+    el("line", {x1: cx - w / 4, x2: cx + w / 4, y1: Y(b.p90), y2: Y(b.p90), stroke: "var(--or-d)", "stroke-width": 2}, s);
+    el("line", {x1: cx + w / 2 + 4, x2: cx + w / 2 + 4, y1: Y(b.hi), y2: Y(b.lo), stroke: "var(--gr)", "stroke-width": 3, "stroke-linecap": "round"}, s);
+    el("circle", {cx, cy: Y(b.med), r: 4.6, fill: "var(--or-d)"}, s);
+    const lowEdge = b.band.split("–")[0].replace("+", "+");
+    if (!nr) { el("text", {class: "m", x: cx, y: H - m.b + 18, "text-anchor": "middle"}, g, b.med.toFixed(1)); el("text", {x: cx, y: H - m.b + 34, "text-anchor": "middle"}, g, b.band + "°"); el("text", {x: cx, y: H - m.b + 50, "text-anchor": "middle", style: "fill:var(--muted);font-size:11px"}, g, num(b.storms)); }
+    else { el("text", {x: cx, y: H - m.b + 16, "text-anchor": "middle"}, g, lowEdge); el("text", {class: "m", x: cx, y: H - m.b + (i % 2 ? 46 : 31), "text-anchor": "middle", style: "font-size:11px"}, g, b.med.toFixed(1)); }
+  });
+  el("line", {class: "a", x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0)}, g);
+  if (!nr) el("text", {class: "t", x: m.l - 7, y: H - m.b + 18, "text-anchor": "end", style: "font-size:10.5px"}, g, "median");
+  if (!nr) el("text", {class: "t", x: m.l - 7, y: H - m.b + 50, "text-anchor": "end", style: "font-size:10.5px"}, g, "storms");
+  axisTitle(g, W, H, m.l + pw / 2, H - 6, nr ? "Degrees from equator; median km/h below" : "Latitude band, in degrees from the equator (north or south), with the median speed in km/h above each label");
+  axisTitle(g, W, H, 13, m.t + ph / 2, "Speed (km/h)", true);
+  if (nr) { const t = $("c2").parentNode; }
+}
+
+/* ---------- Chart 2b: stall leaderboard ---------- */
+const NM = {"HELINDA:PANCHO": "Helinda/Pancho"}, BN = {SI: "S. Indian", WP: "W. Pacific", EP: "E. Pacific", NA: "N. Atlantic", SP: "S. Pacific", NI: "N. Indian"};
+const cap = t => NM[t] || t.charAt(0) + t.slice(1).toLowerCase();
+function drawC2b() {
+  const [s, W] = frame("c2b", 10), nr = narrow(W);
+  const rows = D.stalls.map(r => ({lab: `${cap(r.name)} · ${r.year} · ${BN[r.basin]}`, v: r.hours, peak: r.peak, sh: r.lat < 0}));
+  rows.push({gap: true}); rows.push({lab: `Dorian · 2019 · N. Atlantic`, v: D.dorian.hours, peak: D.dorian.peak, sh: false, dor: true, note: "83 storms stalled longer"});
+  const rh = 26, m = {l: nr ? 130 : 220, r: nr ? 56 : 150, t: 8, b: 44}, H = m.t + rows.length * rh + m.b; s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.setAttribute("height", H); s.style.height = H + "px";
+  const pw = W - m.l - m.r, X = v => m.l + pw * v / 140, g = el("g", {class: "ax"}, s);
+  [0,30,60,90,120].forEach(v => { el("line", {class: "g", x1: X(v), x2: X(v), y1: m.t, y2: H - m.b}, g); el("text", {x: X(v), y: H - m.b + 16, "text-anchor": "middle"}, g, v); });
+  rows.forEach((r, i) => {
+    const y = m.t + i * rh;
+    if (r.gap) { el("text", {x: m.l - 8, y: y + rh / 2 + 4, "text-anchor": "end", style: "fill:var(--muted)"}, g, "⋯"); return; }
+    const gg = el("g", {class: r.dor ? "dorian-row" : ""}, s);
+    el("text", {class: "lab", x: m.l - 8, y: y + rh / 2 + 4, "text-anchor": "end"}, gg, nr ? r.lab.split(" · ")[0] + " " + r.lab.split(" · ")[1] : r.lab);
+    el("rect", {class: "grow", x: m.l, y: y + 3, width: Math.max(2, X(r.v) - m.l), height: rh - 8, rx: 3, fill: r.sh ? "var(--gr)" : "var(--or)"}, gg);
+    el("text", {class: "val", x: X(r.v) + 6, y: y + rh / 2 + 4}, gg, `${r.v} h` + (nr ? "" : ` · up to ${r.peak} kt`) + (r.note && !nr ? ` · ${r.note}` : ""));
+  });
+  el("line", {class: "a", x1: m.l, x2: m.l, y1: m.t, y2: H - m.b}, g);
+  axisTitle(g, W, H, m.l + pw / 2, H - 6, nr ? "Hours stalled at hurricane strength" : "Hours stalled at hurricane strength (total, 1980–2025)");
+  if (nr) { const n = el("text", {class: "note-t", x: m.l, y: H - m.b + 32}, s, ""); }
+}
+
+/* ---------- Chart 3: latitude profile ---------- */
+function drawC3() {
+  const [s, W] = frame("c3", W0("c3") < 560 ? 290 : 340), H = +s.getAttribute("height"), nr = narrow(W);
+  const m = {l: nr ? 60 : 64, r: 10, t: 12, b: 48}, pw = W - m.l - m.r, ph = H - m.t - m.b, bins = D.bins, days = D.days;
+  const yMax = 3300, X = k => m.l + pw * (k + 45) / 90, Y = v => m.t + ph * (1 - v / yMax), g = el("g", {class: "ax"}, s);
+  el("rect", {class: "band-b", x: X(-5), y: m.t, width: X(5) - X(-5), height: ph}, s);
+  [0,1000,2000,3000].forEach(v => { el("line", {class: "g", x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v)}, g); el("text", {x: m.l - 7, y: Y(v) + 4, "text-anchor": "end"}, g, num(v)); });
+  bins.forEach((k, i) => el("rect", {x: X(k) + .3, y: Y(days[i]), width: Math.max(1, pw / 90 - .6), height: Y(0) - Y(days[i]), fill: k >= 0 ? "var(--or)" : "var(--gr)"}, s));
+  el("line", {class: "a", x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0)}, g);
+  for (let k = -40; k <= 40; k += (nr ? 20 : 10)) { el("line", {class: "a", x1: X(k), x2: X(k), y1: Y(0), y2: Y(0) + 4}, g); el("text", {x: X(k), y: Y(0) + 18, "text-anchor": "middle"}, g, k === 0 ? "0°" : Math.abs(k) + "°" + (k < 0 ? "S" : "N")); }
+  axisTitle(g, W, H, m.l + pw / 2, H - 6, "Latitude (1° strips, labeled by lower edge)");
+  axisTitle(g, W, H, 13, m.t + ph / 2, "Storm-days (all years)", true);
+  const lx = X(0);
+  el("text", {class: "note-t", x: lx, y: Y(3230), "text-anchor": "middle"}, s, nr ? "Within 5° of" : "Within 5° of the equator:");
+  el("text", {class: "note-t", x: lx, y: Y(3230) + 15, "text-anchor": "middle"}, s, nr ? "the equator: 0.37%" : "0.37% of storm points");
+}
+
+/* ---------- Chart 4: storms per year and share with wind ---------- */
+function drawC4() {
+  const [s, W] = frame("c4", W0("c4") < 560 ? 270 : 310), H = +s.getAttribute("height"), nr = narrow(W);
+  const m = {l: nr ? 54 : 58, r: 12, t: 12, b: 44}, pw = W - m.l - m.r, ph = H - m.t - m.b, Y0 = D.years[0], Y1 = D.years[D.years.length - 1];
+  const X = y => m.l + pw * (y - Y0) / (Y1 - Y0), yMax = 150, Y = v => m.t + ph * (1 - v / yMax), g = el("g", {class: "ax"}, s);
+  el("rect", {class: "band-b", x: X(1991), y: m.t, width: X(2025) - X(1991), height: ph}, s);
+  [0,50,100,150].forEach(v => { el("line", {class: "g", x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v)}, g); el("text", {x: m.l - 7, y: Y(v) + 4, "text-anchor": "end"}, g, v); });
+  const path = arr => arr.map((v, i) => (i ? "L" : "M") + X(D.years[i]).toFixed(1) + "," + Y(v).toFixed(1)).join(" ");
+  el("path", {d: path(D.storms), class: "ln-orl"}, s); el("path", {d: path(D.named), class: "ln-or"}, s);
+  el("line", {class: "a", x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0)}, g);
+  for (let y = 1860; y <= 2020; y += (nr ? 40 : 20)) { el("line", {class: "a", x1: X(y), x2: X(y), y1: Y(0), y2: Y(0) + 4}, g); el("text", {x: X(y), y: Y(0) + 18, "text-anchor": "middle"}, g, y); }
+  axisTitle(g, W, H, m.l + pw / 2, H - 6, "Season");
+  axisTitle(g, W, H, 13, m.t + ph / 2, "Storms per season", true);
+  el("text", {class: "note-t", x: X(1853), y: Y(140)}, s, nr ? "Tracked: 18 → 124" : "Tracked: 18 a year in the 1850s, 124 in the 1970s");
+  el("text", {class: "note-t", x: X(1853), y: Y(140) + 16}, s, nr ? "Reached 34 kt: 6 → 89" : "Reached 34 kt: 6 a year in the 1850s, 72 in the 1970s, 89 in 1991–2025");
+  // panel B
+  const [s2] = frame("c4b", nr ? 200 : 220), H2 = +s2.getAttribute("height"), ph2 = H2 - m.t - m.b, Yb = v => m.t + ph2 * (1 - v / 100), g2 = el("g", {class: "ax"}, s2);
+  el("rect", {class: "band-b", x: X(1991), y: m.t, width: X(2025) - X(1991), height: ph2}, s2);
+  [0,25,50,75,100].forEach(v => { el("line", {class: "g", x1: m.l, x2: W - m.r, y1: Yb(v), y2: Yb(v)}, g2); el("text", {x: m.l - 7, y: Yb(v) + 4, "text-anchor": "end"}, g2, v + "%"); });
+  const sh = D.haswind.map((w, i) => 100 * w / D.storms[i]);
+  el("path", {d: sh.map((v, i) => (i ? "L" : "M") + X(D.years[i]).toFixed(1) + "," + Yb(v).toFixed(1)).join(" "), class: "ln-gr"}, s2);
+  el("line", {class: "a", x1: m.l, x2: W - m.r, y1: Yb(0), y2: Yb(0)}, g2);
+  for (let y = 1860; y <= 2020; y += (nr ? 40 : 20)) { el("line", {class: "a", x1: X(y), x2: X(y), y1: Yb(0), y2: Yb(0) + 4}, g2); el("text", {x: X(y), y: Yb(0) + 18, "text-anchor": "middle"}, g2, y); }
+  axisTitle(g2, W, H2, m.l + pw / 2, H2 - 6, "Season");
+  axisTitle(g2, W, H2, 13, m.t + ph2 / 2, nr ? "With wind data" : "Storms with any wind recorded", true);
+  const lab = (x, y0, y1, t, anchor) => { el("line", {class: "lead", x1: X(x), x2: X(x), y1: Yb(y0), y2: Yb(y1)}, s2); el("text", {class: "note-t", x: X(x) + (anchor === "end" ? 4 : 0), y: Yb(y0) - 4, "text-anchor": anchor || "middle"}, s2, t); };
+  lab(1914, 50, 14, "1910s: 10%"); lab(1952, 76, 50, "1950s: 46%", "end");
+  el("text", {class: "note-t", x: (X(1991) + X(2025)) / 2, y: Yb(70), "text-anchor": "middle"}, s2, nr ? "98–99%" : "1990s on: 98–99%");
+}
+function drawAll() { drawC1(); drawC2(); drawC2b(); drawC3(); drawC4(); mapLayout(); }
+/* ---------- Animated storm-year map ---------- */
+const MP = {data: null, W: 0, k: 0, mapW: 0, mapH: 0, idx: 0, playing: false, raf: 0, t0: 0, from: 0, col: {}, ready: false, loading: false};
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches, DUR = 26000, T = 8, LL = nr => nr ? 56 : 46;
+function mapColors() { const cs = getComputedStyle(document.documentElement); MP.col = {or: cs.getPropertyValue("--or").trim(), gr: cs.getPropertyValue("--gr").trim()}; }
+function mapLayout() {
+  const wrap = $("cmwrap"); if (!wrap) return; const s = $("cm"), W = Math.max(300, Math.floor(wrap.parentNode.clientWidth - 24)), nr = W < 560, L = LL(nr);
+  const mapW = W - L - 8, k = mapW / 360, ky = nr ? 1.7 : 1, mapH = 100 * k * ky, H = T + mapH + 44; MP.W = W; MP.k = k; MP.ky = ky; MP.mapW = mapW; MP.mapH = mapH; MP.L = L;
+  s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.setAttribute("width", W); s.setAttribute("height", H); s.style.height = H + "px"; s.innerHTML = "";
+  const g = el("g", {transform: `translate(${L},${T})`}, s);
+  const X = d => (d + 180) * k, Y = la => (55 - la) * k * ky;
+  el("rect", {x: 0, y: 0, width: mapW, height: mapH, fill: "var(--soft)"}, g);
+  if (MP.data) el("path", {class: "land", d: MP.data.land, transform: `scale(${mapW / 1000} ${mapW / 1000 * ky})`}, g);
+  const ax = el("g", {class: "ax"}, g);
+  [[-110, "60°E"], [-50, "120°E"], [10, "180°"], [70, "120°W"], [130, "60°W"]].forEach(([d, t]) => { el("line", {class: "ln-grat", x1: X(d), x2: X(d), y1: 0, y2: mapH}, g); el("text", {x: X(d), y: mapH + 16, "text-anchor": "middle"}, ax, t); });
+  [[40, "40°N"], [20, "20°N"], [0, "0°"], [-20, "20°S"], [-40, "40°S"]].forEach(([la, t]) => { el("line", {class: la === 0 ? "ref" : "ln-grat", x1: 0, x2: mapW, y1: Y(la), y2: Y(la)}, g); el("text", {x: -6, y: Y(la) + 4, "text-anchor": "end"}, ax, t); });
+  axisTitle(ax, W, H, mapW / 2, mapH + 36, "Longitude");
+  axisTitle(ax, W, H, -(L - 12), mapH / 2, "Latitude", true);
+  const c = $("cmc"), dpr = Math.min(2, window.devicePixelRatio || 1);
+  c.style.left = L + "px"; c.style.top = T + "px"; c.style.width = mapW + "px"; c.style.height = mapH + "px"; c.width = Math.round(mapW * dpr); c.height = Math.round(mapH * dpr); MP.dpr = dpr;
+  mapColors(); mapDraw(MP.idx);
+}
+function mapDecode(raw) {
+  MP.segs = raw.s.map(([start, f]) => { const n = f.length / 3, la = new Float32Array(n), lo = new Float32Array(n), w = new Float32Array(n); let a = 0, b = 0;
+    for (let i = 0; i < n; i++) { a += f[3 * i]; b += f[3 * i + 1]; la[i] = a / 2; lo[i] = b / 2; w[i] = f[3 * i + 2] * 5; } return {start, n, la, lo, w}; });
+}
+function mapDraw(idx) {
+  const c = $("cmc"); if (!c || !MP.segs) { mapRead(idx, 0); return; } const ctx = c.getContext("2d"), k = MP.k, dpr = MP.dpr || 1;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, MP.mapW, MP.mapH);
+  const dot = (seg, j, a, scale) => { const r = (1.8 + Math.max(0, seg.w[j] - 30) / 120 * 5) * scale; ctx.globalAlpha = a; ctx.fillStyle = seg.la[j] >= 0 ? MP.col.or : MP.col.gr; ctx.beginPath(); ctx.arc((seg.lo[j] + 180) * k, (55 - seg.la[j]) * k * MP.ky, r, 0, 6.2832); ctx.fill(); };
+  let n = 0;
+  if (REDUCED && !MP.playing && MP.static) { for (const s of MP.segs) for (let j = 0; j < s.n; j++) dot(s, j, .22, .8); ctx.globalAlpha = 1; mapRead(idx, -1); return; }
+  const cur = Math.floor(idx);
+  for (const s of MP.segs) { const j = cur - s.start; if (j < 0 || j >= s.n) continue; n++;
+    for (let q = Math.min(j, 8); q >= 1; q--) dot(s, j - q, .5 * (1 - q / 9), .7);
+    dot(s, j, .9, 1); }
+  ctx.globalAlpha = 1; mapRead(idx, n);
+}
+function mapRead(idx, n) { const r = $("cmRead"); if (!r) return; const d = Math.min(364, Math.floor(idx / 2)); r.innerHTML = n < 0 ? `Every storm position, <b>all 35 seasons</b>` : `${dayLabel(d)} · <b>${n}</b> dots` + (n >= 0 && MP.segs ? ` · ${(n / 35).toFixed(1)} storms per season on average` : ""); $("cmDay").value = d; }
+function mapFrame(ts) { if (!MP.playing) return; if (!MP.t0) MP.t0 = ts; const p = (ts - MP.t0) / DUR + MP.from; MP.idx = Math.min(729, p * 730); mapDraw(MP.idx);
+  if (p >= 1) { MP.playing = false; $("cmPlay").textContent = "Replay"; MP.from = 0; return; } MP.raf = requestAnimationFrame(mapFrame); }
+function mapPlay(fromStart) { if (!MP.segs) return; cancelAnimationFrame(MP.raf); MP.static = false; if (fromStart || MP.idx >= 729) MP.idx = 0; MP.from = MP.idx / 730; MP.t0 = 0; MP.playing = true; $("cmPlay").textContent = "Pause"; MP.raf = requestAnimationFrame(mapFrame); }
+function mapPause() { MP.playing = false; cancelAnimationFrame(MP.raf); $("cmPlay").textContent = MP.idx >= 729 ? "Replay" : "Play"; }
+function mapInit() {
+  const wrap = $("cmwrap"); if (!wrap) return; mapLayout();
+  $("cmPlay").addEventListener("click", () => { if (MP.playing) mapPause(); else mapPlay(MP.idx >= 729); });
+  $("cmDay").addEventListener("input", e => { mapPause(); MP.static = false; MP.idx = +e.target.value * 2; mapDraw(MP.idx); });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { mapColors(); mapLayout(); });
+  const load = () => { if (MP.loading) return; MP.loading = true; fetch("year-tracks.json").then(r => r.json()).then(d => { MP.data = d; mapDecode(d); MP.ready = true; mapLayout();
+    if (REDUCED) { MP.static = true; MP.idx = 0; mapDraw(0); } else { MP.idx = 0; mapPlay(true); } }).catch(() => { $("cmRead").textContent = "The map data could not be loaded."; }); };
+  if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, {threshold: .35}); io.observe(wrap); } else load();
+}
+drawAll(); mapInit(); let rzT; addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(drawAll, 120); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll);
+</script>
+</body>
+</html>
