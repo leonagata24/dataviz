@@ -146,7 +146,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
   .g-row { gap: 10px 12px; padding: 12px 6px; }
   .g-name { grid-column: 1 / -1; }
   .g-row > .wm, .g-head .h.hm { display: none; }
-  .g-name .wm { display: block; flex: 0 0 auto; }
+  .g-row .g-name .wm { display: block; flex: 0 0 auto; }
   .m .ml { display: block; }
 }
 @media (max-width: 560px) { .grid { --cols: repeat(2, minmax(0, 1fr)); } }
@@ -324,7 +324,7 @@ const width = id => Math.max(300, $(id).parentNode.clientWidth - 28);
 const diamond = (g, cx, cy, r, fill) => el("path", { d: `M${cx} ${cy - r}L${cx + r} ${cy}L${cx} ${cy + r}L${cx - r} ${cy}Z`, fill }, g);
 function whenVisible(node, fn) {
   if (!("IntersectionObserver" in window)) { fn(); return; }
-  const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { io.disconnect(); fn(); } }); }, { threshold: .3 });
+  const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { io.disconnect(); fn(); } }); }, { threshold: [0, .02, .3].filter(t => t <= Math.max(.02, Math.min(.3, innerHeight * .3 / (node.offsetHeight || 1)))).pop() });
   io.observe(node);
 }
 const played = {};
@@ -468,7 +468,7 @@ function buildGrid() {
     h += `</div>`;
   });
   host.innerHTML = h + "</div>";
-  host.querySelectorAll(".ph img").forEach(im => im.addEventListener("error", () => im.parentNode.classList.add("nophoto")));
+  host.querySelectorAll(".ph img").forEach((im, n) => { let tries = 0; const c = CARS[n]; im.addEventListener("error", () => { if (tries >= 3) { im.parentNode.classList.add("nophoto"); return; } tries++; im.removeAttribute("referrerpolicy"); setTimeout(() => { im.src = ph(c, [330, 250, 500][tries - 1]) + (tries > 1 ? "?r=" + tries : ""); }, 600 * tries); }); });
   host.querySelectorAll(".g-row").forEach((r, i) => r.style.setProperty("--i", i));
   $("sortbar").innerHTML = `<span>Sort the starting grid by</span>` + [["rank", "Article rank"]].concat(MET.map(m => [m.k, m.l])).map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === sortKey}">${l}</button>`).join("");
   $("glegend").innerHTML = `<span>Bar length and color: smaller<i class="ramp"></i>larger value in that column</span><span><em class="best" style="font-style:normal">best</em> = fastest, most power, most torque, most speed per hp; lowest for 0 to 100 time, price and units</span>`;
