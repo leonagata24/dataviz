@@ -38,13 +38,25 @@ ${CFG.home ? "" : `<div class="bgcredit">${CFG.bg ? CFG.bg.credit : "Background 
     <div class="foot"><p class="src" id="ov-src"></p><div class="rel" id="rel"><h2>Linked on the map to</h2><ul id="rel-l"></ul></div></div>
   </div>
 </div>`);
-/* Optional video dock (CFG.video = {id, title}): a small YouTube player, bottom left, for tablets and larger screens only (never created on phones). */
-if (CFG.video && !CFG.home && Math.max(screen.width || 0, innerWidth) >= 768 && innerWidth >= 768) {
-  const v = CFG.video, d = document.createElement("aside"); d.className = "vdock"; d.setAttribute("aria-label", "Video");
-  d.innerHTML = `<button type="button" class="vtog" aria-expanded="true" aria-controls="vdbody"><span>${v.label || "Watch"}</span><i aria-hidden="true">−</i></button><div class="vbody" id="vdbody"><iframe title="${(v.title || "Video").replace(/"/g, "&quot;")}" src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0&modestbranding=1&playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+/* Optional video (CFG.video = {id, title, label}). Tablets and larger: a small player docked bottom left (collapsible).
+   Phones: just a small "Watch" pill; the player is only created when it is tapped, and opens in a sheet that closes again. */
+if (CFG.video && !CFG.home) {
+  const v = CFG.video, phone = innerWidth < 768, d = document.createElement("aside"); d.className = "vdock" + (phone ? " phone" : ""); d.setAttribute("aria-label", "Video");
+  const ttl = (v.title || "Video").replace(/"/g, "&quot;"), frame = () => `<iframe title="${ttl}" src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0&modestbranding=1&playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  if (!phone) {
+    d.innerHTML = `<button type="button" class="vtog" aria-expanded="true" aria-controls="vdbody"><span>${v.label || "Watch"}</span><i aria-hidden="true">−</i></button><div class="vbody" id="vdbody">${frame().replace("<iframe", '<iframe loading="lazy"')}</div>`;
+    const tg = d.querySelector(".vtog"), bd = d.querySelector(".vbody"), ic = tg.querySelector("i");
+    tg.addEventListener("click", () => { const on = tg.getAttribute("aria-expanded") !== "true"; tg.setAttribute("aria-expanded", on); bd.hidden = !on; ic.textContent = on ? "−" : "+"; });
+  } else {
+    d.innerHTML = `<button type="button" class="vtog" aria-expanded="false" aria-controls="vdbody"><span>\u25B6 ${v.label || "Watch"}</span></button><div class="vbody" id="vdbody" hidden></div>`;
+    const tg = d.querySelector(".vtog"), bd = d.querySelector(".vbody");
+    tg.addEventListener("click", () => {
+      const on = tg.getAttribute("aria-expanded") !== "true"; tg.setAttribute("aria-expanded", on); bd.hidden = !on; d.classList.toggle("openv", on);
+      tg.firstElementChild.textContent = on ? "\u2715 Close" : "\u25B6 " + (v.label || "Watch");
+      bd.innerHTML = on ? frame() : "";
+    });
+  }
   document.body.appendChild(d);
-  const tg = d.querySelector(".vtog"), bd = d.querySelector(".vbody"), ic = tg.querySelector("i");
-  tg.addEventListener("click", () => { const on = tg.getAttribute("aria-expanded") !== "true"; tg.setAttribute("aria-expanded", on); bd.hidden = !on; ic.textContent = on ? "−" : "+"; });
 }
 if (!CFG.home) { try { localStorage.setItem("pug-view", "visual"); } catch (e) {} document.getElementById("go-words").addEventListener("click", () => { try { localStorage.setItem("pug-view", "words"); } catch (e) {} }); }
 const NODES = CFG.nodes; NODES.forEach((n) => { n.img = n.img || n.id; });
