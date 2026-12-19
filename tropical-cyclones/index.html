@@ -134,9 +134,9 @@ tr:last-child td { border-bottom: 0; }
 .btn { font: 600 12px var(--disp); background: var(--panel); color: var(--fg); border: 1.5px solid var(--axis); border-radius: 99px; padding: 6px 16px; cursor: pointer; min-height: 34px; }
 .btn:hover, .btn:focus-visible { border-color: var(--or); outline: none; }
 .yr output { min-width: 7.5em; text-align: right; font-weight: 700; color: var(--fg); font-variant-numeric: tabular-nums; } .yr .btn:disabled { opacity: .45; cursor: default; } .read .yr { color: var(--fg); }
-.sl { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; color: var(--second); flex: 1 1 14rem; } .sl input { flex: 1; accent-color: var(--or); min-width: 120px; }
+.nw { white-space: nowrap; } .sl { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; color: var(--second); flex: 1 1 14rem; } .sl input { flex: 1; accent-color: var(--or); min-width: 120px; }
 .read { font: 600 13px var(--mono); color: var(--fg); margin: 4px 0 0; min-height: 20px; } .read b { color: var(--or-d); font-size: 17px; }
-.sw.sz1 { width: 5px; height: 5px; } .sw.sz2 { width: 10px; height: 10px; } .sw.sz3 { width: 15px; height: 15px; } .sizes { gap: 5px; } .sizes i { background: var(--second); opacity: .75; margin-left: 4px; }
+.sw.sz1 { width: 5px; height: 5px; } .sw.sz2 { width: 10px; height: 10px; } .sw.sz3 { width: 15px; height: 15px; } .sizes { gap: 4px 12px; display: flex; flex-wrap: wrap; align-items: center; } .sizes i { background: var(--second); opacity: .75; margin-left: 4px; }
 .ln-grat { stroke: var(--grid); stroke-width: 1; } .land { fill: var(--line); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .land { fill: var(--axis); opacity: .45; } }
 @media (prefers-reduced-motion: no-preference) { .grow { animation: grow .8s ease-out both; transform-origin: left center; transform-box: fill-box; } @keyframes grow { from { transform: scaleX(0); } } }
@@ -195,12 +195,12 @@ tr:last-child td { border-bottom: 0; }
     </div>
     <p>To watch it happen, the next map lays all 35 seasons on one calendar. Each dot is one storm at tropical-storm strength on that date in one of the 35 years, so at the September peak the map holds close to a hundred dots. Press play, drag the slider to any day, or pick a single season with the season slider.</p>
     <div class="card" id="card1v">
-      <div class="legend"><span><i class="sw dot or"></i>Northern Hemisphere storm</span><span><i class="sw dot gr"></i>Southern Hemisphere storm</span><span class="sizes"><i class="sw dot sz1"></i>35 kt <i class="sw dot sz2"></i>85 kt <i class="sw dot sz3"></i>135 kt</span></div>
+      <div class="legend"><span><i class="sw dot or"></i>Northern Hemisphere storm</span><span><i class="sw dot gr"></i>Southern Hemisphere storm</span><span class="sizes"><span class="nw">Wind in knots (kt):</span> <span class="nw">1 kt = 1.15 mph</span> <span class="nw"><i class="sw dot sz1"></i>35&nbsp;kt</span> <span class="nw"><i class="sw dot sz2"></i>85&nbsp;kt</span> <span class="nw"><i class="sw dot sz3"></i>135&nbsp;kt</span></span></div>
       <div class="mapwrap" id="cmwrap"><svg id="cm" role="img" aria-label="Map of the tropics centered on the Pacific. Dots mark where tropical storms were on the selected day of the year, with all 35 seasons from 1991 to 2025 overlaid. The Northern Hemisphere fills from July to October and the Southern Hemisphere from January to March."></svg><canvas id="cmc" aria-hidden="true"></canvas></div>
       <div class="ctrl replay"><button class="btn" id="cmPlay" type="button">Play</button><label class="sl">Day of the year <input id="cmDay" type="range" min="0" max="364" value="0" aria-label="Day of the year"></label></div>
       <div class="ctrl yr"><label class="sl">Season <input id="cmYear" type="range" min="1990" max="2025" step="1" value="1990" aria-label="Season (year), 1990 means all 35 seasons"><output id="cmYearOut" for="cmYear">All 35 seasons</output></label><button class="btn" id="cmYearAll" type="button">All 35</button></div>
       <p class="read" id="cmRead" aria-live="off"></p>
-      <p class="cap">Source: IBTrACS v04r01 “lite” file, 1991 to 2025, 35 seasons overlaid, tropical set (nature TS or NR), reports at 00:00 and 12:00 UTC with a wind of 34 knots or more (higher of the U.S. and WMO-agency winds); February 29 dropped; positions rounded to half a degree. Dot area grows with wind speed. Land outline: Natural Earth via the world-atlas package. On narrow screens the map is stretched vertically.</p>
+      <p class="cap">Source: IBTrACS v04r01 “lite” file, 1991 to 2025, 35 seasons overlaid, tropical set (nature TS or NR), reports at 00:00 and 12:00 UTC with a wind of 34 knots or more (higher of the U.S. and WMO-agency winds); February 29 dropped; positions rounded to half a degree. Dot area grows with wind speed. A knot (kt) is one nautical mile per hour, about 1.15 mph, so 34 kt is 39 mph and 64 kt is 74 mph. Land outline: Natural Earth via the world-atlas package. On narrow screens the map is stretched vertically.</p>
     </div>
     <p class="pen">The pugs would like it noted that a day with no storm is not a day with no weather, and that one pug has already filed this under “nap, interrupted.”</p>
   </section>
@@ -234,14 +234,14 @@ tr:last-child td { border-bottom: 0; }
     </div>
     <p>So who got closest? The table lists the six reports nearest the equator. The two nearest have no wind recorded at all, so the pugs treat them as bookkeeping, not as confirmed storms. The 2004 North Indian storm is unnamed in the file; NASA and Wikipedia know it as <b>Agni</b>, and they describe it as one of the nearest-equator storms on record. <b>Vamei</b> (2001), per the same sources, is the storm that formed closest to the equator; the file has it at 1.4°N on December 26, 2001, with 25-knot winds.</p>
     <div class="tbl-wrap"><table class="sm">
-      <thead><tr><th>Report date</th><th>Storm (name in file)</th><th>Basin</th><th class="n">Lat.</th><th class="n">Wind then</th><th class="n">Peak</th></tr></thead>
+      <thead><tr><th>Report date</th><th>Storm (name in file)</th><th>Basin</th><th class="n">Lat.</th><th class="n">Wind then (knots)</th><th class="n">Peak (knots)</th></tr></thead>
       <tbody>
       <tr><td>Oct 26, 1944</td><td>UNNAMED</td><td>S. Indian</td><td class="n">0.4°S</td><td class="n">none</td><td class="n">none</td></tr>
       <tr><td>Dec 21, 1973</td><td>UNNAMED</td><td>W. Pacific</td><td class="n">0.7°N</td><td class="n">none</td><td class="n">none</td></tr>
-      <tr><td>Nov 28, 2004</td><td>UNNAMED (Agni, per NASA)</td><td>N. Indian</td><td class="n">0.7°N</td><td class="n">38 kt</td><td class="n">65 kt</td></tr>
-      <tr><td>Jan 8, 1990</td><td>KORYN</td><td>W. Pacific</td><td class="n">1.3°N</td><td class="n">15 kt</td><td class="n">75 kt</td></tr>
-      <tr><td>Jan 12, 2003</td><td>YANYAN</td><td>W. Pacific</td><td class="n">1.3°N</td><td class="n">15 kt</td><td class="n">50 kt</td></tr>
-      <tr><td>Dec 26, 2001</td><td>VAMEI</td><td>W. Pacific</td><td class="n">1.4°N</td><td class="n">25 kt</td><td class="n">65 kt</td></tr>
+      <tr><td>Nov 28, 2004</td><td>UNNAMED (Agni, per NASA)</td><td>N. Indian</td><td class="n">0.7°N</td><td class="n">38</td><td class="n">65</td></tr>
+      <tr><td>Jan 8, 1990</td><td>KORYN</td><td>W. Pacific</td><td class="n">1.3°N</td><td class="n">15</td><td class="n">75</td></tr>
+      <tr><td>Jan 12, 2003</td><td>YANYAN</td><td>W. Pacific</td><td class="n">1.3°N</td><td class="n">15</td><td class="n">50</td></tr>
+      <tr><td>Dec 26, 2001</td><td>VAMEI</td><td>W. Pacific</td><td class="n">1.4°N</td><td class="n">25</td><td class="n">65</td></tr>
       </tbody></table></div>
     <p><b>A second rule-breaker: the South Atlantic.</b> The file has exactly three storms in the South Atlantic basin (119 reports in 724,816). In March 2004 one reached <b>75 knots</b>, hurricane strength; the file leaves it unnamed, and it is the storm the world knows as <b>Catarina</b>, which struck southern Brazil and, per NASA, is the only hurricane-strength cyclone recorded in the South Atlantic. The other two, in March 2010 and March 2011, peaked at 45 knots and are labeled disturbances.</p>
     <p class="pen">The pugs would like it noted that “the equator rule” is physics, not a leash, and that no pug has ever tested it.</p>
@@ -406,7 +406,7 @@ function drawC2b() {
     const gg = el("g", {class: r.dor ? "dorian-row" : ""}, s);
     el("text", {class: "lab", x: m.l - 8, y: y + rh / 2 + 4, "text-anchor": "end"}, gg, nr ? r.lab.split(" · ")[0] + " " + r.lab.split(" · ")[1] : r.lab);
     el("rect", {class: "grow", x: m.l, y: y + 3, width: Math.max(2, X(r.v) - m.l), height: rh - 8, rx: 3, fill: r.sh ? "var(--gr)" : "var(--or)"}, gg);
-    el("text", {class: "val", x: X(r.v) + 6, y: y + rh / 2 + 4}, gg, `${r.v} h` + (nr ? "" : ` · up to ${r.peak} kt`) + (r.note && !nr ? ` · ${r.note}` : ""));
+    el("text", {class: "val", x: X(r.v) + 6, y: y + rh / 2 + 4}, gg, `${r.v} h` + (nr ? "" : ` · peak ${r.peak} knots`) + (r.note && !nr ? ` · ${r.note}` : ""));
   });
   el("line", {class: "a", x1: m.l, x2: m.l, y1: m.t, y2: H - m.b}, g);
   axisTitle(g, W, H, m.l + pw / 2, H - 6, nr ? "Hours stalled at hurricane strength" : "Hours stalled at hurricane strength (total, 1980–2025)");
@@ -444,7 +444,7 @@ function drawC4() {
   axisTitle(g, W, H, m.l + pw / 2, H - 6, "Season");
   axisTitle(g, W, H, 13, m.t + ph / 2, "Storms per season", true);
   el("text", {class: "note-t", x: X(1853), y: Y(140)}, s, nr ? "Tracked: 18 → 124" : "Tracked: 18 a year in the 1850s, 124 in the 1970s");
-  el("text", {class: "note-t", x: X(1853), y: Y(140) + 16}, s, nr ? "Reached 34 kt: 6 → 89" : "Reached 34 kt: 6 a year in the 1850s, 72 in the 1970s, 89 in 1991–2025");
+  el("text", {class: "note-t", x: X(1853), y: Y(140) + 16}, s, nr ? "Reached 34 knots: 6 → 89" : "Reached 34 knots: 6 a year in the 1850s, 72 in the 1970s, 89 in 1991–2025");
   // panel B
   const [s2] = frame("c4b", nr ? 200 : 220), H2 = +s2.getAttribute("height"), ph2 = H2 - m.t - m.b, Yb = v => m.t + ph2 * (1 - v / 100), g2 = el("g", {class: "ax"}, s2);
   el("rect", {class: "band-b", x: X(1991), y: m.t, width: X(2025) - X(1991), height: ph2}, s2);
