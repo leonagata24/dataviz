@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Pugs Go Squirrel Spotting: Manhattan from above · Squirrel Census 2020</title>
+<title>The Pugs Go Squirrel Spotting: New York from above · Squirrel Census 2020</title>
 <meta name="description" content="MakeoverMonday 2026 Week 30: 433 squirrel sightings from one day in March 2020, 341 of them placed on satellite maps of Manhattan and Brooklyn. Which park's squirrels walk up to people, why one square has black squirrels, and whether a hawk sent a park up the trees. With a full data quality audit.">
 <script src="../visual-toggle.js?v=1"></script><script src="../embed.js?v=18">
 </script>
@@ -90,7 +90,7 @@ main { display: grid; gap: 22px; padding-block: 22px 64px; }
 .sw { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
 .sw.sq { border-radius: 3px; }
 .sw.or { background: var(--or); } .sw.gr { background: var(--gr); } .sw.grd { background: var(--gr-d); } .sw.grl { background: var(--gr-l); } .sw.ln { width: 18px; height: 3px; border-radius: 2px; background: var(--second); opacity: .6; }
-.sw.up { background: #8fe36a; } .sw.ce { background: #ff9a3c; } .sw.lo { background: #ffd45e; } .sw.bk { background: #d9ffc2; }
+.sw.up { background: #8fe36a; } .sw.ce { background: #ff9a3c; } .sw.lo { background: #ffd45e; } .sw.bk { background: #e4631f; }
 .sw.hat { background: repeating-linear-gradient(135deg, var(--second) 0 2px, transparent 2px 4px); border-radius: 3px; opacity: .8; }
 .sw.dia { width: 11px; height: 11px; border-radius: 2px; transform: rotate(45deg); background: var(--gr-d); }
 .cav { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; }
@@ -161,7 +161,7 @@ html.pug-embed .maps { grid-template-columns: repeat(5, minmax(0, 1fr)) !importa
   <header class="hero">
     <div class="hero-t">
       <p class="eyebrow">March 1, 2020 · NYC Open Data Week · 72 volunteer Squirrel Sighters</p>
-      <h1 class="title">The pugs go squirrel spotting: Manhattan from above</h1>
+      <h1 class="title">The pugs go squirrel spotting: New York from above</h1>
       <p class="lede">One day, 24 New York City parks on the census’s list, and <b>433 squirrel sightings</b> in the file. The pugs put the 341 sightings that have coordinates (283 in Manhattan, 58 in Brooklyn) on satellite imagery and asked four questions: <b>where would a pug stake out a bench, whose squirrels walk up to strangers, why does one square have black squirrels, and did a hawk send a whole park up the trees?</b> The full <a href="#audit" style="color:inherit">data quality audit</a> is at the bottom, and it changes what the counts can claim.</p>
       <dl class="reading">
         <dt>Question</dt><dd>Which park would a pug call home?</dd>
@@ -203,8 +203,8 @@ html.pug-embed .maps { grid-template-columns: repeat(5, minmax(0, 1fr)) !importa
     </div>
     <div class="card" id="c-bars">
       <div class="legend" id="lg1"></div>
-      <svg id="c1" role="img" aria-label="Bar chart of squirrel sightings per Manhattan park, split into sightings with and without coordinates; click a bar to highlight its park on the maps"></svg>
-      <p class="cap">Source: The Squirrel Census, 2020 multi-park sample, March 1, 2020; 375 Manhattan sightings in 18 parks. Hatched part: sightings with no coordinates. Brooklyn’s two parks (McCarren 44, Msgr. McGolrick 14) are in the file but not shown.</p>
+      <svg id="c1" role="img" aria-label="Bar chart of squirrel sightings per park in Manhattan and Brooklyn, split into sightings with and without coordinates; click a bar to highlight its park on the maps"></svg>
+      <p class="cap">Source: The Squirrel Census, 2020 multi-park sample, March 1, 2020; 433 sightings in 20 parks: 375 in 18 Manhattan parks and 58 in 2 Brooklyn parks. Hatched part: sightings with no coordinates.</p>
     </div>
     <p class="nogps"><b>Not on the maps:</b> Tompkins Square Park (59) and Riverside Park (28) have no coordinates at all, and 4 Washington Square and 1 Highbridge sightings are missing them too, so the Manhattan maps show 283 of 375 sightings. Brooklyn’s two parks are mapped separately, all 58 sightings.</p>
     <p class="pen">The pugs would like it noted that “most sightings” and “most squirrels” are different sentences, and that nobody asked a squirrel.</p>
@@ -295,7 +295,7 @@ const D = {"bpts":[{"id":"D-21-01","park":"Msgr. McGolrick Park","area":"Brookly
 const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
 function el(n, a, p, t) { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; if (p) p.appendChild(e); return e; }
 const pct = (x, d = 0) => (x * 100).toFixed(d) + "%", num = n => n.toLocaleString("en-US");
-const AC = {Brooklyn: "#d9ffc2",  Upper: "#8fe36a", Central: "#ff9a3c", Lower: "#ffd45e" };
+const AC = {Brooklyn: "#e4631f",  Upper: "#8fe36a", Central: "#ff9a3c", Lower: "#ffd45e" };
 function legend(id, items) { $(id).innerHTML = items.map(([cls, t]) => `<span><i class="sw ${cls}"></i>${t}</span>`).join(""); }
 function frame(id, H, W) { const s = $(id); s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.setAttribute("height", H); s.innerHTML = ""; return s; }
 function yTitle(s, text, x, y0, y1, narrow) { const g = el("g", { class: "ax" }, s); if (narrow) el("text", { class: "t", x: 2, y: 12 }, g, text); else el("text", { class: "t", transform: `translate(${x},${(y0 + y1) / 2}) rotate(-90)`, "text-anchor": "middle" }, g, text); }
@@ -309,7 +309,7 @@ function width(id) { return Math.max(300, $(id).parentNode.clientWidth - 24); }
 const tip = $("tip");
 function showTip(e, html) { tip.innerHTML = html; tip.classList.add("on"); const w = tip.offsetWidth, x = Math.min(innerWidth - w - 8, Math.max(8, e.clientX + 12)); tip.style.left = x + "px"; tip.style.top = (e.clientY + 16) + "px"; }
 function hideTip() { tip.classList.remove("on"); }
-const MAN = D.parks.filter(p => p.area !== "Brooklyn");
+const MAN = D.parks;
 const PAR = D.parks.map(p => p);
 const parkShort = p => p.replace("Riverside Park (Grant section)", "Riverside Park").replace("John V. Lindsay East River Park", "Lindsay East River Park").replace("Msgr. McGolrick Park", "McGolrick Park (Bklyn)").replace("McCarren Park", "McCarren Park (Bklyn)");
 
@@ -351,10 +351,10 @@ function mapCounts() {
 function selectPark(name) {
   selPark = (selPark === name) ? null : name;
   markers.forEach(mk => mk.setStyle({ fillOpacity: !selPark ? .6 : mk._park === name ? .95 : .08 }));
-  const sel = $("sel"), all = maps[0];
+  const sel = $("sel"), all = (D.parks.find(x => x.park === name) || {}).area === "Brooklyn" ? maps[4] : maps[0];
   if (!selPark) { sel.innerHTML = "Tip: click a bar below to light up one park on every map."; maps.forEach(m => m._fit()); }
   else {
-    const p = D.parks.find(x => x.park === name), mp = D.pts.filter(x => x.park === name);
+    const p = D.parks.find(x => x.park === name), mp = D.pts.concat(D.bpts).filter(x => x.park === name);
     sel.innerHTML = mp.length ? `Showing <b>${name}</b>: ${mp.length} of ${p.n} sightings mapped.` : `<b>${name}</b>: ${p.n} sightings, none with coordinates, so nothing to show on the maps.`;
     const b = mp.length ? L.latLngBounds(mp.map(x => [x.la, x.lo])) : null;
     if (b) all.fitBounds(b, { padding: [40, 40], maxZoom: 17, animate: false });
@@ -370,7 +370,7 @@ function c1() {
   const defs = el("defs", {}, s);
   Object.keys(AC).forEach(a => { const pt = el("pattern", { id: "h-" + a, width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs); el("rect", { width: 6, height: 6, fill: AC[a], "fill-opacity": .18 }, pt); el("rect", { width: 2.4, height: 6, fill: AC[a] }, pt); });
   xAxis(s, xs, narrow ? [0, 20, 40, 60] : [0, 10, 20, 30, 40, 50, 60], T, bot, "Squirrel sightings logged on March 1, 2020 (count)", W, L, R, "");
-  yTitle(s, "Park (Manhattan)", 12, T, bot, narrow);
+  yTitle(s, "Park", 12, T, bot, narrow);
   rows.forEach((r, i) => {
     const y = T + i * rh + rh / 2, g = el("g", { class: "pk" + (selPark && selPark !== r.park ? " dim" : ""), tabindex: 0, role: "button", "aria-label": `${r.park}: ${r.n} sightings, ${r.xy} with coordinates. Click to highlight on the maps.` }, s);
     el("rect", { x: 0, y: y - rh / 2, width: W, height: rh, fill: "transparent" }, g);
@@ -432,7 +432,7 @@ function c4() {
     extra: (s, r, xs, y) => { if (r.park !== "Marcus Garvey Park") return; const p = m.rest_ag / m.rest_loc, x = xs(p * 100); el("path", { class: "mk-grd", d: `M${x} ${y - 7}L${x + 7} ${y}L${x} ${y + 7}L${x - 7} ${y}Z` }, s).addEventListener("mousemove", e => showTip(e, `<b>Marcus Garvey Park without its ${m.hawk} hawk rows</b><br>${m.rest_ag} of ${m.rest_loc} above ground (${pct(p)})`)); } });
 }
 function legends() {
-  legend("lg1", [["sq up", "Upper"], ["sq ce", "Central"], ["sq lo", "Lower"], ["hat", "Hatched: sightings with no coordinates"]]);
+  legend("lg1", [["sq up", "Upper"], ["sq ce", "Central"], ["sq lo", "Lower"], ["sq bk", "Brooklyn"], ["hat", "Hatched: sightings with no coordinates"]]);
   legend("lg2", [["or", "Range entirely above the file-wide rate"], ["gr", "Other parks"], ["ln", "Whiskers: 95% range"]]);
   legend("lg3", [["sq or", "Cinnamon"], ["sq grd", "Black"]]);
   legend("lg4", [["or", "Marcus Garvey Park (with all its rows)"], ["dia", "Marcus Garvey Park without its 13 hawk rows"], ["gr", "Other parks"], ["ln", "Whiskers: 95% range"]]);
