@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs Count Everything Around the Bench · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  bg: {"img": "../bg-bw.webp?v=1", "pos": "center", "credit": "Background photo: <a href=\"https://unsplash.com/@aravshah?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText\" target=\"_blank\" rel=\"noopener\">Arav Shah</a> on <a href=\"https://unsplash.com/photos/couple-sitting-on-park-bench-in-morning-light-Je0WDOdj2hU?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText\" target=\"_blank\" rel=\"noopener\">Unsplash</a>"},
+  summary: "Park amenities in 99 big U.S. cities from the Trust for Public Land: dog parks versus playgrounds, whether heat buys splashpads, pickleball against tennis, and what city size does to amenities per resident.",
+  spread: 1.4, title: "The Pugs Count Everything Around the Bench", eyebrow: "MakeoverMonday 2026 · Week 28",
+  nodes: [
+  { id: "c1", key: "vm-pk-c1", short: "Ladder", title: "A typical city has one dog park for every 68,900 residents and one playground for every 3,250",
+    sub: "Median sites per 100,000 residents across the cities that report them: playgrounds 30.8, dog parks 1.45, splashpads 1.56, swimming pools 1.85.",
+    src: "Source: Trust for Public Land, City Park Facts 2026 (MakeoverMonday 2026 Week 28)." },
+  { id: "c1b", key: "vm-pk-c1b", short: "Dog parks", title: "No city builds more dog parks than playgrounds: 0 of 98, from Miami at 4.3 to Irvine at 197 playgrounds per dog park",
+    sub: "Overall 16.3 playgrounds per dog park; the typical city has 18.2 (95% range 15.4 to 22.4).",
+    src: "Source: Trust for Public Land, City Park Facts 2026 (MakeoverMonday 2026 Week 28)." },
+  { id: "c2", key: "vm-pk-c2", short: "Heat", title: "Hot-zone cities have fewer splashpads and pools overall, but within the South and the West the gap disappears",
+    sub: "Hot-zone cities 3.5 vs 4.8 per 100,000 (p = 0.026); splashpads in the South 1.36 vs 1.42. The 7 Northeast cities have a median of 6.8 splashpads per 100,000.",
+    src: "Source: Trust for Public Land, City Park Facts 2026 (MakeoverMonday 2026 Week 28)." },
+  { id: "c2b", key: "vm-pk-c2b", short: "Regions", title: "TPL’s two claims hold: skate parks lead in the West, splashpads in the Northeast",
+    sub: "West 0.94 skate parks per 100,000 vs 0.53 to 0.60 elsewhere; Northeast 6.8 splashpads vs 1.4 to 2.9 (only 7 Northeast cities).",
+    src: "Source: Trust for Public Land, City Park Facts 2026 (MakeoverMonday 2026 Week 28)." },
+  { id: "c3", key: "vm-pk-c3", short: "Pickleball", title: "Pickleball-capable courts are 38 per 100 tennis-capable ones, and only 7 of 99 cities have caught up",
+    sub: "3,765 pickleball-capable courts against 9,791 tennis-capable; 57% of the pickleball-capable ones are dedicated.",
+    src: "Source: Trust for Public Land, City Park Facts 2026 (MakeoverMonday 2026 Week 28)." },
+  { id: "c4", key: "vm-pk-c4", short: "City size", title: "Only 1 of 24 amenity types clearly thins out as cities grow: disc golf, from 0.76 to 0.30 courses per 100,000",
+    sub: "18 of 24 lean negative, but after the Holm correction only disc golf survives (ρ = −0.42).",
+    src: "Source: Trust for Public Land, City Park Facts 2026 (MakeoverMonday 2026 Week 28)." }
+],
+  edges: [
+  ["c1", "c1b", 0.9, "the same dog parks, city by city"],
+  ["c2", "c2b", 0.9, "climate first, then region"],
+  ["c1", "c3", 0.4, "what a typical city has"],
+  ["c1", "c4", 0.5, "per resident, and city size"],
+  ["c3", "c4", 0.3, "court counts per resident"],
+  ["c2", "c4", 0.3, "geography and size"]
+]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../visual-map.js"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>

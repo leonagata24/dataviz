@@ -1,6 +1,7 @@
 # id, selector, closest, wait(s)   (selector may be an #id or a full selector; closest container to show)
 C=".card"
 PAGES={
+ "park-amenities":("pk",[("c1","#card1",C,6),("c1b","#card1b",C,6),("c2","#card2",C,9),("c2b","#card2b",C,6),("c3","#card3",C,6),("c4","#card4",C,6)]),
  "bears-will-be-boys":("bw",[("c1","#c1",C,6),("c1b","#c1b",C,6),("c1c","#c1c",C,6),("c2","#c2",C,6),("c3","#c3",C,6)]),
  "bigs-backyard":("bb",[("attrition","#chart-attrition",".bb-card",7),("yarddots","#chart-yarddots",".bb-card",7),("yardhaz","#chart-yardhaz",".bb-card",7),("hazard","#chart-hazard",".bb-card",7),("lap","#chart-lap",".bb-card",7),("stops","#chart-stops",".bb-card",7),("depth","#chart-depth",".bb-card",7),("rest","#chart-rest",".bb-card",7)]),
  "census-century":("cc",[("rank","#rank .plate",None,8),("map","#map .plate",None,14),("share","#share .plate",None,8),("growth","#growth .plate",None,8)]),

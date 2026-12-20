@@ -40,6 +40,7 @@
     "da-skulls": ["#c2", ".card"],
     "ut-ts": ["#c-ts", ".card"],
     "tc-year": ["#card1v"],
+    "pk-morph": ["#card2"],
     "ts-record": ["#c-vB"],
     "gr-tree": ["#card1"],
     "gb-bowl": ["#c4", ".card"],
@@ -149,6 +150,12 @@
     "vm-ut-c2": ["#c-2",".card"],
     "vm-ut-c3": ["#c-3",".card"],
     "vm-ut-c4": ["#c-4",".card"],
+    "vm-pk-c1": ["#card1"],
+    "vm-pk-c1b": ["#card1b"],
+    "vm-pk-c2": ["#card2"],
+    "vm-pk-c2b": ["#card2b"],
+    "vm-pk-c3": ["#card3"],
+    "vm-pk-c4": ["#card4"],
     "vm-cr-c1": ["#card1"],
     "vm-cr-c2": ["#card2"],
     "vm-cr-c3": ["#card3"],
@@ -214,7 +221,7 @@
     }
     // on the home page the chart is a preview: remove the simulation controls and selections (they live on the full page)
     var CTRL = {
-      "mn-dist": [".ctrl", ".note"], "hb-surv": [".replay", ".note", ".chart-src"], "cc-map": [".slider", ".ticks", ".note-s", ".why", ".chart-src"],
+      "pk-morph": [".ctrl", ".read", ".chart-src"], "mn-dist": [".ctrl", ".note"], "hb-surv": [".replay", ".note", ".chart-src"], "cc-map": [".slider", ".ticks", ".note-s", ".why", ".chart-src"],
       "lk-matrix": [".cap"], "sq-map": ["#sel", ".cap"], "dc-map": [".replay", ".replay-row", ".chart-src"], "pz-ai": [".chart-src"], "mc-trend": [".hint", ".chart-src"], "tn-offseason": [".chart-src"], "tn-map": [".controls", ".anim", ".chart-src"],
       "bb-stops": [".bb-chips", ".bb-note", ".chart-src"], "bw-animals": [".controls", ".cstat", ".sec-p", ".chart-src", ".tbl"], "uf-rate": [".controls", ".cstat", ".sec-p", ".chart-src"], "cf-scatter": [".fp", ".chart-src"], "hk-dots": [".nB"], "ap-map": [".dchips", ".mcap"], "ap-c1": [".cap"], "ap-c2": [".cap"], "ap-c3": [".cap"], "ap-mapv": [".mcap"], "tc-year": [".replay .sl", ".chart-src"], "st-yard": [".replay", ".chart-src"], "ts-record": [".chart-src", ".replay-row"], "cr-c1": [".cap"], "cr-c2": [".cap"], "cr-c3": [".cap"], "cr-grid": [".cr-sort", ".chart-src", ".trophy"], "da-skulls": [".mag"], "ut-ts": [".ctl", ".replay-row", ".chart-src"]
     }[key] || (/^vm-/.test(key) ? [".chart-src", ".replay", ".replay-row", ".swipe"] : []); /*VMCTRL*/
