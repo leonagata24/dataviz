@@ -222,9 +222,9 @@
     }
     // on the home page the chart is a preview: remove the simulation controls and selections (they live on the full page)
     var CTRL = {
-      "pk-morph": [".ctrl", ".read", ".chart-src"], "mn-dist": [".ctrl", ".note"], "hb-surv": [".replay", ".note", ".chart-src"], "cc-map": [".slider", ".ticks", ".note-s", ".why", ".chart-src"],
-      "lk-matrix": [".cap"], "sq-map": ["#sel", ".cap"], "dc-map": [".replay", ".replay-row", ".chart-src"], "pz-ai": [".chart-src"], "mc-trend": [".hint", ".chart-src"], "tn-offseason": [".chart-src"], "tn-map": [".controls", ".anim", ".chart-src"],
-      "bb-stops": [".bb-chips", ".bb-note", ".chart-src"], "bw-animals": [".controls", ".cstat", ".sec-p", ".chart-src", ".tbl"], "uf-rate": [".controls", ".cstat", ".sec-p", ".chart-src"], "cf-scatter": [".fp", ".chart-src"], "hk-dots": [".nB"], "ap-map": [".dchips", ".mcap"], "ap-c1": [".cap"], "ap-c2": [".cap"], "ap-c3": [".cap"], "ap-mapv": [".mcap"], "tc-year": [".replay .sl", ".chart-src"], "st-yard": [".replay", ".chart-src"], "ts-record": [".chart-src", ".replay-row"], "cr-c1": [".cap"], "cr-c2": [".cap"], "cr-c3": [".cap"], "cr-grid": [".cr-sort", ".chart-src", ".trophy"], "da-skulls": [".mag"], "ut-ts": [".ctl", ".replay-row", ".chart-src"]
+      "pk-morph": [".chart-src"], "mn-dist": [".note"], "hb-surv": [".replay", ".note", ".chart-src"], "cc-map": [".note-s", ".why", ".chart-src"],
+      "lk-matrix": [".cap"], "sq-map": [".cap"], "dc-map": [".replay", ".replay-row", ".chart-src"], "pz-ai": [".chart-src"], "mc-trend": [".hint", ".chart-src"], "tn-offseason": [".chart-src"], "tn-map": [".chart-src"],
+      "bb-stops": [".bb-note", ".chart-src"], "bw-animals": [".cstat", ".sec-p", ".chart-src", ".tbl"], "uf-rate": [".cstat", ".sec-p", ".chart-src"], "cf-scatter": [".chart-src"], "hk-dots": [], "ap-map": [".mcap"], "ap-c1": [".cap"], "ap-c2": [".cap"], "ap-c3": [".cap"], "ap-mapv": [".mcap"], "tc-year": [".chart-src"], "st-yard": [".replay", ".chart-src"], "ts-record": [".chart-src", ".replay-row"], "cr-c1": [".cap"], "cr-c2": [".cap"], "cr-c3": [".cap"], "cr-grid": [".chart-src", ".trophy"], "da-skulls": [".mag"], "ut-ts": [".replay-row", ".chart-src"]
     }[key] || (VMK ? [".chart-src", ".replay", ".replay-row", ".swipe"] : []); /*VMCTRL*/
     for (var c = 0; c < CTRL.length; c++) {
       var hits = el.querySelectorAll(CTRL[c]);
@@ -237,9 +237,6 @@
     // drop sentences that tell the reader to press, pick or click something that is no longer there
     var STRIP = {
       "mc-trend": [/Click a (dot|channel) to list that year, or pick a decade above\.\s*/],
-      "cc-map": [/Press play or drag the slider: the dots thicken, the dark center of population moves west, and the two charts follow the same census\./, "The dark dot marks the center of population; the full page animates it from 1790 to 1900."],
-      "bb-stops": [/Pick the championships to stack\.\s*/],
-      "cf-scatter": [/\s*Pick a team you know, or click any line, to follow it\./]
     }[key];
     if (STRIP) {
       var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), tn;
@@ -248,11 +245,13 @@
         if (rule.test(tn.nodeValue)) tn.nodeValue = tn.nodeValue.replace(rule, rep);
       }
     }
+    var KEEP = { "pk-morph": ".ctrl", "mn-dist": ".ctrl", "cc-map": ".slider, .ticks", "sq-map": "#sel", "tn-map": ".controls, .anim", "bb-stops": ".bb-chips", "bw-animals": ".controls", "uf-rate": ".controls", "cf-scatter": ".fp", "hk-dots": ".nB", "ap-map": ".dchips", "tc-year": ".replay .sl", "ut-ts": ".ctl", "cr-grid": ".cr-sort" };
     // clicks, taps and keys on the chart's buttons, inputs and marks do nothing here (hover tooltips and info icons still work)
     var block = function (ev) {
       var t = ev.target;
       if (!el.contains(t) || !t.closest) return;
       if (VMK) return; // the visual map opens charts fully interactive
+      if (KEEP[key] && t.closest(KEEP[key])) return; // the view controls and the time controls of a chart of the day work
       if (t.closest(".ii, a, .pf, [data-keep]")) return;
       if (key === "uf-rate" && t.closest("svg")) return; // a saucer opens the full page on that state
       if (key === "mc-trend" && t.closest(".chip")) return; // cowbell: the decade buttons work on the home page
