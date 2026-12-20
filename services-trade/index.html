@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Invisible Containers: the pugs count America’s services trade · Services Trade Balances</title>
+<meta name="description" content="MakeoverMonday 2026 Week 31: America’s services trade balances with 14 free trade partners and one six-country bloc. Four partners hold 90% of the services surpluses, services cover 49% of the goods deficit with Canada but 1% with Mexico, and without Mexico the net deficit shrinks from $184.5B to $5.5B. With a full data quality audit.">
+<script src="../visual-toggle.js?v=2"></script>
+<script src="../embed.js?v=24"></script>
+<script defer src="../analytics.js"></script>
+<script defer src="../stat-info.js?v=1"></script>
+<script defer src="../feedback.js?v=2"></script>
+<link rel="stylesheet" href="../pug-header.css">
+<style>
+:root {
+  color-scheme: light;
+  --disp: "Sora", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --fg: #1c2327; --muted: #566066; --second: #36424a; --bg: #e8e5de; --panel: #fbfaf6; --line: #d4cfc3;
+  --grid: #e3dfd5; --axis: #98a0a2; --rib: rgba(40,56,64,.09);
+  --or: #e0701a; --or-l: #f3a95e; --or-d: #a8480c;
+  --gr: #2e7d3c; --gr-l: #86c27c; --gr-d: #1b5628;
+  --steel-a: #34464f; --steel-b: #1a262c; --sheet: #fbfaf6; --ring: #6c777c;
+  --ok: #1f6b2f; --warn: #8a5800; --bad: #a3420c; --shadow: 0 6px 20px rgba(20,30,35,.16);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --fg: #eef2f3; --muted: #b6c0c4; --second: #d5dde0; --bg: #0f1518; --panel: #192227; --line: #2c3a41;
+  --grid: #243037; --axis: #63727a; --rib: rgba(220,235,240,.07);
+  --or: #ff9a3c; --or-l: #ffc07a; --or-d: #cf5b10;
+  --gr: #5fd16f; --gr-l: #9fe29f; --gr-d: #36a64a;
+  --steel-a: #22323a; --steel-b: #0c1418; --sheet: #222d33; --ring: #b6c0c4;
+  --ok: #6fd07f; --warn: #e0a020; --bad: #ffb070; --shadow: 0 6px 20px rgba(0,0,0,.55);
+} }
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--disp); font-size: 14.5px; line-height: 1.55; }
+b, strong { font-weight: 600; }
+a { color: inherit; }
+.wrap { max-width: 70rem; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { padding-top: 16px; display: grid; gap: 10px; }
+.credits { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; align-items: center; }
+.disclaimer { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+/* hero: the container yard, steel with corrugated ribs and a photo of a stack */
+.hero { position: relative; margin-top: 14px; border-radius: 22px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  background: linear-gradient(160deg, var(--steel-a), var(--steel-b)); color: #f1f5f6; border: 2px solid var(--or-d); }
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(90deg, rgba(255,255,255,.055) 0 3px, transparent 3px 16px); }
+.hero-t, .hero-art { position: relative; z-index: 1; }
+.hero-t { padding: clamp(22px, 4vw, 44px); display: grid; gap: 14px; align-content: start; }
+.eyebrow { font: 500 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; margin: 0; color: #ffd9a8; }
+.title { font-family: var(--disp); font-weight: 700; font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.05; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+.lede { line-height: 1.6; margin: 0; font-size: 15px; }
+.lede a { font-weight: 600; color: #ffd9a8; }
+.reading { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; font: 500 12px var(--mono); max-width: 40rem; border-top: 1.5px dashed rgba(241,245,246,.5); padding-top: 10px; }
+.reading dt { text-transform: uppercase; letter-spacing: .08em; color: #ffd9a8; } .reading dd { margin: 0; }
+.hero-art { position: relative; min-height: 360px; }
+.hero-art img.ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; }
+.hero-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--steel-b) 0%, rgba(26,38,44,.55) 20%, rgba(26,38,44,0) 52%); pointer-events: none; }
+.hero-art .badge { position: absolute; right: 14px; bottom: 34px; z-index: 2; width: 62px; height: 62px; border-radius: 50%; background: var(--steel-b); border: 2px solid #ffd9a8; display: grid; place-items: center; }
+.hero-art .badge img { width: 46px; height: auto; display: block; }
+.hero-art .credit { position: absolute; right: 12px; bottom: 8px; max-width: calc(100% - 24px); z-index: 2; margin: 0; font: 500 10.5px var(--mono); color: #f1f5f6; background: rgba(12,20,24,.8); padding: 2px 9px; border-radius: 99px; }
+@media (max-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr); } .hero-art { order: -1; min-height: 240px; } .hero-art::after { background: linear-gradient(0deg, var(--steel-b) 0%, rgba(26,38,44,0) 45%); } }
+
+main { display: grid; gap: 22px; padding-block: 22px 64px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: 12px; }
+.tile { display: grid; align-content: start; gap: 4px; background: var(--panel); border-radius: 16px; padding: 16px 16px 14px; border-top: 5px solid var(--tc, var(--or)); }
+.tile-l, .tile-s { font-size: 12.5px; color: var(--muted); }
+.tile-v { font-weight: 700; letter-spacing: -.03em; font-size: 1.9rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+.sec { position: relative; background: var(--panel); border-radius: 20px; padding: clamp(16px, 3vw, 28px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; border: 1px solid var(--line); }
+.fh { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: center; }
+.fb { grid-row: span 2; width: 58px; height: 74px; border-radius: 6px; background: repeating-linear-gradient(90deg, var(--rib) 0 3px, transparent 3px 7px), var(--sheet); color: var(--fg); border: 1.5px solid var(--axis); border-top: 14px solid var(--or); display: grid; place-items: center; text-align: center; font: 600 10.5px/1.1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 2px 0 4px; }
+.fb b { display: block; font: 700 24px var(--disp); letter-spacing: 0; }
+.qn { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); align-self: end; }
+.fh h2 { margin: 0; font-weight: 700; font-size: clamp(1.15rem, 2.6vw, 1.6rem); line-height: 1.2; letter-spacing: -.02em; align-self: start; text-wrap: balance; }
+.sec p { margin: 0; }
+.ans { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; background: var(--bg); border-radius: 12px; padding: 10px 14px; }
+.stamp { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; border: 1.5px solid var(--gr); color: var(--gr); padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+.pen { font-style: italic; color: var(--muted); font-size: 13.5px; border-left: 3px solid var(--or); padding-left: 10px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 10px; position: relative; }
+.card svg { width: 100%; height: auto; display: block; overflow: visible; }
+.cap { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--second); margin: 2px 0 8px; align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.sw.sq { border-radius: 3px; }
+.sw.or { background: var(--or); } .sw.orl { background: var(--or-l); } .sw.ord { background: var(--or-d); } .sw.gr { background: var(--gr); } .sw.grl { background: var(--gr-l); }
+.replay { position: absolute; right: 12px; top: 8px; font: 600 12px var(--disp); background: var(--panel); color: var(--fg); border: 1.5px solid var(--axis); border-radius: 99px; padding: 4px 12px; cursor: pointer; z-index: 2; }
+.replay:hover, .replay:focus-visible { border-color: var(--or); outline: none; }
+#lg4, #lg5 { padding-right: 84px; }
+.cav { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; }
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; min-width: 760px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { background: var(--bg); font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--second); }
+tr:last-child td { border-bottom: 0; }
+.v { font: 600 11px var(--mono); padding: 2px 7px; border-radius: 6px; white-space: nowrap; border: 1.5px solid currentColor; }
+.v.ok { color: var(--ok); } .v.warn { color: var(--warn); } .v.bad { color: var(--bad); }
+.pug-note { display: flex; gap: 14px; align-items: center; background: var(--panel); border: 1px dashed var(--or); border-radius: 16px; padding: 14px 18px; }
+.pug-note img { width: 56px; height: auto; flex: none; }
+.pug-note b { display: block; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.foot { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; font-size: 12px; color: var(--muted); }
+
+/* chart text and marks (colors follow light and dark mode through the variables) */
+.ax text, .lab { fill: var(--second); font: 500 12px var(--disp); }
+.ax .t { fill: var(--muted); font: 600 11.5px var(--disp); }
+.ax line.g { stroke: var(--grid); stroke-width: 1; }
+.ax line.a { stroke: var(--axis); stroke-width: 1.2; }
+.ax line.z { stroke: var(--fg); stroke-opacity: .6; stroke-width: 1.3; }
+.val { fill: var(--fg); font: 600 12px var(--mono); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
+.sub { fill: var(--muted); font: 500 11px var(--mono); }
+.mk-or { fill: var(--or); } .mk-ord { fill: var(--or-d); } .mk-gr { fill: var(--gr); } .mk-grl { fill: var(--gr-l); } .mk-orl { fill: var(--or-l); fill-opacity: .45; }
+.lab.b { font-weight: 700; fill: var(--fg); }
+.note-t { fill: var(--fg); font: 500 12px var(--disp); }
+.pan { fill: var(--fg); font: 700 13px var(--disp); }
+.conn { stroke: var(--axis); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.fade { opacity: 0; transition: opacity .45s ease; } .fade.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .fade { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="credits pug-hdr">
+      <a class="home pug-home" href="https://leonagata24.github.io/dataviz/">The Pugs’ Data Viz Studies</a>
+      <span class="pug-ai">Pugs do use AI assistants for science.</span>
+      <span><b>MakeoverMonday 2026 · Week 31</b></span>
+      <span>Project: <a href="https://makeovermonday.vercel.app/dataset/america-s-services-trade-balances-with-its-free-trade-partners" target="_blank" rel="noopener">MakeoverMonday</a></span>
+      <span>Article: <a href="https://www.voronoiapp.com/geopolitics/Ranked-Americas-Services-Trade-Balances-with-Its-Free-Trade-Partners-4860" target="_blank" rel="noopener">Voronoi, Ranked: America’s Services Trade Balances with Its Free Trade Partners</a></span>
+      <span>Data: <a href="https://www.voronoiapp.com/geopolitics/Ranked-Americas-Services-Trade-Balances-with-Its-Free-Trade-Partners-4860" target="_blank" rel="noopener">Voronoi, from the U.S. Bureau of Economic Analysis</a></span>
+    </div>
+    <p class="disclaimer">Every figure on this page is computed from the MakeoverMonday file and was recomputed with separately written code. The file and the article state no year; the pugs read the figures as calendar 2024, about two years old, from a vintage that has since been revised. The data belong to the U.S. Bureau of Economic Analysis and Voronoi; this page is not affiliated with either.</p>
+  </div>
+
+  <header class="hero">
+    <div class="hero-t">
+      <p class="eyebrow">Read as 2024 · 14 countries and one six-country bloc · U.S. free trade partners</p>
+      <h1 class="title">The invisible containers: the pugs count America’s services trade</h1>
+      <p class="lede">A table of the U.S. trade balance with its free trade partners, split into goods (the kibble you can put in a container) and services (the belly rubs you cannot). The pugs asked four questions: <b>who buys the belly rubs, do belly rubs pay for the kibble, who buys almost nothing else, and is the deficit everyone’s bowl or one pug’s?</b> The answers are in four entries. The full <a href="#audit" style="color:inherit">data quality audit</a> is at the bottom, and it changes what the file can claim.</p>
+      <dl class="reading">
+        <dt>Question</dt><dd>Can you ship a belly rub in a container?</dd>
+        <dt>Cargo</dt><dd>15 rows, 20 partners, one year, four columns</dd>
+        <dt>Team</dt><dd>Three pugs, zero containers, one crane (asleep)</dd>
+      </dl>
+    </div>
+    <div class="hero-art">
+      <img class="ph" src="hero.jpg" width="1400" height="1051" alt="A wall of stacked shipping containers with red, yellow, green and white doors and steel locking rods" fetchpriority="high">
+      <span class="badge" aria-hidden="true"><img src="../pug-head.png" alt=""></span>
+      <p class="credit">Photo: <a href="https://unsplash.com/@richardjw?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Richard Williams</a> on <a href="https://unsplash.com/photos/a-wall-of-stacked-colorful-shipping-containers-HRsoSaOLXqA?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a></p>
+    </div>
+  </header>
+
+  <main>
+  <section class="tiles" aria-label="Key numbers">
+    <div class="tile" style="--tc:var(--gr)"><span class="tile-l">Services surpluses held by four partners</span><span class="tile-v">90%</span><span class="tile-s">$88.8B of $99.0B: Canada, Singapore, Australia, South Korea</span></div>
+    <div class="tile" style="--tc:var(--or)"><span class="tile-l">Goods deficit covered by services, Canada</span><span class="tile-v">49%</span><span class="tile-s">$34.9B of $70.6B; South Korea 16%, Mexico 1%</span></div>
+    <div class="tile" style="--tc:var(--gr)"><span class="tile-l">Singapore’s surplus that is services</span><span class="tile-v">90%</span><span class="tile-s">$27.2B of $30.2B, goods are $3.0B</span></div>
+    <div class="tile" style="--tc:var(--or)"><span class="tile-l">Net deficit without Mexico</span><span class="tile-v">−⁠$5.5B</span><span class="tile-s">against −⁠$184.5B across all 15 rows</span></div>
+  </section>
+
+  <section class="sec" id="s1">
+    <div class="fh"><span class="fb">Entry<b>I</b></span><span class="qn">The reframe</span><h2>If services are belly rubs, who is buying them?</h2></div>
+    <div class="ans"><span class="stamp">Four big spenders</span><span><b>Canada ($34.9B), Singapore ($27.2B), Australia ($16.0B) and South Korea ($10.7B)</b> hold $88.8B of the $99.0B in services surpluses: <b>90%</b>. Canada and Singapore alone hold 63%.</span></div>
+    <p>The file has 15 rows: 14 countries and one row, CAFTA-DR, that stands for six countries. Each bar is the U.S. services balance with that partner, in billions of dollars (positive means the U.S. sells more services than it buys). Eleven rows are surpluses, Jordan rounds to zero, and three are deficits: Bahrain (−⁠$0.5B), Israel (−⁠$0.6B) and the CAFTA-DR bloc (−⁠$6.3B). The article’s headline is that the U.S. runs a services surplus with most partners; the bars say it is concentrated. The file holds balances only, with no exports or imports, so a long bar means a big gap between what the U.S. sells and buys, not a big amount of trade.</p>
+    <div class="card">
+      <div class="legend" id="lg1"></div>
+      <svg id="c1" role="img" aria-label="Bar chart of the U.S. services trade balance with each of 15 partners, ranked from Canada at plus 34.9 billion dollars down to the CAFTA-DR bloc at minus 6.3 billion"></svg>
+      <p class="cap">Source: U.S. Bureau of Economic Analysis, via Voronoi (Apr 29, 2025) and the MakeoverMonday Week 31 file; $ billions. The file states no year; read as calendar 2024, about two years old and since revised. CAFTA-DR is one row for six countries.</p>
+    </div>
+    <p class="pen">The pugs would like it noted that four customers keep the whole belly-rub business running, and none of them has ever asked for a treat in return.</p>
+  </section>
+
+  <section class="sec" id="s2">
+    <div class="fh"><span class="fb">Entry<b>II</b></span><span class="qn">Wait, really?</span><h2>Do the belly rubs pay for the kibble?</h2></div>
+    <div class="ans"><span class="stamp">Half for Canada, a sliver for Mexico</span><span>Services cover <b>49%</b> of the goods deficit with Canada ($34.9B of $70.6B), <b>16%</b> with South Korea and <b>1%</b> with Mexico. Across the three, <b>15%</b> ($48.1B of $318.3B).</span></div>
+    <p>The article says the goods deficit “tells only half the story.” The pugs tested that on the three partners where the U.S. runs a goods deficit and a services surplus. Only Canada comes close to half. None of the three flips to a surplus: the net balances stay at −⁠$35.7B (Canada), −⁠$55.5B (South Korea) and −⁠$179.0B (Mexico). Israel (goods −⁠$6.8B) and Jordan (−⁠$1.2B) also run goods deficits, but their services balances are −⁠$0.6B and $0.0B, so there is nothing to offset them. Services turn a total from surplus to deficit in one row, Bahrain (goods +$0.4B, services −⁠$0.5B, total −⁠$0.1B), and never the other way.</p>
+    <div class="card">
+      <div class="legend" id="lg2"></div>
+      <svg id="c2" role="img" aria-label="Bar chart of the share of the goods deficit covered by the services surplus: Canada 49 percent, South Korea 16 percent, Mexico 1 percent, all three together 15 percent"></svg>
+      <p class="cap">Source: U.S. Bureau of Economic Analysis, via Voronoi and the MakeoverMonday Week 31 file; $ billions, read as 2024. Only partners with a goods deficit and a services surplus. Share = services surplus ÷ goods deficit.</p>
+    </div>
+    <p class="pen">The pugs also pay for kibble in belly rubs at home. The exchange rate is one rub per treat, and Mexico does not accept it.</p>
+  </section>
+
+  <section class="sec" id="s3">
+    <div class="fh"><span class="fb">Entry<b>III</b></span><span class="qn">Weirdest outlier</span><h2>Which partner buys almost nothing but belly rubs?</h2></div>
+    <div class="ans"><span class="stamp">Singapore: 90% services</span><span>Of Singapore’s <b>$30.2B</b> combined surplus, <b>$27.2B (90%)</b> is services and <b>$3.0B</b> is goods. Colombia (65%) and Chile (62%) also lean on services; Panama (5%) and Morocco (3%) are almost all goods.</span></div>
+    <p>Eight partners are in surplus in both goods and services. For each, the bar splits that combined surplus into its services and goods parts, so a longer dark segment means the relationship leans on services. Australia (47%), Peru (44%) and Oman (40%) sit in the middle. The whole is goods plus services; the file’s own totals differ from that sum by $0.1B for Singapore ($30.1B) and Peru ($3.3B), which is rounding. The smallest partners are tiny: Oman’s 40% is $0.4B of $1.0B, so read their shares as a sketch, not a measurement.</p>
+    <div class="card">
+      <div class="legend" id="lg3"></div>
+      <svg id="c3" role="img" aria-label="Stacked bars splitting each of eight partners’ combined goods and services surplus into services and goods shares: Singapore 90 percent services, Colombia 65, Chile 62, Australia 47, Peru 44, Oman 40, Panama 5, Morocco 3"></svg>
+      <p class="cap">Source: U.S. Bureau of Economic Analysis, via Voronoi and the MakeoverMonday Week 31 file; $ billions, read as 2024. The eight partners with positive goods and services balances; shares use goods plus services as the whole.</p>
+    </div>
+    <p class="pen">Singapore, the pugs conclude, is a pug that prefers the rub to the kibble.</p>
+  </section>
+
+  <section class="sec" id="s4">
+    <div class="fh"><span class="fb">Entry<b>IV</b></span><span class="qn">Plot twist</span><h2>Add it all up: is the deficit everyone’s bowl, or one pug’s?</h2></div>
+    <div class="ans"><span class="stamp">One partner moves the needle</span><span>Across the 15 rows the net deficit is <b>−⁠$184.5B</b>. Without Mexico, the other 14 rows net to <b>−⁠$5.5B</b>.</span></div>
+    <p>Add the 15 rows: goods −⁠$276.1B, services +$91.6B, net −⁠$184.5B, so services trim the goods deficit by a third (33%). Mexico’s goods deficit of $181.5B is two-thirds (66%) of that −⁠$276.1B, and its net of −⁠$179.0B is 97% of the −⁠$184.5B. Take Mexico out and the other 14 rows have goods −⁠$94.6B, services +$89.1B and a net of −⁠$5.5B: services offset 94% of their goods deficit. This is arithmetic on the rows, not a cause. The file has no products, supply chains or years, so it cannot say why Mexico looks the way it does, and the rows are not equal in scope (one is a six-country bloc).</p>
+    <div class="card">
+      <div class="legend" id="lg4"></div>
+      <svg id="c4" role="img" aria-label="Two waterfall charts on one scale. All 15 rows: goods minus 276.1 billion dollars, services plus 91.6 billion, net minus 184.5 billion. Without Mexico: goods minus 94.6 billion, services plus 89.1 billion, net minus 5.5 billion"></svg>
+      <button class="replay" id="replay" type="button">Replay</button>
+      <p class="cap">Source: U.S. Bureau of Economic Analysis, via Voronoi and the MakeoverMonday Week 31 file; $ billions, read as 2024. Sums of the file’s rows; both panels share one scale. The goods and services components add exactly to the file’s totals (−⁠$184.5B across all 15 rows).</p>
+    </div>
+    <p class="pen">Without Mexico the scale tips almost level, which the pugs call “a very balanced pug.”</p>
+  </section>
+
+  <section class="sec" id="s5">
+    <div class="fh"><span class="fb">Entry<b>V</b></span><span class="qn">Viz of the day</span><h2>Pile the goods deficit into a container yard: how many containers do belly rubs cancel?</h2></div>
+    <div class="ans"><span class="stamp">Mexico: about 182 containers</span><span>One container is <b>$1B</b> of goods deficit. Canada’s yard holds about 71 and services cancel about 35 (49%). South Korea’s holds about 66 and services cancel about 11 (16%). Mexico’s holds about 182 and services cancel 2.5 (1%).</span></div>
+    <p>The pugs piled the goods deficits with the same three partners as Entry II (a goods deficit and a services surplus) into container yards, then let the services surplus cancel containers from the front of each yard. The three yards hold about 318 containers and services cancel about 48 of them (15%). Mexico’s yard alone is 57% of the pile and is taller than the other two combined ($181.5B against $136.8B).</p>
+    <div class="card">
+      <div class="legend" id="lg5"></div>
+      <svg id="c5" role="img" aria-label="Three container yards, one container per billion dollars of goods deficit. Canada: 70.6 containers, services cancel 34.9, 35.7 still owed. South Korea: 66.2 containers, services cancel 10.7, 55.5 still owed. Mexico: 181.5 containers, services cancel 2.5, 179.0 still owed."></svg>
+      <button class="replay" id="replay5" type="button">Replay</button>
+      <p class="cap">Source: U.S. Bureau of Economic Analysis, via Voronoi and the MakeoverMonday Week 31 file; $ billions, read as 2024. One container = $1B; the last container in a yard is cut to the remainder. Same three partners as Entry II. Jordan ($1.2B) and Israel ($6.8B) also have goods deficits but no services surplus to cancel them (Jordan’s services balance is zero, Israel’s is a deficit), so they are left out.</p>
+    </div>
+    <p class="pen">The crane operator was asked to lift the invisible containers and reported that they weigh exactly what a belly rub weighs.</p>
+  </section>
+
+  <section class="sec" id="caveats">
+    <div class="fh"><span class="fb">Fine<br>print</span><span class="qn">What this page cannot say</span><h2>Caveats, in four bullets</h2></div>
+    <ul class="cav">
+      <li><b>One year, one vintage.</b> The file has a single period and no trend, and the pugs only read it as 2024. The figures have been revised since: USTR’s later 2024 summaries show a services surplus of $33.2B with Canada (file: $34.9B) and $25.1B with Singapore (file: $27.2B).</li>
+      <li><b>Balances, not trade.</b> There are no exports or imports, so a small balance can hide a lot of two-way trade, and a big one does not say how much was traded.</li>
+      <li><b>The rows are not equal.</b> CAFTA-DR stands for six countries, so “15 rows” are 20 partners, and “without Mexico” removes one country from a list that mixes countries and a bloc.</li>
+      <li><b>No reasons.</b> The file has no service categories (travel, finance, licensing) and no products, so the pugs describe how much and where, not why.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="audit">
+    <div class="fh"><span class="fb">Audit<br>✓</span><span class="qn">Data quality audit · one table, 15 rows</span><h2>Does this data smell right?</h2></div>
+    <div class="ans"><span class="stamp">Clean, small and undated</span><span>The numbers are internally consistent and the arithmetic holds, but the file states no year, sign convention or sources, has no margins of error, and one of its 15 rows is a six-country bloc.</span></div>
+    <p class="pen">Smells like a well-packed container with no label on the door.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Check</th><th>Result</th><th>What was found</th><th>What was done</th></tr></thead>
+      <tbody>
+      <tr><td>Structure</td><td><span class="v ok">Tidy</span></td><td>One data sheet, 15 rows and four columns: Country, Goods and services ($B), Goods ($B) and Services ($B). A second sheet (“Sheet2”) holds no values, only blank cells in column D.</td><td>Used the 15 rows; ignored the empty sheet.</td></tr>
+      <tr><td>Completeness</td><td><span class="v ok">No blanks</span></td><td>All 60 cells are filled with numbers or names; no duplicates among the 15 row names.</td><td>None needed.</td></tr>
+      <tr><td>Arithmetic</td><td><span class="v ok">Holds, with 2 rounding gaps</span></td><td>Goods plus services equals the file’s total in 13 of 15 rows. Singapore is $0.1B off (3.0 + 27.2 = 30.2, total 30.1) and Peru is $0.1B off the other way (1.8 + 1.4 = 3.2, total 3.3), consistent with rounding of each figure to $0.1B. Over all 15 rows the gaps cancel: goods −⁠$276.1B plus services +$91.6B equals the totals’ sum of −⁠$184.5B.</td><td>Entry III uses goods plus services as the whole; Entry IV uses the components.</td></tr>
+      <tr><td>Units and signs</td><td><span class="v warn">Inferred</span></td><td>The headers say $B but not what the sign means. The pugs read positive as a U.S. surplus because the article describes a U.S. services surplus with Canada ($34.9B), Singapore ($27.2B), Australia ($16.0B) and South Korea ($10.7B), the file’s four biggest services numbers.</td><td>Described every positive as a U.S. surplus and every negative as a U.S. deficit.</td></tr>
+      <tr><td>Year and vintage</td><td><span class="v warn">Not stated</span></td><td>Neither the file nor the article (Apr 29, 2025, BEA data) gives a year. Canada’s figures match published 2024 numbers (a $35.7B total balance with $34.9B of it in services, per the C.D. Howe Institute), so the pugs read the file as calendar 2024. The figures were revised later: USTR’s 2024 summaries now show a services surplus of $33.2B with Canada and $25.1B with Singapore, and a goods surplus of $1.9B with Singapore (file: $3.0B).</td><td>Labeled “read as 2024, about two years old, since revised” on every chart. No trend or current-year claims.</td></tr>
+      <tr><td>Goods basis</td><td><span class="v warn">Differs from headlines</span></td><td>The goods columns do not match the Census-basis deficits often quoted for 2024 (for example Mexico $171.8B in the BEA and Census release against $181.5B here, South Korea $66.0B against $66.2B). The file does not say which basis it uses; the gap suggests the balance-of-payments basis.</td><td>Used the file as given; do not compare these goods figures with Census-basis headlines.</td></tr>
+      <tr><td>Coverage</td><td><span class="v warn">Mixed units</span></td><td>14 countries plus one row labeled “CAFTA-DR countries.” That bloc has six members (Costa Rica, the Dominican Republic, El Salvador, Guatemala, Honduras and Nicaragua), which brings the partner count to 20, the number the article gives. The file has no row for any single CAFTA-DR country and does not say how the 20 partners were chosen.</td><td>Called the row “CAFTA-DR bloc” and noted it everywhere it appears.</td></tr>
+      <tr><td>Article claim</td><td><span class="v warn">Cannot verify</span></td><td>The article says the U.S. has a services surplus with 16 of 20 partners. The file shows 11 surpluses among 14 named countries, plus Jordan at 0.0, and a CAFTA-DR bloc at −⁠$6.3B. Reaching 16 needs 4 or 5 of the six CAFTA-DR countries to be in surplus (with Jordan counted or not), which the file cannot show. The article also names Mexico ($2.5B) as its fifth-largest surplus, but in the file Chile ($3.1B) is fifth and Mexico sixth.</td><td>Reported only what the 15 rows show: 11 surpluses, 1 zero, 3 deficits.</td></tr>
+      <tr><td>Precision</td><td><span class="v warn">No error bars</span></td><td>Values are rounded to $0.1B and carry no margins of error. Jordan (0.0), Morocco (0.1), Oman (0.4) and Panama (0.5) are at or near the rounding step.</td><td>No ranking claims among partners within about $0.5B of each other.</td></tr>
+      <tr><td>Concentration</td><td><span class="v ok">Checked</span></td><td>Top four services surpluses: 34.9 + 27.2 + 16.0 + 10.7 = $88.8B, against $99.0B of surpluses across all 11 surplus rows (90%).</td><td>Stated as “90%”; the top two (Canada, Singapore) are 63%.</td></tr>
+      <tr><td>Second opinion</td><td><span class="v ok">Matches</span></td><td>Every figure on the page (totals, shares, offsets, the four sums and the Mexico split) was recomputed from the raw workbook XML with separately written code that uses no analysis libraries.</td><td>Both computations agree on every number shown.</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <div class="pug-note"><img src="../pug-head.png" alt=""><p><b>Closing entry</b>The pugs filed the claim under “cannot verify,” counted the kibble twice, and recommended that the next containers come with a nap rack.</p></div>
+
+  <footer class="foot">
+    <span>Source: <a href="https://www.voronoiapp.com/geopolitics/Ranked-Americas-Services-Trade-Balances-with-Its-Free-Trade-Partners-4860" target="_blank" rel="noopener">Voronoi</a> (U.S. Bureau of Economic Analysis data), for <a href="https://makeovermonday.vercel.app/dataset/america-s-services-trade-balances-with-its-free-trade-partners" target="_blank" rel="noopener">MakeoverMonday</a> 2026 Week 31. Checks: <a href="https://cdhowe.org/publication/us-runs-trade-deficit-with-canada-in-2024-but-would-have-logged-a-surplus-without-energy-imports/" target="_blank" rel="noopener">C.D. Howe Institute</a>, <a href="https://ustr.gov/node/6867" target="_blank" rel="noopener">USTR Canada</a>, <a href="https://ustr.gov/countries-regions/southeast-asia-pacific/singapore" target="_blank" rel="noopener">USTR Singapore</a>, <a href="https://www.bea.gov/sites/default/files/2025-02/trad1224annual-hist.pdf" target="_blank" rel="noopener">BEA 2024 annual release</a>, <a href="https://www.census.gov/foreign-trade/statistics/highlights/top/top2412yr.html" target="_blank" rel="noopener">Census 2024 deficits</a>.</span>
+    <span>Pug art by the daughter of the human we own.</span>
+  </footer>
+  </main>
+</div>
+<script>
+const D = {"rows":[{"n":"Canada","t":-35.7,"g":-70.6,"s":34.9},{"n":"Singapore","t":30.1,"g":3,"s":27.2},{"n":"Australia","t":33.8,"g":17.8,"s":16},{"n":"South Korea","t":-55.5,"g":-66.2,"s":10.7},{"n":"Chile","t":5,"g":1.9,"s":3.1},{"n":"Mexico","t":-179,"g":-181.5,"s":2.5},{"n":"Colombia","t":3.4,"g":1.2,"s":2.2},{"n":"Peru","t":3.3,"g":1.8,"s":1.4},{"n":"Panama","t":10.5,"g":10,"s":0.5},{"n":"Oman","t":1,"g":0.6,"s":0.4},{"n":"Morocco","t":3.6,"g":3.5,"s":0.1},{"n":"Jordan","t":-1.2,"g":-1.2,"s":0},{"n":"Bahrain","t":-0.1,"g":0.4,"s":-0.5},{"n":"Israel","t":-7.4,"g":-6.8,"s":-0.6},{"n":"CAFTA-DR countries","t":3.7,"g":10,"s":-6.3}]};
+const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function el(n, a, p, t) { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; if (p) p.appendChild(e); return e; }
+const r1 = x => Math.round(x * 10) / 10, MN = "−";
+const usd = (v, d = 1) => (v < 0 ? MN : "") + "$" + Math.abs(v).toFixed(d) + "B";
+const sgn = v => (v > 0 ? "+" : v < 0 ? MN : "") + Math.abs(v).toFixed(1);
+const R = D.rows, sum = (a, k) => r1(a.reduce((t, r) => t + r[k], 0));
+const G_ALL = sum(R, "g"), S_ALL = sum(R, "s"), NET_ALL = r1(G_ALL + S_ALL);
+const exM = R.filter(r => r.n !== "Mexico"), G_X = sum(exM, "g"), S_X = sum(exM, "s"), NET_X = r1(G_X + S_X);
+const LONG = { "CAFTA-DR countries": "CAFTA-DR (6 countries)" }, SHORT = { "CAFTA-DR countries": "CAFTA-DR bloc" };
+const nm = (n, narrow) => narrow ? (SHORT[n] || n) : (LONG[n] || n);
+function legend(id, items) { $(id).innerHTML = items.map(([cls, t]) => `<span><i class="sw ${cls}"></i>${t}</span>`).join(""); }
+function frame(id, H, W) { const s = $(id); s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.setAttribute("height", H); s.innerHTML = ""; return s; }
+function yTitle(s, text, x, y0, y1, narrow) { const g = el("g", { class: "ax" }, s); if (narrow) el("text", { class: "t", x: 2, y: 12 }, g, text); else el("text", { class: "t", transform: `translate(${x},${(y0 + y1) / 2}) rotate(-90)`, "text-anchor": "middle" }, g, text); }
+function xAxis(s, xs, ticks, top, bot, title, W, L, Rm, f) {
+  const g = el("g", { class: "ax" }, s);
+  ticks.forEach(v => { el("line", { class: v === 0 ? "z" : "g", x1: xs(v), x2: xs(v), y1: top, y2: bot }, g); el("text", { x: xs(v), y: bot + 16, "text-anchor": "middle" }, g, f(v)); });
+  el("line", { class: "a", x1: xs(ticks[0]), x2: xs(ticks[ticks.length - 1]), y1: bot, y2: bot }, g);
+  el("text", { class: "t", x: L + (W - L - Rm) / 2, y: bot + 38, "text-anchor": "middle" }, g, title);
+}
+function width(id) { return Math.max(300, $(id).parentNode.clientWidth - 24); }
+
+/* ---------- Entry I: ranked services balances ---------- */
+function c1() {
+  const rows = R.slice().sort((a, b) => b.s - a.s || a.n.localeCompare(b.n)), W = width("c1"), narrow = W < 560, L = narrow ? 100 : 190, Rm = narrow ? 50 : 70, T = narrow ? 30 : 10, rh = 30, H = T + rows.length * rh + 56;
+  const s = frame("c1", H, W), lo = -10, hi = 40, xs = v => L + ((v - lo) / (hi - lo)) * (W - L - Rm), bot = T + rows.length * rh;
+  xAxis(s, xs, [-10, 0, 10, 20, 30, 40], T, bot, narrow ? "Services balance ($ billions)" : "U.S. services balance with the partner ($ billions; positive = U.S. surplus)", W, L, Rm, v => (v < 0 ? MN : "") + Math.abs(v));
+  yTitle(s, "Partner", 12, T, bot, narrow);
+  rows.forEach((r, i) => {
+    const y = T + i * rh + rh / 2, top4 = i < 4, cls = r.s < 0 ? "mk-or" : top4 ? "mk-gr" : "mk-grl";
+    el("text", { class: "lab" + (top4 ? " b" : ""), x: L - 8, y: y + 4, "text-anchor": "end" }, s, nm(r.n, narrow));
+    if (r.s === 0) el("rect", { class: "mk-grl", x: xs(0) - 1.5, y: y - 10, width: 3, height: 20 }, s);
+    else el("rect", { class: cls, x: Math.min(xs(0), xs(r.s)), y: y - 10, width: Math.abs(xs(r.s) - xs(0)), height: 20, rx: 2 }, s);
+    el("text", { class: "val", x: (r.s >= 0 ? xs(r.s) : xs(0)) + 7, y: y + 4 }, s, r.s === 0 ? "0.0" : sgn(r.s));
+  });
+}
+/* ---------- Entry II: how much of the goods deficit do services cover? ---------- */
+function c2() {
+  const three = R.filter(r => r.g < 0 && r.s > 0).sort((a, b) => b.s / -b.g - a.s / -a.g);
+  const gS = r1(three.reduce((t, r) => t + r.s, 0)), gG = r1(-three.reduce((t, r) => t + r.g, 0));
+  const rows = three.map(r => ({ n: r.n, g: -r.g, s: r.s })).concat([{ n: "All three together", g: gG, s: gS, all: true }]);
+  const W = width("c2"), narrow = W < 560, L = narrow ? 92 : 170, Rm = 14, T = narrow ? 30 : 10, rh = 66, H = T + rows.length * rh + 56;
+  const s = frame("c2", H, W), xs = v => L + (v / 100) * (W - L - Rm), bot = T + rows.length * rh;
+  xAxis(s, xs, [0, 25, 50, 75, 100], T, bot, narrow ? "Goods deficit covered by services (%)" : "Share of the goods deficit covered by the services surplus (%)", W, L, Rm, v => v + "%");
+  yTitle(s, "Partner", 12, T, bot, narrow);
+  rows.forEach((r, i) => {
+    const y = T + i * rh + 8, p = r.s / r.g * 100;
+    el("text", { class: "lab" + (r.all ? " b" : ""), x: L - 8, y: y + 15, "text-anchor": "end" }, s, r.n === "South Korea" && narrow ? "S. Korea" : r.n === "All three together" && narrow ? "All three" : r.n);
+    el("rect", { class: "mk-orl", x: xs(0), y: y, width: xs(100) - xs(0), height: 22, rx: 2 }, s);
+    el("rect", { class: "mk-gr", x: xs(0), y: y, width: Math.max(2, xs(p) - xs(0)), height: 22, rx: 2 }, s);
+    el("text", { class: "val", x: xs(p) + 7, y: y + 16 }, s, Math.round(p) + "%");
+    el("text", { class: "sub", x: xs(0), y: y + 40 }, s, narrow ? "$" + r.s.toFixed(1) + "B of $" + r.g.toFixed(1) + "B" : "$" + r.s.toFixed(1) + "B services surplus vs. a $" + r.g.toFixed(1) + "B goods deficit");
+  });
+}
+/* ---------- Entry III: services share of the combined surplus ---------- */
+function c3() {
+  const rows = R.filter(r => r.g > 0 && r.s > 0).map(r => ({ n: r.n, g: r.g, s: r.s, w: r1(r.g + r.s), p: r.s / (r.g + r.s) * 100 })).sort((a, b) => b.p - a.p);
+  const W = width("c3"), narrow = W < 560, L = narrow ? 104 : 150, Rm = narrow ? 8 : 150, T = narrow ? 30 : 10, rh = narrow ? 44 : 38, H = T + rows.length * rh + 56;
+  const s = frame("c3", H, W), xs = v => L + (v / 100) * (W - L - Rm), bot = T + rows.length * rh;
+  xAxis(s, xs, [0, 25, 50, 75, 100], T, bot, narrow ? "Services share of surplus (%)" : "Share of the partner’s goods plus services surplus (%)", W, L, Rm, v => v + "%");
+  yTitle(s, "Partner (surplus in both)", 12, T, bot, narrow);
+  rows.forEach((r, i) => {
+    const y = T + i * rh + rh / 2, bh = 22, wS = xs(r.p) - xs(0), wG = xs(100) - xs(r.p), mid = r.n === "Singapore";
+    el("text", { class: "lab" + (mid ? " b" : ""), x: L - 8, y: y + (narrow ? -1 : 4), "text-anchor": "end" }, s, r.n);
+    if (narrow) el("text", { class: "sub", x: L - 8, y: y + 12, "text-anchor": "end" }, s, "$" + r.s.toFixed(1) + "B of $" + r.w.toFixed(1) + "B");
+    el("rect", { class: "mk-gr", x: xs(0), y: y - bh / 2, width: wS, height: bh, rx: 2 }, s);
+    el("rect", { class: "mk-grl", x: xs(r.p), y: y - bh / 2, width: wG, height: bh, rx: 2 }, s);
+    if (wS > 40) el("text", { x: xs(0) + wS / 2, y: y + 4, "text-anchor": "middle", style: "fill:#fff;font:600 12px var(--mono)" }, s, Math.round(r.p) + "%");
+    else el("text", { x: xs(r.p) + 6, y: y + 4, style: "fill:#10300f;font:600 12px var(--mono)" }, s, Math.round(r.p) + "%");
+    if (!narrow) el("text", { class: "val", x: xs(100) + 10, y: y + 4 }, s, "$" + r.s.toFixed(1) + "B of $" + r.w.toFixed(1) + "B");
+  });
+}
+/* ---------- Entry IV: the sum, with and without Mexico (animated waterfalls) ---------- */
+let anim = 0;
+function c4(play) {
+  const W = width("c4"), narrow = W < 560, L = narrow ? 50 : 76, Rm = 10, T = 52, H = narrow ? 410 : 440, bot = H - 74, lo = -300, hi = 25;
+  const s = frame("c4", H, W), ys = v => T + ((hi - v) / (hi - lo)) * (bot - T), gap = narrow ? 12 : 28, pw = (W - L - Rm - gap) / 2;
+  const g = el("g", { class: "ax" }, s);
+  [0, -100, -200, -300].forEach(v => { el("line", { class: v === 0 ? "z" : "g", x1: L, x2: W - Rm, y1: ys(v), y2: ys(v) }, g); el("text", { x: L - 8, y: ys(v) + 4, "text-anchor": "end" }, g, v === 0 ? "0" : MN + Math.abs(v)); });
+  el("text", { class: "t", transform: `translate(${narrow ? 12 : 16},${(T + bot) / 2}) rotate(-90)`, "text-anchor": "middle" }, g, narrow ? "Balance ($ billions)" : "Balance ($ billions; negative = U.S. deficit)");
+  el("text", { class: "t", x: L + (W - L - Rm) / 2, y: bot + 50, "text-anchor": "middle" }, g, narrow ? "Goods, then services, to the net" : "Each panel adds up goods, then services, to the net");
+  const panels = [{ t: "All 15 rows", v: [G_ALL, S_ALL, NET_ALL] }, { t: narrow ? "Without Mexico" : "Without Mexico (14 rows)", v: [G_X, S_X, NET_X] }];
+  const bars = [], fades = [];
+  panels.forEach((p, pi) => {
+    const x0 = L + pi * (pw + gap), slot = pw / 3, bw = slot * .6, cx = i => x0 + slot * i + slot / 2;
+    el("text", { class: "pan", x: x0 + pw / 2, y: T - 26, "text-anchor": "middle" }, s, p.t);
+    const [gv, sv, nv] = p.v, ends = [[0, gv, "mk-or"], [gv, gv + sv, "mk-gr"], [0, nv, "mk-ord"]], names = ["Goods", "Services", "Net"];
+    ends.forEach(([a, b, cls], i) => {
+      const rect = el("rect", { class: cls, x: cx(i) - bw / 2, y: ys(a), width: bw, height: 0, rx: 2 }, s);
+      const lab = el("text", { class: "val fade", style: narrow ? "font-size:11px" : "", x: cx(i), y: (b >= a ? ys(b) - 7 : ys(b) + 16), "text-anchor": "middle" }, s, (i === 1 ? "+" : "") + (narrow ? (i === 1 ? sv : i === 0 ? gv : nv).toFixed(1).replace("-", MN) : usd(i === 1 ? sv : i === 0 ? gv : nv)));
+      el("text", { x: cx(i), y: bot + 18, "text-anchor": "middle", class: "lab", style: narrow ? "font-size:10.5px" : "" }, g, narrow && i === 1 ? "Serv." : names[i]);
+      bars.push({ rect, lab, a: ys(a), b: ys(b), delay: pi * 1.9 + i * .55, dur: .55 });
+      if (i < 2) { const nx = cx(i + 1) - bw / 2, lvl = ys(i === 0 ? gv : gv + sv); const c = el("line", { class: "conn fade", x1: cx(i) + bw / 2, x2: nx, y1: lvl, y2: lvl }, s); bars[bars.length - 1].conn = c; }
+    });
+  });
+  const set = (b, k) => { const y1 = b.a + (b.b - b.a) * k; b.rect.setAttribute("y", Math.min(b.a, y1)); b.rect.setAttribute("height", Math.abs(y1 - b.a)); };
+  const finish = b => { set(b, 1); b.lab.classList.add("on"); if (b.conn) b.conn.classList.add("on"); };
+  cancelAnimationFrame(anim);
+  if (RM || !play) { bars.forEach(finish); return; }
+  const t0 = performance.now(), total = 1.9 + 3 * .55 + .1;
+  const step = t => { const e = (t - t0) / 1000; bars.forEach(b => { const k = Math.max(0, Math.min(1, (e - b.delay) / b.dur)), ek = 1 - Math.pow(1 - k, 3); set(b, ek); if (k >= 1) { b.lab.classList.add("on"); if (b.conn) b.conn.classList.add("on"); } }); if (e < total) anim = requestAnimationFrame(step); else bars.forEach(finish); };
+  anim = requestAnimationFrame(step);
+}
+/* ---------- Entry V: container yards (one container = $1B of goods deficit) ---------- */
+let anim5 = 0;
+function c5(play) {
+  const W = width("c5"), narrow = W < 560, cols = narrow ? 20 : 10, gx = 1.5, hdr = 70, gapX = 18, gapY = 14;
+  const parts = R.filter(r => r.g < 0 && r.s > 0).sort((a, b) => b.s / -b.g - a.s / -a.g).map(r => ({ n: r.n, t: -r.g, c: r.s, owed: r1(-r.g - r.s), p: r.s / -r.g * 100 }));
+  const bw = narrow ? W - 4 : (W - 2 * gapX) / 3, cw = bw / cols, ch = Math.max(7, cw / 2.2);
+  const rowsOf = p => Math.ceil(p.t / cols), maxRows = Math.max(...parts.map(rowsOf));
+  const H = narrow ? parts.reduce((t, p) => t + hdr + rowsOf(p) * ch + gapY, 0) : hdr + maxRows * ch + 8;
+  const s = frame("c5", H, W), tl = [], labs = [];
+  let yc = 0;
+  parts.forEach((p, bi) => {
+    const bx = narrow ? 2 : bi * (bw + gapX), by0 = narrow ? yc : 0, by = by0 + hdr;
+    el("text", { class: "pan", x: bx, y: by0 + 14 }, s, narrow && p.n === "South Korea" ? "South Korea" : p.n);
+    el("text", { class: "sub", x: bx, y: by0 + 31 }, s, "goods deficit " + usd(p.t));
+    labs.push(el("text", { class: "val fade", style: "font-size:11.5px", x: bx, y: by0 + 48 }, s, "services cancel " + usd(p.c) + " (" + Math.round(p.p) + "%)"));
+    labs.push(el("text", { class: "sub fade", x: bx, y: by0 + 64 }, s, "still owed " + usd(p.owed)));
+    const n = Math.ceil(p.t), nc = Math.ceil(p.c);
+    for (let j = 0; j < n; j++) {
+      const x = bx + (j % cols) * cw, y = by + Math.floor(j / cols) * ch, e = Math.min(1, p.t - j), c = Math.max(0, Math.min(1, p.c - j));
+      const o = el("rect", { class: "mk-or", x, y, width: (cw - gx) * e, height: ch - gx, rx: 1.5 }, s);
+      tl.push({ k: "o", el: o, st: (j / n) * 2, dur: .25 });
+      if (c > 0) { const g = el("rect", { class: "mk-gr", x, y, width: 0, height: ch - gx, rx: 1.5 }, s); tl.push({ k: "w", el: g, to: (cw - gx) * c, st: 2.7 + (j / nc) * 1.3, dur: .25 }); }
+    }
+    yc += hdr + rowsOf(p) * ch + gapY;
+  });
+  const finish = () => { tl.forEach(a => a.k === "o" ? a.el.style.opacity = 1 : a.el.setAttribute("width", a.to)); labs.forEach(l => l.classList.add("on")); };
+  cancelAnimationFrame(anim5);
+  if (RM || !play) { finish(); return; }
+  tl.forEach(a => { if (a.k === "o") a.el.style.opacity = 0; });
+  const t0 = performance.now(), total = 4.4;
+  const step = t => { const e = (t - t0) / 1000;
+    tl.forEach(a => { const k = Math.max(0, Math.min(1, (e - a.st) / a.dur)); if (a.k === "o") a.el.style.opacity = k; else a.el.setAttribute("width", a.to * k); });
+    if (e >= 3.9) labs.forEach(l => l.classList.add("on"));
+    if (e < total) anim5 = requestAnimationFrame(step); else finish(); };
+  anim5 = requestAnimationFrame(step);
+}
+function legends() {
+  legend("lg1", [["sq gr", "Top four services surpluses ($88.8B, 90% of all surpluses)"], ["sq grl", "Other surpluses"], ["sq or", "Services deficits"]]);
+  legend("lg2", [["sq orl", "Goods deficit with that partner (= 100%)"], ["sq gr", "Covered by the services surplus"]]);
+  legend("lg3", [["sq gr", "Services share of the combined surplus"], ["sq grl", "Goods share"]]);
+  $("lg5").innerHTML = '<span><b>One container = $1 billion</b></span>' + [["sq or", "Goods deficit still owed"], ["sq gr", "Canceled by the services surplus"]].map(([cls, t]) => `<span><i class="sw ${cls}"></i>${t}</span>`).join("");
+  legend("lg4", [["sq or", "Goods balance (a deficit, so it points down)"], ["sq gr", "Services balance (a surplus, so it points up)"], ["sq ord", "Net balance"]]);
+}
+function drawAll(play) { c1(); c2(); c3(); c4(play); c5(play); }
+legends(); drawAll(false);
+let rzT; addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(() => drawAll(false), 120); });
+$("replay").addEventListener("click", () => c4(true));
+$("replay5").addEventListener("click", () => c5(true));
+addEventListener("message", e => { if (e.data && e.data.type === "pug-replay") { c4(true); c5(true); } });
+if (RM) { $("replay").hidden = true; $("replay5").hidden = true; }
+else if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { c4(true); io.disconnect(); } }), { threshold: .35 }); io.observe($("c4")); const io5 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { c5(true); io5.disconnect(); } }), { threshold: .35 }); io5.observe($("c5")); }
+</script>
+</body>
+</html>

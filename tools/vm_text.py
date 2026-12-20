@@ -126,3 +126,10 @@ P("gen-z-betting","Source: Betterment 2026 Retail Investor Survey (MakeoverMonda
  ("c3","Plan or detour","Plan or detour?","At least 26 of Gen Z’s 52 points cannot be people who call betting part of their plan.",None),
  ("c4","The bowl","How much does the “24% overall” depend on who is in the bowl?","The overall figure runs from 15% with no Gen Z to 52% with only Gen Z.",None),
 ],[("c1","c2",.9,"the levels, then the steps"),("c1","c3",.8,"how many call it a plan?"),("c1","c4",.7,"from groups to the average"),("c2","c3",.45,"age, era and intent"),("c3","c4",.4,"two questions, one average")])
+P("services-trade","Source: U.S. Bureau of Economic Analysis, via Voronoi (MakeoverMonday 2026 Week 31 file). The file states no year; read as 2024, about two years old and since revised.",[
+ ("c1","Ranking","Four partners hold 90% of the U.S. services surpluses: Canada, Singapore, Australia and South Korea","Canada (+$34.9B) and Singapore (+$27.2B) alone hold 63%.",None),
+ ("c2","Offset","Services cover 49% of the goods deficit with Canada, 16% with South Korea and 1% with Mexico","Across the three, services cover 15% ($48.1B of $318.3B).",None),
+ ("c3","Singapore","Singapore’s $30.2B surplus is 90% services, while Panama’s and Morocco’s are almost all goods","Eight partners with a surplus in both goods and services.",None),
+ ("c4","Sum","Across the 15 rows the net deficit is −$184.5B; without Mexico it is −$5.5B","Services trim the goods deficit by a third overall and by 94% without Mexico.",None),
+ ("c5","Yard","Mexico’s goods deficit is about 182 containers; services cancel 2.5 of them","Three yards hold about 318 containers of $1B each, and services cancel about 48 (15%).",None),
+],[("c1","c2",.8,"from big customers to the kibble bill"),("c1","c3",.7,"services, partner by partner"),("c2","c4",.8,"from offsets to the grand total"),("c3","c4",.4,"who leans on services"),("c1","c4",.5,"the ranking, summed up"),("c5","c2",.9,"the same three partners, as containers"),("c5","c4",.5,"Mexico moves the needle"),("c2","c3",.4,"services against goods")])

@@ -15,6 +15,7 @@ SUM={
 "more-cowbell":"The pugs chart which artists reached for the cowbell most often, and when the cowbell songs lit up, year by year.",
 "new-years-resolutions":"The pugs read 4,950 New Year’s resolution tweets from 2014–15: what people resolved, who did the joking, what a pug would resolve to, and whether a good resolution goes viral.",
 "pisa-2025":"Across countries in the PISA data, the pugs ask whether AI use or phone bans line up with math scores, which digital factor does, and whether schools teach kids to doubt the robot.",
+"services-trade":"The pugs split America’s trade balances with its free trade partners into goods and services: who buys the most services, how much of each goods deficit services cover, which partner is almost all services, and what the total looks like with and without Mexico.",
 "squirrel-census":"A squirrel census of New York City parks: where sightings were logged, which parks logged the most, and how squirrel behavior and color differ from park to park.",
 "tourism-nights":"How EU regions fill up with nights booked through Airbnb, Booking.com and Expedia: the top regions by month, each region’s high season, how Q4 ranks differ from the year, and which islands carry the heaviest load per resident.",
 "uk-temperatures":"The Met Office’s UK mean temperature since 1884: every month, season and year as an animated time series, then how much warmer recent years are, which month warmed fastest, what happened to freezing months, and when normal stopped being normal.",
