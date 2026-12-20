@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Pugs Fade the Bet Slip: Gen Z, investing and sports betting</title>
 <meta name="description" content="MakeoverMonday 2026 Week 33: Betterment's 2026 survey of 1,000 U.S. retail investors. 52% of Gen Z say they moved investing money to sports betting at least once in a year, against 4% of Boomers; the pugs test the gaps, the age-versus-generation question and what the headline average hides.">
+<script>if(/[?&]potd=gb-bowl/.test(location.search))document.documentElement.classList.add("potd-day");</script>
 <script src="../visual-toggle.js?v=2"></script>
 <script src="../embed.js?v=17"></script>
 <script defer src="../analytics.js"></script>
@@ -96,6 +97,11 @@ main { display: grid; gap: 22px; padding-block: 22px 64px; }
 .bowl label { font: 600 12px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .bowl input[type=range] { flex: 1 1 220px; max-width: 420px; accent-color: var(--or); min-height: 28px; }
 .bowl output { font: 600 13px var(--mono); }
+.replay { position: absolute; right: 12px; top: 8px; font: 600 12px var(--disp); background: var(--panel); color: var(--fg); border: 1.5px solid var(--axis); border-radius: 99px; padding: 4px 12px; cursor: pointer; z-index: 2; }
+.replay:hover, .replay:focus-visible { border-color: var(--or); outline: none; }
+html.pug-embed .replay, html.pug-embed .bowl label, html.pug-embed .bowl input { display: none; }
+html.pug-embed .bowl { margin-top: 2px; }
+html.potd-day .cap { display: none; }
 .cav { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; }
 .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
 table { border-collapse: collapse; width: 100%; font-size: 12.5px; min-width: 760px; }
@@ -211,6 +217,7 @@ tr:last-child td { border-bottom: 0; }
     <div class="card">
       <div class="legend" id="lg4"></div>
       <svg id="c4" role="img" aria-label="Line chart of the overall share who moved investing money and the overall share who plan on betting, as the Gen Z share of the group of investors changes from zero to one hundred percent"></svg>
+      <button class="replay" id="replay" type="button">Replay</button>
       <div class="bowl"><label for="bowl">Gen Z share of investors</label><input id="bowl" type="range" min="0" max="100" step="1" value="25"><output id="bowl-o" aria-live="polite"></output></div>
       <p class="cap">Source: Betterment 2026 Retail Investor Survey (MakeoverMonday file); a what-if recombination of the four generation figures with Gen Z weighted as shown and the other three equally. Not a population estimate.</p>
     </div>
@@ -358,6 +365,23 @@ function legends() {
 function drawAll() { c1(); c2(); c3(); c4(); }
 legends(); drawAll();
 $("bowl").addEventListener("input", c4);
+/* the bowl sweeps from no Gen Z to all Gen Z, then settles back on the survey's 25% */
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches; let anim = 0;
+function playBowl() {
+  const sl = $("bowl"); cancelAnimationFrame(anim);
+  if (RM) { sl.value = 25; sl.disabled = false; c4(); return; }
+  sl.disabled = true; const t0 = performance.now(), A = 2800, B = 1500, ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+  const step = t => { const e = t - t0;
+    if (e < A) sl.value = Math.round(ease(e / A) * 100);
+    else if (e < A + B) sl.value = Math.round(100 - ease((e - A) / B) * 75);
+    else { sl.value = 25; sl.disabled = false; c4(); return; }
+    c4(); anim = requestAnimationFrame(step); };
+  sl.value = 0; c4(); anim = requestAnimationFrame(step);
+}
+$("replay").addEventListener("click", playBowl);
+addEventListener("message", e => { if (e.data && e.data.type === "pug-replay") playBowl(); });
+if (RM) $("replay").hidden = true;
+else if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { playBowl(); io.disconnect(); } }), { threshold: .5 }); io.observe($("c4")); }
 let rzT; addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(drawAll, 120); });
 </script>
 </body>

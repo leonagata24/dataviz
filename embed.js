@@ -39,6 +39,7 @@
     "da-skulls": ["#c2", ".card"],
     "ut-ts": ["#c-ts", ".card"],
     "tc-year": ["#card1v"],
+    "gb-bowl": ["#c4", ".card"],
     /*VM-BEGIN*/
     "vm-bw-c1": ["#c1",".card"],
     "vm-bw-c1b": ["#c1b",".card"],
