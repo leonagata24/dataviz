@@ -7,6 +7,7 @@
   var m = location.search.match(/[?&]potd=([\w-]+)/);
   if (!m) { window.PUG_EMBED = false; return; }
   var key = m[1];
+  var VMK = /^vm-/.test(key) || /^ap-/.test(key); // the visual map opens these charts fully interactive
   window.PUG_EMBED = true;
   document.documentElement.classList.add("pug-embed");
 
@@ -193,7 +194,7 @@
     "html.pug-embed .pug-embed-target{border:0!important;border-image:none!important;box-shadow:none!important;background-image:none!important;border-radius:0!important}" +
     "html.pug-embed .pug-embed-path::before,html.pug-embed .pug-embed-path::after,html.pug-embed .pug-embed-target::before,html.pug-embed .pug-embed-target::after{content:none!important;display:none!important}") +
     "html.pug-embed .pf{display:none!important}" +
-    (/^vm-/.test(key) ? "html.pug-embed .pug-embed-path{grid-template-columns:minmax(0,1fr)!important}html.pug-embed,html.pug-embed body{overflow-x:auto!important;overflow-y:hidden!important}" : "") +
+    (VMK ? "html.pug-embed .pug-embed-path{grid-template-columns:minmax(0,1fr)!important}html.pug-embed,html.pug-embed body{overflow-x:auto!important;overflow-y:hidden!important}" : "") +
     "html.pug-embed{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}" +
     // one typeface family on the home page: the studies keep their own type on their own pages, but the preview speaks the site's Sora
     "html.pug-embed,html.pug-embed *{font-family:\"Sora\",system-ui,sans-serif!important}";
@@ -224,7 +225,7 @@
       "pk-morph": [".ctrl", ".read", ".chart-src"], "mn-dist": [".ctrl", ".note"], "hb-surv": [".replay", ".note", ".chart-src"], "cc-map": [".slider", ".ticks", ".note-s", ".why", ".chart-src"],
       "lk-matrix": [".cap"], "sq-map": ["#sel", ".cap"], "dc-map": [".replay", ".replay-row", ".chart-src"], "pz-ai": [".chart-src"], "mc-trend": [".hint", ".chart-src"], "tn-offseason": [".chart-src"], "tn-map": [".controls", ".anim", ".chart-src"],
       "bb-stops": [".bb-chips", ".bb-note", ".chart-src"], "bw-animals": [".controls", ".cstat", ".sec-p", ".chart-src", ".tbl"], "uf-rate": [".controls", ".cstat", ".sec-p", ".chart-src"], "cf-scatter": [".fp", ".chart-src"], "hk-dots": [".nB"], "ap-map": [".dchips", ".mcap"], "ap-c1": [".cap"], "ap-c2": [".cap"], "ap-c3": [".cap"], "ap-mapv": [".mcap"], "tc-year": [".replay .sl", ".chart-src"], "st-yard": [".replay", ".chart-src"], "ts-record": [".chart-src", ".replay-row"], "cr-c1": [".cap"], "cr-c2": [".cap"], "cr-c3": [".cap"], "cr-grid": [".cr-sort", ".chart-src", ".trophy"], "da-skulls": [".mag"], "ut-ts": [".ctl", ".replay-row", ".chart-src"]
-    }[key] || (/^vm-/.test(key) ? [".chart-src", ".replay", ".replay-row", ".swipe"] : []); /*VMCTRL*/
+    }[key] || (VMK ? [".chart-src", ".replay", ".replay-row", ".swipe"] : []); /*VMCTRL*/
     for (var c = 0; c < CTRL.length; c++) {
       var hits = el.querySelectorAll(CTRL[c]);
       for (var h = 0; h < hits.length; h++) {
@@ -251,7 +252,7 @@
     var block = function (ev) {
       var t = ev.target;
       if (!el.contains(t) || !t.closest) return;
-      if (/^vm-/.test(key)) return; // the visual map opens charts fully interactive
+      if (VMK) return; // the visual map opens charts fully interactive
       if (t.closest(".ii, a, .pf, [data-keep]")) return;
       if (key === "uf-rate" && t.closest("svg")) return; // a saucer opens the full page on that state
       if (key === "mc-trend" && t.closest(".chip")) return; // cowbell: the decade buttons work on the home page
@@ -272,7 +273,7 @@
     }
     var last = 0;
     // phones: a chart wider than the panel scrolls sideways, so say so (the full page's own hint is hidden here)
-    if (/^vm-/.test(key) && innerWidth < 700) {
+    if (VMK && innerWidth < 700) {
       var hint = function () {
         el.querySelectorAll("*").forEach(function (n) {
           if (n.__sw || n.closest("svg") || n.clientWidth < 200 || n.scrollWidth <= n.clientWidth + 8) return;

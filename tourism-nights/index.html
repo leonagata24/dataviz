@@ -151,6 +151,12 @@ svg .base { stroke: var(--ink); stroke-width: 1; }
 .toplist { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: r; }
 .toplist li { display: grid; grid-template-columns: 1.8em minmax(0, 1fr) auto; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--rule); align-items: baseline; font-size: 15px; cursor: default; }
 .toplist li:last-child { border-bottom: 0; }
+.toplist li { cursor: pointer; border-radius: 8px; padding-left: 6px; padding-right: 6px; margin: 0 -6px; -webkit-tap-highlight-color: transparent; }
+.toplist li:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); } .toplist li:focus-visible { outline: 3px solid #D98E04; outline-offset: 1px; }
+.toplist li[aria-pressed="true"] { background: color-mix(in srgb, var(--ink) 11%, transparent); box-shadow: inset 3px 0 0 var(--ink); }
+#map.hasel path.r:not(.sel) { opacity: .42; } #map path.r.sel { stroke: var(--ink); stroke-width: 2.5; }
+#map .selring { fill: none; stroke: var(--ink); stroke-width: 2.5; pointer-events: none; } #map .sellab { font-family: var(--f-display); font-weight: 800; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; pointer-events: none; }
+.locbox { margin: 10px 0 0; padding: 9px 12px; border-radius: 10px; border: 1.5px dashed var(--rule); font-size: 14px; line-height: 1.45; } .locbox button { all: unset; cursor: pointer; font: 600 12px var(--f-data); text-decoration: underline; margin-left: 8px; color: var(--muted); } .locbox button:focus-visible { outline: 3px solid #D98E04; }
 .toplist .rk { font-family: var(--f-data); font-size: 12px; color: var(--muted); }
 .toplist .v { font-family: var(--f-data); font-size: 13px; color: var(--ink); }
 .toplist .cc { color: var(--muted); font-size: 12.5px; }
@@ -185,7 +191,7 @@ footer p { margin: 0; }
 </style>
 
 <link rel="stylesheet" href="../pug-header.css">
-<script src="../visual-toggle.js?v=2"></script><script src="../embed.js?v=27"></script><script defer src="../analytics.js"></script><script defer src="../stat-info.js?v=2"></script><script defer src="../feedback.js?v=2"></script>
+<script src="../visual-toggle.js?v=2"></script><script src="../embed.js?v=28"></script><script defer src="../analytics.js"></script><script defer src="../stat-info.js?v=2"></script><script defer src="../feedback.js?v=2"></script>
 </head>
 <body>
 <div class="wrap">
@@ -247,6 +253,7 @@ footer p { margin: 0; }
           <h3 id="top-h" style="margin:0 0 6px;font-size:16px"></h3>
           <ol class="toplist" id="toplist"></ol>
           <p class="note" id="top-note" style="margin-top:10px"></p>
+          <p class="locbox" id="tn-loc" aria-live="polite"></p>
         </div>
       </div>
       <div class="tip" id="tip-map" hidden></div>
@@ -641,10 +648,12 @@ $("#codes").textContent = Object.entries(CN).map(([c, n]) => `${c} ${n}`).join("
       <span>&lt;${fmtV(b[0])} · ${b.map(fmtV).join(" · ")}+</span><span class="na"></span><span>no data</span>`;
     $("#top-h").textContent = `Top 10, ${periodName()}${S.m === "r" ? ", per resident" : ""}`;
     $("#toplist").innerHTML = list.slice(0, 10).map((x, i) =>
-      `<li data-code="${x.r.code}"><span class="rk">${i + 1}</span><span>${esc(x.r.n)} <span class="cc">${x.r.c}</span></span><span class="v">${fmtV(x.v)}</span></li>`).join("");
+      `<li data-code="${x.r.code}" role="button" tabindex="0" aria-pressed="${S.sel === x.r.code}" aria-label="Show ${esc(x.r.n)} on the map"><span class="rk">${i + 1}</span><span>${esc(x.r.n)} <span class="cc">${x.r.c}</span></span><span class="v">${fmtV(x.v)}</span></li>`).join("");
     const cs = {}; list.slice(0, 10).forEach((x) => (cs[x.r.c] = (cs[x.r.c] || 0) + 1));
     $("#top-note").textContent = `Countries in this top 10: ${Object.entries(cs).sort((a, b) => b[1] - a[1]).map(([c, n]) => `${CN[c]} ${n}`).join(", ")}.`;
     $("#toplist").querySelectorAll("li").forEach((li) => {
+      li.addEventListener("click", () => pick(li.dataset.code));
+      li.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(li.dataset.code); } });
       li.addEventListener("mouseenter", () => all.classed("hl", (f) => f.id === li.dataset.code));
       li.addEventListener("mouseleave", () => all.classed("hl", false));
     });
@@ -658,12 +667,36 @@ $("#codes").textContent = Object.entries(CN).map(([c, n]) => `${c} ${n}`).join("
       `<b>${esc(name)}</b><br>${periodName()}: ${fmtV(v)} ${S.m === "n" ? "nights" : "nights per resident"}<br><span class="k">Rank ${render.rank.get(r)} of ${render.rank.size}</span>`);
   }).on("mouseleave", () => hideTip(tip));
 
+  // pick a region from the list (or the map): outline it, dim the rest, ring and name it on the map, and say where it is
+  S.sel = null;
+  function applySel() {
+    all.classed("sel", (f) => f.id === S.sel); svg.classed("hasel", !!S.sel); svg.selectAll(".selmark").remove();
+    document.querySelectorAll("#toplist li").forEach((li) => li.setAttribute("aria-pressed", String(li.dataset.code === S.sel)));
+    const loc = $("#tn-loc"), r = S.sel && byCode.get(S.sel);
+    if (!r) { S.sel = null; loc.innerHTML = '<span style="color:var(--muted)">Pick a region in the list to see where it is on the map.</span>'; return; }
+    const node = all.filter((f) => f.id === S.sel).node(), v = val(r);
+    if (node) {
+      const sb = node.getBoundingClientRect(), ctm = svg.node().getScreenCTM(); if (ctm && sb.width + sb.height > 0) {
+        const pt = svg.node().createSVGPoint(); pt.x = sb.left + sb.width / 2; pt.y = sb.top + sb.height / 2; const c = pt.matrixTransform(ctm.inverse());
+        const k = 800 / Math.max(svg.node().clientWidth, 280), fs = Math.max(15, 12.5 * k), g = svg.append("g").attr("class", "selmark");
+        g.append("circle").attr("class", "selring").attr("cx", c.x).attr("cy", c.y).attr("r", Math.max(14, 7 * k));
+        const nm = (r.label || r.n).replace(/ \(.*\)$/, ""), tx = Math.min(780 - nm.length * fs * .3, Math.max(20 + nm.length * fs * .3, c.x));
+        g.append("text").attr("class", "sellab").attr("x", tx).attr("y", c.y - Math.max(14, 7 * k) - 6).attr("text-anchor", "middle").style("font-size", fs + "px").style("stroke-width", fs * .35 + "px").text(nm);
+      }
+    }
+    loc.innerHTML = `<b>${esc(r.n)}</b>, ${CN[r.c] || r.c}. ${periodName()}: ${v == null ? "no figure in the file" : `${fmtV(v)} ${S.m === "n" ? "nights" : "nights per resident"} · rank ${render.rank.get(r) || "n/a"} of ${render.rank.size}`}. <button type="button" id="tn-clr">Clear</button>`;
+    $("#tn-clr").addEventListener("click", () => pick(null));
+  }
+  function pick(code) { S.sel = S.sel === code ? null : code; applySel(); }
+  all.on("click", (e, f) => { if (byCode.get(f.id)) pick(f.id); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && S.sel) pick(null); });
+
   // big period label on the map
   const stamp = svg.append("text").attr("x", 14).attr("y", 40).attr("class", "stamp");
   const stampSub = svg.append("text").attr("x", 15).attr("y", 60).attr("class", "stamp-sub");
   const baseRender = render;
   render = function () {
-    baseRender();
+    baseRender(); applySel();
     stamp.text(S.p === "q4" ? "Q4 2025" : S.p === "year" ? "2025" : MONL[+S.p]);
     stampSub.text(S.p === "q4" ? "October–December, as in the article" : S.p === "year" ? "Full year" : "2025");
     document.querySelectorAll("#strip button").forEach((b) => b.setAttribute("aria-current", String(b.dataset.i === S.p)));

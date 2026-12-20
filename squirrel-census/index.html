@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Pugs Go Squirrel Spotting: New York from above · Squirrel Census 2020</title>
 <meta name="description" content="MakeoverMonday 2026 Week 30: 433 squirrel sightings from one day in March 2020, 341 of them placed on satellite maps of Manhattan and Brooklyn. Which park's squirrels walk up to people, why one square has black squirrels, and whether a hawk sent a park up the trees. With a full data quality audit.">
-<script src="../visual-toggle.js?v=2"></script><script src="../embed.js?v=27">
+<script src="../visual-toggle.js?v=2"></script><script src="../embed.js?v=28">
 </script>
 <script defer src="../analytics.js"></script>
 <script defer src="../stat-info.js?v=2"></script>
@@ -118,6 +118,9 @@ tr:last-child td { border-bottom: 0; }
 .leaflet-tooltip { font: 500 12px var(--disp); }
 @media (max-width: 900px) { .maps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .map { height: 300px; min-height: 0; } .mp:first-child { grid-column: 1 / -1; } .mp:first-child .map { height: 340px; } }
 #sq-tip { position: fixed; z-index: 9999; display: none; pointer-events: none; background: rgba(20,24,16,.94); color: #fff; font: 600 12px/1.3 var(--mono); padding: 6px 9px; border-radius: 6px; white-space: nowrap; max-width: calc(100vw - 16px); }
+.stl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 8px; font-size: 12px; color: var(--second); }
+.stl button { font: 600 12px var(--disp); color: var(--fg); background: var(--panel); border: 1.5px solid var(--line); border-radius: 99px; padding: 4px 10px; cursor: pointer; -webkit-tap-highlight-color: transparent; } .stl button b { font: 600 11px var(--mono); color: var(--second); margin-left: 4px; }
+.stl button:hover { border-color: var(--axis); } .stl button:focus-visible { outline: 3px solid #D98E04; outline-offset: 1px; } .stl button[aria-pressed="true"] { background: var(--fg); color: var(--panel); border-color: var(--fg); } .stl button[aria-pressed="true"] b { color: var(--panel); }
 .run { font: 600 13px var(--mono); color: var(--fg); min-height: 22px; margin: 0 0 8px; } .run b { font-size: 20px; color: var(--or-d); } .run span { color: var(--second); font-weight: 500; }
 html.pug-embed .maps { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 8px; } html.pug-embed .map { height: 400px; } html.pug-embed .leaflet-control-zoom { display: none; } html.pug-embed .mp h3 small { display: none; } html.pug-embed .leaflet-control-attribution { font-size: 9px; }
 @media (max-width: 900px) { html.pug-embed .maps { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } html.pug-embed .map { height: 300px; } html.pug-embed .mp:first-child .map { height: 340px; } html.pug-embed .mp:last-child { grid-column: auto; } }
@@ -191,6 +194,7 @@ html.pug-embed .maps { grid-template-columns: repeat(5, minmax(0, 1fr)) !importa
     <p>The first four maps show the same 283 Manhattan sightings, colored by area: the wide map is all of Manhattan and the next three zoom into each area. The fifth map is Brooklyn’s two parks, with all 58 of their sightings. A bright or darker dot means several squirrels were logged at nearly the same spot. Click a bar below to light up one park on every map. These are sightings logged on one day, not squirrels per acre: the file has no park sizes and no hours spent per park, so a long bar can mean a busy park, a big park or a busy volunteer.</p>
     <div class="card" id="c-map">
       <div class="legend"><span><i class="sw up"></i>Upper Manhattan</span><span><i class="sw ce"></i>Central Manhattan</span><span><i class="sw lo"></i>Lower Manhattan</span><span><i class="sw bk"></i>Brooklyn</span><span>Each dot is one squirrel sighting</span></div>
+      <div class="stl" id="pkl" role="group" aria-label="Parks: pick one to find it on the maps"></div>
       <div class="run" id="run" aria-live="off"><b id="run-n">341</b><span id="run-t"> of 341 mapped sightings</span></div>
       <div class="maps">
         <div class="mp"><h3>All Manhattan <small id="n-all"></small></h3><div class="map" id="m-all" role="img" aria-label="Satellite map of Manhattan with a dot for each squirrel sighting that has coordinates"></div></div>
@@ -349,19 +353,24 @@ function mapCounts() {
     $("n-" + k).textContent = `${xy} of ${tot} mapped`;
   });
 }
+function parkChips() {
+  const top = D.parks.filter(p => D.pts.concat(D.bpts).some(x => x.park === p.park)).sort((a, b) => b.n - a.n).slice(0, 8);
+  $("pkl").innerHTML = "<span>Find a park:</span>" + top.map(p => `<button type="button" data-p="${p.park.replace(/"/g, "&quot;")}" aria-pressed="${selPark === p.park}">${parkShort(p.park)}<b>${p.n}</b></button>`).join("");
+  $("pkl").onclick = e => { const b = e.target.closest("button"); if (b) selectPark(b.dataset.p); };
+}
 function selectPark(name) {
   selPark = (selPark === name) ? null : name;
   markers.forEach(mk => mk.setStyle({ fillOpacity: !selPark ? .6 : mk._park === name ? .95 : .08 }));
   const sel = $("sel"), all = (D.parks.find(x => x.park === name) || {}).area === "Brooklyn" ? maps[4] : maps[0];
-  if (!selPark) { sel.innerHTML = "Tip: click a bar below to light up one park on every map."; maps.forEach(m => m._fit()); }
+  if (!selPark) { sel.innerHTML = "Tip: pick a park above, or click a bar below, to light up one park on every map."; maps.forEach(m => m._fit()); }
   else {
     const p = D.parks.find(x => x.park === name), mp = D.pts.concat(D.bpts).filter(x => x.park === name);
-    sel.innerHTML = mp.length ? `Showing <b>${name}</b>: ${mp.length} of ${p.n} sightings mapped.` : `<b>${name}</b>: ${p.n} sightings, none with coordinates, so nothing to show on the maps.`;
+    sel.innerHTML = mp.length ? `<span>Showing <b>${name}</b> (${p.area === "Brooklyn" ? "Brooklyn" : p.area + " Manhattan"}): ${mp.length} of ${p.n} sightings mapped.</span>` : `<span><b>${name}</b>: ${p.n} sightings, none with coordinates, so nothing to show on the maps.</span>`;
     const b = mp.length ? L.latLngBounds(mp.map(x => [x.la, x.lo])) : null;
     if (b) all.fitBounds(b, { padding: [40, 40], maxZoom: 17, animate: false });
     const btn = document.createElement("button"); btn.className = "btn"; btn.type = "button"; btn.textContent = "Show all parks"; btn.onclick = () => selectPark(name); sel.appendChild(btn);
   }
-  c1();
+  c1(); document.querySelectorAll("#pkl button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.p === selPark)));
 }
 
 /* ---------- Entry I: sightings per park ---------- */
@@ -441,7 +450,8 @@ function legends() {
 function drawAll() { c1(); c2(); c3(); c4(); }
 legends();
 ["all", "upper", "central", "lower", "brooklyn"].forEach(k => mkMap("m-" + k, k === "all" ? null : k[0].toUpperCase() + k.slice(1)));
-mapCounts(); $("sel").textContent = "Tip: click a bar below to light up one park on every map.";
+parkChips();
+mapCounts(); $("sel").textContent = "Tip: pick a park above, or click a bar below, to light up one park on every map.";
 drawAll();
 let rzT; addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(drawAll, 120); });
 
@@ -463,7 +473,7 @@ let rzT; addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(
   function finish() { playing = false; runN.textContent = TOTAL; runT.textContent = " of " + TOTAL + " mapped sightings"; markers.forEach(m => m.setStyle({ fillOpacity: selPark ? (m._park === selPark ? .95 : .08) : .6 })); }
   function play() {
     timers.forEach(clearTimeout); timers = []; playing = true; selPark = null;
-    const sel = $("sel"); if (sel) sel.textContent = "Tip: click a bar below to light up one park on every map.";
+    const sel = $("sel"); if (sel) sel.textContent = "Tip: pick a park above, or click a bar below, to light up one park on every map.";
     markers.forEach(m => m.setStyle({ fillOpacity: 0 }));
     maps.forEach(m => m._fit && m._fit());
     runN.textContent = "0"; runT.textContent = " of " + TOTAL + " mapped sightings";

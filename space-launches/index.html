@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Pugs Watch the Rockets Go Up: where the world launches from · Space Launch Sites</title>
 <meta name="description" content="MakeoverMonday 2026 Week 26: 7,335 rocket launches from 45 sites, 1957 to June 26, 2026. Where a pug should sit to see the most rockets, whether 2025 beat the Space Race, why the busiest site ever sat at 63°N, and whether rocket science is still a coin flip. With a full data quality audit.">
-<script src="../visual-toggle.js?v=2"></script><script src="../embed.js?v=27">
+<script src="../visual-toggle.js?v=2"></script><script src="../embed.js?v=28">
 </script>
 <script defer src="../analytics.js"></script>
 <script defer src="../stat-info.js?v=2"></script>
@@ -131,6 +131,15 @@ tr:last-child td { border-bottom: 0; }
 .blab { font: 600 11.5px var(--disp); fill: var(--fg); paint-order: stroke; stroke: var(--sea); stroke-width: 4px; stroke-linejoin: round; transition: opacity .35s; }
 .rank { display: grid; gap: 7px; align-content: start; }
 .rank h3 { margin: 0; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.rk { cursor: pointer; border-radius: 8px; padding: 3px 6px; margin: 0 -6px; text-align: left; font: inherit; color: inherit; background: none; border: 0; width: calc(100% + 12px); -webkit-tap-highlight-color: transparent; }
+.rk:hover { background: color-mix(in srgb, var(--fg) 7%, transparent); } .rk:focus-visible { outline: 3px solid #D98E04; outline-offset: 1px; }
+.rk[aria-pressed="true"] { background: color-mix(in srgb, var(--fg) 11%, transparent); box-shadow: inset 3px 0 0 var(--fg); }
+.rkh { font: 500 11.5px var(--mono); color: var(--muted); margin: 6px 0 0; }
+.bub { transition: fill-opacity .25s, stroke-opacity .25s; } .mapbox.sel .bub { fill-opacity: .16; } .mapbox.sel .bub.on { fill-opacity: .95; stroke: var(--fg); stroke-width: 2px; }
+.mapbox.sel .blab { opacity: .3; } .selring { fill: none; stroke: var(--fg); stroke-width: 2px; pointer-events: none; }
+.sellab { font: 700 13px var(--disp); fill: var(--fg); paint-order: stroke; stroke: var(--sea); stroke-width: 5px; stroke-linejoin: round; pointer-events: none; }
+.locbox { margin: 10px 0 0; padding: 9px 12px; border-radius: 10px; border: 1.5px dashed var(--line); font-size: 13px; line-height: 1.45; min-height: 20px; }
+.locbox b { font-weight: 700; } .locbox button { all: unset; cursor: pointer; font: 600 12px var(--mono); text-decoration: underline; margin-left: 8px; color: var(--muted); } .locbox button:focus-visible { outline: 3px solid #D98E04; }
 .rk { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-size: 12.5px; align-items: baseline; }
 .rk .nm { font-weight: 600; } .rk .ct { font: 600 12px var(--mono); font-variant-numeric: tabular-nums; }
 .rk .bar { grid-column: 1 / -1; height: 9px; background: var(--bg); border-radius: 5px; overflow: hidden; }
@@ -207,6 +216,7 @@ html.pug-embed .ctl, html.pug-embed .replay-row { display: none; }
         <div class="mapbox"><svg id="map" role="img" aria-label="World map with a bubble for each launch site, sized by the number of launches in the chosen period"></svg></div>
         <div class="rank" id="rank" aria-live="polite"></div>
       </div>
+      <p class="locbox" id="loc" aria-live="polite"></p>
       <p class="eranote" id="eranote"></p>
       <div class="replay-row"><button class="replay" id="replay1" type="button" aria-label="Replay the tour of the three periods">↻ Replay</button></div>
       <p class="cap">Source: launch table of the MakeoverMonday Week 26 file (7,335 launches, October 4, 1957 to June 26, 2026). Country is the operator of the site as recorded in the file (see the audit). Map: Natural Earth land, Equal Earth projection.</p>
@@ -346,9 +356,25 @@ function drawLabels(e) {
     }
   });
 }
+const LOC = { "Plesetsk": "Arkhangelsk Oblast, Russia", "Baikonur": "Kazakhstan (run by Russia)", "Cape Canaveral": "Florida, USA", "Vandenberg": "California, USA", "Kourou": "French Guiana (France and ESA)", "Jiuquan": "Gobi Desert, Inner Mongolia, China", "Xichang": "Sichuan, China", "Taiyuan": "Shanxi, China", "Kapustin Yar": "Astrakhan Oblast, Russia", "Sriharikota": "Andhra Pradesh, India", "Tanegashima": "Kagoshima, Japan", "Mahia (Rocket Lab)": "Mahia Peninsula, New Zealand", "Wallops": "Virginia, USA", "Wenchang": "Hainan, China", "Uchinoura": "Kagoshima, Japan", "Sea Launch (Pacific)": "a floating platform on the Equator, Pacific Ocean", "Vostochny": "Amur Oblast, Russia", "Yellow Sea (CZ-11)": "a sea platform in the Yellow Sea, China", "Hainan Commercial": "Hainan, China", "Semnan": "Semnan Province, Iran", "Palmachim": "Israel, on the Mediterranean coast", "Starbase": "Boca Chica, Texas, USA", "Yasny": "Orenburg Oblast, Russia", "Kodiak": "Alaska, USA", "San Marco Launch Complex": "a sea platform off Kenya, Indian Ocean", "Kwajalein": "Marshall Islands (US Army base)", "Naro Space Center": "South Korea", "Sohae Launch Site": "North Korea", "Imam Reza Space Ctr": "Iran", "Naval Ordnance Test Station": "California, USA", "Woomera Instrumented Range": "South Australia", "Yangjiang launch area": "Guangdong, China", "Edwards AFB": "California, USA", "Mojave Spaceport": "California, USA", "Alcântara": "Maranhão, Brazil", "Centre Interarmees d'Essais d'Engins Speciaux (CIEES)": "Hammaguir, Algeria (French test site)", "Barents Launch Area": "Barents Sea, Russia (submarine launches)", "Spaceport Kii": "Wakayama, Japan", "Tonghae SLG": "North Korea", "Andoya Rocket Range": "Andøya, Norway", "Barge launch site": "a sea barge", "Base Aerea de Gando": "Gran Canaria, Canary Islands, Spain", "Bowen Orbital Spaceport": "Queensland, Australia", "Cornwall Airport Newquay": "Cornwall, UK", "Kauai Test Facility (KTF)": "Hawaii, USA" };
+let SEL = null; const selG = el("g", {}, mapSvg), boxEl = mapSvg.closest(".mapbox");
+function showSel() {
+  selG.innerHTML = ""; const loc = $("loc"), s = SEL && sitesBy.find(x => x.short === SEL);
+  boxEl.classList.toggle("sel", !!s); bubs.forEach(b => b.c.classList.toggle("on", !!s && b.s === s));
+  $("rank").querySelectorAll(".rk").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === SEL)));
+  if (!s) { loc.innerHTML = "<span style='color:var(--muted)'>Pick a launch site in the list to see where it is on the map.</span>"; return; }
+  const e = MAPE.cur, n = val(s, e), r = Math.max(rOf(n), 6), tot = D.era[e].n;
+  el("circle", { class: "selring", cx: s.px, cy: s.py, r: r + 5 }, selG);
+  const right = s.px > 640, txt = s.short.replace(/ \(.*\)$/, "") + (n ? " " + num(n) : ""), an = right ? "end" : "start", x = right ? s.px - r - 9 : s.px + r + 9;
+  const fs = Math.max(13, 11.5 * 1000 / Math.max(mapSvg.clientWidth, 280)), lab = el("text", { class: "sellab", x, y: Math.min(VB[1] + VB[3] - 6, Math.max(VB[1] + fs + 2, s.py + fs / 3)), "text-anchor": an }, selG, txt); lab.style.fontSize = fs + "px"; lab.style.strokeWidth = fs * .4 + "px";
+  loc.innerHTML = `<b>${s.short}</b>: ${LOC[s.short] || GN[s.g]}. ${GN[s.g]} · ${Math.abs(s.lat).toFixed(1)}°${s.lat < 0 ? "S" : "N"}. ${n ? `${num(n)} launches in ${EN[e]}` + (e !== "all" ? ` (${pct0(n / tot)} of the period)` : "") : `No launches in ${EN[e]}`}; ${num(s.n)} all time. <button type="button" id="selclr">Clear</button>`;
+  $("selclr").addEventListener("click", () => pick(null));
+}
+function pick(name) { MAPE.timers.forEach(clearTimeout); MAPE.timers = []; SEL = SEL === name ? null : name; showSel(); }
 function drawRank(e) {
   const rows = sitesBy.slice().sort((p, q) => val(q, e) - val(p, e)).slice(0, 8).filter(s => val(s, e) > 0);
-  $("rank").innerHTML = `<h3>Top 8 sites, ${EN[e]}</h3>` + rows.map(s => `<div class="rk"><span class="nm">${s.short}</span><span class="ct">${num(val(s, e))}</span><span class="bar"><i class="${s.g}" data-w="${(val(s, e) / 1700 * 100).toFixed(1)}"></i></span></div>`).join("");
+  $("rank").innerHTML = `<h3>Top 8 sites, ${EN[e]}</h3>` + rows.map(s => `<button type="button" class="rk" data-s="${s.short}" aria-pressed="${SEL === s.short}" aria-label="Show ${s.short} on the map"><span class="nm">${s.short}</span><span class="ct">${num(val(s, e))}</span><span class="bar"><i class="${s.g}" data-w="${(val(s, e) / 1700 * 100).toFixed(1)}"></i></span></button>`).join("") + `<p class="rkh">Click or tap a site to find it on the map.</p>`;
+  $("rank").querySelectorAll(".rk").forEach(b => b.addEventListener("click", () => pick(b.dataset.s)));
   const f = () => $("rank").querySelectorAll("i[data-w]").forEach(i => i.style.width = i.dataset.w + "%");
   if (RM || EMB) f(); else requestAnimationFrame(() => requestAnimationFrame(f));
 }
@@ -362,7 +388,7 @@ function setEra(e, animate) {
   $("eranote").textContent = noteOf(e); $("run").innerHTML = `<b>${num(D.era[e].n)}</b><span> launches, ${EN[e]}</span>`;
   const from = bubs.map(b => b.r), to = bubs.map(b => rOf(val(b.s, e)));
   labG.style.opacity = 0; drawRank(e);
-  const fin = () => { bubs.forEach((b, i) => { b.r = to[i]; b.c.setAttribute("r", to[i]); }); drawLabels(e); labG.style.opacity = 1; };
+  const fin = () => { bubs.forEach((b, i) => { b.r = to[i]; b.c.setAttribute("r", to[i]); }); drawLabels(e); labG.style.opacity = 1; showSel(); };
   if (!animate || RM) { fin(); return; }
   // Each launch site goes off like a firework: the bubble blasts well past its size, a shockwave ring and flash fly out, then it settles. Blast size scales with the count.
   const BOOM = 1.6, RING = 2.3, dur = 1500, t0 = performance.now();
@@ -401,7 +427,8 @@ function tour() {
 }
 document.querySelectorAll("#eras button").forEach(b => b.addEventListener("click", () => { MAPE.timers.forEach(clearTimeout); setEra(b.dataset.e, true); }));
 $("replay1").addEventListener("click", tour);
-bubs.forEach(b => { b.c.addEventListener("mousemove", e => { const s = b.s; showTip(e, `<b>${s.short}</b> · ${GN[s.g]}<br>${num(val(s, MAPE.cur))} launches, ${EN[MAPE.cur]}<br>All time: ${num(s.n)} · latitude ${Math.abs(s.lat).toFixed(1)}°${s.lat < 0 ? "S" : "N"}`); }); b.c.addEventListener("mouseleave", hideTip); });
+bubs.forEach(b => { b.c.addEventListener("mousemove", e => { const s = b.s; showTip(e, `<b>${s.short}</b> · ${GN[s.g]}<br>${num(val(s, MAPE.cur))} launches, ${EN[MAPE.cur]}<br>All time: ${num(s.n)} · latitude ${Math.abs(s.lat).toFixed(1)}°${s.lat < 0 ? "S" : "N"}`); }); b.c.addEventListener("mouseleave", hideTip); b.c.style.cursor = "pointer"; b.c.addEventListener("click", () => pick(b.s.short)); });
+addEventListener("keydown", e => { if (e.key === "Escape" && SEL) pick(null); });
 setEra("c", false); if (!EMB) onView($("c-map"), tour);
 
 /* ---------- Stage II: launches per year ---------- */

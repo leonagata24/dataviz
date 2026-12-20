@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Pugs Chase the Blinking Lights: U.S. data centers · FracTracker Alliance</title>
 <meta name="description" content="MakeoverMonday 2026 Week 29: 1,621 U.S. data centers from the FracTracker Alliance tally, lit up as status lights. Where they cluster, whether Virginia is crowded or just well counted, how much bigger proposals are than operating sites, and where neighbors push back. With a full data quality audit.">
-<script src="../visual-toggle.js?v=2"></script><script src="../embed.js?v=27">
+<script src="../visual-toggle.js?v=2"></script><script src="../embed.js?v=28">
 </script>
 <script defer src="../analytics.js"></script>
 <script defer src="../stat-info.js?v=2"></script>
@@ -154,6 +154,11 @@ tr:last-child td { border-bottom: 0; }
 .state { fill: var(--land); stroke: var(--landline); stroke-width: .7; }
 .dot { transform-box: fill-box; transform-origin: center; transition: transform .35s cubic-bezier(.2,1.6,.4,1), opacity .35s; }
 .dot.hid { transform: scale(0); opacity: 0; }
+.dot.dim { opacity: .1; } #map .selbox { fill: none; stroke: var(--fg); stroke-width: 2.5; stroke-dasharray: 7 5; pointer-events: none; } #map .sellab { font: 700 15px var(--disp); fill: var(--fg); paint-order: stroke; stroke: var(--panel); stroke-width: 5px; stroke-linejoin: round; pointer-events: none; }
+.stl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 2px 0 8px; font-size: 12px; color: var(--second); } .stl > span { margin-right: 2px; }
+.stl button { font: 600 12px var(--disp); color: var(--fg); background: var(--bg); border: 1.5px solid var(--line); border-radius: 99px; padding: 4px 10px; cursor: pointer; -webkit-tap-highlight-color: transparent; } .stl button b { font: 600 11px var(--mono); color: var(--second); margin-left: 4px; }
+.stl button:hover { border-color: var(--axis); } .stl button:focus-visible { outline: 3px solid #D98E04; outline-offset: 1px; } .stl button[aria-pressed="true"] { background: var(--fg); color: var(--panel); border-color: var(--fg); } .stl button[aria-pressed="true"] b { color: var(--panel); }
+.locbox { margin: 8px 0 0; padding: 9px 12px; border-radius: 10px; border: 1.5px dashed var(--line); font-size: 13px; line-height: 1.45; } .locbox button { all: unset; cursor: pointer; font: 600 12px var(--mono); text-decoration: underline; margin-left: 8px; color: var(--muted); } .locbox button:focus-visible { outline: 3px solid #D98E04; }
 .mapnote { font: 600 11.5px var(--mono); fill: var(--fg); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
 .mapline { stroke: var(--second); stroke-width: 1; opacity: .7; }
 .dc-g.off { display: none; }
@@ -208,8 +213,10 @@ html.pug-embed .replay-row { display: none; }
     <p>Each light is one site, colored by status: operating or expanding in dark green, approved or under construction in light green, proposed in orange, suspended in amber, cancelled in red. Click a status in the legend to switch its lights off. The file’s own README says its main focus is proposals and that existing sites are “slowly being added,” so this is a map of what advocates have tracked, not of where all the servers are.</p>
     <div class="card" id="c-map">
       <div class="legend" id="lg-map"></div>
+      <div class="stl" id="stl" role="group" aria-label="Top states: pick one to find it on the map"></div>
       <div class="run" id="run" aria-live="off"><b id="run-n">1,621</b><span id="run-t"> of 1,621 lights on</span></div>
       <svg id="map" viewBox="0 0 975 610" role="img" aria-label="Map of the United States with one dot for each of 1,621 data center records, colored by status; dots cluster in northern Virginia, Atlanta, Texas and Pennsylvania"></svg>
+      <p class="locbox" id="dc-loc" aria-live="polite"></p>
       <div class="replay-row"><button class="btn replay" id="replay" type="button">Replay</button></div>
       <p class="cap">Source: FracTracker Alliance, Data Centers Identified by FracTracker Alliance, records dated through July 19, 2026. Each dot is one record at its listed coordinates; 48 records have low location confidence and 287 medium. Alaska and Hawaii are shown as insets. Map outlines: us-atlas.</p>
     </div>
@@ -345,6 +352,29 @@ let dots = [], playing = false, timer = 0;
   const lgd = G.map(g => `<button type="button" data-g="${g}" aria-pressed="true"><i class="sw ${g}"></i>${GN[g]} <b class="mono">${num(R.filter(r => G[r[2]] === g).length)}</b></button>`).join("");
   legend("lg-map", lgd + `<span>Each dot is one record</span>`);
   $("lg-map").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const g = b.dataset.g; visible[g] = !visible[g]; b.setAttribute("aria-pressed", visible[g]); groups[g].classList.toggle("off", !visible[g]); });
+  // pick a state from the chips (or tap a dot): dim every other dot, box the state's dots and name it, and say what is there
+  const SN = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "District of Columbia", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming" };
+  const byState = {}; R.forEach((r, i) => (byState[r[4]] = byState[r[4]] || []).push(i));
+  const topSt = Object.keys(byState).sort((a, b) => byState[b].length - byState[a].length).slice(0, 10);
+  let SELST = null; const selG = el("g", {}, s), loc = $("dc-loc");
+  $("stl").innerHTML = "<span>Find a state:</span>" + topSt.map(c => `<button type="button" data-st="${c}" aria-pressed="false">${SN[c] || c}<b>${byState[c].length}</b></button>`).join("");
+  function showSt() {
+    selG.innerHTML = ""; $("stl").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.st === SELST)));
+    dots.forEach(c => c.classList.toggle("dim", !!SELST && R[+c.getAttribute("data-i")][4] !== SELST)); lg.style.opacity = SELST ? 0 : 1;
+    if (!SELST) { loc.innerHTML = "<span style='color:var(--muted)'>Pick a state to see where its lights are on the map.</span>"; return; }
+    const ids = byState[SELST], xs = ids.map(i => R[i][0]), ys = ids.map(i => R[i][1]), pad = dotR * 3 + 4;
+    const x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad;
+    el("rect", { class: "selbox", x: x0, y: y0, width: x1 - x0, height: y1 - y0, rx: 10 }, selG);
+    const fs = Math.max(15, 12.5 * 975 / Math.max(MW_, 280)), nm = (SN[SELST] || SELST) + " " + ids.length, up = y0 > fs * 1.8, lab = el("text", { class: "sellab", x: Math.min(975 - nm.length * fs * .3, Math.max(nm.length * fs * .3 + 4, (x0 + x1) / 2)), y: up ? y0 - 8 : y1 + fs + 4, "text-anchor": "middle" }, selG, nm); lab.style.fontSize = fs + "px"; lab.style.strokeWidth = fs * .35 + "px";
+    const cnt = G.map((g, gi) => [g, ids.filter(i => R[i][2] === gi).length]).filter(x => x[1]);
+    loc.innerHTML = `<b>${SN[SELST] || SELST}</b>: ${ids.length} of ${num(R.length)} records (${Math.round(ids.length / R.length * 100)}%). ` + cnt.map(([g, n]) => `${n} ${GN[g].toLowerCase()}`).join(", ") + `. <button type="button" id="dc-clr">Clear</button>`;
+    $("dc-clr").addEventListener("click", () => pickSt(null));
+  }
+  function pickSt(c) { SELST = SELST === c ? null : c; showSt(); }
+  $("stl").addEventListener("click", e => { const b = e.target.closest("button"); if (b) pickSt(b.dataset.st); });
+  s.addEventListener("click", e => { const t = e.target; if (t.tagName === "circle" && t.hasAttribute("data-i")) pickSt(R[+t.getAttribute("data-i")][4]); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && SELST) pickSt(null); });
+  showSt();
   const total = R.length, runN = $("run-n"), runT = $("run-t");
   function finish() { playing = false; dots.forEach(c => c.classList.remove("hid")); runN.textContent = num(total); runT.textContent = " of " + num(total) + " lights on"; }
   function play() {
