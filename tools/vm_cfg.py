@@ -5,6 +5,7 @@ PAGES={
  "bigs-backyard":("bb",[("attrition","#chart-attrition",".bb-card",7),("yarddots","#chart-yarddots",".bb-card",7),("yardhaz","#chart-yardhaz",".bb-card",7),("hazard","#chart-hazard",".bb-card",7),("lap","#chart-lap",".bb-card",7),("stops","#chart-stops",".bb-card",7),("depth","#chart-depth",".bb-card",7),("rest","#chart-rest",".bb-card",7)]),
  "census-century":("cc",[("rank","#rank .plate",None,8),("map","#map .plate",None,14),("share","#share .plate",None,8),("growth","#growth .plate",None,8)]),
  "cfb-budgets":("cf",[("kf","#kf","section",8),("fl","#fl","section",12),("pr","#pr","section",8),("gp","#gp","section",8),("cf","#cf","section",8),("pt","#pt","section",8)]),
+ "data-centers":("dc",[("map","#c-map",C,10),("who","#c-who",C,4),("size","#c-size",C,4),("push","#c-pb",C,4)]),
  "deadliest-animals":("da",[("c1","#c1",C,8),("c2","#c2",C,8),("c3","#c3",C,8),("c4","#c4",C,8)]),
  "gen-z-betting":("gb",[("c1","#c1",C,6),("c2","#c2",C,6),("c3","#c3",C,6),("c4","#c4",C,7)]),
  "himalayan-climbing":("hm",[("c1","#c1",C,8),("c2a","#c2a",C,8),("c3","#c3",C,8),("c4","#c4",C,10),("c5","#c5",C,12)]),

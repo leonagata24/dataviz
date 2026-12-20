@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs Chase the Blinking Lights · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  bg: {"img": "../bg-bw.webp?v=1", "pos": "center", "credit": "Photo: <a href=\"https://unsplash.com/@matthieu_cabri?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText\" target=\"_blank\" rel=\"noopener\">Matthieu Beaumont</a> on <a href=\"https://unsplash.com/photos/a-very-large-array-of-electronic-equipment-in-a-room-iYnpYeyu57k?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText\" target=\"_blank\" rel=\"noopener\">Unsplash</a>"},
+  summary: "The pugs light up 1,621 U.S. data centers from an advocacy tally: where they cluster, whether Virginia is crowded or just well counted, how much bigger proposals are than operating sites, and where neighbors push back.",
+  spread: 1.4, title: "The Pugs Chase the Blinking Lights", eyebrow: "MakeoverMonday 2026 · Week 29",
+  nodes: [
+  { id: "map", key: "vm-dc-map", short: "Light map", title: "1,621 data centers, lit by status: four states hold 59% of them",
+    sub: "A tally built for advocacy, so it shows what has been tracked, not every server.",
+    src: "Source: FracTracker Alliance, Data Centers Identified by FracTracker Alliance (MakeoverMonday 2026 Week 29 file), records dated through July 19, 2026." },
+  { id: "who", key: "vm-dc-who", short: "Who counted", title: "Without the two partner datasets, Virginia drops from 1st to 4th",
+    sub: "386 of Virginia’s 460 records came from one partner dataset.",
+    src: "Source: FracTracker Alliance, Data Centers Identified by FracTracker Alliance (MakeoverMonday 2026 Week 29 file), records dated through July 19, 2026." },
+  { id: "size", key: "vm-dc-size", short: "Size", title: "Typical proposed site: 285 MW. Typical operating site: 24 MW",
+    sub: "Among 531 sites that list one MW figure, plans against what runs today.",
+    src: "Source: FracTracker Alliance, Data Centers Identified by FracTracker Alliance (MakeoverMonday 2026 Week 29 file), records dated through July 19, 2026." },
+  { id: "push", key: "vm-dc-push", short: "Pushback", title: "65% of cancelled sites have documented pushback, against 17% of proposed",
+    sub: "An association in an advocacy tracker; it cannot show cause.",
+    src: "Source: FracTracker Alliance, Data Centers Identified by FracTracker Alliance (MakeoverMonday 2026 Week 29 file), records dated through July 19, 2026." }
+],
+  edges: [
+  ["map", "who", 0.9, "where, and who counted"],
+  ["map", "size", 0.6, "the lights, by size"],
+  ["map", "push", 0.55, "the lights, by pushback"],
+  ["size", "push", 0.6, "big plans, loud neighbors"],
+  ["who", "push", 0.35, "counters, and what they log"]
+]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../visual-map.js"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>

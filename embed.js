@@ -36,6 +36,7 @@
     "cr-c3": ["#card3"],
     "cr-grid": ["#grid-card"],
     "sq-map": ["#run", ".card"],
+    "dc-map": ["#c-map", ".card"],
     "da-skulls": ["#c2", ".card"],
     "ut-ts": ["#c-ts", ".card"],
     "tc-year": ["#card1v"],
@@ -122,6 +123,10 @@
     "vm-wp-c0": ["#c0",".card"],
     "vm-wp-c1": ["#c1",".card"],
     "vm-wp-c2b": ["#c2b",".card"],
+    "vm-dc-map": ["#c-map",".card"],
+    "vm-dc-who": ["#c-who",".card"],
+    "vm-dc-size": ["#c-size",".card"],
+    "vm-dc-push": ["#c-pb",".card"],
     "vm-wp-c3a": ["#c3a",".card"],
     "vm-wp-c4": ["#c4",".card"],
     "vm-wp-c2a": ["#c2a",".card"],
@@ -210,7 +215,7 @@
     // on the home page the chart is a preview: remove the simulation controls and selections (they live on the full page)
     var CTRL = {
       "mn-dist": [".ctrl", ".note"], "hb-surv": [".replay", ".note", ".chart-src"], "cc-map": [".slider", ".ticks", ".note-s", ".why", ".chart-src"],
-      "lk-matrix": [".cap"], "sq-map": ["#sel", ".cap"], "pz-ai": [".chart-src"], "mc-trend": [".hint", ".chart-src"], "tn-offseason": [".chart-src"], "tn-map": [".controls", ".anim", ".chart-src"],
+      "lk-matrix": [".cap"], "sq-map": ["#sel", ".cap"], "dc-map": [".replay", ".replay-row", ".chart-src"], "pz-ai": [".chart-src"], "mc-trend": [".hint", ".chart-src"], "tn-offseason": [".chart-src"], "tn-map": [".controls", ".anim", ".chart-src"],
       "bb-stops": [".bb-chips", ".bb-note", ".chart-src"], "bw-animals": [".controls", ".cstat", ".sec-p", ".chart-src", ".tbl"], "uf-rate": [".controls", ".cstat", ".sec-p", ".chart-src"], "cf-scatter": [".fp", ".chart-src"], "hk-dots": [".nB"], "ap-map": [".dchips", ".mcap"], "ap-c1": [".cap"], "ap-c2": [".cap"], "ap-c3": [".cap"], "ap-mapv": [".mcap"], "tc-year": [".replay .sl", ".chart-src"], "st-yard": [".replay", ".chart-src"], "ts-record": [".chart-src", ".replay-row"], "cr-c1": [".cap"], "cr-c2": [".cap"], "cr-c3": [".cap"], "cr-grid": [".cr-sort", ".chart-src", ".trophy"], "da-skulls": [".mag"], "ut-ts": [".ctl", ".replay-row", ".chart-src"]
     }[key] || (/^vm-/.test(key) ? [".chart-src", ".replay", ".replay-row", ".swipe"] : []); /*VMCTRL*/
     for (var c = 0; c < CTRL.length; c++) {
