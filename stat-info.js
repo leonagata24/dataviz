@@ -77,7 +77,9 @@
       ["How to read it", "It is wider than the confidence band, because individual cases vary far more than an average does."]
     ] },
     pval: { t: "p-value", s: [
-      ["What it does", "Measures how surprising the result would be if there were really no effect and only luck at work. Small (under about 0.05 by convention) means hard to explain by luck alone. Large means it could easily be luck."],
+      ["What it is", "A score from 0 to 1 for how surprising a gap would be if there were really no difference and only luck were at work. p = 0.026 means luck alone would produce a gap this big about 1 time in 40."],
+      ["What to look for", "Under about 0.05 (p = 0.01, p < 0.001): the gap is hard to explain by luck, so the comparison is called statistically significant. The smaller the p, the stronger the evidence. Above 0.05 (p = 0.30): the data can’t tell the groups apart, so don’t read the gap as real. When many comparisons are run at once, the bar gets stricter, so look for the adjusted p where one is shown."],
+      ["Check next", "Look at the size of the gap and its 95% range too. A significant p on a tiny gap may not matter, and a non-significant p on small groups often just means there is too little data to tell."],
       ["What it doesn’t say", "It is not the chance that the finding is wrong, and it doesn’t measure how big or important the effect is."]
     ] },
     r2: { t: "R²", s: [
@@ -98,10 +100,12 @@
     "rank-shuffling(?: test)?", "permutation tests?",
     "bootstrap\\w*(?: intervals?| ranges?)?",
     "logistic regression", "odds ratios?",
+    "(?:Holm-)?adjusted p(?![-\\w])",
     "Holm(?![a-z])(?:-corrected)?(?: correction)?",
     "least-squares",
     "confidence intervals?", "95% (?:interval|range)s?",
     "prediction (?:bands?|intervals?)",
+    "\\bp\\s*[=<>≤≈~](?:\\s*[0-9][0-9.]*[0-9]|\\s*$)",
     "\\bp-values?", "\\bR²", "\\br²"
   ].join("|") + ")", "gi");
 
@@ -119,6 +123,7 @@
     if (/^bootstrap/.test(s)) return "boot";
     if (/^logistic/.test(s)) return "logit";
     if (/^odds/.test(s)) return "or";
+    if (/adjusted p/.test(s) || /^p\s*[=<>≤≈~]/.test(s)) return "pval";
     if (/^holm/.test(s)) return "holm";
     if (/^least/.test(s)) return "ols";
     if (/^confidence|^95%/.test(s)) return "ci";
@@ -196,6 +201,14 @@
   var SKIP = "a,button,summary,svg,script,style,noscript,textarea,select,option,[data-noinfo],[contenteditable='true']";
   var done = new WeakSet();
 
+  // a table header or cell that is just "p" (or "adj. p")
+  function isPHead(n) { var p = n.parentElement; return !!p && /^T[HD]$/.test(p.tagName) && /^(?:adj\.? )?p$/i.test(n.nodeValue.trim()); }
+  function mkBtn(key) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "ii"; b.setAttribute("data-k", key); b.setAttribute("aria-expanded", "false");
+    b.setAttribute("aria-label", "What is " + TIPS[key].t + "? Explain in plain language"); b.textContent = "i";
+    return b;
+  }
   function scan(root) {
     if (!root || root.nodeType === 8) return;
     if (root.nodeType === 3) root = root.parentNode;
@@ -206,10 +219,11 @@
       var p = n.parentElement;
       if (!p || p.closest(SKIP)) continue;
       RE.lastIndex = 0;
-      if (RE.test(n.nodeValue)) nodes.push(n);
+      if (RE.test(n.nodeValue) || isPHead(n)) nodes.push(n);
     }
     nodes.forEach(function (t) {
       var s = t.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+      if (isPHead(t)) { done.add(t); t.parentNode.appendChild(mkBtn("pval")); return; }
       RE.lastIndex = 0;
       while ((m = RE.exec(s))) {
         var key = keyFor(m[0]); if (!key || !TIPS[key]) continue;
@@ -222,7 +236,12 @@
       }
       if (last === 0) { done.add(t); return; }
       var rest = document.createTextNode(s.slice(last)); done.add(rest); frag.appendChild(rest);
-      if (t.parentNode) t.parentNode.replaceChild(frag, t);
+      var host = t.parentNode, kids = frag.childNodes, lb = kids[kids.length - 2], mv = false;
+      // "p ≈ " followed by the number in its own element: put the icon after the number
+      if (lb && lb.className === "ii" && lb.previousSibling && /[=<>≤≈~]\s*$/.test(lb.previousSibling.nodeValue) && !/\S/.test(rest.nodeValue) && t.nextSibling && t.nextSibling.nodeType === 1) mv = true;
+      if (host) host.replaceChild(frag, t);
+      if (mv && host) host.insertBefore(lb, rest.nextSibling.nextSibling);
+      if (host && /^T[HD]$/.test(host.tagName) && /^\s*p\s*$/i.test(s.slice(last))) host.appendChild(mkBtn("pval"));
     });
   }
 
