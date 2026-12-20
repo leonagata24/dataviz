@@ -4,18 +4,20 @@
 (function () {
 "use strict";
 const CFG = window.VMAP;
+const QMODE = /[?&]view=questions/.test(location.search) && !!window.PugQuiz; /* the Questions view: the quiz instead of the map */
+let bgm = null;
 if (CFG.bg && !CFG.home) { const st = document.createElement("style"); st.textContent = "html,body{background-image:url(\"" + CFG.bg.img + "\") !important;background-position:" + (CFG.bg.pos || "center") + " !important;background-size:cover !important}"; document.head.appendChild(st); }
 if (CFG.home) document.documentElement.classList.add("home-map");
 document.body.insertAdjacentHTML("afterbegin", `
-${CFG.home ? `<header class="hdr"><a class="hlogo" href="../"><img src="../pug-rock.png" alt=""><span class="ht"><b>The Pugs’ Data Viz Studies</b><i class="htag"><strong>The Pug factor:</strong> the right amount of random thinking and creativity that makes life and data a lot more interesting.</i></span></a><span class="hnote">${CFG.homeNote || ""}</span><span class="hview" role="group" aria-label="Home page view"><a href="../map/" aria-current="page">Visual</a><a href="../?view=cards" id="vcards" onclick="try{localStorage.setItem('pug-home-view','cards')}catch(e){}">Cards</a></span></header>` : `<div class="bar">
+${CFG.home ? `<header class="hdr"><a class="hlogo" href="../"><img src="../pug-rock.png" alt=""><span class="ht"><b>The Pugs’ Data Viz Studies</b><i class="htag"><strong>The Pug factor:</strong> the right amount of random thinking and creativity that makes life and data a lot more interesting.</i></span></a><span class="hnote">${CFG.homeNote || ""}</span><span class="hview" role="group" aria-label="Home page view"><a href="../map/" id="vvis"${QMODE ? "" : ' aria-current="page"'}>Visual</a><a href="../?view=cards" id="vcards" onclick="try{localStorage.setItem('pug-home-view','cards')}catch(e){}">Cards</a><a href="../map/?view=questions" id="vq"${QMODE ? ' aria-current="page"' : ""}>Questions</a></span></header>` : `<div class="bar">
   <a class="home" href="https://leonagata24.github.io/dataviz/">The Pugs’ Data Viz Studies</a>
   <span class="ttl"><b>${CFG.title}</b> · ${CFG.eyebrow}</span>
   ${CFG.home ? `<div class="vt"><span class="note">${CFG.homeNote || ""}</span></div>` : `<div class="vt">
-    <span class="seg" role="group" aria-label="Page view"><a href="../" id="go-words">Words</a><a href="./" aria-current="page">Visual</a></span>
-    <span class="note"><b>Words</b> has detailed explanations. <b>Visual</b> is mostly charts and headlines.</span>
+    <span class="seg" role="group" aria-label="Page view"><a href="../" id="go-words">Words</a><a href="./"${QMODE ? "" : ' aria-current="page"'}>Visual</a><a href="./?view=questions"${QMODE ? ' aria-current="page"' : ""}>Questions</a></span>
+    <span class="note"><b>Words</b> has detailed explanations. <b>Visual</b> is mostly charts and headlines. <b>Questions</b> tests what you remember.</span>
   </div>`}
 </div>
-${CFG.summary && !CFG.home ? `<aside class="sum" id="sum" aria-label="About this study"><b>About this study</b><span>${CFG.summary}</span></aside>` : ""}`}
+${CFG.summary && !CFG.home ? `<details class="sum" id="sum"><summary>About this study</summary><span>${CFG.summary}</span></details>` : ""}`}
 
 ${CFG.home ? `<div class="mtools" id="mtools"><div class="msearch"><input id="msq" type="search" placeholder="Search studies and charts…" aria-label="Search studies and charts" autocomplete="off" spellcheck="false"><ul id="mres" class="mres" hidden></ul></div><div class="mchips" id="mchips" role="group" aria-label="Zoom to a theme"></div></div>` : ""}
 ${CFG.footer ? `<footer class="hfoot">${CFG.footer}</footer>` : ""}
@@ -59,6 +61,8 @@ if (CFG.video && !CFG.home) {
   document.body.appendChild(d);
 }
 if (!CFG.home) { try { localStorage.setItem("pug-view", "visual"); } catch (e) {} document.getElementById("go-words").addEventListener("click", () => { try { localStorage.setItem("pug-view", "words"); } catch (e) {} }); }
+if (QMODE) { initMusic(); PugQuiz.page(CFG); return; }
+const PW = CFG.home ? 5.2 : 4.6, PH = PW / 2; /* chart width in world units, and half of it */
 const NODES = CFG.nodes; NODES.forEach((n) => { n.img = n.img || n.id; });
 const EDGES = CFG.edges.map((e) => [e[0], e[1], e[2], e[3], e[4]]);
 const byId = {}; NODES.forEach((n, i) => { n.i = i; byId[n.id] = n; });
@@ -85,6 +89,59 @@ function layout() {
   const c = P.reduce((a, p) => a.add(p), new THREE.Vector3()).multiplyScalar(1 / P.length);
   P.forEach((p, i) => { p.sub(c); NODES[i].pos = p; });
   if (CFG.positions) NODES.forEach((n) => { const q = CFG.positions[n.id]; if (q) n.pos = new THREE.Vector3(q[0], q[1], q[2]); });
+  if (!CFG.home) ringOrder();
+}
+
+/* The middle of the picture stays clear (the background has something to see there). On a study map the charts sit on a ring around it:
+   the spring layout only decides the ORDER around the ring, so linked charts stay neighbours. The ring is sized to the screen. */
+const ZONE = { x: 0, y: 0, a: 0, b: 0, on: true };
+function zoneBox() {
+  const W = innerWidth, H = innerHeight, ph = W <= 700;
+  ZONE.x = W * .5; ZONE.y = H * (ph ? .52 : .51); ZONE.a = Math.max(72, Math.min(150, W * .11)); ZONE.b = ph ? Math.max(50, Math.min(62, H * .08)) : Math.max(55, Math.min(96, H * .1));
+}
+function ringMargin() { /* pixels kept free above and below the ring: the title bar with the About pill, or the hint line, whichever is taller */
+  const b = document.querySelector(".bar"), m = document.querySelector(".sum"), top = Math.max(b ? b.getBoundingClientRect().bottom : 60, m ? m.getBoundingClientRect().bottom : 0);
+  return Math.max(top + 6, 56);
+}
+function ringOrder() {
+  ZONE.flat = false; const e = axes(); NODES.forEach((n) => { n.ang = Math.atan2(n.pos.dot(e[1]), n.pos.dot(e[0])); });
+  NODES.slice().sort((p, q) => p.ang - q.ang).forEach((n, i) => { n.slot = i; });
+  ZONE.flat = true; ringPlace();
+}
+function ringPlace() {
+  const N = NODES.length; if (!N || CFG.home) return; zoneBox();
+  const vw = innerWidth, vh = Math.max(260, 2 * Math.min(ZONE.y - ringMargin(), innerHeight - 56 - ZONE.y)), asp = vw / vh, port = asp < 1;
+  const fa = ZONE.a / vw, fb = ZONE.b / vh, gap = .75;
+  const hh = NODES.map((n) => PH * (n.aspect || .8) * (n.sz || 1)), hwA = NODES.map((n) => PH * (n.sz || 1)), mh = Math.max.apply(null, hh), hwm = Math.max.apply(null, hwA);
+  const lin = (n, a, b) => Array.from({ length: n }, (_, i) => (n === 1 ? (a + b) / 2 : a + (b - a) * i / (n - 1)));
+  /* A frame: a row along the top, a row along the bottom, the rest down the two sides, so the corners are used and the middle stays open.
+     Every split of the charts into those four runs is tried, and the one that lets the charts print largest on this screen wins. */
+  function solve(nT, nB, nR, nL) {
+    for (let k = 1; k < 90; k += .12) {
+      const Y = k, X = k * Math.max(asp, port ? .6 : asp), P = [];
+      lin(nT, -X, X).forEach((x) => P.push([x, Y]));
+      lin(nR + 2, Y, -Y).slice(1, -1).forEach((y) => P.push([X, y]));
+      lin(nB, X, -X).forEach((x) => P.push([x, -Y]));
+      lin(nL + 2, -Y, Y).slice(1, -1).forEach((y) => P.push([-X, y]));
+      const Wt = 2 * (X + hwm), Ht = 2 * (Y + mh), za = fa * Wt, zb = fb * Ht; let ok = true;
+      for (let a = 0; a < N && ok; a++) {
+        if (Math.hypot(Math.max(Math.abs(P[a][0]) - hwA[a], 0) / za, Math.max(Math.abs(P[a][1]) - hh[a], 0) / zb) < 1.3) ok = false;
+        for (let b = a + 1; b < N && ok; b++) if (Math.abs(P[a][0] - P[b][0]) < hwA[a] + hwA[b] + gap && Math.abs(P[a][1] - P[b][1]) < hh[a] + hh[b] + gap) ok = false;
+      }
+      if (ok) return { P, score: Math.min(vw / Wt, vh / Ht) };
+    }
+    return null;
+  }
+  let best = null;
+  for (let nT = 1; nT <= N; nT++) for (let nB = Math.max(1, nT - 1); nB <= nT && nT + nB <= N; nB++) {
+    const side = N - nT - nB; if (N > 3 && nT < 2) continue;
+    for (let nR = Math.floor(side / 2); nR <= Math.ceil(side / 2); nR++) {
+      const r = solve(nT, nB, nR, side - nR); if (r && (!best || r.score > best.score + 1e-9)) best = r;
+    }
+  }
+  const P = best.P;
+  NODES.forEach((n) => { const q = P[n.slot]; n.pos = new THREE.Vector3(q[0], q[1], 0); if (n.base) n.base.copy(n.pos); });
+  if (typeof EDGES !== "undefined" && EDGES.length && EDGES[0].cyl) EDGES.forEach(placeEdge);
 }
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -125,8 +182,8 @@ function textureFor(n) {
     ctx.fillStyle = ink; ctx.font = "700 52px Sora, system-ui, sans-serif"; ctx.textBaseline = "top";
     lines.forEach((l, k) => ctx.fillText(l, pad, pad + k * 64));
     if (im) ctx.drawImage(im, pad, hh, cw, ih);
-    tex.needsUpdate = true; n.aspect = H / W;
-    if (n.mesh) { n.mesh.scale.set(1, n.aspect, 1); refit(); }
+    tex.needsUpdate = true; n.aspect = H / W; n.sz = Math.min(1, 1 / n.aspect); /* a tall chart is drawn narrower, so none of them runs away with the screen */
+    if (n.mesh) { n.mesh.scale.set(n.sz, n.aspect * n.sz, 1); refit(); }
   };
   n.aspect = .8; draw(null);
   img.onload = () => draw(img); img.src = `${n.img}-${dark ? "dark" : "light"}.webp`;
@@ -150,25 +207,27 @@ function labelSprite(text) {
   const t = new THREE.CanvasTexture(cv), sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false }));
   const LK = innerWidth <= 700 ? 1.3 : 1.2; sp.scale.set(LK * 2.6 * CW / 520, LK * 2.6 * 96 / 520, 1); return sp;
 }
+function placeEdge(e) {
+  const full = e.b.pos.clone().sub(e.a.pos), trim = Math.min(2.6, full.length() * .3), u = full.clone().normalize();
+  const a = e.a.pos.clone().addScaledVector(u, trim), b = e.b.pos.clone().addScaledVector(u, -trim), dir = b.clone().sub(a), len = dir.length();
+  e.len = len; e.dirv = dir.clone().normalize(); e.cyl.scale.set(e.r, len, e.r); e.cyl.position.copy(a).add(b).multiplyScalar(.5); if (!CFG.home) e.cyl.position.z = -.12; /* behind the charts */
+  e.cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize()); e.lab.position.copy(e.cyl.position);
+}
 function build() {
   scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x15100c, 40, 130);
   camera = new THREE.PerspectiveCamera(42, 1, .1, 200);
   meshGroup = new THREE.Group(); scene.add(meshGroup);
   NODES.forEach((n) => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 4.4), new THREE.MeshBasicMaterial({ map: textureFor(n), transparent: true }));
-    m.scale.set(1, n.aspect, 1); m.position.copy(n.pos); m.userData.n = n; n.mesh = m; n.base = n.pos.clone(); meshGroup.add(m); planes.push(m);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(PW, PW), new THREE.MeshBasicMaterial({ map: textureFor(n), transparent: true }));
+    m.scale.set(n.sz || 1, n.aspect * (n.sz || 1), 1); m.position.copy(n.pos); m.userData.n = n; n.mesh = m; n.base = n.pos.clone(); meshGroup.add(m); planes.push(m);
   });
   EDGES.forEach((e) => {
-    const full = e.b.pos.clone().sub(e.a.pos), trim = Math.min(2.6, full.length() * .3), u = full.clone().normalize();
-    const a = e.a.pos.clone().addScaledVector(u, trim), b = e.b.pos.clone().addScaledVector(u, -trim), dir = b.clone().sub(a), len = dir.length();
     const r = .008 + .03 * e.s, col = new THREE.Color().setHSL(.1, .75, .45 + .15 * e.s);
     const cyl = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 10, 1, true), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .3 + .5 * e.s, depthWrite: false }));
-    cyl.scale.set(r, len, r); cyl.position.copy(a).add(b).multiplyScalar(.5);
-    cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize()); scene.add(cyl);
-    const sp = labelSprite(e.label); sp.position.copy(cyl.position); sp.renderOrder = 5; scene.add(sp);
-    
+    e.r = r; scene.add(cyl);
+    const sp = labelSprite(e.label); sp.renderOrder = 5; scene.add(sp);
+    e.cyl = cyl; e.lab = sp; e.op = cyl.material.opacity; placeEdge(e);
   });
-  (CFG.clusters || []).forEach((c) => { const sp = clusterSprite(c.text); sp.position.set(c.pos[0], c.pos[1], c.pos[2]); scene.add(sp); });
   fitHome(true);
   controls = new THREE.OrbitControls(camera, canvas);
   controls.enableDamping = true; controls.dampingFactor = .08; controls.enablePan = false; controls.rotateSpeed = .7; controls.zoomSpeed = .8;
@@ -179,6 +238,7 @@ function build() {
 /* Frame the whole map: look straight at the plane the charts spread over most, with the longest side across the longer side of the screen. */
 const home0 = { target: new THREE.Vector3(), pos: new THREE.Vector3() };
 function axes() {
+  if (!CFG.home && ZONE.flat) { const L = innerWidth >= innerHeight; return L ? [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)] : [new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1)]; }
   const C = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; NODES.forEach((n) => { const v = [n.pos.x, n.pos.y, n.pos.z]; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) C[i][j] += v[i] * v[j]; });
   const mul = (v) => new THREE.Vector3(C[0][0] * v.x + C[0][1] * v.y + C[0][2] * v.z, C[1][0] * v.x + C[1][1] * v.y + C[1][2] * v.z, C[2][0] * v.x + C[2][1] * v.y + C[2][2] * v.z);
   let e1 = new THREE.Vector3(1, .3, .2); for (let i = 0; i < 60; i++) e1 = mul(e1).normalize();
@@ -188,9 +248,10 @@ function axes() {
 function fitHome(initial) {
   const [e1, e2, e3] = axes(), w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight, asp = w / h, portrait = asp < 1, t = Math.tan(camera.fov * Math.PI / 360);
   let h1 = 0, h2 = 0; NODES.forEach((n) => { h1 = Math.max(h1, Math.abs(n.pos.dot(e1))); h2 = Math.max(h2, Math.abs(n.pos.dot(e2))); });
-  const along = portrait ? e1 : e2, across = portrait ? e2 : e1, hy = (portrait ? h1 : h2) + 2.3, hx = (portrait ? h2 : h1) + 2.6;
-  const dir = e3.clone().addScaledVector(across, .22).addScaledVector(along, .12).normalize();
+  const along = portrait ? e1 : e2, across = portrait ? e2 : e1, hy = (portrait ? h1 : h2) + PH + .1, hx = (portrait ? h2 : h1) + PH + .3;
+  const dir = e3.clone().addScaledVector(across, CFG.home ? .22 : .07).addScaledVector(along, CFG.home ? .12 : .05).normalize();
   /* back the camera off until every chart's four corners sit inside the screen (perspective makes near charts bigger, so this is measured, not guessed) */
+  zoneBox(); const ylim = CFG.home ? 1 : Math.max(.4, Math.min(ZONE.y - ringMargin(), innerHeight - 56 - ZONE.y) / (h / 2));
   const tmp = new THREE.PerspectiveCamera(camera.fov, asp, .1, 800); tmp.up.copy(along);
   let d = Math.max(hy / t, hx / (t * asp)) * .8;
   for (let k = 0; k < 90; k++) {
@@ -198,8 +259,8 @@ function fitHome(initial) {
     const r = new THREE.Vector3().setFromMatrixColumn(tmp.matrixWorld, 0), u = new THREE.Vector3().setFromMatrixColumn(tmp.matrixWorld, 1);
     let ok = true;
     for (const n of NODES) for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
-      const q = n.pos.clone().addScaledVector(r, sx * 2.3).addScaledVector(u, sy * 2.3 * (n.aspect || .8)).project(tmp);
-      if (Math.abs(q.x) > .94 || q.y > .8 || q.y < -.86) ok = false;
+      const q = n.pos.clone().addScaledVector(r, sx * PH * (n.sz || 1)).addScaledVector(u, sy * PH * (n.aspect || .8) * (n.sz || 1)).project(tmp);
+      if (CFG.home ? (Math.abs(q.x) > .94 || q.y > .8 || q.y < -.86) : (Math.abs(q.x) > .96 || Math.abs(q.y) > ylim)) ok = false;
     }
     if (ok) break; d *= 1.04;
   }
@@ -208,8 +269,9 @@ function fitHome(initial) {
   home.pos = dir.multiplyScalar(d * (CFG.homeZoom || 1));
   if (initial) camera.up.copy(along);
 }
-function refit() { if (!current && !tween && !moved) { fitHome(); camera.position.copy(home.pos); controls.target.copy(home.target); } }
+function refit() { if (!CFG.home) { ringPlace(); } if (!current && !tween && !moved) { fitHome(); camera.position.copy(home.pos); controls.target.copy(home.target); } }
 function resize() {
+  if (!CFG.home) ringPlace(); zoneBox();
   const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(w, h, false);
   camera.aspect = w / h; camera.updateProjectionMatrix();
   if (!current && !tween && !moved) { fitHome(); camera.position.copy(home.pos); controls.target.copy(home.target); }
@@ -225,7 +287,7 @@ function fly(toPos, toTarget, ms, done) {
   } };
 }
 function distFor(n) { /* distance that makes the chart fill most of the view */
-  const w = 4.4, hgt = 4.4 * n.aspect, v = 2 * Math.tan(camera.fov * Math.PI / 360), fitW = w / (.78 * v * camera.aspect), fitH = hgt / (.7 * v);
+  const w = PW, hgt = PW * n.aspect, v = 2 * Math.tan(camera.fov * Math.PI / 360), fitW = w / (.78 * v * camera.aspect), fitH = hgt / (.7 * v);
   return Math.max(Math.max(fitW, fitH), 4.2);
 }
 let lastFocus = null, moved = false;
@@ -273,7 +335,7 @@ function buildActs(n) {
   if (ANIMK.replay.indexOf(k) >= 0) mk("rep", "\u21BB Replay", () => { try { fw().postMessage({ type: "pug-replay" }, "*"); } catch (e) {} });
 }
 // Home page background music: starts by itself (as soon as the browser allows), loops, and has a play/stop button.
-let bgm = null;
+function initMusic() {
 if (CFG.home && CFG.music) {
   const au = new Audio(CFG.music); au.loop = true; au.volume = .55; au.preload = "auto";
   let userOff = false, yielded = false; try { userOff = sessionStorage.getItem("pug-bgm") === "off"; } catch (e) {}
@@ -289,6 +351,8 @@ if (CFG.home && CFG.music) {
   document.addEventListener("visibilitychange", () => { if (document.hidden) au.pause(); else start(); });
   bgm = { pause: () => { yielded = true; au.pause(); }, resume: () => { yielded = false; start(); } };
 }
+}
+initMusic();
 addEventListener("message", (e) => {
   const fr = $("#fr"); if (!fr || e.source !== fr.contentWindow || !e.data) return;
   if (bgm && (e.data.type === "pug-sound" || e.data.type === "pug-music-state")) { e.data.on ? bgm.pause() : bgm.resume(); }
@@ -358,9 +422,10 @@ addEventListener("resize", () => { fitK = 1; userK = null; lastHZ = 0; applyFit(
 
 /* home map: theme chips (zoom to a theme) + open search over studies and the charts inside them */
 let activeTheme = null, searchIdx = null;
-function dimTo(match) { NODES.forEach((n) => { n.mesh.material.opacity = !match || match(n) ? 1 : .18; n.mesh.material.needsUpdate = true; }); }
+function dimTo(match) { NODES.forEach((n) => { n.userOp = !match || match(n) ? 1 : .18; }); }
 function flyToTheme(t) {
   if (current || tween) return; moved = true; activeTheme = t;
+  try { sessionStorage.setItem("pug-home-cat", t || ""); } catch (e) {} const vq = $("#vq"); if (vq) vq.href = "../map/?view=questions" + (t ? "&cat=" + encodeURIComponent(t) : ""); /* the Questions view keeps the category */
   document.querySelectorAll("#mchips button").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.t || null) === t || (!b.dataset.t && !t))));
   if (!t) { dimTo(null); fly(home.pos.clone(), home.target.clone(), 700); moved = false; return; }
   const m = NODES.filter((n) => n.theme === t); dimTo((n) => n.theme === t);
@@ -372,6 +437,9 @@ function flyToTheme(t) {
 if (CFG.home) {
   const chips = $("#mchips"), themes = []; NODES.forEach((n) => { if (n.theme && themes.indexOf(n.theme) < 0) themes.push(n.theme); });
   [["All", ""]].concat(themes.map((t) => [t, t])).forEach(([label, t]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.dataset.t = t; b.setAttribute("aria-pressed", String(!t)); b.addEventListener("click", () => flyToTheme(t || null)); chips.appendChild(b); });
+  const q0 = new URLSearchParams(location.search).get("cat"), q1 = (() => { try { return sessionStorage.getItem("pug-home-cat") || ""; } catch (e) { return ""; } })();
+  if (q1) { const vq = $("#vq"); if (vq) vq.href = "../map/?view=questions&cat=" + encodeURIComponent(q1); }
+  if (q0 && themes.indexOf(q0) >= 0) setTimeout(() => flyToTheme(q0), 1300);
   const q = $("#msq"), res = $("#mres");
   const norm = (x) => (x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const load = () => { if (searchIdx || !CFG.search) return; searchIdx = []; fetch(CFG.search).then((r) => r.json()).then((j) => { searchIdx = j; if (q.value) run(); }).catch(() => {}); };
@@ -400,7 +468,7 @@ if (CFG.home) {
 function placeSum() {
   const b = $(".bar"), m = $("#sum"); if (b && m) m.style.top = b.offsetHeight + "px";
   // On phones the summary box would sit on top of the charts, so the map starts below it instead.
-  const off = b && m && innerWidth <= 700 && !CFG.home ? Math.ceil(m.getBoundingClientRect().bottom + 4) : 0;
+  const off = 0;
   // While the phone video plays, the map also stops above the small player so nothing is hidden behind it.
   const dk = document.querySelector(".vdock.openv"), sb = dk && !CFG.home ? Math.max(0, Math.ceil(innerHeight - dk.getBoundingClientRect().top + 6)) : 0;
   if (off !== placeSum.off || sb !== placeSum.sb) { placeSum.off = off; placeSum.sb = sb; const rs = document.documentElement.style; rs.setProperty("--st", off + "px"); rs.setProperty("--sb", sb + "px"); if (renderer && camera) resize(); }
@@ -420,7 +488,7 @@ $("#mzfit").addEventListener("click", () => { if (current) return; if (CFG.home 
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let down = null;
 function pick(ev) {
   const r = canvas.getBoundingClientRect(); mouse.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
-  ray.setFromCamera(mouse, camera); const hit = ray.intersectObjects(planes, false)[0]; return hit ? hit.object.userData.n : null;
+  ray.setFromCamera(mouse, camera); const hit = ray.intersectObjects(planes.filter((m) => m.visible), false)[0]; return hit ? hit.object.userData.n : null;
 }
 function wire() {
   canvas.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; spinHold = true; moved = true; });
@@ -436,17 +504,45 @@ function wire() {
   canvas.addEventListener("pointerleave", () => { hovered = null; $("#tip").style.opacity = 0; });
   addEventListener("resize", resize);
 }
+const EORD = EDGES.slice().sort((a, b) => b.s - a.s);
+let CR = null; const _p = new THREE.Vector3();
+const sstep = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+function px(p) { _p.copy(p).project(camera); return [CR.left + (_p.x + 1) / 2 * CR.width, CR.top + (1 - _p.y) / 2 * CR.height]; }
+function pxPerUnit(p) { const r = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), a = px(p), b = px(p.clone().add(r)); return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+function zRect(cx, cy, hw, hh) { const dx = Math.max(Math.abs(cx - ZONE.x) - hw, 0) / ZONE.a, dy = Math.max(Math.abs(cy - ZONE.y) - hh, 0) / ZONE.b; return sstep(.3, .9, Math.hypot(dx, dy)); }
+function zSeg(a, b) { let f = 1; for (let i = 0; i <= 14; i++) { const t = i / 14, x = (a[0] + (b[0] - a[0]) * t - ZONE.x) / ZONE.a, y = (a[1] + (b[1] - a[1]) * t - ZONE.y) / ZONE.b; f = Math.min(f, sstep(.9, 1.4, Math.hypot(x, y))); } return f; }
+let swayA = null;
 function loop(now) {
   requestAnimationFrame(loop);
   if (tween) tween.run(now);
   controls.autoRotate = !reduce && !current && !tween && !spinHold; // keeps turning slowly after drags, zooms and fly-tos
+  if (!CFG.home && controls.autoRotate) { const az = controls.getAzimuthalAngle(); if (swayA == null) swayA = az; if (az - swayA > .32) controls.autoRotateSpeed = -Math.abs(controls.autoRotateSpeed); else if (az - swayA < -.32) controls.autoRotateSpeed = Math.abs(controls.autoRotateSpeed); } // a study map sways, so its ring never turns edge-on
   controls.update();
   const t = now / 1000;
+  const clear = !current && ZONE.on;
+  if (clear) { zoneBox(); camera.updateMatrixWorld(); CR = canvas.getBoundingClientRect(); }
   NODES.forEach((n) => {
     const m = n.mesh; m.quaternion.copy(camera.quaternion);
     const bob = reduce || current ? 0 : Math.sin(t * .6 + n.i * 1.7) * .09; m.position.set(n.base.x, n.base.y + bob, n.base.z);
-    const sc = n === hovered && !current ? 1.07 : 1; m.scale.set(sc, n.aspect * sc, 1);
-    m.material.opacity = current && n !== current ? .35 : 1;
+    const sc = (n === hovered && !current ? 1.07 : 1) * (n.sz || 1); m.scale.set(sc, n.aspect * sc, 1);
+    n.zf = 1;
+    if (clear) { m.updateMatrixWorld(); const c = px(m.position), r = pxPerUnit(m.position); n.sr = [c[0], c[1], PH * sc * r, PH * n.aspect * sc * r]; n.zf = zRect(c[0], c[1], n.sr[2], n.sr[3]); }
+    m.material.opacity = (current && n !== current ? .35 : (n.userOp == null ? 1 : n.userOp)) * n.zf; m.visible = m.material.opacity > .01;
+  });
+  const taken = [];
+  EORD.forEach((e) => {
+    let f = 1;
+    if (clear) { const a = px(e.a.mesh.position), b = px(e.b.mesh.position); f = zSeg(a, b); }
+    let lf = f;
+    if (clear && !CFG.home) { /* on a study map a connector label shows only where it sits in clear space between charts */
+      const c = px(e.lab.position), r = pxPerUnit(e.lab.position), lw = e.lab.scale.x * r * .42, lh = e.lab.scale.y * r * .3;
+      for (const n of NODES) if (n.zf > .3 && n.sr && Math.abs(c[0] - n.sr[0]) < lw + n.sr[2] - 3 && Math.abs(c[1] - n.sr[1]) < lh + n.sr[3] - 3) { lf = 0; break; }
+    }
+    if (clear && lf > .3) { /* two labels never sit on top of each other: the stronger link keeps its label */
+      const c = px(e.lab.position), r = pxPerUnit(e.lab.position), lw = e.lab.scale.x * r * .42, lh = e.lab.scale.y * r * .34;
+      if (taken.some((t) => Math.abs(c[0] - t[0]) < lw + t[2] && Math.abs(c[1] - t[1]) < lh + t[3])) lf = 0; else taken.push([c[0], c[1], lw, lh]);
+    }
+    e.cyl.material.opacity = e.op * f; e.cyl.visible = f > .02; e.lab.material.opacity = lf; e.lab.visible = lf > .02;
   });
   renderer.render(scene, camera);
 }
@@ -455,7 +551,7 @@ if (!renderer || typeof THREE === "undefined") {
   $("#fallback").style.display = "block"; canvas.style.display = "none"; $("#hint").style.display = "none";
 } else {
   build(); wire(); requestAnimationFrame(loop);
-  const h = location.hash.slice(1) || CFG.start || ""; if (byId[h]) setTimeout(() => openNode(byId[h]), 600);
+  const h = location.hash.slice(1) || (CFG.home && /[?&]cat=/.test(location.search) ? "" : CFG.start || ""); if (byId[h]) setTimeout(() => openNode(byId[h]), 600);
 }
 
 })();

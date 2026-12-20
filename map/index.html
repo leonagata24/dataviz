@@ -371,11 +371,11 @@ function add(src){return new Promise(function(ok){var s=document.createElement("
     const a = ti / all.length * Math.PI * 2, cx = Math.cos(a) * 15, cz = Math.sin(a) * 15, cy = (ti % 2 ? 1.4 : -1.4);
     TH[t].forEach(function(id, mi, mem){ const b = mi / mem.length * Math.PI * 2 + a, r = 3.9; positions[id] = [cx + Math.cos(b) * r, cy + (mi - 1) * 1.1, cz + Math.sin(b) * r]; });
   });
-  const clusters = Object.keys(TH).map(function(t){ const ids = TH[t], p = ids.map(function(id){return positions[id];}); const cx = p.reduce(function(a,q){return a+q[0];},0)/p.length, cz = p.reduce(function(a,q){return a+q[2];},0)/p.length, my = Math.max.apply(null,p.map(function(q){return q[1];})); return { text: t, pos: [cx, p.reduce(function(a,q){return a+q[1];},0)/p.length, cz] }; });
-  window.VMAP = { music: "../home-rainbow.m4a", homeZoom: 0.5, search: "search.json", footer: FOOTER, positions: positions, clusters: clusters, home: true, spread: 1.1, title: "All studies", eyebrow: STUDIES.length + " studies, mapped by theme", backLabel: "See all studies →", start: today ? today.u.replace("/", "") : "", nodes: nodes, edges: EDGES };
+  window.VMAP = { music: "../home-rainbow.m4a", homeZoom: 0.5, search: "search.json", footer: FOOTER, positions: positions, home: true, spread: 1.1, title: "All studies", eyebrow: STUDIES.length + " studies, mapped by theme", backLabel: "See all studies →", start: today ? today.u.replace("/", "") : "", nodes: nodes, edges: EDGES };
   await add("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js");
   await add("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js");
-  await add("../visual-map.js?v=25");
+  await add("../questions.js?v=1");
+  await add("../visual-map.js?v=26");
   await add("../analytics.js");
 })();
 </script>
