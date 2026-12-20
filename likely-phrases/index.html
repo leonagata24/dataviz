@@ -102,7 +102,7 @@ html, body { overflow-x: hidden; }
 .mx-scroll { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
 .mx-scroll svg { min-width: 620px; }
 .mx-scroll svg#c5 { min-width: 600px; }
-html.pug-embed .mx-scroll svg, html.pug-embed .mx-scroll svg#c5 { min-width: 0; }
+@media (min-width: 700px) { html.pug-embed .mx-scroll svg, html.pug-embed .mx-scroll svg#c5 { min-width: 0; } }
 html.pug-embed .mx-scroll { overflow: visible; }
 svg text { font-family: var(--disp); }
 svg .mono { font-family: var(--mono); }
@@ -111,7 +111,7 @@ html.pug-embed .replay { display: none; }
 .tip.on { opacity: 1; }
 </style>
 <link rel="stylesheet" href="../pug-header.css">
-<script src="../visual-toggle.js?v=2"></script><script src="../embed.js?v=16"></script><script defer src="../analytics.js"></script><script defer src="../stat-info.js?v=2"></script><script defer src="../feedback.js?v=2"></script>
+<script src="../visual-toggle.js?v=2"></script><script src="../embed.js?v=27"></script><script defer src="../analytics.js"></script><script defer src="../stat-info.js?v=2"></script><script defer src="../feedback.js?v=2"></script>
 </head>
 <body>
 <div class="wrap">
@@ -168,7 +168,7 @@ html.pug-embed .replay { display: none; }
     <p>The chart pits “Likely” against each of the other 18 phrases. Where the dot and its whisker sit entirely right of the 50% line, “Likely” wins that matchup; entirely left, it loses; spanning the line, the data cannot call it. Only <b>Probable</b> lands in the tie. “Very Good Chance” beats “Likely” 64% of the time (145 of 403 picked “Likely”), and “Probable” loses to it even more often (182 of 256 picked “Very Good Chance”, 71%), so the three sit side by side, in one band on the ladder in Card III.</p>
     <div class="card">
       <div class="legend" id="lg1"></div>
-      <svg id="c1" role="img" aria-label="Dot plot of the share of people who picked Likely over each of the other 18 phrases, with 95 percent ranges"></svg>
+      <div class="mx-scroll"><svg id="c1" role="img" aria-label="Dot plot of the share of people who picked Likely over each of the other 18 phrases, with 95 percent ranges"></svg></div>
       <p class="cap">Source: pairwise comparisons file (Zenodo 18750055, article by Adam Kucharski). Share of respondents choosing “Likely” as the higher probability, per matchup, with 95% Wilson ranges. Each matchup has 127 to 573 answers; n is printed on the right.</p>
     </div>
     <p class="pen">The pugs would like it noted that “Likely” and “Probable” have never once been seen sharing a treat.</p>
@@ -180,7 +180,7 @@ html.pug-embed .replay { display: none; }
     <p>A 53/47 split can mean one of two things: everyone is unsure and guessing, or people hold firm but different views. Repeat answers tell them apart. Comparing each person’s two answers with the crowd split, roughly <b>60%</b> of the variation on “Likely” vs “Probable” is steady differences between people (95% range 46% to 74%), and across the 15 pairings with the closest splits it is about <b>72%</b> (66% to 79%). The rest is wavering. The less lopsided the crowd on a pair, the more people changed their answer, but even in the closest pairs only about one in seven did. “Likely” vs “Probable” has the most changed answers of any pair (23 of 116) and the highest rate among pairs repeated at least 40 times, 20%, above every grouped bar. Two cautions: the repeat came nine questions later, so some people may have remembered their first answer, which inflates the between-people share (read both figures as upper limits); and the repeated pair was not drawn evenly across pairings (see the audit), so the grouped bars lean on the pairings repeated most.</p>
     <div class="card">
       <div class="legend" id="lg2"></div>
-      <svg id="c2" role="img" aria-label="Bar chart of the share of people who changed their answer on a repeated pair, by how lopsided the crowd was on that pair"></svg>
+      <div class="mx-scroll"><svg id="c2" role="img" aria-label="Bar chart of the share of people who changed their answer on a repeated pair, by how lopsided the crowd was on that pair"></svg></div>
       <p class="cap">Source: pairwise comparisons file. Each of 5,174 respondents saw their first pair again as their tenth, with the phrases swapped. Bars: share who picked the other phrase the second time, with 95% Wilson ranges. Crowd split measured on all answers to that pair.</p>
     </div>
   </section>
@@ -191,7 +191,7 @@ html.pug-embed .replay { display: none; }
     <p>The ladder shows each phrase’s strength score, estimated from all its matchups at once, with a 95% range from 1,000 resamples of respondents. Scores are on a relative scale: 0 is the average phrase, and a gap of 1 means the higher phrase wins about three of four comparisons. It is a ranking, not a percentage. The ranges say where the order is solid (ranks 1 to 4, and 18 and 19) and where it is not: <b>Likely and Probable</b> share ranks 5 and 6, <b>Might Happen and Could Happen</b> share 11 and 12, <b>Chances are Slight and Little Chance</b> share 14 and 15, and <b>Improbable and Remote Chance</b> share 16 and 17.</p>
     <div class="card" id="ladder-card">
       <div class="legend" id="lg3"></div>
-      <svg id="c3" role="img" aria-label="Ranked ladder of 19 probability phrases with strength scores and 95 percent ranges, grouped into nine bands"></svg>
+      <div class="mx-scroll"><svg id="c3" role="img" aria-label="Ranked ladder of 19 probability phrases with strength scores and 95 percent ranges, grouped into nine bands"></svg></div>
       <p class="cap">Source: pairwise comparisons file. Bradley–Terry strength scores fitted to all 51,740 answers; ranges are the 2.5th to 97.5th percentiles of 1,000 bootstrap resamples of respondents. Shaded bands group neighboring phrases so that no pair inside a band is ordered the same way by 75% or more of people (nine groups). The rule is a judgment call.</p>
     </div>
     <p>The rule: a band may hold neighbors on the ladder only if every pair inside it is ordered the same way by fewer than 75% of people, and the pugs use the fewest bands that satisfy it. Any bar from 75% to 85% gives <b>nine</b> groups; a looser 90% bar gives seven. The four crisp phrases (“Will Happen”, “Almost Certain”, “Highly Likely”, “Almost No Chance”) stand alone. “Likely” and “Probable” share a band with “Very Good Chance”.</p>

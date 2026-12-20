@@ -271,6 +271,25 @@
       if (p !== document.body) p.classList.add("pug-embed-path");
     }
     var last = 0;
+    // phones: a chart wider than the panel scrolls sideways, so say so (the full page's own hint is hidden here)
+    if (/^vm-/.test(key) && innerWidth < 700) {
+      var hint = function () {
+        el.querySelectorAll("*").forEach(function (n) {
+          if (n.__sw || n.closest("svg") || n.clientWidth < 200 || n.scrollWidth <= n.clientWidth + 8) return;
+          var o = getComputedStyle(n).overflowX; if (o !== "auto" && o !== "scroll") return;
+          n.__sw = 1; var d = document.createElement("div"); d.textContent = "Swipe sideways to see more \u2192";
+          d.className = "pug-sw"; d.style.cssText = "font:600 11px/1.3 'JetBrains Mono',ui-monospace,monospace;color:#8a6f55;margin:0 0 4px;text-align:right";
+          n.parentNode.insertBefore(d, n);
+        });
+        // the whole embedded page scrolls sideways (the chart is wider than the panel)
+        if (!el.__sw0 && !el.querySelector(".pug-sw") && (el.scrollWidth > el.clientWidth + 8 || document.documentElement.scrollWidth > innerWidth + 8)) {
+          el.__sw0 = 1; var g = document.createElement("div"); g.className = "pug-sw"; g.textContent = "Swipe sideways to see more \u2192";
+          g.style.cssText = "font:600 11px/1.3 'JetBrains Mono',ui-monospace,monospace;color:#8a6f55;margin:0 0 4px;text-align:right;position:sticky;left:0;width:" + innerWidth + "px;box-sizing:border-box;padding-right:8px";
+          el.insertBefore(g, el.firstChild);
+        }
+      };
+      setTimeout(hint, 900); setTimeout(hint, 2800);
+    }
     var measure = function () {
       var h = Math.ceil(el.getBoundingClientRect().bottom + (window.scrollY || 0));
       // iOS can lay text out larger than the first reading: never report less than what the card's own content needs
