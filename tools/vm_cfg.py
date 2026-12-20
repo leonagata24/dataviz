@@ -15,6 +15,7 @@ PAGES={
  "mn-turkey":("mt",[("waffle","#c-waffle",C,8),("states","#c-states",C,8),("markets","#c-markets",C,8),("flow","#c-flow",C,10)]),
  "more-cowbell":("mc",[("rank","#rank",".panel",8),("trend","#chart",".panel",12)]),
  "new-years-resolutions":("ny",[("c1","#c1",C,6),("c2","#c2",C,6),("c3","#c3",C,6),("c4","#c4",C,9)]),
+ "periodic-table-ai":("pt",[("money","#c-pt",C,6),("mom","#c-pt",C,6),("chase","#c-pt",C,6),("checks","#c-pt",C,6),("claim","#c-pt",C,6)]),
  "pisa-2025":("pz",[("ai","#c-ai",C,9),("bd","#c-bd",C,9),("bm","#c-bm",C,9),("cor","#c-cor",C,9),("aa","#c-aa",C,9)]),
  "services-trade":("st",[("c1","#c1",C,6),("c2","#c2",C,6),("c3","#c3",C,6),("c4","#c4",C,10),("c5","#c5",C,10)]),
  "space-launches":("sl",[("map","#c-map",C,10),("cad","#c-cad",C,6),("lat","#c-lat",C,6),("fail","#c-fail",C,4)]),

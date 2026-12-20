@@ -14,6 +14,7 @@ SUM={
 "mn-turkey":"Minnesota’s turkey business: how much of its poultry is turkey, how it ranks among states, how much of its export value goes to Mexico, and a stress test of how far the turkeys would travel if Mexico said no.",
 "more-cowbell":"The pugs chart which artists reached for the cowbell most often, and when the cowbell songs lit up, year by year.",
 "new-years-resolutions":"The pugs read 4,950 New Year’s resolution tweets from 2014–15: what people resolved, who did the joking, what a pug would resolve to, and whether a good resolution goes viral.",
+"periodic-table-ai":"The pugs sort 14 categories of AI startups into a periodic table: where the $137.5B raised by 305 startups sits, where the growth is, whether money chases momentum, and which headline claim the table does not support.",
 "pisa-2025":"Across countries in the PISA data, the pugs ask whether AI use or phone bans line up with math scores, which digital factor does, and whether schools teach kids to doubt the robot.",
 "services-trade":"The pugs split America’s trade balances with its free trade partners into goods and services: who buys the most services, how much of each goods deficit services cover, which partner is almost all services, and what the total looks like with and without Mexico.",
 "squirrel-census":"A squirrel census of New York City parks: where sightings were logged, which parks logged the most, and how squirrel behavior and color differ from park to park.",

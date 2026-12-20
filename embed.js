@@ -43,6 +43,7 @@
     "tc-year": ["#card1v"],
     "pk-morph": ["#card2"],
     "ts-record": ["#c-vB"],
+    "pt-table": ["#c-pt"],
     "gr-tree": ["#card1"],
     "gb-bowl": ["#c4", ".card"],
     "st-yard": ["#c5", ".card"],
@@ -172,6 +173,12 @@
     "vm-ts-c3": ["#c-dots"],
     "vm-ts-c4": ["#c-age"],
     "vm-ts-votd": ["#c-vB"],
+    "vm-pt-money": ["#c-pt"],
+    "vm-pt-mom": ["#c-pt"],
+    "vm-pt-chase": ["#c-pt"],
+    "vm-pt-checks": ["#c-pt"],
+    "vm-pt-crowd": ["#c-pt"],
+    "vm-pt-claim": ["#c-pt"],
     "vm-gr-c1": ["#card1"],
     "vm-gr-c1b": ["#card1b"],
     "vm-gr-c2": ["#card2"],
@@ -222,7 +229,7 @@
     }
     // on the home page the chart is a preview: remove the simulation controls and selections (they live on the full page)
     var CTRL = {
-      "pk-morph": [".chart-src"], "mn-dist": [".note"], "hb-surv": [".replay", ".note", ".chart-src"], "cc-map": [".note-s", ".why", ".chart-src"],
+      "pt-table": [".chart-src"], "pk-morph": [".chart-src"], "mn-dist": [".note"], "hb-surv": [".replay", ".note", ".chart-src"], "cc-map": [".note-s", ".why", ".chart-src"],
       "lk-matrix": [".cap"], "sq-map": [".cap"], "dc-map": [".replay", ".replay-row", ".chart-src"], "pz-ai": [".chart-src"], "mc-trend": [".hint", ".chart-src"], "tn-offseason": [".chart-src"], "tn-map": [".chart-src"],
       "bb-stops": [".bb-note", ".chart-src"], "bw-animals": [".cstat", ".sec-p", ".chart-src", ".tbl"], "uf-rate": [".cstat", ".sec-p", ".chart-src"], "cf-scatter": [".chart-src"], "hk-dots": [], "ap-map": [".mcap"], "ap-c1": [".cap"], "ap-c2": [".cap"], "ap-c3": [".cap"], "ap-mapv": [".mcap"], "tc-year": [".chart-src"], "st-yard": [".replay", ".chart-src"], "ts-record": [".chart-src", ".replay-row"], "cr-c1": [".cap"], "cr-c2": [".cap"], "cr-c3": [".cap"], "cr-grid": [".chart-src", ".trophy"], "da-skulls": [".mag"], "ut-ts": [".replay-row", ".chart-src"]
     }[key] || (VMK ? [".chart-src", ".replay", ".replay-row", ".swipe"] : []); /*VMCTRL*/
@@ -245,7 +252,7 @@
         if (rule.test(tn.nodeValue)) tn.nodeValue = tn.nodeValue.replace(rule, rep);
       }
     }
-    var KEEP = { "pk-morph": ".ctrl", "mn-dist": ".ctrl", "cc-map": ".slider, .ticks", "sq-map": "#sel", "tn-map": ".controls, .anim", "bb-stops": ".bb-chips", "bw-animals": ".controls", "uf-rate": ".controls", "cf-scatter": ".fp", "hk-dots": ".nB", "ap-map": ".dchips", "tc-year": ".replay .sl", "ut-ts": ".ctl", "cr-grid": ".cr-sort" };
+    var KEEP = { "pt-table": ".pt-q", "pk-morph": ".ctrl", "mn-dist": ".ctrl", "cc-map": ".slider, .ticks", "sq-map": "#sel", "tn-map": ".controls, .anim", "bb-stops": ".bb-chips", "bw-animals": ".controls", "uf-rate": ".controls", "cf-scatter": ".fp", "hk-dots": ".nB", "ap-map": ".dchips", "tc-year": ".replay .sl", "ut-ts": ".ctl", "cr-grid": ".cr-sort" };
     // clicks, taps and keys on the chart's buttons, inputs and marks do nothing here (hover tooltips and info icons still work)
     var block = function (ev) {
       var t = ev.target;

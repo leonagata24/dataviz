@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KF22G6CD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs’ Periodic Table of AI Startups · MakeoverMonday Week 8</title>
+<meta name="description" content="MakeoverMonday 2026 Week 8: 14 categories of AI startups, $137.5B raised by 305 startups from February 2025 to February 2026, as one explorable periodic table. One tile holds 58% of the money and has the slowest growth. With a full data quality audit.">
+<script src="../visual-toggle.js?v=3"></script><script src="../embed.js?v=30">
+</script>
+<script defer src="../analytics.js"></script>
+<script defer src="../stat-info.js?v=2"></script>
+<script defer src="../feedback.js?v=2"></script>
+<link rel="stylesheet" href="../pug-header.css">
+<style>
+:root {
+  color-scheme: light;
+  --disp: "Sora", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --fg: #17211c; --muted: #55655c; --second: #2f4036; --bg: #f1f4ec; --panel: #ffffff; --line: #d6dfd0;
+  --grid: #e3e9dd; --axis: #93a399; --tile: #f3f6ee; --tile-on: #fff1de; --tile-h: #ecf1e4;
+  --or: #e8731a; --or-d: #a8480c; --gr: #4a9a2a; --gr-d: #2f6e18;
+  --t1: #cfe5a8; --t2: #9fcf63; --t3: #5ea62f; --t4: #2a6f1c; --dot: #7d8d83;
+  --ok: #2f6e18; --warn: #8a5800; --bad: #a3420c; --shadow: 0 8px 24px rgba(23,33,28,.2);
+  --hero-a: #050b18; --sheet: #ffffff;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --fg: #eaf3ec; --muted: #a4b7ab; --second: #d0ddd3; --bg: #0b1210; --panel: #121c18; --line: #26362f;
+  --grid: #1c2a24; --axis: #6f8578; --tile: #1a2823; --tile-on: #2e2314; --tile-h: #22342d;
+  --or: #ff9a3c; --or-d: #e8731a; --gr: #7fd04a; --gr-d: #5fb52f;
+  --t1: #d6efae; --t2: #a9dd6c; --t3: #63c034; --t4: #2fa22b; --dot: #86998d;
+  --ok: #8fd36a; --warn: #e0a020; --bad: #ffb070; --shadow: 0 8px 24px rgba(0,0,0,.6);
+  --sheet: #1a2823;
+} }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --fg: #eaf3ec; --muted: #a4b7ab; --second: #d0ddd3; --bg: #0b1210; --panel: #121c18; --line: #26362f;
+  --grid: #1c2a24; --axis: #6f8578; --tile: #1a2823; --tile-on: #2e2314; --tile-h: #22342d;
+  --or: #ff9a3c; --or-d: #e8731a; --gr: #7fd04a; --gr-d: #5fb52f;
+  --t1: #d6efae; --t2: #a9dd6c; --t3: #63c034; --t4: #2fa22b; --dot: #86998d;
+  --ok: #8fd36a; --warn: #e0a020; --bad: #ffb070; --shadow: 0 8px 24px rgba(0,0,0,.6);
+  --sheet: #1a2823;
+}
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--disp); font-size: 14.5px; line-height: 1.55;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 28px 28px; background-attachment: scroll; }
+b, strong { font-weight: 600; }
+a { color: inherit; }
+.wrap { max-width: 70rem; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { padding-top: 16px; display: grid; gap: 10px; }
+.credits { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; align-items: center; }
+.disclaimer { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+/* hero: the eye of the machine, with the pugs looking back */
+.hero { position: relative; margin-top: 14px; border-radius: 22px; overflow: hidden; background: var(--hero-a); color: #f2f8f4; min-height: clamp(320px, 38vw, 440px); display: grid; align-items: end; }
+.hero > img.ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(3,8,20,.94) 0%, rgba(3,8,20,.78) 38%, rgba(3,8,20,.12) 70%, rgba(3,8,20,0) 100%); }
+.hero-t { position: relative; z-index: 2; padding: clamp(20px, 4vw, 44px); display: grid; gap: 12px; align-content: end; max-width: min(100%, 40rem); }
+.eyebrow { font: 500 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; margin: 0; color: #ffb066; }
+.title { font-family: var(--disp); font-weight: 700; font-size: clamp(2rem, 5.2vw, 3.4rem); line-height: 1.05; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+.lede { line-height: 1.6; margin: 0; font-size: 15px; }
+.lede a { font-weight: 600; }
+.reading { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; font: 500 12px var(--mono); max-width: 36rem; border-top: 1.5px dashed rgba(242,248,244,.4); padding-top: 10px; margin: 0; }
+.reading dt { text-transform: uppercase; letter-spacing: .08em; color: #ffb066; } .reading dd { margin: 0; }
+.hero .badge { position: absolute; right: 14px; bottom: 38px; z-index: 3; width: 62px; height: 62px; border-radius: 50%; background: #050b18; border: 2px solid #ffb066; display: grid; place-items: center; }
+.hero .badge img { width: 46px; height: auto; display: block; }
+.hero .credit { position: absolute; right: 12px; bottom: 10px; max-width: calc(100% - 24px); z-index: 3; margin: 0; font: 500 10.5px var(--mono); color: #f2f8f4; background: rgba(3,8,20,.78); padding: 2px 9px; border-radius: 99px; }
+@media (max-width: 760px) { .eyebrow { padding-right: 72px; } .hero { min-height: 420px; } .hero::after { background: linear-gradient(0deg, rgba(3,8,20,.96) 0%, rgba(3,8,20,.8) 55%, rgba(3,8,20,.1) 100%); } .hero > img.ph { object-position: 50% 30%; } .hero .badge { bottom: auto; top: 14px; } }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 22px 64px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: 12px; }
+.tile { display: grid; align-content: start; gap: 4px; background: var(--panel); border-radius: 16px; padding: 16px 16px 14px; border-top: 5px solid var(--tc, var(--or)); }
+.tile-l, .tile-s { font-size: 12.5px; color: var(--muted); }
+.tile-v { font-weight: 700; letter-spacing: -.03em; font-size: 1.9rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+.sec { position: relative; background: var(--panel); border-radius: 20px; padding: clamp(16px, 3vw, 28px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; border: 1px solid var(--line); }
+.fh { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: center; }
+.fb { grid-row: span 2; width: 58px; height: 74px; border-radius: 8px; background: var(--sheet); color: var(--fg); border: 1.5px solid var(--axis); border-top: 14px solid var(--or); display: grid; place-items: center; text-align: center; font: 600 10.5px/1.1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 2px 0 4px; }
+.fb b { display: block; font: 700 24px var(--disp); letter-spacing: 0; }
+.qn { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); align-self: end; }
+.fh h2 { margin: 0; font-weight: 700; font-size: clamp(1.15rem, 2.6vw, 1.6rem); line-height: 1.2; letter-spacing: -.02em; align-self: start; text-wrap: balance; }
+.sec p { margin: 0; }
+.ans { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; background: var(--bg); border-radius: 12px; padding: 10px 14px; }
+.stamp { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; border: 1.5px solid var(--or); color: var(--or-d); padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stamp { color: var(--or); } }
+:root[data-theme="dark"] .stamp { color: var(--or); }
+.pen { font-style: italic; color: var(--muted); font-size: 13.5px; border-left: 3px solid var(--or); padding-left: 10px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 10px; position: relative; }
+.cap { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.cav { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; }
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; min-width: 760px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { background: var(--bg); font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--second); }
+tr:last-child td { border-bottom: 0; }
+.v { font: 600 11px var(--mono); padding: 2px 7px; border-radius: 6px; white-space: nowrap; border: 1.5px solid currentColor; }
+.v.ok { color: var(--ok); } .v.warn { color: var(--warn); } .v.bad { color: var(--bad); }
+.pug-note { display: flex; gap: 14px; align-items: center; background: var(--panel); border: 1px dashed var(--or); border-radius: 16px; padding: 14px 18px; }
+.pug-note img { width: 56px; height: auto; flex: none; }
+.pug-note b { display: block; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.foot { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; font-size: 12px; color: var(--muted); }
+
+/* ===== the periodic table (one view) ===== */
+#c-pt { padding: clamp(12px, 2vw, 20px); }
+.pt-head h2 { margin: 0; font-weight: 700; font-size: clamp(1.25rem, 3vw, 1.9rem); line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
+.pt-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); max-width: 60rem; }
+.pt-q { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 8px; align-items: center; }
+.pt-q .lbl { flex: none; white-space: nowrap; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
+.chip { font: 600 12.5px/1.2 var(--disp); color: var(--fg); background: var(--tile); border: 0; border-radius: 99px; padding: 8px 14px; min-height: 36px; cursor: pointer; }
+.chip:hover { background: var(--tile-h); }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--panel); }
+.chip:focus-visible, .el:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
+.pt-note { margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; background: var(--tile); font-size: 13.5px; line-height: 1.5; min-height: 3.1em; border-left: 4px solid var(--or); }
+.pt-note b { font-weight: 700; }
+
+.pt-grid { display: grid; grid-template-columns: 46px repeat(5, minmax(0, 1fr)); gap: 14px 10px; position: relative; }
+.lyr { grid-column: 1; grid-row: var(--r); writing-mode: vertical-rl; transform: rotate(180deg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; text-align: center; color: var(--second); border-radius: 10px; padding: 6px 0; }
+.lyr b { font: 700 11.5px var(--disp); letter-spacing: .02em; white-space: nowrap; }
+.lyr span { font: 500 10.5px var(--mono); color: var(--muted); white-space: nowrap; }
+.lyr.on { background: var(--tile-on); color: var(--fg); }
+
+.el { grid-row: var(--r); grid-column: var(--c); position: relative; display: grid; grid-template-columns: 100%; align-content: start; gap: 3px; text-align: left; font: inherit; color: var(--fg); background: var(--tile); border: 0; border-radius: 12px; padding: 9px 10px 10px; cursor: pointer; min-width: 0; }
+.el:hover { background: var(--tile-h); }
+.el .top2 { display: flex; justify-content: space-between; align-items: center; gap: 6px; font: 500 10.5px var(--mono); color: var(--muted); }
+.el .rk { font-weight: 600; }
+.tr { display: inline-flex; align-items: center; gap: 5px; font: 600 10px var(--mono); letter-spacing: .02em; color: var(--second); text-transform: uppercase; }
+.tr i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; background: var(--tc); }
+.t-Mature { --tc: var(--t1); } .t-Steady { --tc: var(--t2); } .t-Rising { --tc: var(--t3); } .t-Explosive { --tc: var(--t4); }
+.sym { font: 700 clamp(26px, 3.3vw, 36px)/1 var(--disp); letter-spacing: -.04em; margin-top: 2px; }
+.nm { font: 500 11px/1.25 var(--disp); color: var(--second); min-height: 2.5em; text-wrap: balance; }
+.mt { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 6px; align-items: center; min-height: 14px; }
+.mt b { font: 600 11px var(--mono); letter-spacing: -.02em; white-space: nowrap; }
+.bar { position: relative; height: 9px; display: block; }
+.bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; min-width: 2px; }
+.mt.money .bar i { background: var(--or); }
+.mt.mom .bar i { background: var(--gr); }
+.dots { display: flex; flex-wrap: wrap; gap: 2px; align-content: flex-start; min-height: 6px; }
+.dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--dot); display: block; }
+.mt.crowd { align-items: start; }
+.mt.crowd b { padding-top: 0; }
+.flag { position: absolute; right: 8px; bottom: -10px; z-index: 3; display: none; font: 700 11px/1 var(--mono); background: var(--fg); color: var(--panel); padding: 5px 8px; border-radius: 99px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.pt-grid.lens .el { opacity: .3; transition: opacity .15s; }
+.pt-grid.lens .el.on { opacity: 1; background: var(--tile-on); box-shadow: var(--shadow); }
+.pt-grid.lens .el.on .flag { display: block; }
+.pt-grid.lens .lyr:not(.on) { opacity: .45; }
+.pt-grid.lens .el.on:hover { background: var(--tile-on); }
+
+.leg { grid-row: 1; grid-column: 4 / 7; background: transparent; padding: 2px 4px 0 6px; display: grid; gap: 8px; align-content: start; font-size: 12px; color: var(--second); }
+.leg h3 { margin: 0; font: 700 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.leg ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+.leg li { display: grid; grid-template-columns: 34px 1fr; gap: 8px; align-items: start; line-height: 1.35; }
+.leg li b { font-weight: 700; color: var(--fg); }
+.k { display: block; height: 26px; position: relative; }
+.k.rk { font: 700 12px/26px var(--mono); color: var(--muted); }
+.k.mon::before, .k.mom::before { content: ""; position: absolute; left: 0; top: 8px; height: 9px; border-radius: 3px; }
+.k.mon::before { width: 32px; background: var(--or); } .k.mom::before { width: 20px; background: var(--gr); }
+.k.crd { display: flex; flex-wrap: wrap; gap: 2px; align-content: center; width: 32px; }
+.k.crd i { width: 4px; height: 4px; border-radius: 50%; background: var(--dot); }
+.leg .ramp { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.leg .ramp > span:first-child { font-weight: 700; color: var(--fg); }
+.leg .ramp .tr small { font: 500 10px var(--mono); color: var(--muted); text-transform: none; letter-spacing: 0; margin-left: 2px; }
+
+.sum { grid-row: 2; grid-column: 6; background: transparent; border-radius: 12px; padding: 9px 4px 10px 10px; display: grid; align-content: center; gap: 2px; }
+.sum b { font: 700 clamp(22px, 2.6vw, 30px)/1.05 var(--disp); letter-spacing: -.04em; }
+.sum span { font-size: 12px; color: var(--muted); }
+.sum .k2 { font: 600 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.pugp { grid-row: 4; grid-column: 5 / 7; display: flex; gap: 12px; align-items: center; padding: 8px 4px 8px 12px; font-size: 12.5px; color: var(--second); line-height: 1.4; }
+.pugp img { width: 52px; height: auto; flex: none; }
+.pugp b { display: block; font: 600 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+
+@media (max-width: 760px) {
+  .pt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 8px; }
+  .lyr { grid-column: 1 / -1; grid-row: auto; writing-mode: horizontal-tb; transform: none; flex-direction: row; justify-content: flex-start; gap: 10px; padding: 6px 8px; margin-top: 6px; }
+  .el { grid-row: auto; grid-column: auto; }
+  .leg { grid-row: auto; grid-column: 1 / -1; order: -1; padding: 0 0 4px; }
+  .leg ul { grid-template-columns: minmax(0, 1fr); }
+  .sum { grid-row: auto; grid-column: 1 / -1; padding: 10px 6px; }
+  .pugp { grid-row: auto; grid-column: 1 / -1; }
+  .sym { font-size: 30px; }
+  .el { grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-items: center; }
+  .el .top2, .el .mt { grid-column: 1 / -1; }
+  .el .sym { grid-column: 1; margin: 0; }
+  .el .nm { grid-column: 2; min-height: 0; }
+  .pt-q { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 6px; }
+  .pt-q .lbl { position: sticky; left: 0; }
+  .chip { white-space: nowrap; flex: none; }
+  .leg ul { gap: 6px; }
+}
+
+/* tooltip */
+.tip { position: fixed; z-index: 30; width: min(360px, calc(100vw - 16px)); background: var(--panel); color: var(--fg); border-radius: 14px; box-shadow: var(--shadow); padding: 12px 14px 12px; font: 400 12.5px/1.45 var(--disp); opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .12s; }
+.tip.on { opacity: 1; visibility: visible; }
+.tip.pin { pointer-events: auto; }
+.tip .h { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.tip .hs { font: 700 28px/1 var(--disp); letter-spacing: -.04em; min-width: 2ch; }
+.tip .h b { display: block; font-size: 13.5px; line-height: 1.25; }
+.tip .h small { color: var(--muted); font: 500 11px var(--mono); }
+.tip dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0 0 8px; font-size: 12px; }
+.tip dt { font: 600 10.5px/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tip dd { margin: 0; }
+.tip p { margin: 6px 0 0; }
+.tip .pn { font-style: italic; color: var(--muted); border-left: 3px solid var(--or); padding-left: 8px; }
+.tip .xt { font-size: 11.5px; color: var(--muted); }
+.tip .or { color: var(--or-d); font-weight: 600; } .tip .gr { color: var(--gr-d); font-weight: 600; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tip .or { color: var(--or); } :root:not([data-theme="light"]) .tip .gr { color: var(--gr); } }
+:root[data-theme="dark"] .tip .or { color: var(--or); } :root[data-theme="dark"] .tip .gr { color: var(--gr); }
+.tip.sheet { left: 8px !important; right: 8px; top: auto !important; bottom: 8px; width: auto; max-height: 62vh; overflow: auto; }
+@media (prefers-reduced-motion: reduce) { .tip, .pt-grid.lens .el { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="credits pug-hdr">
+      <a class="home pug-home" href="https://leonagata24.github.io/dataviz/">The Pugs’ Data Viz Studies</a>
+      <span class="pug-ai">Pugs do use AI assistants for science.</span>
+      <span><b>MakeoverMonday 2026 · Week 8</b></span>
+      <span>Project: <a href="https://makeovermonday.vercel.app/dataset/2026wk-8-the-periodic-table-of-ai-startups" target="_blank" rel="noopener">MakeoverMonday</a></span>
+      <span>Article: <a href="https://www.voronoiapp.com/investing/The-Periodic-Table-of-AI-Startups--14-categories-of-AI-companies-foundedfunded-Feb-2025-Feb-2026-7663" target="_blank" rel="noopener">Voronoi: The Periodic Table of AI Startups</a></span>
+      <span>Data: <a href="https://www.voronoiapp.com/investing/The-Periodic-Table-of-AI-Startups--14-categories-of-AI-companies-foundedfunded-Feb-2025-Feb-2026-7663" target="_blank" rel="noopener">Voronoi via MakeoverMonday, 14 categories</a></span>
+    </div>
+    <p class="disclaimer">Every figure on this page is computed from the MakeoverMonday file and was recomputed with separately written code. The file has 14 rows, one per category, so there are no individual startups to check: dollars are what the source reports for the window February 2025 to February 2026, not valuations. The pugs found three places where the article text and the file disagree (see the audit).</p>
+  </div>
+
+  <header class="hero">
+    <img class="ph" src="hero.jpg" width="1800" height="1013" alt="A glowing blue eye made of thousands of fine light fibers radiating from a dark center, with orange sparks at the rim" fetchpriority="high">
+    <div class="hero-t">
+      <p class="eyebrow">Feb 2025 to Feb 2026 · 14 categories · 305 startups</p>
+      <h1 class="title">The pugs’ periodic table of AI startups</h1>
+      <p class="lede">AI startups raised <b>$137.5B</b> in a year, and the pugs sorted them into <b>14 elements</b>. One element is the food bowl: <b>58 cents of every dollar sit in the slowest-growing tile.</b> Pick a question to light up the table, or hover or tap any tile for its numbers and the pugs’ read. The data quality notes are in the <a href="#audit" style="color:inherit">audit at the bottom</a>.</p>
+      <dl class="reading">
+        <dt>Question</dt><dd>Does the money follow the momentum?</dd>
+        <dt>Crowd</dt><dd>14 elements, 305 startups, $137.5B</dd>
+        <dt>Team</dt><dd>Four pugs and one very large beaker</dd>
+      </dl>
+    </div>
+    <span class="badge" aria-hidden="true"><img src="../pug-head.png" alt=""></span>
+    <p class="credit">Photo: <a href="https://unsplash.com/@lukejonesdesign?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Luke Jones</a> on <a href="https://unsplash.com/photos/a-close-up-of-a-blue-eyeball-in-the-dark-ac6UGoeSUSE?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a></p>
+  </header>
+
+  <main>
+  <section class="tiles" aria-label="Key numbers">
+    <div class="tile" style="--tc:var(--or)"><span class="tile-l">Raised by 305 startups</span><span class="tile-v">$137.5B</span><span class="tile-s">14 categories, Feb 2025 to Feb 2026</span></div>
+    <div class="tile" style="--tc:var(--or)"><span class="tile-l">Held by Foundation Models</span><span class="tile-v">58%</span><span class="tile-s">$80.0B across 15 startups</span></div>
+    <div class="tile" style="--tc:var(--gr)"><span class="tile-l">Fastest growth, AI Coding</span><span class="tile-v">+320%</span><span class="tile-s">4.2 times the year before, on $4.8B</span></div>
+    <div class="tile" style="--tc:var(--or)"><span class="tile-l">Dollars per startup, Foundation Models</span><span class="tile-v">27×</span><span class="tile-s">$5.3B each vs. $198M for the other 13 tiles</span></div>
+  </section>
+
+  <section class="card" id="c-pt" aria-labelledby="pt-h">
+    <div class="pt-head">
+      <h2 id="pt-h">58 cents of every AI dollar sit in the slowest-growing element</h2>
+      <p>One tile per category of AI startup, grouped by layer of the stack. The orange bar is money, the green bar is momentum, and each dot is a startup. Hover or tap a tile for the numbers, examples and the pugs’ read.</p>
+    </div>
+    <div class="pt-q" id="chips" role="group" aria-label="Pug lab questions"><span class="lbl">Ask the pugs</span></div>
+    <p class="pt-note" id="note" role="status" aria-live="polite"></p>
+    <div class="pt-grid" id="grid"></div>
+    <p class="cap chart-src">Source: Voronoi, “The Periodic Table of AI Startups” (data for February 2025 to February 2026), via MakeoverMonday 2026 Week 8. Funding is dollars raised in that window, not valuation; growth is year over year as stated by the source, with no stated base. Hover or tap a tile for details.</p>
+  </section>
+
+  <section class="sec" id="caveats">
+    <div class="fh"><span class="fb">Fine<br>print</span><span class="qn">What this table cannot say</span><h2>Caveats, in six bullets</h2></div>
+    <ul class="cav">
+      <li><b>One snapshot, no startup-level rows.</b> The file has 14 category rows. How startups were assigned to categories, and what counts as a startup, is the source’s choice and is not documented, so the pugs could not check a single company.</li>
+      <li><b>“Growth” has no stated base.</b> The file says year over year but not of what: funding, market size or company count. The pugs compare tiles by growth but never add or average growth across tiles, because the bases differ.</li>
+      <li><b>Rounded numbers.</b> Funding is given to $0.1B at best and growth moves in steps of 5 to 10 points, so small gaps are ties: Science &amp; Drug Discovery and AI Security are both +200%.</li>
+      <li><b>Averages hide megarounds.</b> Dollars per startup is an average. OpenAI’s $40B round, per the file’s factoid, is half of Foundation Models’ $80B, so “$5.3B per startup” is not what a typical startup in that tile raised.</li>
+      <li><b>Funding is not valuation or revenue.</b> A $700M valuation for Wonderful is not $700M raised, and “departmental AI spending” is a different measure from startup funding.</li>
+      <li><b>Fourteen points are few.</b> The rank correlation between money and growth is computed on 14 tiles and one of them, Foundation Models, is an extreme; read it as “no clear pattern,” not as a measured law.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="audit">
+    <div class="fh"><span class="fb">Audit<br>✓</span><span class="qn">Data quality audit · one sheet, 14 rows</span><h2>Does this data smell right?</h2></div>
+    <div class="ans"><span class="stamp">Clean file, loose story</span><span>The file is tidy, complete and adds up to the article’s totals. The trouble is in the words around it: one claim contradicts the table, one number needs reading as a different group, and several factoids measure something else.</span></div>
+    <p class="pen">Smells like a very tidy lab notebook with a few sticky notes stuck to the wrong pages.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Check</th><th>Result</th><th>What was found</th><th>What was done</th></tr></thead>
+      <tbody>
+      <tr><td>File format</td><td><span class="v ok">Clean</span></td><td>One sheet, 14 rows and 11 columns (id, symbol, name, group, group label, funding in $B, startup count, YoY growth %, trend, examples, factoid). No blank cells, no repeated symbols or names.</td><td>None needed.</td></tr>
+      <tr><td>Totals</td><td><span class="v ok">Match</span></td><td>Funding sums to $137.5B and startup counts to 305, matching the article’s “305 AI startups” in 14 categories. The four layers sum to the same totals: Foundation $87.0B, Horizontal $28.0B, Vertical $13.7B, Emerging &amp; Frontier $8.8B.</td><td>None needed.</td></tr>
+      <tr><td>Ranks</td><td><span class="v ok">Match</span></td><td>The file is ordered by layer, not by money. Funding values are all different, so ranks 1 to 14 have no ties; they match the rank column in the earlier Tableau version.</td><td>Ranks recomputed from funding.</td></tr>
+      <tr><td>Foundation startup count</td><td><span class="v warn">Explained</span></td><td>The article text says Foundation Models hold about $80B across 43 startups. The file has 15 for Foundation Models, and 43 is that plus the 28 in AI Infrastructure, the whole Foundation layer. The $80B is Foundation Models alone, so the sentence mixes two groups.</td><td>The page uses the file: 15 startups for Foundation Models, 43 for the layer.</td></tr>
+      <tr><td>“Vertical AI overtook Horizontal AI”</td><td><span class="v bad">Contradicted</span></td><td>The article says Vertical AI overtook Horizontal AI in funding for the first time. In the file, Horizontal AI (4 tiles) holds $28.0B and 122 startups and Vertical AI (5 tiles) holds $13.7B and 92. Adding the Emerging &amp; Frontier tiles to Vertical still gives $22.5B. The pugs found no grouping in the file that supports the sentence.</td><td>Not repeated as a finding; shown as a question on the table.</td></tr>
+      <tr><td>Trend labels</td><td><span class="v ok">Consistent</span></td><td>Each label covers a separate range of growth: Mature +75%, Steady +100% to +130%, Rising +140% to +200%, Explosive +250% to +320%. The article does not define them, so these ranges are read from the file, not given by the source.</td><td>Ranges shown in the key on the table.</td></tr>
+      <tr><td>Growth definition</td><td><span class="v warn">Undefined</span></td><td>“YoY growth” has no stated base. Two factoids sit awkwardly next to it: “Market tripled” next to +260% (which is 3.6 times) and “up 4.1×” next to +150% (which is 2.5 times), the second being departmental AI spending rather than startup funding.</td><td>Growth used as given, compared between tiles, never added or averaged.</td></tr>
+      <tr><td>Factoids vs. their tile</td><td><span class="v warn">3 flagged</span></td><td>Robotics: Project Prometheus “launched with $6.2B” is more than the tile’s whole $4.0B. Financial Services: the factoid calls it the most crowded vertical on a CB Insights map, but in the file Healthcare has more startups (34 vs. 20). Voice: a $700M valuation is not funding raised.</td><td>Noted in each tile’s tooltip; none used in a calculation.</td></tr>
+      <tr><td>Overlap between tiles</td><td><span class="v warn">2 names twice</span></td><td>Cursor and Lovable are listed as examples under both AI Agents &amp; Copilots and AI Coding &amp; Dev Tools: 54 example entries, 52 different names. The file cannot say whether such startups are counted in both tiles’ 305.</td><td>Stated here and in the Coding tile’s tooltip.</td></tr>
+      <tr><td>Precision</td><td><span class="v warn">Rounded</span></td><td>Funding is a mix of whole billions ($80B, $13B, $8B, $7B) and one decimal ($4.8B, $2.2B); growth is in steps of 5 to 10 points. Differences smaller than that are not real differences.</td><td>Tile comparisons stated as ties where values are within a step.</td></tr>
+      <tr><td>Data age</td><td><span class="v warn">10 months</span></td><td>The window is February 2025 to February 2026 (from the article’s title); the file itself has no dates. This page was built in December 2026.</td><td>Window labeled on the table and in the source line.</td></tr>
+      <tr><td>Source and provenance</td><td><span class="v warn">Thin</span></td><td>The article and data links point to the same Voronoi page. Its text names the totals and a few highlights but not the definitions, data sources or how startups were assigned, so the file cannot be traced further.</td><td>Stated in the caveats.</td></tr>
+      <tr><td>Second opinion</td><td><span class="v ok">Matches</span></td><td>Every share, rank, layer total, dollar-per-startup figure and the rank correlations on this page (−0.19 with Foundation Models, +0.01 without) were recomputed from the raw workbook with separately written code and compared with the numbers the page shows.</td><td>No differences.</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <div class="pug-note"><img src="../pug-head.png" alt=""><p><b>Closing entry</b>The pugs’ lab report: weighed 14 elements, found one that is mostly bowl, and would like it entered that no startup in the table is a pug (funding: $0, startups: one nap).</p></div>
+
+  <footer class="foot">
+    <span>Source: <a href="https://www.voronoiapp.com/investing/The-Periodic-Table-of-AI-Startups--14-categories-of-AI-companies-foundedfunded-Feb-2025-Feb-2026-7663" target="_blank" rel="noopener">Voronoi</a>, for <a href="https://makeovermonday.vercel.app/dataset/2026wk-8-the-periodic-table-of-ai-startups" target="_blank" rel="noopener">MakeoverMonday</a> 2026 Week 8.</span>
+    <span>Pug art by the daughter of the human we own.</span>
+  </footer>
+  </main>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+<script>
+const D = [{"s": "Fm", "name": "Foundation Models & LLMs", "l": "foundation", "f": 80, "n": 15, "g": 75, "t": "Mature", "ex": "OpenAI, Anthropic, xAI, Mistral, DeepSeek", "fa": "OpenAI alone raised $40B in a single round"}, {"s": "If", "name": "AI Infrastructure", "l": "foundation", "f": 7, "n": 28, "g": 100, "t": "Steady", "ex": "Databricks, Baseten, Groq, Upscale AI, Scale AI", "fa": "Chips, MLOps, cloud & compute — the picks & shovels"}, {"s": "Ag", "name": "AI Agents & Copilots", "l": "horizontal", "f": 13, "n": 48, "g": 260, "t": "Explosive", "ex": "Sierra, Cursor, Cognition, Decagon, Lovable", "fa": "Market tripled"}, {"s": "En", "name": "Enterprise AI Software", "l": "horizontal", "f": 8, "n": 42, "g": 150, "t": "Rising", "ex": "Glean, Uniphore, Writer, Genspark, Distyl AI", "fa": "Departmental AI spending hit $7.3B, up 4.1× YoY"}, {"s": "Cd", "name": "AI Coding & Dev Tools", "l": "horizontal", "f": 4.8, "n": 22, "g": 320, "t": "Explosive", "ex": "Cursor, Lovable, Replit, Devin, Reflection AI", "fa": "Fastest growing — 'vibe coding' is a new paradigm"}, {"s": "Gm", "name": "Generative Media", "l": "horizontal", "f": 2.2, "n": 10, "g": 130, "t": "Steady", "ex": "Runway, Suno, Fal, Black Forest Labs", "fa": "Netflix & Disney testing Runway's AI video tools"}, {"s": "Hc", "name": "Healthcare AI", "l": "vertical", "f": 5, "n": 34, "g": 180, "t": "Rising", "ex": "OpenEvidence, Hippocratic, Ambience, Braveheart", "fa": "Drug discovery compressed from 10+ years to 2–3"}, {"s": "Fs", "name": "Financial Services AI", "l": "vertical", "f": 2.5, "n": 20, "g": 120, "t": "Steady", "ex": "Boosted.ai, Finny AI, Wokelo, Indemn", "fa": "Most crowded vertical in CB Insights agent map"}, {"s": "Lg", "name": "Legal AI", "l": "vertical", "f": 1.5, "n": 12, "g": 170, "t": "Rising", "ex": "Harvey, EvenUp, Ankar", "fa": "Harvey doubled its sales force in 6 months"}, {"s": "Sd", "name": "Science & Drug Discovery", "l": "vertical", "f": 3.5, "n": 11, "g": 200, "t": "Rising", "ex": "Lila Sciences, Periodic Labs, SSI", "fa": "Periodic Labs raised $300M seed for AI scientists"}, {"s": "Vs", "name": "Vertical SaaS + AI", "l": "vertical", "f": 1.2, "n": 15, "g": 250, "t": "Explosive", "ex": "Beacon Software, Perygee", "fa": "AI-led roll-ups"}, {"s": "Sc", "name": "AI Security & Compliance", "l": "emerging", "f": 3, "n": 18, "g": 200, "t": "Rising", "ex": "7AI, Armis, Dropzone AI", "fa": "Armis raised $435M — security is now table stakes"}, {"s": "Rb", "name": "Autonomous & Robotics", "l": "emerging", "f": 4, "n": 16, "g": 140, "t": "Rising", "ex": "Anduril, Project Prometheus, Figure", "fa": "Prometheus launched with $6.2B — Bezos as co-CEO"}, {"s": "Vc", "name": "AI Voice & Conversational", "l": "emerging", "f": 1.8, "n": 14, "g": 190, "t": "Rising", "ex": "Sesame, Wonderful, DRUID AI", "fa": "Wonderful hit $700M valuation months after founding"}];
+(function () {
+"use strict";
+const $ = id => document.getElementById(id);
+const T = D.reduce((s, r) => s + r.f, 0), N = D.reduce((s, r) => s + r.n, 0);
+const MAXF = 80, MAXG = 320;
+const f1 = v => "$" + v.toFixed(1) + "B";
+const money = m => m >= 1000 ? "$" + (m / 1000).toFixed(1) + "B" : "$" + Math.round(m) + "M";
+const pct0 = v => Math.round(v) + "%";
+const LAY = [
+  { k: "foundation", nm: "Foundation layer" },
+  { k: "horizontal", nm: "Horizontal AI" },
+  { k: "vertical", nm: "Vertical AI" },
+  { k: "emerging", nm: "Emerging & Frontier" }
+];
+// derived values
+const rankOf = (key, arr) => { const s = arr.map(r => r[key]).sort((a, b) => b - a); return r => s.indexOf(r[key]) + 1; };
+const rF = rankOf("f", D), rN = rankOf("n", D), rG = rankOf("g", D);
+const tied = (key, r) => D.filter(x => x[key] === r[key]).length > 1;
+D.forEach(r => { r.per = r.f * 1000 / r.n; r.rf = rF(r); r.rn = rN(r); r.rg = rG(r); });
+const sortedPer = D.map(r => r.per).sort((a, b) => a - b);
+const medPer = (sortedPer[6] + sortedPer[7]) / 2;
+const rest = D.filter(r => r.s !== "Fm");
+const restPer = rest.reduce((s, r) => s + r.f, 0) * 1000 / rest.reduce((s, r) => s + r.n, 0);
+const lay = LAY.map((L, i) => {
+  const rows = D.filter(r => r.l === L.k).sort((a, b) => b.f - a.f);
+  return Object.assign({ i, rows }, L, { f: rows.reduce((s, r) => s + r.f, 0), n: rows.reduce((s, r) => s + r.n, 0) });
+});
+
+// the pugs' read of each tile: one analysis sentence, one pug sentence
+const READ = {
+  Fm: ["One tile holds 58% of the dollars with 5% of the startups, and its growth (+75%) is the lowest of the 14. The biggest pile is growing slowest, and 27 times more is raised per startup here than in the other 13 tiles.", "The pugs found the food bowl. The other thirteen elements are licking the rim."],
+  If: ["Fourth in dollars and in startups (28), growing a Steady +100%. At $250M per startup it sits a little above the $204M median tile.", "Picks and shovels. The pugs prefer shovels that dig toward bones."],
+  Ag: ["The only tile in the top three for money (#2), crowd (#1, 48 startups) and growth (#2, +260%). Cursor and Lovable also appear under AI Coding, so the two tiles may overlap.", "Everyone wants to be the copilot. The pugs already are: they sit in the passenger seat."],
+  En: ["Third in dollars and second in startups (42) at a Rising +150%. The “4.1×” in the factoid is departmental AI spending, a different measure from this tile’s growth.", "Enterprise software: the pugs attend the meeting, and the meeting could have been a nap."],
+  Cd: ["The fastest tile (+320%, 4.2 times the year before) is only sixth in dollars: $4.8B across 22 startups. Cursor and Lovable are also listed under Agents.", "Vibe coding: the pugs have done it for years. The code is mostly “woof.”"],
+  Gm: ["The smallest crowd in the table, 10 startups, raised $2.2B (#11) at a Steady +130%.", "Ten startups and one big dream: a film where the pug gets the last treat."],
+  Hc: ["Fifth in dollars and third in startups, the most crowded vertical in the file (34 startups, against Financial Services’ 20), growing a Rising +180%.", "The pugs support any doctor who is a robot with treats."],
+  Sd: ["Only 11 startups raised $3.5B: $318M each, the highest in the table after Foundation Models. Growth is +200%, tied with AI Security.", "Few startups, fat checks. The pugs are the lab assistants and handle the snacks."],
+  Fs: ["$2.5B across 20 startups at a Steady +120%, the third-slowest of 14. The factoid says it is the most crowded vertical, but that is from a CB Insights map; in this file Healthcare has more startups.", "The pugs’ portfolio: one treat, held forever, never sold."],
+  Lg: ["$1.5B (#13) across 12 startups, $125M each, growing a Rising +170%.", "Legal AI: the pugs plead the fifth, and the fifth is a snack."],
+  Vs: ["The smallest pile ($1.2B, 0.9% of the money) but an Explosive +250%, and the smallest checks too: $80M per startup.", "Smallest tile, loudest bark."],
+  Sc: ["$3.0B across 18 startups, +200% (tied with Science & Drug Discovery). Armis’s $435M is about 15% of the tile.", "Security: the pugs guard the door. They have never stopped a postman, but they have commented."],
+  Rb: ["$4.0B (#7) across 16 startups at +140%, the slowest of the Rising tiles. The factoid says Prometheus launched with $6.2B, more than this tile’s whole $4.0B, so the figures cannot cover the same thing.", "Robots: the pugs fear only the vacuum, and the vacuum did not launch with $6.2B."],
+  Vc: ["$1.8B across 14 startups, +190%. The $700M in the factoid is a valuation, not money raised, so it is not comparable with this tile’s dollars.", "Voice AI: the pugs already have a voice and use it at 6 a.m."]
+};
+
+// questions that light up the table
+const share = (r) => r.f / T * 100;
+const LENS = [
+  { id: "money", q: "Where does the money sit?", hl: ["Fm", "Ag", "En"], flag: { Fm: "58% of $", Ag: "9%", En: "6%" },
+    a: "<b>Three of the 14 tiles hold 73% of the $137.5B</b>: Foundation Models $80.0B (58%), AI Agents $13.0B (9%) and Enterprise AI $8.0B (6%). The other eleven split $36.5B (27%)." },
+  { id: "mom", q: "Where is the momentum?", hl: ["Cd", "Ag", "Vs"], flag: { Cd: "+320%", Ag: "+260%", Vs: "+250%" },
+    a: "<b>Only three tiles are “Explosive”</b>: AI Coding +320%, AI Agents +260% and Vertical SaaS +250%. Together they hold 14% of the dollars ($19.0B) but 28% of the startups (85 of 305)." },
+  { id: "chase", q: "Does money chase growth?", hl: ["Fm", "Cd"], flag: { Fm: "most $, slowest", Cd: "fastest, 6th in $" },
+    a: "<b>Not in this table.</b> Foundation Models has the most money and the slowest growth (+75%); the fastest tile, AI Coding (+320%), is sixth in dollars. The rank correlation between money and growth across the 14 tiles is −0.19, and +0.01 without Foundation Models: no clear pattern." },
+  { id: "checks", q: "Who gets the big checks?", hl: ["Fm", "Sd", "Ag"], flag: { Fm: "$5.3B each", Sd: "$318M each", Ag: "$271M each" },
+    a: "<b>Foundation Models raised $5.3B per startup</b>; the other 13 tiles average $198M, 27 times less. Next come Science &amp; Drug Discovery ($318M) and AI Agents ($271M); Vertical SaaS is smallest at $80M. Averages hide megarounds: OpenAI’s $40B round is half of Foundation Models’ $80B." },
+  { id: "crowd", q: "Where are the crowds?", hl: ["Ag", "En", "Hc", "If"], flag: { Ag: "48", En: "42", Hc: "34", If: "28" },
+    a: "<b>Four tiles hold about half of the 305 startups</b> (152): AI Agents 48, Enterprise AI 42, Healthcare 34 and Infrastructure 28. Foundation Models has just 15 and Generative Media the fewest, 10." },
+  { id: "claim", q: "Does the table back the headline?", hl: [], layers: ["horizontal", "vertical"], flag: {},
+    a: "<b>Not this one.</b> The article says Vertical AI overtook Horizontal AI in funding. In this table Horizontal holds $28.0B across 4 tiles and Vertical $13.7B across 5, and the pugs found no grouping that reverses it (see the audit)." }
+];
+const DEFAULT_NOTE = "Pick a question to light up the table, or hover or tap any tile for its numbers and the pugs’ read.";
+
+// ---- build the table
+const grid = $("grid");
+const trCls = t => "t-" + t;
+let h = "";
+lay.forEach(L => {
+  h += `<div class="lyr" data-l="${L.k}" style="--r:${L.i + 1}"><b>${L.nm.replace(/&/g, "&amp;")}</b><span>${f1(L.f)} · ${pct0(L.f / T * 100)} · ${L.rows.length} tiles</span></div>`;
+  L.rows.forEach((r, j) => {
+    const dots = "<i></i>".repeat(r.n);
+    h += `<button type="button" class="el" data-s="${r.s}" style="--r:${L.i + 1};--c:${j + 2}" aria-label="${r.s}, ${r.name}: ${f1(r.f)} raised, ${r.n} startups, growth ${r.g} percent, ${r.t}">` +
+      `<span class="top2"><span class="rk">#${r.rf}</span><span class="tr ${trCls(r.t)}"><i></i>${r.t}</span></span>` +
+      `<span class="sym">${r.s}</span><span class="nm">${r.name.replace(/&/g, "&amp;")}</span>` +
+      `<span class="mt money"><b>${f1(r.f)}</b><span class="bar"><i style="width:${(r.f / MAXF * 100).toFixed(2)}%"></i></span></span>` +
+      `<span class="mt mom"><b>+${r.g}%</b><span class="bar"><i style="width:${(r.g / MAXG * 100).toFixed(2)}%"></i></span></span>` +
+      `<span class="mt crowd"><b>${r.n}</b><span class="dots">${dots}</span></span>` +
+      `<span class="flag"></span></button>`;
+  });
+});
+h += `<div class="leg" id="legend"><h3>How to read an element</h3><ul>` +
+  `<li><span class="k rk">#1</span><span><b>Rank</b> by money, like an atomic number (1 = most dollars).</span></li>` +
+  `<li><span class="k mon"></span><span><b>Money:</b> dollars raised, with the bar scaled from $0 to $80B.</span></li>` +
+  `<li><span class="k mom"></span><span><b>Momentum:</b> year-over-year growth, with the bar scaled from 0 to +320%.</span></li>` +
+  `<li><span class="k crd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span><b>Crowd:</b> one dot per startup.</span></li>` +
+  `<li class="ramp"><span>Trend badge:</span>` +
+  [["Mature", "+75%"], ["Steady", "+100 to +130%"], ["Rising", "+140 to +200%"], ["Explosive", "+250 to +320%"]].map(x => `<span class="tr ${trCls(x[0])}"><i></i>${x[0]} <small>${x[1]}</small></span>`).join("") +
+  `</li></ul></div>`;
+h += `<div class="sum"><span class="k2">All 14 elements</span><b>${f1(T)}</b><span>${N} startups, Feb 2025 to Feb 2026</span></div>`;
+h += `<div class="pugp"><img src="../pug-head.png" alt=""><span><b>Not in the data</b>Element Pg, the pug: funding $0.0B, startups 1, trend: nap.</span></div>`;
+grid.innerHTML = h;
+// desktop placement of the key and the extras
+
+// ---- questions (chips) and note
+const chips = $("chips"), note = $("note");
+LENS.forEach(L => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.dataset.id = L.id; b.setAttribute("aria-pressed", "false"); b.textContent = L.q;
+  chips.appendChild(b);
+});
+let lens = null;
+function setLens(id) {
+  lens = id; const L = LENS.find(x => x.id === id) || null;
+  grid.classList.toggle("lens", !!L);
+  grid.querySelectorAll(".el").forEach(e => {
+    const on = !!L && (L.hl.includes(e.dataset.s) || (L.layers || []).includes(D.find(r => r.s === e.dataset.s).l));
+    e.classList.toggle("on", on);
+    e.querySelector(".flag").textContent = on && L.flag[e.dataset.s] ? L.flag[e.dataset.s] : "";
+    if (!(on && L.flag[e.dataset.s])) e.querySelector(".flag").style.display = "none"; else e.querySelector(".flag").style.removeProperty("display");
+  });
+  grid.querySelectorAll(".lyr").forEach(e => e.classList.toggle("on", !!L && (L.layers || []).includes(e.dataset.l)));
+  chips.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
+  note.innerHTML = L ? L.a : DEFAULT_NOTE;
+  hideTip(true);
+}
+chips.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; setLens(lens === b.dataset.id ? null : b.dataset.id); });
+
+// ---- tooltip
+const tip = $("tip"); let pinned = null;
+const rk = (n, t) => (t ? "tied " : "") + "#" + n;
+function tipHTML(r) {
+  const L = lay.find(x => x.k === r.l);
+  const times = (1 + r.g / 100);
+  const rd = READ[r.s];
+  return `<div class="h"><span class="hs">${r.s}</span><span><b>${r.name.replace(/&/g, "&amp;")}</b><small>${L.nm.replace(/&/g, "&amp;")} · #${r.rf} of 14 by money</small></span></div>` +
+    `<dl><dt>Money</dt><dd><span class="or">${f1(r.f)}</span> · ${(r.f / T * 100).toFixed(1)}% of all dollars</dd>` +
+    `<dt>Crowd</dt><dd>${r.n} startups · ${(r.n / N * 100).toFixed(1)}% of all · ${rk(r.rn, tied("n", r))} of 14</dd>` +
+    `<dt>Per startup</dt><dd>${money(r.per)} on average (median tile: ${money(medPer)})</dd>` +
+    `<dt>Momentum</dt><dd><span class="gr">+${r.g}%</span> = ${times.toFixed(2).replace(/0$/, "")} times last year · ${r.t} · ${rk(r.rg, tied("g", r))} of 14</dd></dl>` +
+    `<p class="xt"><b>Examples:</b> ${r.ex}.</p>` +
+    `<p class="xt"><b>From the article:</b> ${r.fa.replace(/&/g, "&amp;")}</p>` +
+    `<p><b>The pugs’ read:</b> ${rd[0].replace(/&/g, "&amp;")}</p><p class="pn">${rd[1]}</p>`;
+}
+function place(tileEl) {
+  const mobile = innerWidth < 760;
+  tip.classList.toggle("sheet", mobile);
+  if (mobile) { tip.style.left = ""; tip.style.top = ""; return; }
+  const r = tileEl.getBoundingClientRect(), w = tip.offsetWidth, hh = tip.offsetHeight, vw = innerWidth, vh = innerHeight;
+  let x = r.right + 10; if (x + w > vw - 6) x = r.left - w - 10; if (x < 6) x = Math.max(6, Math.min(vw - w - 6, r.left));
+  let y = r.top + r.height / 2 - hh / 2; y = Math.max(6, Math.min(vh - hh - 6, y));
+  // when neither side fits, sit above or below the tile
+  if (x < r.right && x + w > r.left) { x = Math.max(6, Math.min(vw - w - 6, r.left)); y = r.top - hh - 8; if (y < 6) y = Math.min(vh - hh - 6, r.bottom + 8); }
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+function showTip(el, pin) {
+  const r = D.find(x => x.s === el.dataset.s);
+  tip.innerHTML = tipHTML(r); tip.classList.add("on"); tip.classList.toggle("pin", !!pin);
+  if (pin) pinned = el;
+  place(el);
+  document.querySelectorAll(".el").forEach(e => e.removeAttribute("aria-describedby")); el.setAttribute("aria-describedby", "tip");
+}
+function hideTip(force) {
+  if (pinned && !force) return;
+  pinned = null; tip.classList.remove("on", "pin");
+}
+grid.addEventListener("pointerover", e => { const el = e.target.closest(".el"); if (el && e.pointerType === "mouse" && !pinned) showTip(el, false); });
+grid.addEventListener("pointerout", e => { const el = e.target.closest(".el"); if (el && e.pointerType === "mouse" && !pinned && !el.contains(e.relatedTarget)) hideTip(); });
+grid.addEventListener("focusin", e => { const el = e.target.closest(".el"); if (el && !pinned) showTip(el, false); });
+grid.addEventListener("focusout", e => { if (!pinned) hideTip(); });
+grid.addEventListener("click", e => {
+  const el = e.target.closest(".el"); if (!el) return;
+  if (pinned === el) { hideTip(true); return; }
+  showTip(el, true);
+});
+document.addEventListener("click", e => { if (pinned && !e.target.closest(".el") && !e.target.closest("#tip")) hideTip(true); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") hideTip(true); });
+addEventListener("scroll", () => { if (pinned) place(pinned); }, { passive: true });
+addEventListener("resize", () => { if (pinned) place(pinned); });
+
+// opening state: the full page starts clear; embeds (home preview and the 3D map) can start with a question lit
+const m = location.search.match(/[?&]potd=([\w-]+)/);
+const START = { "pt-table": "chase", "vm-pt-money": "money", "vm-pt-mom": "mom", "vm-pt-chase": "chase", "vm-pt-checks": "checks", "vm-pt-crowd": "crowd", "vm-pt-claim": "claim" };
+setLens(m && START[m[1]] ? START[m[1]] : null);
+})();
+</script>
+</body>
+</html>

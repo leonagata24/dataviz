@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KF22G6CD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs’ Periodic Table of AI Startups · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css?v=26">
+</head>
+<body>
+<script>
+window.VMAP = {
+  bg: {"img": "../bg-bw.webp?v=1", "pos": "center", "credit": "Background photo: <a href=\"https://unsplash.com/@lukejonesdesign?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText\" target=\"_blank\" rel=\"noopener\">Luke Jones</a> on <a href=\"https://unsplash.com/photos/a-close-up-of-a-blue-eyeball-in-the-dark-ac6UGoeSUSE?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText\" target=\"_blank\" rel=\"noopener\">Unsplash</a>"},
+  summary: "The pugs sort 14 categories of AI startups into a periodic table: where the $137.5B raised by 305 startups sits, where the growth is, whether money chases momentum, and which headline claim the table does not support.",
+  spread: 1.4, title: "The Pugs’ Periodic Table of AI Startups", eyebrow: "MakeoverMonday 2026 · Week 8",
+  nodes: [
+  { id: "money", key: "vm-pt-money", short: "Money", title: "Three of the 14 tiles hold 73% of the $137.5B",
+    sub: "Foundation Models alone holds 58% ($80.0B); AI Agents has 9% and Enterprise AI 6%, and the other eleven tiles split 27%.",
+    src: "Source: Voronoi, “The Periodic Table of AI Startups” (data for February 2025 to February 2026), via MakeoverMonday 2026 Week 8." },
+  { id: "mom", key: "vm-pt-mom", short: "Momentum", title: "The three fastest tiles hold 14% of the money but 28% of the startups",
+    sub: "AI Coding +320%, AI Agents +260% and Vertical SaaS +250%: $19.0B across 85 of the 305 startups.",
+    src: "Source: Voronoi, “The Periodic Table of AI Startups” (data for February 2025 to February 2026), via MakeoverMonday 2026 Week 8." },
+  { id: "chase", key: "vm-pt-chase", short: "Money vs. growth", title: "The most money and the slowest growth sit in the same tile",
+    sub: "Foundation Models: 58% of the dollars and +75%. The fastest tile, AI Coding (+320%), is sixth in dollars; rank correlation −0.19 across 14 tiles.",
+    src: "Source: Voronoi, “The Periodic Table of AI Startups” (data for February 2025 to February 2026), via MakeoverMonday 2026 Week 8." },
+  { id: "checks", key: "vm-pt-checks", short: "Big checks", title: "Foundation Models raised $5.3B per startup; the other 13 tiles average $198M",
+    sub: "27 times more per startup, though OpenAI’s $40B round alone is half of the tile’s $80B.",
+    src: "Source: Voronoi, “The Periodic Table of AI Startups” (data for February 2025 to February 2026), via MakeoverMonday 2026 Week 8." },
+  { id: "claim", key: "vm-pt-claim", short: "The headline", title: "The table does not back “Vertical AI overtook Horizontal AI”",
+    sub: "Horizontal AI holds $28.0B across 4 tiles and Vertical AI $13.7B across 5; the pugs found no grouping that reverses it.",
+    src: "Source: Voronoi, “The Periodic Table of AI Startups” (data for February 2025 to February 2026), via MakeoverMonday 2026 Week 8." }
+],
+  edges: [
+  ["money", "chase", 0.9, "the biggest pile, the slowest growth"],
+  ["mom", "chase", 0.8, "fast, but small"],
+  ["money", "checks", 0.8, "the pile, per startup"],
+  ["checks", "chase", 0.5, "big checks, slow growth"],
+  ["money", "claim", 0.5, "layers of the stack"],
+  ["mom", "money", 0.4, "who holds the dollars"]
+]
+};
+
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../questions.js?v=3"></script><script src="../../visual-map.js?v=27"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>
