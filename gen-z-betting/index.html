@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs Fade the Bet Slip: Gen Z, investing and sports betting</title>
+<meta name="description" content="MakeoverMonday 2026 Week 33: Betterment's 2026 survey of 1,000 U.S. retail investors. 52% of Gen Z say they moved investing money to sports betting at least once in a year, against 4% of Boomers; the pugs test the gaps, the age-versus-generation question and what the headline average hides.">
+<script src="../visual-toggle.js?v=2"></script>
+<script src="../embed.js?v=17"></script>
+<script defer src="../analytics.js"></script>
+<script defer src="../stat-info.js?v=1"></script>
+<script defer src="../feedback.js?v=2"></script>
+<link rel="stylesheet" href="../pug-header.css">
+<style>
+:root {
+  color-scheme: light;
+  --disp: "Sora", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --fg: #1c2a1b; --muted: #556650; --second: #34452f; --bg: #e4eedb; --panel: #fffdf6; --line: #cbdabd;
+  --grid: #e5ede0; --axis: #93a688; --sheet: #fffdf6;
+  --or: #e0701a; --or-l: #f6b06a; --or-d: #a8480c;
+  --rd: #a8330a; --rd-d: #7a2306;
+  --gr: #2e7d3c; --gr-l: #86c27c; --gr-d: #1b5628;
+  --turf-a: #2f7a3d; --turf-b: #1d4f2a; --ring: #6f8566;
+  --ok: #1f6b2f; --warn: #8a5800; --bad: #a3420c; --shadow: 0 6px 20px rgba(20,50,20,.16);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --fg: #eef6e8; --muted: #b9cbb0; --second: #d6e4cd; --bg: #0e1810; --panel: #17241a; --line: #2c4130;
+  --grid: #223127; --axis: #5f7a62; --sheet: #1d2c20;
+  --or: #ff9a3c; --or-l: #ffc07a; --or-d: #e0701a;
+  --rd: #e8561f; --rd-d: #ff8a5a;
+  --gr: #5fd16f; --gr-l: #9fe29f; --gr-d: #36a64a;
+  --turf-a: #1f5a2c; --turf-b: #0e2d16; --ring: #9bb592;
+  --ok: #6fd07f; --warn: #e0a020; --bad: #ffb070; --shadow: 0 6px 20px rgba(0,0,0,.55);
+} }
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--disp); font-size: 14.5px; line-height: 1.55; }
+b, strong { font-weight: 600; }
+a { color: inherit; }
+.wrap { max-width: 70rem; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { padding-top: 16px; display: grid; gap: 10px; }
+.credits { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; align-items: center; }
+.disclaimer { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+/* hero: a bet slip on a turf field */
+.hero { position: relative; margin-top: 14px; border-radius: 22px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 56px, rgba(0,0,0,.05) 56px 112px), linear-gradient(150deg, var(--turf-a), var(--turf-b)); color: #f6fbf0; border: 2px solid var(--gr-d); }
+.hero::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgba(255,255,255,.18); }
+.hero-t, .hero-art { position: relative; z-index: 1; }
+.hero-t { padding: clamp(22px, 4vw, 44px); display: grid; gap: 14px; align-content: start; }
+.eyebrow { font: 500 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; margin: 0; color: #d4ebc6; }
+.title { font-family: var(--disp); font-weight: 700; font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.05; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+.lede { line-height: 1.6; margin: 0; font-size: 15px; }
+.lede a { font-weight: 600; }
+.slip { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; font: 500 12px var(--mono); max-width: 40rem; background: #fffdf6; color: #1c2a1b; border-radius: 10px; padding: 12px 16px; position: relative; margin-top: 4px; }
+.slip::before, .slip::after { content: ""; position: absolute; left: 0; right: 0; height: 8px; background: radial-gradient(circle at 6px 0, transparent 5px, #fffdf6 5.5px) 0 0/12px 8px repeat-x; }
+.slip::before { top: -7px; transform: scaleY(-1); } .slip::after { bottom: -7px; }
+.slip dt { text-transform: uppercase; letter-spacing: .08em; color: #556650; } .slip dd { margin: 0; }
+.hero-art { display: grid; place-items: center; padding: 26px 22px; }
+.ticket { position: relative; width: 100%; max-width: 360px; transform: rotate(2deg); background: #fffdf6; padding: 10px 10px 8px; border-radius: 10px; box-shadow: 0 14px 34px rgba(0,0,0,.4); }
+.ticket img { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 1023; object-fit: cover; border-radius: 6px; }
+.ticket .stamp-v { position: absolute; left: -14px; bottom: 54px; transform: rotate(-9deg); font: 700 13px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--rd); border: 3px solid var(--rd); border-radius: 8px; padding: 5px 10px; background: rgba(255,253,246,.92); }
+.ticket figcaption { font: 500 11px var(--mono); color: #556650; padding: 8px 4px 0; line-height: 1.4; }
+.ticket figcaption a { color: #1c2a1b; }
+@media (max-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr); } .hero-art { order: -1; padding-bottom: 0; } .ticket { max-width: 250px; } }
+
+main { display: grid; gap: 22px; padding-block: 22px 64px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: 12px; }
+.tile { display: grid; align-content: start; gap: 4px; background: var(--panel); border-radius: 16px; padding: 16px 16px 14px; border-top: 5px solid var(--tc, var(--or)); }
+.tile-l, .tile-s { font-size: 12.5px; color: var(--muted); }
+.tile-v { font-weight: 700; letter-spacing: -.03em; font-size: 1.9rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+.sec { position: relative; background: var(--panel); border-radius: 20px; padding: clamp(16px, 3vw, 28px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; border: 1px solid var(--line); }
+.fh { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: center; }
+.fb { grid-row: span 2; width: 58px; height: 74px; border-radius: 8px; background: var(--sheet); color: var(--fg); border: 1.5px dashed var(--axis); border-top: 14px solid var(--or); display: grid; place-items: center; text-align: center; font: 600 10.5px/1.1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding-bottom: 4px; }
+.fb b { display: block; font: 700 24px var(--disp); letter-spacing: 0; }
+.qn { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); align-self: end; }
+.fh h2 { margin: 0; font-weight: 700; font-size: clamp(1.15rem, 2.6vw, 1.6rem); line-height: 1.2; letter-spacing: -.02em; align-self: start; text-wrap: balance; }
+.sec p { margin: 0; }
+.ans { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; background: var(--bg); border-radius: 12px; padding: 10px 14px; }
+.stamp { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; border: 1.5px solid var(--rd); color: var(--rd); padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+.stamp.neu { border-color: var(--gr); color: var(--gr); }
+.pen { font-style: italic; color: var(--muted); font-size: 13.5px; border-left: 3px solid var(--gr); padding-left: 10px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 10px; position: relative; }
+.card svg { width: 100%; height: auto; display: block; overflow: visible; }
+.cap { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--second); margin: 2px 0 8px; align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.sw.sq { border-radius: 3px; }
+.sw.or { background: var(--or); } .sw.rd { background: var(--rd); } .sw.orl { background: var(--or-l); } .sw.gr { background: var(--gr); } .sw.ln { width: 18px; height: 3px; border-radius: 2px; background: var(--axis); }
+.bowl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 8px; font-size: 13px; }
+.bowl label { font: 600 12px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.bowl input[type=range] { flex: 1 1 220px; max-width: 420px; accent-color: var(--or); min-height: 28px; }
+.bowl output { font: 600 13px var(--mono); }
+.cav { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; }
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; min-width: 760px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { background: var(--bg); font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--second); }
+tr:last-child td { border-bottom: 0; }
+.v { font: 600 11px var(--mono); padding: 2px 7px; border-radius: 6px; white-space: nowrap; border: 1.5px solid currentColor; }
+.v.ok { color: var(--ok); } .v.warn { color: var(--warn); } .v.bad { color: var(--bad); }
+.pug-note { display: flex; gap: 14px; align-items: center; background: var(--panel); border: 1px dashed var(--gr); border-radius: 16px; padding: 14px 18px; }
+.pug-note img { width: 56px; height: auto; flex: none; }
+.pug-note b { display: block; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.foot { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; font-size: 12px; color: var(--muted); }
+
+/* chart text and marks (colors follow light and dark mode through the variables) */
+.ax text, .lab { fill: var(--second); font: 500 12px var(--disp); }
+.lab.sub { fill: var(--muted); font-size: 11px; }
+.ax .t { fill: var(--muted); font: 600 11.5px var(--disp); }
+.ax line.g { stroke: var(--grid); stroke-width: 1; }
+.ax line.a { stroke: var(--axis); stroke-width: 1.2; }
+.val { fill: var(--fg); font: 600 12px var(--mono); }
+.mk-or { fill: var(--or); } .mk-rd { fill: var(--rd); } .mk-orl { fill: var(--or-l); } .mk-gr { fill: var(--gr); }
+.wh { stroke: var(--fg); stroke-opacity: .6; stroke-width: 1.4; fill: none; }
+.lab.b { font-weight: 700; fill: var(--fg); }
+.note-t { fill: var(--fg); font: 500 12px var(--disp); }
+.curve-or { stroke: var(--or); stroke-width: 3.2; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.curve-rd { stroke: var(--rd); stroke-width: 3.2; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.tip { position: fixed; z-index: 20; pointer-events: none; background: var(--fg); color: var(--bg); font: 500 12px var(--disp); padding: 6px 9px; border-radius: 8px; max-width: 260px; opacity: 0; transition: opacity .12s; }
+.tip.on { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="credits pug-hdr">
+      <a class="home pug-home" href="https://leonagata24.github.io/dataviz/">The Pugs’ Data Viz Studies</a>
+      <span class="pug-ai">Pugs do use AI assistants for science.</span>
+      <span><b>MakeoverMonday 2026 · Week 33</b></span>
+      <span>Project: <a href="https://makeovermonday.vercel.app/dataset/sports-betting-in-gen-z-financial-plans" target="_blank" rel="noopener">MakeoverMonday</a></span>
+      <span>Article: <a href="https://x.com/EricBalchunas/status/2087618932597305457/photo/1" target="_blank" rel="noopener">Post by Eric Balchunas on X</a></span>
+      <span>Data: <a href="https://www.betterment.com/retail-report" target="_blank" rel="noopener">Betterment 2026 Retail Investor Survey</a></span>
+    </div>
+    <p class="disclaimer">Every figure on this page is computed from the 10-row MakeoverMonday file and was recomputed with separately written code. The survey was fielded Mar 27 to Apr 3, 2026 by Betterment, a wealth platform, and covers its respondents, not all young Americans. The pugs bet nothing and are not financial advisors.</p>
+  </div>
+
+  <header class="hero">
+    <div class="hero-t">
+      <p class="eyebrow">Mar 27 to Apr 3, 2026 · 1,000 U.S. retail investors · 250 per generation</p>
+      <h1 class="title">The Pugs Fade the Bet Slip</h1>
+      <p class="lede">Betterment asked investors from four generations two questions about sports betting. <b>52% of Gen Z</b> said they had moved money meant for investing into betting at least once in the past year; <b>26%</b> said betting is a deliberate part of their long-term financial plan. The pugs asked four questions of their own: <b>did half of Gen Z really do it, is it age or generation, plan or detour, and what does the “overall” number hide?</b> The full <a href="#audit" style="color:inherit">data quality audit</a> is at the bottom.</p>
+      <dl class="slip">
+        <dt>Slip</dt><dd>#33 · parlay on four generations</dd>
+        <dt>Stake</dt><dd>Money first meant for investing</dd>
+        <dt>Pug pick</dt><dd>Treats on delivery, no odds</dd>
+      </dl>
+    </div>
+    <div class="hero-art">
+      <figure class="ticket" style="margin:0">
+        <picture><source media="(max-width: 760px)" srcset="hero-m.webp"><img src="hero.webp" width="1000" height="1023" alt="A smiling man fans out a stack of one-hundred-dollar bills toward the camera against a granite wall"></picture>
+        <span class="stamp-v">Pugs: no bet</span>
+        <figcaption>Photo: <a href="https://unsplash.com/@osarugue?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Osarugue Igbinoba</a> on <a href="https://unsplash.com/photos/woman-in-white-long-sleeve-shirt-holding-white-plastic-bag-BDpLTEvPKVw?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a></figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <main>
+  <section class="tiles" aria-label="Key numbers">
+    <div class="tile" style="--tc:var(--or)"><span class="tile-l">Gen Z moved investing money to a bet</span><span class="tile-v">52%</span><span class="tile-s">about 130 of 250; 95% range 46% to 58%</span></div>
+    <div class="tile" style="--tc:var(--rd)"><span class="tile-l">Gen Z call it part of their plan</span><span class="tile-v">26%</span><span class="tile-s">about 65 of 250; 95% range 21% to 32%</span></div>
+    <div class="tile" style="--tc:var(--or)"><span class="tile-l">Gen Z minus Boomers</span><span class="tile-v">48 pts</span><span class="tile-s">52% against 4%; 95% range 41 to 54 points</span></div>
+    <div class="tile" style="--tc:var(--gr)"><span class="tile-l">Investors per generation</span><span class="tile-v">250</span><span class="tile-s">so every range is about ±6 points or less</span></div>
+  </section>
+
+  <section class="sec" id="s1">
+    <div class="fh"><span class="fb">Slip<b>I</b></span><span class="qn">Wait, really?</span><h2>Did half of Gen Z investors really move investing money to a bet?</h2></div>
+    <div class="ans"><span class="stamp">Yes, if you count once</span><span><b>52%</b> of the 250 Gen Z investors (about 130 people) said they had done it <b>at least once</b> in the past year, against 31% of Millennials, 10% of Gen X and 4% of Boomers. The question does not say how much money moved.</span></div>
+    <p>The 95% ranges show how much a sample of 250 can wobble: Gen Z runs from 46% to 58%, and it sits well clear of the Millennials (26% to 37%). The ranges for Gen Z, Millennials and Gen X never overlap on either question; Gen X and Boomers touch slightly on moving money (7% to 14% against 2% to 7%) but not on planning. The planning question, in dark red, follows the same staircase: 26%, 14%, 6% and 1%. The Boomers’ 1% is about two or three people, so the pugs read that bar as “close to none,” not as exactly 1%. The “All 1,000” row is the file’s own overall figure (24% and 12%); the plain average of the four generations is 24.25% and 11.75%, so it matches.</p>
+    <div class="card">
+      <div class="legend" id="lg1"></div>
+      <svg id="c1" role="img" aria-label="Bar chart by generation of the share who moved investing money to sports betting and the share who treat betting as part of their long-term plan, with 95 percent ranges"></svg>
+      <p class="cap">Source: Betterment 2026 Retail Investor Survey, online, Mar 27 to Apr 3, 2026; 250 U.S. retail investors per generation, 1,000 in total (MakeoverMonday file). Whiskers: 95% Wilson ranges computed from the rounded percentages. Data about eight months old.</p>
+    </div>
+    <p class="pen">The pugs have never moved a treat anywhere except into a pug.</p>
+  </section>
+
+  <section class="sec" id="s2">
+    <div class="fh"><span class="fb">Slip<b>II</b></span><span class="qn">Plot twist</span><h2>Is it the generation, or just being young?</h2></div>
+    <div class="ans"><span class="stamp neu">The survey can’t say</span><span>Each step to an older group drops the share, by <b>21, 21 and 6 points</b> for moving money, and every step is statistically clear. But with one survey wave, “Gen Z” and “people in their twenties” are the same people.</span></div>
+    <p>The chart shows how far each group sits below its next-younger neighbor, with 95% ranges for the difference. All six steps hold up after correcting for six comparisons (Holm, adjusted p-values below 0.01), so the staircase is not noise. What the file cannot separate is <i>age</i> from <i>generation</i>: today’s 19-to-29-year-olds may bet more because they are young, because they grew up with betting apps, or both. Only repeated surveys of the same cohorts could tell, and this file holds one wave. The pugs also note the steps are not even: the Gen X to Boomer step is only 6 points for moving money, though its range (1.5 to 10.7) still excludes zero.</p>
+    <div class="card">
+      <div class="legend" id="lg2"></div>
+      <svg id="c2" role="img" aria-label="Dot chart of the drop in share between neighboring generations for the two survey questions, with 95 percent ranges, all above zero"></svg>
+      <p class="cap">Source: Betterment 2026 Retail Investor Survey (MakeoverMonday file); 250 per generation. Differences are the younger group minus the next older one, in percentage points; whiskers are 95% Newcombe ranges, and p-values come from a two-proportion z-test for each step, with Holm correction over the six tests. Ages are as of 2026. Data about eight months old.</p>
+    </div>
+    <p class="pen">The pugs are all ages at once: puppy in the morning, senior citizen by the afternoon nap.</p>
+  </section>
+
+  <section class="sec" id="s3">
+    <div class="fh"><span class="fb">Slip<b>III</b></span><span class="qn">The chart the pug disagrees with</span><h2>Plan or detour?</h2></div>
+    <div class="ans"><span class="stamp">Gen Z: at least half is detour</span><span>Among Gen Z, <b>at least 26 of the 52 points</b> of money-moving cannot belong to people who call betting part of their plan. In every generation, at least about 40% of it is not described as a plan.</span></div>
+    <p>The two questions are headline numbers, and the file does not say whether the same people answered yes to both. The pugs refuse to guess and use arithmetic instead: if all 26% of Gen Z planners also moved money (the most overlap possible), then 26 points of the 52 are planners and the other 26 are not; with less overlap, even more of the 52 is something other than a plan. So the dark segment is a ceiling and the light segment a floor. It also means the “26% treat betting as a plan” figure may include people who did not move any investing money, which the file cannot show.</p>
+    <div class="card">
+      <div class="legend" id="lg3"></div>
+      <svg id="c3" role="img" aria-label="Stacked bar chart by generation splitting the share who moved investing money into at most this much planned and at least this much not described as a plan"></svg>
+      <p class="cap">Source: Betterment 2026 Retail Investor Survey (MakeoverMonday file). Bars are the “moved investing money” share; the dark segment is the largest part that could also be “part of my plan” (the smaller of the two headline shares), the light segment is the rest. The overlap between the two questions is not published.</p>
+    </div>
+    <p class="pen">A plan has a spreadsheet. A detour has a push notification.</p>
+  </section>
+
+  <section class="sec" id="s4">
+    <div class="fh"><span class="fb">Slip<b>IV</b></span><span class="qn">Reframe</span><h2>How much does the “24% overall” depend on who is in the bowl?</h2></div>
+    <div class="ans"><span class="stamp">A lot</span><span>The survey recruited <b>250 per generation</b>, so the overall 24% is a plain average of four equal groups. With no Gen Z the same arithmetic gives <b>15%</b>; with only Gen Z, <b>52%</b>.</span></div>
+    <p>Move the slider to change Gen Z’s share of the bowl (the other three generations split the rest equally). At the survey’s 25% the overall figure is 24% for moving money and 12% for planning, as published. This is a what-if on the file’s own numbers, not an estimate of any real investor population: the file has no population weights, and Betterment’s published methods do not say how its panel was weighted.</p>
+    <div class="card">
+      <div class="legend" id="lg4"></div>
+      <svg id="c4" role="img" aria-label="Line chart of the overall share who moved investing money and the overall share who plan on betting, as the Gen Z share of the group of investors changes from zero to one hundred percent"></svg>
+      <div class="bowl"><label for="bowl">Gen Z share of investors</label><input id="bowl" type="range" min="0" max="100" step="1" value="25"><output id="bowl-o" aria-live="polite"></output></div>
+      <p class="cap">Source: Betterment 2026 Retail Investor Survey (MakeoverMonday file); a what-if recombination of the four generation figures with Gen Z weighted as shown and the other three equally. Not a population estimate.</p>
+    </div>
+    <p class="pen">The pugs would like it noted that a bowl with zero pugs in it is a different kind of bowl.</p>
+  </section>
+
+  <section class="sec" id="caveats">
+    <div class="fh"><span class="fb">Fine<br>print</span><span class="qn">What this page cannot say</span><h2>Caveats, in five bullets</h2></div>
+    <ul class="cav">
+      <li><b>Investors, not Gen Z.</b> The survey covers U.S. retail investors, not all young adults, as Betterment defined and recruited them. A separate Urban Institute figure, quoted by Fortune, puts bettors at 17% of all Gen Z adults; the two are not comparable.</li>
+      <li><b>“At least once” is a low bar.</b> The file has no amounts, no frequency and no losses, so 52% is not a measure of how much investing money went to betting.</li>
+      <li><b>Self-reported and sponsor-run.</b> Answers are recalled by respondents, and Betterment, a wealth platform, ran the survey; its sampling method and weighting are not in the file.</li>
+      <li><b>One wave, so no trend and no cause.</b> The file cannot tell age from generation, and it cannot say betting <i>caused</i> anyone to invest less.</li>
+      <li><b>Small groups at the old end.</b> Boomers at 1% is two or three respondents; the ratios between Gen Z and Boomers are unstable even though the gap itself is clear.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="audit">
+    <div class="fh"><span class="fb">Audit<br>✓</span><span class="qn">Data quality audit · one file, 10 rows</span><h2>Does this data smell right?</h2></div>
+    <div class="ans"><span class="stamp neu">Clean, but thin</span><span>The file is tidy and its numbers reconcile with the press coverage, but it is ten summary rows with no respondent-level data, no method details, and a source page that describes a different survey wave.</span></div>
+    <p class="pen">Smells like a very small, very tidy bet slip. The pugs wanted to see the whole stack.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Check</th><th>Result</th><th>What was found</th><th>What was done</th></tr></thead>
+      <tbody>
+      <tr><td>Structure</td><td><span class="v ok">Complete</span></td><td>10 rows, 9 columns (generation, birth years, metric, percent, respondents, an “is overall” flag, field start and end, source). Two metrics times five groups, no blanks, no duplicates, no spelling variants. Field dates are the same on every row: Mar 27 to Apr 3, 2026.</td><td>Used as supplied.</td></tr>
+      <tr><td>Internal consistency</td><td><span class="v ok">Reconciles</span></td><td>The four generation rows each have 250 respondents and add to 1,000, the overall sample. The average of the generation shares is 24.25% and 11.75%, against the overall rows’ 24% and 12%, which differ only by rounding. Birth-year bands do not overlap (Boomers “before 1965,” Gen X 1965 to 1980, Millennials 1981 to 1996, Gen Z 1997 to 2007).</td><td>No changes. The overall rows are shown as published.</td></tr>
+      <tr><td>Rounding</td><td><span class="v warn">Whole percents</span></td><td>Shares are rounded to whole numbers, so a group’s count is only known within about ±1: 52% of 250 is 129 to 132 people, and the Boomers’ 1% is 2 or 3. Ranges and tests use the rounded figures.</td><td>Counts shown as “about”; Boomer ratios not emphasized.</td></tr>
+      <tr><td>Precision</td><td><span class="v warn">250 per group</span></td><td>95% Wilson ranges are about ±6 points for Gen Z’s 52% (46% to 58%) and narrower near zero. A bootstrap of 20,000 resamples gave 45.6% to 58.0% for the same figure, and 12.8 to 29.2 points for the Gen Z minus Millennials gap (Newcombe: 12.4 to 29.2). These ranges assume a random sample, which a panel survey is not.</td><td>Ranges labeled “sampling noise only.”</td></tr>
+      <tr><td>Population and method</td><td><span class="v warn">Not documented</span></td><td>Press coverage describes an online survey of 1,000 U.S. retail investors, split evenly across four generations, Mar 27 to Apr 3, 2026. How respondents were recruited, screened or weighted, and the exact question wording, are not in the file. The “overall” rows reflect equal quotas, not the real mix of investors.</td><td>Entry IV treats the overall as a what-if, not an estimate.</td></tr>
+      <tr><td>Question overlap</td><td><span class="v bad">Unknown</span></td><td>The file gives two separate percentages. Whether the same people answered yes to both, and how many planners did not move any money, is not published, so the two shares cannot be combined into a single group.</td><td>Entry III uses only the bounds that arithmetic allows.</td></tr>
+      <tr><td>Source verification</td><td><span class="v warn">Partly verified</span></td><td>The linked Betterment retail-report page, when fetched, described the 2025 wave (about 1,200 respondents, April 2025) and showed no betting figures. Bloomberg (through wealthmanagement.com), Fortune, InvestmentNews and others report the same four 2026 pairs, the 1,000-investor sample and the Mar 27 to Apr 3 dates. The X post could not be opened by the pugs, and the report PDF was not read.</td><td>Figures accepted on the strength of the file and the matching coverage; the chart in the post was not compared directly.</td></tr>
+      <tr><td>Sponsor</td><td><span class="v warn">Interested party</span></td><td>The survey was run by Betterment, a wealth platform whose business is investing. That does not make the numbers wrong, but a different sponsor might have asked different questions.</td><td>Noted; no adjustment possible.</td></tr>
+      <tr><td>Age of the data</td><td><span class="v warn">About 8 months</span></td><td>Fieldwork ended Apr 3, 2026; coverage appeared in mid-August 2026. Betting habits and apps can change quickly.</td><td>Dates shown on every chart source line.</td></tr>
+      <tr><td>Second opinion</td><td><span class="v ok">Matches</span></td><td>Every range, difference, p-value and bound was recomputed with separately written code (Wilson, Newcombe, a two-proportion z-test, Fisher’s exact test and a bootstrap). Fisher’s exact p-values agree with the z-tests to the same conclusion on all six steps (largest p = 0.013 before correction).</td><td>Both computations agree on every figure shown.</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <div class="pug-note"><img src="../pug-head.png" alt=""><p><b>Closing entry</b>The pugs placed no bets this week. Their only wager, that the treat jar will still be full tomorrow, has not been audited.</p></div>
+
+  <footer class="foot">
+    <span>Source: <a href="https://www.betterment.com/retail-report" target="_blank" rel="noopener">Betterment 2026 Retail Investor Survey</a>, for <a href="https://makeovermonday.vercel.app/dataset/sports-betting-in-gen-z-financial-plans" target="_blank" rel="noopener">MakeoverMonday</a> 2026 Week 33.</span>
+    <span>Pug art by the daughter of the human we own.</span>
+  </footer>
+  </main>
+</div>
+<div class="tip" id="tip" role="status"></div>
+<script>
+const D = {"gens": [{"g": "Gen Z", "ages": "ages 19 to 29", "red": {"p": 0.52, "lo": 0.4582370767698811, "hi": 0.5811575912408962}, "pla": {"p": 0.26, "lo": 0.20955021835513565, "hi": 0.3177137655155383}}, {"g": "Millennials", "ages": "ages 30 to 45", "red": {"p": 0.31, "lo": 0.2559079650875494, "hi": 0.36984268881006743}, "pla": {"p": 0.14, "lo": 0.10241625705526929, "hi": 0.18847971875074168}}, {"g": "Gen X", "ages": "ages 46 to 61", "red": {"p": 0.1, "lo": 0.06865492878420049, "hi": 0.1434517110002561}, "pla": {"p": 0.06, "lo": 0.03669441069829179, "hi": 0.09662289306461046}}, {"g": "Boomers", "ages": "ages 62 and up", "red": {"p": 0.04, "lo": 0.021869911852774322, "hi": 0.07205272389935076}, "pla": {"p": 0.01, "lo": 0.0031042515133251026, "hi": 0.03172638222263422}}], "overall": {"g": "All 1,000", "ages": "all ages", "red": {"p": 0.24, "lo": 0.21455652499513955, "hi": 0.26743338944862133}, "pla": {"p": 0.12, "lo": 0.10129926046496655, "hi": 0.14160907602976092}}, "steps": [{"label": "Gen Z → Millennials", "short": "Z → Mill.", "ages": "19 to 29 vs 30 to 45", "red": {"d": 21.000000000000004, "lo": 12.40011273914121, "hi": 29.164679545063795, "p": 9.43784606022291e-06}, "pla": {"d": 12.0, "lo": 5.0032410373334235, "hi": 18.88724652072084, "p": 0.0031849206303631306}}, {"label": "Millennials → Gen X", "short": "Mill. → X", "ages": "30 to 45 vs 46 to 61", "red": {"d": 21.0, "lo": 14.061700907412861, "hi": 27.755487320350852, "p": 3.619416100164585e-08}, "pla": {"d": 8.000000000000002, "lo": 2.7523585963239747, "hi": 13.37906462393873, "p": 0.007055588327853357}}, {"label": "Gen X → Boomers", "short": "X → Boom.", "ages": "46 to 61 vs 62 and up", "red": {"d": 6.000000000000001, "lo": 1.516819656882456, "hi": 10.708238826860795, "p": 0.008559798812986408}, "pla": {"d": 5.0, "lo": 1.8138013602666065, "hi": 8.726644125233012, "p": 0.007055588327853357}}]};
+const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+function el(n, a, p, t) { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; if (p) p.appendChild(e); return e; }
+const pc = (x, d = 0) => (x * 100).toFixed(d) + "%", sg = v => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(0);
+function legend(id, items) { $(id).innerHTML = items.map(([cls, t]) => `<span><i class="sw ${cls}"></i>${t}</span>`).join(""); }
+function frame(id, H, W) { const s = $(id); s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.setAttribute("height", H); s.innerHTML = ""; return s; }
+function yTitle(s, text, x, y0, y1, narrow) { const g = el("g", { class: "ax" }, s); if (narrow) el("text", { class: "t", x: 2, y: 12 }, g, text); else el("text", { class: "t", transform: `translate(${x},${(y0 + y1) / 2}) rotate(-90)`, "text-anchor": "middle" }, g, text); }
+function xAxis(s, xs, ticks, top, bot, title, W, L, R, suffix = "%") {
+  const g = el("g", { class: "ax" }, s);
+  ticks.forEach(v => { el("line", { class: "g", x1: xs(v), x2: xs(v), y1: top, y2: bot }, g); el("text", { x: xs(v), y: bot + 16, "text-anchor": "middle" }, g, v + suffix); });
+  el("line", { class: "a", x1: xs(ticks[0]), x2: xs(ticks[ticks.length - 1]), y1: bot, y2: bot }, g);
+  el("text", { class: "t", x: L + (W - L - R) / 2, y: bot + 38, "text-anchor": "middle" }, g, title);
+}
+function width(id) { return Math.max(300, $(id).parentNode.clientWidth - 24); }
+const GN = D.gens;
+/* ---------- Entry I: levels ---------- */
+function c1() {
+  const rows = GN.concat([D.overall]), W = width("c1"), narrow = W < 560, L = narrow ? 92 : 168, R = narrow ? 56 : 150, T = narrow ? 30 : 10, rh = 58, gap = 14, H = T + rows.length * rh + gap + 58;
+  const s = frame("c1", H, W), xs = v => L + (v / 65) * (W - L - R), bot = H - 58;
+  xAxis(s, xs, narrow ? [0, 20, 40, 60] : [0, 10, 20, 30, 40, 50, 60], T, bot, "Share of that group’s investors (%)", W, L, R);
+  yTitle(s, "Generation (ages in 2026)", 12, T, bot, narrow);
+  rows.forEach((r, i) => {
+    const y0 = T + i * rh + (i === rows.length - 1 ? gap : 0), yc = y0 + rh / 2;
+    el("text", { class: "lab b", x: L - 8, y: yc - 2, "text-anchor": "end" }, s, r.g);
+    el("text", { class: "lab sub", x: L - 8, y: yc + 12, "text-anchor": "end" }, s, r.ages);
+    [["red", "mk-or", -13], ["pla", "mk-rd", 8]].forEach(([k, cls, dy]) => {
+      const m = r[k], y = yc + dy - 1;
+      el("rect", { class: cls, x: xs(0), y: y - 8, width: Math.max(1, xs(m.p * 100) - xs(0)), height: 16, rx: 3 }, s);
+      el("path", { class: "wh", d: `M${xs(m.lo * 100)} ${y}H${xs(m.hi * 100)}M${xs(m.lo * 100)} ${y - 4}V${y + 4}M${xs(m.hi * 100)} ${y - 4}V${y + 4}` }, s);
+      el("text", { class: "val", x: xs(m.hi * 100) + 7, y: y + 4 }, s, pc(m.p) + (narrow || r.g.startsWith("All") ? "" : "  (" + (m.p <= .011 ? "≈2–3" : "≈" + Math.round(m.p * 250)) + ")"));
+    });
+  });
+}
+/* ---------- Entry II: steps ---------- */
+function c2() {
+  const rows = D.steps, W = width("c2"), narrow = W < 560, L = narrow ? 110 : 214, R = narrow ? 58 : 168, T = narrow ? 30 : 12, rh = 78, H = T + rows.length * rh + 58;
+  const s = frame("c2", H, W), xs = v => L + (v / 32) * (W - L - R), bot = T + rows.length * rh;
+  xAxis(s, xs, narrow ? [0, 10, 20, 30] : [0, 5, 10, 15, 20, 25, 30], T, bot, "Drop in share from the younger group to the next older one (percentage points)", W, L, R, "");
+  yTitle(s, "Neighboring generations", 12, T, bot, narrow);
+  rows.forEach((r, i) => {
+    const yc = T + i * rh + rh / 2;
+    el("text", { class: "lab b", x: L - 8, y: yc - 2, "text-anchor": "end" }, s, narrow ? r.short : r.label);
+    el("text", { class: "lab sub", x: L - 8, y: yc + 12, "text-anchor": "end" }, s, r.ages);
+    [["red", "mk-or", -14], ["pla", "mk-rd", 14]].forEach(([k, cls, dy]) => {
+      const m = r[k], y = yc + dy;
+      el("path", { class: "wh", d: `M${xs(m.lo)} ${y}H${xs(m.hi)}M${xs(m.lo)} ${y - 4}V${y + 4}M${xs(m.hi)} ${y - 4}V${y + 4}` }, s);
+      el("circle", { class: cls, cx: xs(m.d), cy: y, r: 6.5 }, s);
+      el("text", { class: "val", x: xs(m.hi) + 8, y: y + 4 }, s, "+" + m.d.toFixed(0) + (narrow ? "" : "  (" + m.lo.toFixed(0) + " to " + m.hi.toFixed(0) + ")"));
+    });
+  });
+}
+/* ---------- Entry III: plan or detour ---------- */
+function c3() {
+  const rows = GN, W = width("c3"), narrow = W < 560, L = narrow ? 92 : 168, R = narrow ? 14 : 24, T = narrow ? 30 : 10, rh = 54, H = T + rows.length * rh + 58;
+  const s = frame("c3", H, W), xs = v => L + (v / 60) * (W - L - R), bot = T + rows.length * rh;
+  xAxis(s, xs, narrow ? [0, 20, 40, 60] : [0, 10, 20, 30, 40, 50, 60], T, bot, "Share of that group’s investors who moved investing money to betting (%)", W, L, R);
+  yTitle(s, "Generation (ages in 2026)", 12, T, bot, narrow);
+  rows.forEach((r, i) => {
+    const yc = T + i * rh + rh / 2, a = r.pla.p * 100, b = r.red.p * 100;
+    el("text", { class: "lab b", x: L - 8, y: yc - 2, "text-anchor": "end" }, s, r.g);
+    el("text", { class: "lab sub", x: L - 8, y: yc + 12, "text-anchor": "end" }, s, r.ages);
+    el("rect", { class: "mk-rd", x: xs(0), y: yc - 13, width: xs(a) - xs(0), height: 26, rx: 3 }, s);
+    el("rect", { class: "mk-orl", x: xs(a) + 1, y: yc - 13, width: xs(b) - xs(a) - 1, height: 26, rx: 3 }, s);
+    if (xs(a) - xs(0) > 26) el("text", { class: "val", x: xs(0) + 6, y: yc + 4, style: "fill:#fffdf6" }, s, "≤" + a.toFixed(0));
+    const dx = xs(b) - xs(a) - 1; if (dx > 44) el("text", { class: "val", x: xs(a) + 7, y: yc + 4, style: "fill:#2a1a0c" }, s, "≥" + (b - a).toFixed(0));
+    el("text", { class: "val", x: xs(b) + 7, y: yc + 4 }, s, narrow ? pc(r.red.p) : pc(r.red.p) + " moved money" + (dx <= 44 ? ", ≥" + (b - a).toFixed(0) + " not a plan" : ""));
+  });
+}
+/* ---------- Entry IV: the bowl ---------- */
+function mix(w) { const o = k => w * GN[0][k].p + (1 - w) / 3 * (GN[1][k].p + GN[2][k].p + GN[3][k].p); return { red: o("red"), pla: o("pla") }; }
+function c4() {
+  const W = width("c4"), narrow = W < 560, L = narrow ? 44 : 64, R = narrow ? 16 : 44, T = narrow ? 30 : 14, H = narrow ? 340 : 380, bot = H - 58, w = +$("bowl").value / 100;
+  const s = frame("c4", H, W), xs = v => L + v * (W - L - R), ys = v => bot - (v / .6) * (bot - T);
+  const g = el("g", { class: "ax" }, s);
+  [0, .1, .2, .3, .4, .5, .6].forEach(v => { el("line", { class: "g", x1: L, x2: W - R, y1: ys(v), y2: ys(v) }, g); el("text", { x: L - 8, y: ys(v) + 4, "text-anchor": "end" }, g, Math.round(v * 100) + "%"); });
+  [0, .25, .5, .75, 1].forEach(v => { el("text", { x: xs(v), y: bot + 16, "text-anchor": "middle" }, g, Math.round(v * 100) + "%"); });
+  el("line", { class: "a", x1: L, x2: W - R, y1: bot, y2: bot }, g);
+  el("text", { class: "t", x: L + (W - L - R) / 2, y: bot + 40, "text-anchor": "middle" }, g, "Gen Z share of the investors in the bowl (others split the rest equally)");
+  yTitle(s, "Overall share (%)", 14, T, bot, narrow);
+  const mkp = k => "M" + [0, 1].map(v => xs(v).toFixed(1) + " " + ys(mix(v)[k]).toFixed(1)).join("L");
+  el("path", { class: "curve-or", d: mkp("red") }, s); el("path", { class: "curve-rd", d: mkp("pla") }, s);
+  const sv = xs(.25); el("line", { x1: sv, x2: sv, y1: T, y2: bot, stroke: "var(--axis)", "stroke-dasharray": "4 4" }, s);
+  el("text", { class: "note-t", x: sv + 6, y: T + 12 }, s, narrow ? "Survey: 25%" : "The survey’s mix: 25% Gen Z");
+  const m = mix(w), x = xs(w);
+  el("line", { x1: x, x2: x, y1: T, y2: bot, stroke: "var(--fg)", "stroke-width": 1.4 }, s);
+  [["red", "mk-or"], ["pla", "mk-rd"]].forEach(([k, cls]) => {
+    el("circle", { class: cls, cx: x, cy: ys(m[k]), r: 6.5, stroke: "var(--panel)", "stroke-width": 2 }, s);
+    const left = w > .72; el("text", { class: "val", style: "paint-order:stroke;stroke:var(--panel);stroke-width:4px", x: x + (left ? -11 : 11), y: ys(m[k]) + (k === "red" ? -11 : 19), "text-anchor": left ? "end" : "start" }, s, pc(m[k]));
+  });
+  $("bowl-o").textContent = Math.round(w * 100) + "% Gen Z: " + pc(m.red) + " moved money, " + pc(m.pla) + " plan on it";
+}
+function legends() {
+  legend("lg1", [["sq or", "Moved investing money to betting, at least once in the past year"], ["sq rd", "Treat betting as a deliberate part of long-term strategy"], ["ln", "Whiskers: 95% sampling range"]]);
+  legend("lg2", [["or", "Moved investing money to betting"], ["rd", "Treat betting as part of the plan"], ["ln", "Whiskers: 95% range of the difference"]]);
+  legend("lg3", [["sq rd", "At most this much can also be a plan (largest possible overlap)"], ["sq orl", "At least this much is not a plan"]]);
+  legend("lg4", [["or", "Moved investing money to betting"], ["rd", "Treat betting as part of the plan"]]);
+}
+function drawAll() { c1(); c2(); c3(); c4(); }
+legends(); drawAll();
+$("bowl").addEventListener("input", c4);
+let rzT; addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(drawAll, 120); });
+</script>
+</body>
+</html>

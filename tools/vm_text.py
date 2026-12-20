@@ -119,3 +119,10 @@ P("space-launches","Source: launch table of the MakeoverMonday Week 26 file (Vor
  ("lat","Latitude","Plesetsk (63°N) logged 1,686 launches, the most of any site, while launches within 30° of the equator rose from 15% to 48%","The file has no mission or orbit columns, so it cannot say why.",None),
  ("fail","Failures","5% of 2016–26 launches failed, down from 9% in 1957–91; Falcon 9 has 3 failures in 656","The small country groups have wide ranges, so this is not a ranking.",None),
 ],[("map","lat",.9,"where, and how far north"),("map","cad",.6,"sites, then the surge"),("cad","fail",.6,"busier, but safer?"),("lat","cad",.4,"south, and busier"),("map","fail",.3,"which sites fail")])
+
+P("gen-z-betting","Source: Betterment 2026 Retail Investor Survey (MakeoverMonday dataset); online, Mar 27 to Apr 3, 2026, 250 U.S. retail investors per generation.",[
+ ("c1","Half of Gen Z","Did half of Gen Z investors really move investing money to a bet?","Yes, at least once: 52% of Gen Z against 31% of Millennials, 10% of Gen X and 4% of Boomers.",None),
+ ("c2","Age or era","Is it the generation, or just being young?","The steps down are 21, 21 and 6 points and all are clear, but one survey cannot separate age from generation.",None),
+ ("c3","Plan or detour","Plan or detour?","At least 26 of Gen Z’s 52 points cannot be people who call betting part of their plan.",None),
+ ("c4","The bowl","How much does the “24% overall” depend on who is in the bowl?","The overall figure runs from 15% with no Gen Z to 52% with only Gen Z.",None),
+],[("c1","c2",.9,"the levels, then the steps"),("c1","c3",.8,"how many call it a plan?"),("c1","c4",.7,"from groups to the average"),("c2","c3",.45,"age, era and intent"),("c3","c4",.4,"two questions, one average")])

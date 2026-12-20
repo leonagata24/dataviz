@@ -6,6 +6,7 @@ PAGES={
  "census-century":("cc",[("rank","#rank .plate",None,8),("map","#map .plate",None,14),("share","#share .plate",None,8),("growth","#growth .plate",None,8)]),
  "cfb-budgets":("cf",[("kf","#kf","section",8),("fl","#fl","section",12),("pr","#pr","section",8),("gp","#gp","section",8),("cf","#cf","section",8),("pt","#pt","section",8)]),
  "deadliest-animals":("da",[("c1","#c1",C,8),("c2","#c2",C,8),("c3","#c3",C,8),("c4","#c4",C,8)]),
+ "gen-z-betting":("gb",[("c1","#c1",C,3),("c2","#c2",C,3),("c3","#c3",C,3),("c4","#c4",C,3)]),
  "himalayan-climbing":("hm",[("c1","#c1",C,8),("c2a","#c2a",C,8),("c3","#c3",C,8),("c4","#c4",C,10),("c5","#c5",C,12)]),
  "hot-air-balloons":("hb",[("surv","#card-surv",None,12),("mk","#c-mk",C,8),("size","#card-size",None,10),("ani","#c-ani",C,8),("seen","#c-seen",C,8)]),
  "likely-phrases":("lp",[("c1","#c1",C,8),("c2","#c2",C,8),("c3","#ladder-card",None,8),("c4","#c4",C,8)]),

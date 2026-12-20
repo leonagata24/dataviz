@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs Fade the Bet Slip · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  summary: "Betterment’s 2026 survey of 1,000 U.S. retail investors: how many moved investing money to sports betting, whether it is age or generation, how much of it is a plan, and what the overall average hides.",
+  spread: 1.4, title: "The Pugs Fade the Bet Slip", eyebrow: "MakeoverMonday 2026 · Week 33",
+  nodes: [
+  { id: "c1", key: "vm-gb-c1", short: "Half of Gen Z", title: "Did half of Gen Z investors really move investing money to a bet?",
+    sub: "Yes, at least once: 52% of Gen Z against 31% of Millennials, 10% of Gen X and 4% of Boomers.",
+    src: "Source: Betterment 2026 Retail Investor Survey (MakeoverMonday dataset); online, Mar 27 to Apr 3, 2026, 250 U.S. retail investors per generation. About eight months old." },
+  { id: "c2", key: "vm-gb-c2", short: "Age or era", title: "Is it the generation, or just being young?",
+    sub: "The steps down are 21, 21 and 6 points and all are clear, but one survey cannot separate age from generation.",
+    src: "Source: Betterment 2026 Retail Investor Survey (MakeoverMonday dataset); 250 per generation, 95% Newcombe ranges, Holm-corrected tests. About eight months old." },
+  { id: "c3", key: "vm-gb-c3", short: "Plan or detour", title: "Plan or detour?",
+    sub: "At least 26 of Gen Z’s 52 points cannot be people who call betting part of their plan.",
+    src: "Source: Betterment 2026 Retail Investor Survey (MakeoverMonday dataset); bounds from the two published shares, since their overlap is not published." },
+  { id: "c4", key: "vm-gb-c4", short: "The bowl", title: "How much does the “24% overall” depend on who is in the bowl?",
+    sub: "The overall figure runs from 15% with no Gen Z to 52% with only Gen Z.",
+    src: "Source: Betterment 2026 Retail Investor Survey (MakeoverMonday dataset); a what-if recombination of the four generation figures, not a population estimate." }
+],
+  edges: [
+  ["c1", "c2", 0.9, "the levels, then the steps"],
+  ["c1", "c3", 0.8, "how many call it a plan?"],
+  ["c1", "c4", 0.7, "from groups to the average"],
+  ["c2", "c3", 0.45, "age, era and intent"],
+  ["c3", "c4", 0.4, "two questions, one average"]
+]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../visual-map.js"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>
