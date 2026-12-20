@@ -101,7 +101,7 @@ footer{padding:28px 18px 36px;color:var(--muted);font:14px/1.5 system-ui,sans-se
 <p>Each football is a program: further right means a bigger budget, higher up means a better AP rank. Hollow footballs are unranked and sit in the band at the bottom.</p>
 <div class="tg"><label><input type="checkbox" id="tr" checked> Show trendline</label><span>Line: least-squares fit among the 25 ranked teams. Dark band: 95% confidence interval for the line (13 of the 25 footballs fall inside it). Light band: 95% prediction band, where a ranked team is expected to land (24 of 25 fall inside).</span></div>
 <div class="key" id="kf"></div>
-<svg id="sc" viewBox="0 0 820 540" role="img" aria-label="Scatter plot of budget against AP rank, with each program drawn as a football"></svg><p class="chart-src"><b>Source:</b> <a href="https://makeovermonday.vercel.app/dataset/cfb-roster-spending-2026" target="_blank" rel="noopener">CFB roster spending 2026</a> (MakeoverMonday dataset): estimated 2026 roster budgets and AP Top 25 rankings.</p>
+<div class="replay-row"><button type="button" class="replay" id="sreplay" aria-label="Replay the football throw">↻ Replay</button></div><svg id="sc" viewBox="0 0 820 540" role="img" aria-label="Scatter plot of budget against AP rank, with each program drawn as a football"></svg><p class="chart-src"><b>Source:</b> <a href="https://makeovermonday.vercel.app/dataset/cfb-roster-spending-2026" target="_blank" rel="noopener">CFB roster spending 2026</a> (MakeoverMonday dataset): estimated 2026 roster budgets and AP Top 25 rankings.</p>
 </section>
 <section id="flip"><p class="pq"><span><b>Pug question:</b> Who ate well and still got no treat?</span></p>
 <h2>Twenty-five teams spend the most. Seven of them are not in the poll</h2>
@@ -222,6 +222,24 @@ s+=`<line x1="${L}" x2="${W-Rm}" y1="${Y(26.6)}" y2="${Y(26.6)}" stroke="var(--m
 D.forEach((d,i)=>{const y=d.ap?Y(d.ap):Y(28+(i*5%7)/7*(ph?4.4:2.6));s+=ball(d,X(d.m),y,ph);if(lab.includes(d.n)){const e=X(d.m)>W*.79;s+=`<text class="lb halo" x="${X(d.m)+(e?-17:17)}" y="${y+4}" text-anchor="${e?"end":"start"}" opacity="${ok(d)?1:.12}">${d.n}</text>`}});
 s+=`<text class="axt" x="${(L+W-Rm)/2}" y="${H-8}" text-anchor="middle">${ph?"Estimated roster budget, midpoint ($M)":"Estimated roster budget, midpoint of the low and high estimates ($M)"}</text><text class="axt" transform="translate(13,${(T+H-B)/2}) rotate(-90)" text-anchor="middle">AP rank (1 = best)</text>`;
 setv("sc",W,H,s)}
+/* First chart: the footballs are thrown in from the lower left, land on their spot, then keep a slight tremble for 5 s as if still in the air. */
+const TH={anims:[],n:0};
+function throwStop(){TH.anims.forEach(a=>{try{a.cancel()}catch(e){}});TH.anims=[]}
+function throwBalls(){
+  throwStop();if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const svg=document.getElementById("sc"),balls=[...svg.querySelectorAll("g[data-i]")];if(!balls.length)return;
+  const vb=svg.viewBox.baseVal,sx=vb.x+24,sy=vb.y+vb.height-30,FL=1100,SH=5000,FRAME=60,order=balls.map((b,i)=>i).sort((p,q)=>+balls[p].dataset.i-+balls[q].dataset.i);
+  balls.forEach((b,i)=>{
+    const m=/translate\(([-\d.]+)[ ,]([-\d.]+)\)/.exec(b.getAttribute("transform")||"");if(!m)return;
+    const x=+m[1],y=+m[2],fo=parseFloat(b.getAttribute("opacity")||1),delay=order.indexOf(i)*22+Math.random()*90,tot=FL+SH,kf=[];
+    const T=(px,py,r)=>`translate(${px.toFixed(2)}px,${py.toFixed(2)}px) rotate(${r.toFixed(1)}deg)`;
+    // flight: straight diagonal from the lower left, slowing as it arrives, with a spiral spin
+    for(let s=0;s<=12;s++){const u=s/12,e=1-Math.pow(1-u,3);kf.push({offset:u*FL/tot,opacity:u<.05?0:fo,transform:T(sx+(x-sx)*e,sy+(y-sy)*e,-35+(1-e)*-540)})}
+    // tremble: tiny random shifts and wobble, fading out so it settles exactly on its spot
+    const steps=Math.round(SH/FRAME);for(let s=1;s<=steps;s++){const k=1-s/steps,amp=1.5*(.35+.65*k);kf.push({offset:(FL+s*FRAME)/tot,opacity:fo,transform:s===steps?T(x,y,-35):T(x+(Math.random()-.5)*2*amp,y+(Math.random()-.5)*2*amp,-35+(Math.random()-.5)*10*amp)})}
+    TH.anims.push(b.animate(kf,{delay,duration:tot,fill:"both",easing:"linear"}));
+  });
+}
 const FS={t:-1};
 function decol(a,g){a.sort((p,q)=>p.y-q.y);let prev=-99;a.forEach(l=>{l.ly=Math.max(l.y,prev+g);prev=l.ly});return a}
 function flip(){const W=cw("fl"),ph=W<600,T=ph?46:50,rh=10.4,LB=ph?118:214,RB=ph?112:214,x0=LB,x1=W-RB,n=D.length,H=T+n*rh+26,sel=FS.t>=0?D[FS.t]:null;
@@ -298,11 +316,12 @@ D.forEach((d,i)=>{const j=(i*5%7)*3,y=d.ap?Y(1)+6+j:Y(0)-6-j;s+=dot(d,X(d.m),y,p
 const pts=[];for(let v=8;v<=54;v++)pts.push(`${X(v)},${Y(1/(1+Math.exp(5.277-.17016*v)))}`);
 s+=`<polyline points="${pts.join(" ")}" fill="none" stroke="var(--ink)" stroke-width="2.5" pointer-events="none"/><text class="axt" x="${(L+W-16)/2}" y="${H-8}" text-anchor="middle">${ph?"Estimated roster budget, midpoint ($M)":"Estimated roster budget, midpoint of the low and high estimates ($M)"}</text><text class="axt" transform="translate(13,${(T+H-B)/2}) rotate(-90)" text-anchor="middle">${ph?"Fitted chance of being ranked":"Fitted chance of being in the AP Top 25"}</text>`;setv("pr",W,H,s)}
 function all(){scatter();flip();prob();gap();conf();pets();table()}
-document.getElementById("tr").onchange=scatter;
+(()=>{const sv=document.getElementById("sc");if(window.PUG_EMBED){setTimeout(throwBalls,350)}else if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();throwBalls()}},{threshold:.25});io.observe(sv)}})();
+document.getElementById("tr").onchange=scatter;document.getElementById("sreplay").onclick=throwBalls;
 document.getElementById("chips").innerHTML=Object.keys(CN).map(c=>`<button class="chip" data-c="${c}" style="--c:${col(c)}" aria-pressed="false">${CN[c]}</button>`).join("");
 document.getElementById("chips").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;const c=b.dataset.c;S.c.has(c)?S.c.delete(c):S.c.add(c);b.setAttribute("aria-pressed",S.c.has(c));all()};
 (()=>{const sl=document.getElementById("ft");sl.innerHTML='<option value="">Pick a team…</option>'+Object.keys(CN).map(c=>`<optgroup label="${CN[c]}">${D.filter(d=>d.c==c).sort((a,b)=>a.n.localeCompare(b.n)).map(d=>`<option value="${d.r-1}">${d.n}</option>`).join("")}</optgroup>`).join("");
-sl.onchange=()=>{FS.t=sl.value===""?-1:+sl.value;flip()};addEventListener("message",e=>{if(e.data&&e.data.type==="pug-replay")flipPlay(false)});document.getElementById("freplay").onclick=()=>{if(FS.t>=0){FS.t=-1;flip()}flipPlay(false)};document.getElementById("fr").onclick=()=>{FS.t=-1;flip()};
+sl.onchange=()=>{FS.t=sl.value===""?-1:+sl.value;flip()};addEventListener("message",e=>{if(e.data&&e.data.type==="pug-replay"){/potd=vm-cf-kf\b/.test(location.search)?throwBalls():flipPlay(false)}});document.getElementById("freplay").onclick=()=>{if(FS.t>=0){FS.t=-1;flip()}flipPlay(false)};document.getElementById("fr").onclick=()=>{FS.t=-1;flip()};
 document.getElementById("fl").addEventListener("click",e=>{const t=e.target.closest("[data-i]");if(!t)return;FS.t=+t.dataset.i;flip()})})();
 document.getElementById("q").oninput=e=>{S.q=e.target.value.trim().toLowerCase();all()};
 document.getElementById("th").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;const k=+b.dataset.s;so=so.k==k?{k,dir:-so.dir}:{k,dir:1};table()};
