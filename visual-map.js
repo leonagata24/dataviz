@@ -94,7 +94,7 @@ function layout() {
 
 /* The middle of the picture stays clear (the background has something to see there). On a study map the charts sit on a ring around it:
    the spring layout only decides the ORDER around the ring, so linked charts stay neighbours. The ring is sized to the screen. */
-const ZONE = { x: 0, y: 0, a: 0, b: 0, on: true };
+const ZONE = { x: 0, y: 0, a: 0, b: 0, on: true, fade: false }; // fade: false = charts never disappear; the layout only starts with a clear center
 function zoneBox() {
   const W = innerWidth, H = innerHeight, ph = W <= 700;
   ZONE.x = W * .5; ZONE.y = H * (ph ? .52 : .51); ZONE.a = Math.max(72, Math.min(150, W * .11)); ZONE.b = ph ? Math.max(50, Math.min(62, H * .08)) : Math.max(55, Math.min(96, H * .1));
@@ -526,13 +526,13 @@ function loop(now) {
     const bob = reduce || current ? 0 : Math.sin(t * .6 + n.i * 1.7) * .09; m.position.set(n.base.x, n.base.y + bob, n.base.z);
     const sc = (n === hovered && !current ? 1.07 : 1) * (n.sz || 1); m.scale.set(sc, n.aspect * sc, 1);
     n.zf = 1;
-    if (clear) { m.updateMatrixWorld(); const c = px(m.position), r = pxPerUnit(m.position); n.sr = [c[0], c[1], PH * sc * r, PH * n.aspect * sc * r]; n.zf = zRect(c[0], c[1], n.sr[2], n.sr[3]); }
+    if (clear) { m.updateMatrixWorld(); const c = px(m.position), r = pxPerUnit(m.position); n.sr = [c[0], c[1], PH * sc * r, PH * n.aspect * sc * r]; n.zf = ZONE.fade ? zRect(c[0], c[1], n.sr[2], n.sr[3]) : 1; }
     m.material.opacity = (current && n !== current ? .35 : (n.userOp == null ? 1 : n.userOp)) * n.zf; m.visible = m.material.opacity > .01;
   });
   const taken = [];
   EORD.forEach((e) => {
     let f = 1;
-    if (clear) { const a = px(e.a.mesh.position), b = px(e.b.mesh.position); f = zSeg(a, b); }
+    if (clear) { const a = px(e.a.mesh.position), b = px(e.b.mesh.position); f = ZONE.fade ? zSeg(a, b) : 1; }
     let lf = f;
     if (clear && !CFG.home) { /* on a study map a connector label shows only where it sits in clear space between charts */
       const c = px(e.lab.position), r = pxPerUnit(e.lab.position), lw = e.lab.scale.x * r * .42, lh = e.lab.scale.y * r * .3;

@@ -243,3 +243,13 @@ body.open .vdock { opacity: 0; visibility: hidden; pointer-events: none; }
 .qtally:empty { display: none; }
 @media (max-width: 900px) { .qgrid { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .qpage { padding-bottom: 96px; } .qhd { padding: 10px 12px; } .qq { font-size: 16px; } }
+/* About this study, on the Questions view: expandable, at the top of the page (study) or of each question (home) */
+.qab { margin: 0 0 10px; border: 1px solid var(--pline); border-radius: 12px; background: rgba(0,0,0,.05); padding: 0 12px; }
+.qab summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; font: 600 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--pmuted); }
+.qab summary::-webkit-details-marker { display: none; }
+.qab summary::after { content: "+"; font-size: 15px; line-height: 1; }
+.qab[open] summary::after { content: "\2212"; }
+.qab span { display: block; padding: 0 0 11px; font-size: 13px; line-height: 1.5; color: var(--ink); }
+.qab summary:focus-visible { outline: 2px solid #ffb347; outline-offset: 2px; border-radius: 10px; }
+.qpage > .qwrap > .qab, .qwrap > .qab { background: rgba(21,16,12,.78); border-color: rgba(226,197,155,.35); margin-bottom: 12px; }
+.qwrap > .qab summary { color: #E2C59B; } .qwrap > .qab span { color: #F3E8D9; }
