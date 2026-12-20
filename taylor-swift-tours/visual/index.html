@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs Spin the Setlists · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  bg: {"img": "../bg-bw.webp?v=1", "pos": "center", "credit": "Background photo: <a href=\"https://unsplash.com/@jovanvasiljevic?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText\" target=\"_blank\" rel=\"noopener\">Jovan Vasiljević</a> on <a href=\"https://unsplash.com/photos/a-picture-frame-and-some-fruit-XH19VD0wGdU?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText\" target=\"_blank\" rel=\"noopener\">Unsplash</a>"},
+  summary: "One common setlist for each of Taylor Swift's six headlining tours, 135 entries and 97 songs: whether tours favor the newest album, why the Eras Tour list is so long, which songs get invited back, and how old the music is.",
+  spread: 1.4, title: "The Pugs Spin the Setlists", eyebrow: "MakeoverMonday 2026 · Week 35",
+  nodes: [
+  { id: "c1", key: "vm-ts-c1", short: "Newest album", title: "On each of the first five tours, the namesake album supplied 61% to 78% of the setlist",
+    sub: "From 11 of 17 songs on the Fearless Tour to 14 of 18 on the 1989 Tour; the Eras Tour has no namesake album, and its biggest block, Folklore, is 8 of 43.",
+    src: "Source: MakeoverMonday 2026 Week 35 file, one common setlist per tour. Album release years added by the pugs from public record." },
+  { id: "c2", key: "vm-ts-c2", short: "List length", title: "The Eras Tour list has 43 entries, 20 more than Reputation (87% more)",
+    sub: "Its 27 new songs alone outnumber the whole Reputation list of 23; the first four tours held 17, 17, 17 and 18.",
+    src: "Source: MakeoverMonday 2026 Week 35 file. The Eras Tour list is the 2023 show, with a spoken interlude counted as an entry." },
+  { id: "c3", key: "vm-ts-c3", short: "Invited back", title: "75 of the 97 songs were on one tour only; Love Story is the only song on all six",
+    sub: "Only 22 songs ever got a second tour, and just 10 got three or more.",
+    src: "Source: MakeoverMonday 2026 Week 35 file; the 22 songs on two or more tours. Songs are matched by title as written." },
+  { id: "c4", key: "vm-ts-c4", short: "Age", title: "The average song was 1.7 years old on the first three tours and 5.6 on the Eras Tour",
+    sub: "Songs from albums at least five years old went from 0 of 17 to 17 of 43 (40%).",
+    src: "Source: MakeoverMonday 2026 Week 35 file, with album release years added by the pugs from public record. Age = tour start year minus album release year." },
+  { id: "votd", key: "vm-ts-votd", short: "The record", title: "Only the Eras ring goes all the way around: 43 slices, 27 new and 16 returning",
+    sub: "One ring per tour and one slice per song; Love Story is the one song on every ring.",
+    src: "Source: MakeoverMonday 2026 Week 35 file; slice width is the same on every ring, so ring length shows list length." }
+],
+  edges: [
+  ["c1", "c4", 0.9, "own album, young songs"],
+  ["c1", "c3", 0.6, "who gets invited back"],
+  ["c2", "c3", 0.6, "longer list, more returns"],
+  ["c2", "votd", 0.9, "the same lists, as rings"],
+  ["c3", "votd", 0.8, "new and returning"],
+  ["c4", "c2", 0.4, "the Eras list reaches back"]
+]
+};
+
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../visual-map.js"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>

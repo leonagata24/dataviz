@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs Spin the Setlists: Six Taylor Swift Tours · MakeoverMonday Week 35</title>
+<meta name="description" content="MakeoverMonday 2026 Week 35: one common setlist for each of Taylor Swift's six headlining tours, 135 entries and 97 songs. Do tours love the newest album, why the Eras Tour list is so long, which songs get invited back, and how old the music is. With a full data quality audit.">
+<script src="../visual-toggle.js?v=2"></script><script src="../embed.js?v=22">
+</script>
+<script defer src="../analytics.js"></script>
+<script defer src="../stat-info.js?v=1"></script>
+<script defer src="../feedback.js?v=2"></script>
+<link rel="stylesheet" href="../pug-header.css">
+<style>
+:root {
+  color-scheme: light;
+  --disp: "Sora", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --fg: #241b12; --muted: #6b5b45; --second: #43362a; --bg: #f4ecdc; --panel: #fcf8ee; --line: #e0d3b6;
+  --grid: #eadfc6; --axis: #a89677;
+  --or: #e0701a; --or-l: #f3a95e; --or-d: #a8480c;
+  --gr: #5b7d2a; --gr-l: #a3c26b; --gr-d: #3c5a18;
+  --so0: #fde3c4; --so1: #b8500e; --sg0: #e0efc4; --sg1: #3c5a18;
+  --vinyl-a: #2a211a; --vinyl-b: #100c09; --sheet: #fcf8ee; --ring: #8a7a62;
+  --ok: #3c6b1f; --warn: #8a5800; --bad: #a3420c; --shadow: 0 6px 20px rgba(60,40,10,.18);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --fg: #f3eadb; --muted: #b9a98f; --second: #d9cbb0; --bg: #15110d; --panel: #201a14; --line: #3a3027;
+  --grid: #2d261e; --axis: #7a6c58;
+  --or: #ff9a3c; --or-l: #ffc07a; --or-d: #e0701a;
+  --gr: #9acb57; --gr-l: #c5e08c; --gr-d: #6fa032;
+  --so0: #ffd9a8; --so1: #c65a0a; --sg0: #d8f0a8; --sg1: #4f8a12;
+  --vinyl-a: #1f1812; --vinyl-b: #080605; --sheet: #2a2219; --ring: #b9a98f;
+  --ok: #8fd36a; --warn: #e0a020; --bad: #ffb070; --shadow: 0 6px 20px rgba(0,0,0,.55);
+} }
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--disp); font-size: 14.5px; line-height: 1.55; }
+b, strong { font-weight: 600; }
+a { color: inherit; }
+.wrap { max-width: 70rem; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { padding-top: 16px; display: grid; gap: 10px; }
+.credits { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; align-items: center; }
+.disclaimer { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+/* hero: a record sleeve. Vinyl black with grooves around the photo, an orange label dot */
+.hero { position: relative; margin-top: 14px; border-radius: 22px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  background: radial-gradient(130% 150% at 88% 55%, var(--vinyl-a), var(--vinyl-b)); color: #f6ecdc; border: 2px solid var(--or-d); }
+.hero::before { content: ""; position: absolute; inset: 0; opacity: .2; pointer-events: none;
+  background: repeating-radial-gradient(circle at 78% 58%, transparent 0 9px, rgba(246,236,220,.9) 9px 10px); }
+.hero-t, .hero-art { position: relative; z-index: 1; }
+.hero-t { padding: clamp(22px, 4vw, 44px); display: grid; gap: 14px; align-content: start; }
+.eyebrow { font: 500 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; margin: 0; color: #f3b878; }
+.title { font-family: var(--disp); font-weight: 700; font-size: clamp(2rem, 5.2vw, 3.4rem); line-height: 1.05; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+.lede { line-height: 1.6; margin: 0; font-size: 15px; }
+.lede a { font-weight: 600; }
+.reading { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; font: 500 12px var(--mono); max-width: 38rem; border-top: 1.5px dashed rgba(246,236,220,.45); padding-top: 10px; }
+.reading dt { text-transform: uppercase; letter-spacing: .08em; color: #f3b878; } .reading dd { margin: 0; }
+.hero-art { position: relative; min-height: 420px; }
+.hero-art img.ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 58%; display: block; }
+.hero-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--vinyl-b) 0%, rgba(16,12,9,.55) 22%, rgba(16,12,9,0) 55%); pointer-events: none; }
+.hero-art .badge { position: absolute; right: 14px; bottom: 34px; z-index: 2; width: 62px; height: 62px; border-radius: 50%; background: var(--vinyl-b); border: 2px solid #f3b878; display: grid; place-items: center; }
+.hero-art .badge img { width: 46px; height: auto; display: block; }
+.hero-art .credit { position: absolute; right: 12px; bottom: 8px; max-width: calc(100% - 24px); z-index: 2; margin: 0; font: 500 10.5px var(--mono); color: #f6ecdc; background: rgba(16,12,9,.78); padding: 2px 9px; border-radius: 99px; }
+@media (max-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr); } .hero-art { order: -1; min-height: 300px; } .hero-art::after { background: linear-gradient(0deg, var(--vinyl-b) 0%, rgba(16,12,9,0) 45%); } }
+
+main { display: grid; gap: 22px; padding-block: 22px 64px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: 12px; }
+.tile { display: grid; align-content: start; gap: 4px; background: var(--panel); border-radius: 16px; padding: 16px 16px 14px; border-top: 5px solid var(--tc, var(--or)); }
+.tile-l, .tile-s { font-size: 12.5px; color: var(--muted); }
+.tile-v { font-weight: 700; letter-spacing: -.03em; font-size: 1.9rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+.sec { position: relative; background: var(--panel); border-radius: 20px; padding: clamp(16px, 3vw, 28px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; border: 1px solid var(--line); }
+.fh { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: center; }
+.fb { grid-row: span 2; width: 58px; height: 74px; border-radius: 8px; background: var(--sheet); color: var(--fg); border: 1.5px solid var(--axis); border-top: 14px solid var(--or); display: grid; place-items: center; text-align: center; font: 600 10.5px/1.1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 2px 0 4px; }
+.fb b { display: block; font: 700 24px var(--disp); letter-spacing: 0; }
+.qn { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); align-self: end; }
+.fh h2 { margin: 0; font-weight: 700; font-size: clamp(1.15rem, 2.6vw, 1.6rem); line-height: 1.2; letter-spacing: -.02em; align-self: start; text-wrap: balance; }
+.sec p { margin: 0; }
+.ans { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; background: var(--bg); border-radius: 12px; padding: 10px 14px; }
+.stamp { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; border: 1.5px solid var(--or); color: var(--or-d); padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stamp { color: var(--or); } }
+.pen { font-style: italic; color: var(--muted); font-size: 13.5px; border-left: 3px solid var(--or); padding-left: 10px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 10px; position: relative; }
+.card > svg, .scroll > svg { width: 100%; height: auto; display: block; overflow: visible; }
+.scroll { overflow-x: auto; }
+.cap { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--second); margin: 2px 0 8px; align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.sw.sq { border-radius: 3px; }
+.sw.or { background: var(--or); } .sw.gr { background: var(--gr); }
+.sw.so { background: linear-gradient(90deg, var(--so0), var(--so1)); width: 30px; border-radius: 3px; }
+.sw.sg { background: linear-gradient(90deg, var(--sg0), var(--sg1)); width: 30px; border-radius: 3px; }
+.sw.ln { width: 18px; height: 3px; border-radius: 2px; background: var(--second); opacity: .6; }
+.sw.mn { width: 0; height: 13px; border-radius: 0; border-left: 2px dashed var(--second); }
+.cav { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; }
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; min-width: 760px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { background: var(--bg); font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--second); }
+tr:last-child td { border-bottom: 0; }
+.v { font: 600 11px var(--mono); padding: 2px 7px; border-radius: 6px; white-space: nowrap; border: 1.5px solid currentColor; }
+.v.ok { color: var(--ok); } .v.warn { color: var(--warn); } .v.bad { color: var(--bad); }
+.pug-note { display: flex; gap: 14px; align-items: center; background: var(--panel); border: 1px dashed var(--or); border-radius: 16px; padding: 14px 18px; }
+.pug-note img { width: 56px; height: auto; flex: none; }
+.pug-note b { display: block; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.foot { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; font-size: 12px; color: var(--muted); }
+
+/* chart text and marks (colors follow light and dark mode through the variables) */
+.ax text, .lab { fill: var(--second); font: 500 12px var(--disp); }
+.ax .t { fill: var(--muted); font: 600 11.5px var(--disp); }
+.ax .m { font: 500 11px var(--mono); fill: var(--muted); }
+.ax line.g { stroke: var(--grid); stroke-width: 1; }
+.ax line.a { stroke: var(--axis); stroke-width: 1.2; }
+.lab.b { font-weight: 700; fill: var(--fg); }
+.cell { cursor: default; } .cell:focus-visible { outline: 2px solid var(--or); outline-offset: 1px; }
+.dim { opacity: .2; } .rib, .slice { transition: opacity .15s; }
+.tip { position: fixed; z-index: 20; pointer-events: none; background: var(--fg); color: var(--bg); font: 500 12px var(--disp); padding: 6px 9px; border-radius: 8px; max-width: 280px; opacity: 0; transition: opacity .12s; }
+.tip.on { opacity: 1; }
+.tip b { font-weight: 700; }
+
+/* preview-only block: visualization-of-the-day candidates */
+.rp { font: 600 12px var(--disp); background: var(--panel); color: var(--fg); border: 1.5px solid var(--axis); border-radius: 99px; padding: 5px 14px; cursor: pointer; }
+.rp:hover, .rp:focus-visible { border-color: var(--or); outline: none; }
+.vrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 16rem); gap: 14px; align-items: center; }
+.vlist { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 12.5px; }
+.vlist li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: baseline; padding: 4px 6px; border-radius: 8px; cursor: default; }
+.vlist li:hover, .vlist li.on { background: var(--bg); }
+.vlist .n { font: 700 11px var(--mono); background: var(--fg); color: var(--bg); border-radius: 50%; width: 20px; height: 20px; display: grid; place-items: center; }
+.vlist small { display: block; color: var(--muted); font-size: 11.5px; }
+@media (max-width: 760px) { .vrow { grid-template-columns: minmax(0, 1fr); } }
+.cta { display: flex; justify-content: flex-end; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="credits pug-hdr">
+      <a class="home pug-home" href="https://leonagata24.github.io/dataviz/">The Pugs’ Data Viz Studies</a>
+      <span class="pug-ai">Pugs do use AI assistants for science.</span>
+      <span><b>MakeoverMonday 2026 · Week 35</b></span>
+      <span>Project: <a href="https://makeovermonday.vercel.app/dataset/taylor-swift-tours" target="_blank" rel="noopener">MakeoverMonday</a></span>
+      <span>Article: <a href="https://adashofdata.com/2023/03/01/a-data-scientist-breaks-down-all-10-taylor-swift-albums-the-extended-version/" target="_blank" rel="noopener">A Dash of Data: all 10 Taylor Swift albums</a></span>
+      <span>Data: <a href="https://adashofdata.com/2023/03/01/a-data-scientist-breaks-down-all-10-taylor-swift-albums-the-extended-version/" target="_blank" rel="noopener">MakeoverMonday file, Taylor Swift tours</a></span>
+    </div>
+    <p class="disclaimer">Every figure on this page is computed from the MakeoverMonday file and was recomputed with separately written code. The file holds one common setlist for each tour, so counts are entries on a list, not performances. One row’s tour dates were corrected (see the audit). This page is not affiliated with Taylor Swift or her team.</p>
+  </div>
+
+  <header class="hero">
+    <div class="hero-t">
+      <p class="eyebrow">April 2009 to December 2024 · six headlining tours · one common setlist each</p>
+      <h1 class="title">The pugs spin the setlists: six Taylor Swift tours</h1>
+      <p class="lede">The file lists the songs on one common setlist for each of Taylor Swift’s six headlining tours: <b>135 entries, 97 different songs, 10 albums</b>. The pugs sniffed all six lists and asked four questions: <b>do pugs only love the newest puppy, why is the last walk so long, who gets invited back, and how old is the music in the room?</b> The full <a href="#audit" style="color:inherit">data quality audit</a> is at the bottom, and it changes what the counts can claim.</p>
+      <dl class="reading">
+        <dt>Question</dt><dd>Who always gets invited back?</dd>
+        <dt>Crowd</dt><dd>135 song slots, 97 songs, 6 tours</dd>
+        <dt>Team</dt><dd>Four pugs and one record player</dd>
+      </dl>
+    </div>
+    <div class="hero-art">
+      <img class="ph" src="hero.jpg" width="1200" height="1499" alt="A vinyl record on a portable turntable beside its album sleeve, with candles, pumpkins and a lantern on a stone ledge covered in autumn leaves" fetchpriority="high">
+      <span class="badge" aria-hidden="true"><img src="../pug-head.png" alt=""></span>
+      <p class="credit">Photo: <a href="https://unsplash.com/@jovanvasiljevic?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Jovan Vasiljević</a> on <a href="https://unsplash.com/photos/a-picture-frame-and-some-fruit-XH19VD0wGdU?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a></p>
+    </div>
+  </header>
+
+  <main>
+  <section class="tiles" aria-label="Key numbers">
+    <div class="tile" style="--tc:var(--or)"><span class="tile-l">Setlist entries in the file</span><span class="tile-v">135</span><span class="tile-s">97 different songs on 6 tours, from 10 albums</span></div>
+    <div class="tile" style="--tc:var(--gr)"><span class="tile-l">Songs played on one tour only</span><span class="tile-v">77%</span><span class="tile-s">75 of 97 songs; only Love Story is on all six lists</span></div>
+    <div class="tile" style="--tc:var(--or)"><span class="tile-l">Namesake album’s share, first five tours</span><span class="tile-v">61–78%</span><span class="tile-s">Reputation Tour 61%, 1989 Tour 78%</span></div>
+    <div class="tile" style="--tc:var(--gr)"><span class="tile-l">Eras Tour setlist</span><span class="tile-v">43</span><span class="tile-s">entries, 2.5 times the Fearless Tour’s 17</span></div>
+  </section>
+
+  <section class="sec" id="s1">
+    <div class="fh"><span class="fb">Track<b>1</b></span><span class="qn">The reframe</span><h2>Do pugs only love the newest puppy?</h2></div>
+    <div class="ans"><span class="stamp">Yes, until the Eras Tour</span><span>On each of the first five tours the namesake album supplied <b>61% to 78%</b> of the setlist, from <b>11 of 17</b> songs on the Fearless Tour to <b>14 of 18</b> on the 1989 Tour. The Eras Tour has no namesake album, and its biggest block, Folklore, is <b>8 of 43 (19%)</b>.</span></div>
+    <p>Each row is an album, each column a tour, and each cell counts the songs from that album on that tour’s list. Orange cells are the tour’s own album, green cells are everything else, and darker means more songs. The diagonal story holds until the end: Fearless, Speak Now, Red, 1989 and Reputation each fill most of their own tour. The 1989 Tour borrowed just four songs from the four albums before it (one Fearless, one Speak Now, two Red). The debut album went from 6 songs on the Fearless Tour to 1 on Speak Now, 1 on Reputation and none anywhere else. The Eras Tour list draws on nine albums, with 1 to 8 songs from each.</p>
+    <div class="card" id="c-mat">
+      <div class="legend"><span><i class="sw so"></i>The tour’s own album (darker: more songs)</span><span><i class="sw sg"></i>Any other album (darker: more songs)</span><span>Empty cell: no songs</span></div>
+      <svg id="c1" role="img" aria-label="Heat map of songs per album on each of six tours; each of the first five tours is dominated by its own album, while the Eras Tour spreads over nine albums"></svg>
+      <p class="cap chart-src">Source: MakeoverMonday 2026 Week 35 file (one common setlist per tour; the Eras Tour list is the 2023 version). Album release years added by the pugs from public record. Hover or tap a cell for its songs.</p>
+    </div>
+    <p class="pen">The pugs have a newest puppy too, and she gets the best spot on the couch.</p>
+  </section>
+
+  <section class="sec" id="s2">
+    <div class="fh"><span class="fb">Track<b>2</b></span><span class="qn">Personify and exaggerate</span><h2>Why is the last walk so long?</h2></div>
+    <div class="ans"><span class="stamp">A very long leash</span><span>Setlists held <b>17, 17, 17, 18 and 23</b> entries, then the Eras Tour held <b>43</b>: <b>20 more</b> than Reputation (87% more) and <b>26 more</b> than Fearless. Its <b>27 new songs</b> alone outnumber the whole Reputation list.</span></div>
+    <p>Orange is a song that had not been on any earlier tour in the file, and green is a song that had. The Eras Tour is not just a longer list of the same songs: 27 of its 43 entries (63%) are new to the file and 16 (37%) came back. Returning songs were 5 of 17 on Speak Now (29%), 4 of 17 on Red (24%), 4 of 18 on 1989 (22%) and 9 of 23 on Reputation (39%). These are slots on a list, not minutes: the file has no running times.</p>
+    <div class="card" id="c-len">
+      <div class="legend"><span><i class="sw sq or"></i>New: not on any earlier tour in the file</span><span><i class="sw sq gr"></i>Returning: on at least one earlier tour</span></div>
+      <svg id="c2" role="img" aria-label="Stacked column chart of setlist entries per tour, split into new and returning songs: 17, 17, 17, 18, 23 and 43 entries"></svg>
+      <p class="cap chart-src">Source: MakeoverMonday 2026 Week 35 file. “New” and “returning” compare song titles with earlier tours in the file; the Fearless Tour has no earlier tour, so all 17 are new. “All Too Well” and “All Too Well (10 Minute Version)” count as different songs.</p>
+    </div>
+    <p class="pen">The pugs would also like a 43-song walk, provided every fourth song is a nap.</p>
+  </section>
+
+  <section class="sec" id="s3">
+    <div class="fh"><span class="fb">Track<b>3</b></span><span class="qn">The weirdest outlier</span><h2>Who gets invited back to the dog park?</h2></div>
+    <div class="ans"><span class="stamp">Almost nobody: 75 of 97 got one tour</span><span><b>Love Story</b> is the only song on all six lists. <b>You Belong with Me</b> is on five, missing only the 1989 Tour. Only <b>22 of 97</b> songs ever got a second tour, and just <b>10</b> got three or more.</span></div>
+    <p>Of 97 different songs, 75 (77%) were on one tour only, 12 on two, 7 on three, and one each on four, five and six. The ten songs with three or more tours are Love Story (6), You Belong with Me (5), We Are Never Ever Getting Back Together (4), and Enchanted, I Knew You Were Trouble, Fearless, Blank Space, Bad Blood, Style and Shake It Off (3 each). Second chances come in clumps: 29% of the Fearless list came back on Speak Now, 24% of Speak Now on Red, 18% of Red on 1989, 33% of 1989 on Reputation, and <b>48% of Reputation (11 of 23) on the Eras Tour</b>. The chart shows only the 22 songs that came back; the other 75 are one dot each and left out.</p>
+    <div class="card" id="c-dots">
+      <div class="legend"><span><i class="sw or"></i>The tour for the song’s own album</span><span><i class="sw gr"></i>Any other tour</span><span><i class="sw ln"></i>Joins the first and last tour a song was on</span></div>
+      <div class="scroll"><svg id="c3" role="img" aria-label="Dot matrix of the 22 songs that were on two or more tours, grouped by number of tours; Love Story is on all six"></svg></div>
+      <p class="cap chart-src">Source: MakeoverMonday 2026 Week 35 file; the 22 songs on two or more tours (75 songs appear on one tour only). A song’s own tour is the one named for its album; the debut album has no tour of its own, and the Eras Tour has no namesake album.</p>
+    </div>
+    <p class="pen">Love Story is the pug who always gets invited back, mostly because she brings snacks.</p>
+  </section>
+
+  <section class="sec" id="s4">
+    <div class="fh"><span class="fb">Track<b>4</b></span><span class="qn">Plot twist</span><h2>How old is the music in the room?</h2></div>
+    <div class="ans"><span class="stamp">The room got old after 2018</span><span>The average song was <b>1.7 years</b> old on the first three tours, <b>1.8</b> on 1989, <b>3.3</b> on Reputation and <b>5.6</b> on the Eras Tour. Songs from albums at least five years old went from <b>0 of 17</b> to <b>17 of 43 (40%)</b>.</span></div>
+    <p>Age here is the gap between an album’s release year and the tour’s start year, in whole years. The Fearless, Speak Now and Red lists have the identical average of 1.7 (29 song-years over 17 songs each, a coincidence the pugs double-checked). On the Eras Tour the oldest block is Fearless (3 songs, 15 years old) and Speak Now (1 song, 13 years), the median song is 4 years old, and only 7 songs (16%) come from an album released within two years of the tour.</p>
+    <div class="card" id="c-age">
+      <div class="legend"><span><i class="sw sq or"></i>Album released within 2 years of the tour’s start</span><span><i class="sw sq gr"></i>Older album</span><span><i class="sw mn"></i>Average age</span></div>
+      <svg id="c4" role="img" aria-label="Small-multiple column charts of how many songs on each tour came from albums of each age in years; the Eras Tour spreads out to 15 years"></svg>
+      <p class="cap chart-src">Source: MakeoverMonday 2026 Week 35 file, with album release years added by the pugs from public record. Re-recorded “Taylor’s Version” albums are counted by the original release year.</p>
+    </div>
+    <p class="pen">The pugs like their music the way they like their cheese: a little older, and still extremely exciting.</p>
+  </section>
+
+  <section class="sec" id="votd">
+    <div class="fh"><span class="fb">Track<b>5</b></span><span class="qn">The record</span><h2>How many songs does it take to fill a record?</h2></div>
+    <div class="ans"><span class="stamp">Only Eras goes all the way around</span><span>One ring per tour, one slice per song. The first five rings stop part of the way; the Eras ring runs the whole turn with <b>43 slices, 27 new and 16 returning</b>. Hover a song to light up its slice on every ring: Love Story is on all six.</span></div>
+    <div class="card" id="c-vB">
+      <div class="legend"><span><i class="sw sq or"></i>New: not on an earlier tour in the file</span><span><i class="sw sq gr"></i>Returning: on an earlier tour</span><span>One slice = one setlist entry; rings run inner to outer, oldest to newest tour</span></div>
+      <div class="vrow"><svg id="vB" role="img" aria-label="Concentric rings, one per tour, each made of one slice per song; slices are orange if new and green if returning; the Eras ring goes all the way around"></svg><ol class="vlist" id="vBl"></ol></div>
+      <p class="cap chart-src">Source: MakeoverMonday 2026 Week 35 file; slice width is the same on every ring, so ring length shows list length. Hover or tap a slice for its song.</p>
+      <div class="cta replay-row"><button type="button" class="rp" id="rB">Replay</button></div>
+    </div>
+    <p class="pen">The pugs would like the record to keep spinning until someone brings the cheese.</p>
+  </section>
+
+
+  <section class="sec" id="caveats">
+    <div class="fh"><span class="fb">Fine<br>print</span><span class="qn">What this page cannot say</span><h2>Caveats, in five bullets</h2></div>
+    <ul class="cav">
+      <li><b>One common list per tour, not shows.</b> The file has no show dates, song order or running times, and real shows varied (the Reputation Stadium Tour had rotating surprise songs, for example). Counts are entries on a list, not performances.</li>
+      <li><b>The Eras Tour list is the 2023 show.</b> The dates run to December 2024, but the list has no Tortured Poets Department songs, which joined the show in May 2024, so the 43 entries (including a spoken interlude) understate the later show of 45 to 46 songs.</li>
+      <li><b>Same title, same song.</b> Re-recordings and versions are merged unless the title differs, so “All Too Well (10 Minute Version)” counts as a different song from “All Too Well.”</li>
+      <li><b>No samples, no significance tests.</b> The pugs describe all 135 entries as listed; the file is a census of six lists, so the numbers are exact for the lists and say nothing about what would happen on a seventh tour.</li>
+      <li><b>The source link does not contain these lists.</b> The linked article analyzes albums, not setlists, so the pugs could not trace the setlists back to it.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="audit">
+    <div class="fh"><span class="fb">Audit<br>✓</span><span class="qn">Data quality audit · one sheet, 135 rows</span><h2>Does this data smell right?</h2></div>
+    <div class="ans"><span class="stamp">Edible, with care</span><span>The file is tidy and complete, one row carried the wrong tour dates, and the lists are one common setlist per tour, with the Eras Tour list dated later than its songs.</span></div>
+    <p class="pen">Smells like six playlists printed on a napkin and then stapled to a calendar.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Check</th><th>Result</th><th>What was found</th><th>What was done</th></tr></thead>
+      <tbody>
+      <tr><td>File format</td><td><span class="v ok">Clean</span></td><td>One sheet, 135 rows and 5 columns (Tour, Start Date, End Date, Album, Song). No blank cells.</td><td>None needed.</td></tr>
+      <tr><td>Structure and duplicates</td><td><span class="v ok">Clean</span></td><td>6 tours, 10 albums and 97 different song titles. No repeated rows and no song listed twice on the same tour. Setlist sizes: 17, 17, 17, 18, 23 and 43.</td><td>None needed.</td></tr>
+      <tr><td>Tour dates</td><td><span class="v bad">1 row wrong</span></td><td>The first Red Tour row (“You Belong with Me”) carries the Speak Now Tour dates, 2011-02-09 to 2012-03-18. The other 16 Red Tour rows say 2013-03-13 to 2014-06-12, which matches Wikipedia’s tour list. The other five tours’ dates also match it (Fearless Apr 23, 2009 to Jul 10, 2010; Speak Now Feb 9, 2011 to Mar 18, 2012; 1989 May 5 to Dec 12, 2015; Reputation May 8 to Nov 21, 2018; Eras from Mar 17, 2023 to Dec 8, 2024).</td><td>Dates on that row set to the Red Tour’s. Without the fix, the Red Tour would have two start dates.</td></tr>
+      <tr><td>Data types</td><td><span class="v warn">Mixed</span></td><td>The song “22” (2 rows) and the album “1989” (23 rows) are stored as numbers, and “Seven (spoken interlude)” contains a non-breaking space.</td><td>All text fields converted to text and trimmed.</td></tr>
+      <tr><td>What a list is</td><td><span class="v warn">One per tour</span></td><td>Each tour has a single list with no show dates or order. Wikipedia’s Red Tour article calls its list “the common set list” that does not represent every show, and its Reputation article says the surprise songs varied by venue. The file’s lists look like such common setlists, but its source is not stated.</td><td>Counts called “entries,” never performances or minutes.</td></tr>
+      <tr><td>Eras Tour list</td><td><span class="v warn">2023 show</span></td><td>Dates run through Dec 8, 2024, but none of the 43 entries is from The Tortured Poets Department, which was added in Paris on May 9, 2024. The 2024 show was reported at 45 to 46 songs. “Seven (spoken interlude)” is an interlude rather than a full song, and the list has “All Too Well (10 Minute Version).”</td><td>Kept as listed (43 entries). Without the interlude the Eras Tour has 42 entries and 26 new songs, Folklore and Midnights tie at 7, and the other findings hold. Described as the 2023 list.</td></tr>
+      <tr><td>Song identity</td><td><span class="v warn">By title</span></td><td>Titles are matched as written, so re-recorded versions count as the same song, and “All Too Well” and its 10-minute version count as two. 97 titles became 97 songs.</td><td>No merging beyond exact titles.</td></tr>
+      <tr><td>Albums covered</td><td><span class="v warn">10 of 11</span></td><td>The file has the ten albums released through 2022. The Tortured Poets Department (April 2024) is absent, matching the Eras Tour list. Album release years are not in the file.</td><td>Years added by the pugs from public record: 2006, 2008, 2010, 2012, 2014, 2017, 2019, 2020 (Folklore and Evermore) and 2022.</td></tr>
+      <tr><td>Tour coverage</td><td><span class="v ok">All six</span></td><td>Wikipedia lists six headlining tours: Fearless, Speak Now World, Red, 1989 World, Reputation Stadium and Eras. All six are here. Earlier opening-act tours are not tours of her own.</td><td>None needed.</td></tr>
+      <tr><td>Source and provenance</td><td><span class="v warn">Not traceable</span></td><td>The article and data source links point to the same page: Alice Zhao’s March 2023 analysis of all ten albums. That article discusses tours only in general terms and contains no setlists, so the pugs cannot say who compiled these lists or when.</td><td>Stated in the caveats; no claim about the lists’ origin.</td></tr>
+      <tr><td>Data age</td><td><span class="v warn">2 to 17 years</span></td><td>The lists describe shows from 2009 to 2023, and the Eras Tour dates run to December 2024.</td><td>Stated on the page and in each chart’s source line.</td></tr>
+      <tr><td>Second opinion</td><td><span class="v ok">Matches</span></td><td>Every count, share and average on the page (setlist sizes, album-by-tour counts, new and returning songs, songs per number of tours, overlaps between neighboring tours, average and median ages, shares of older songs) was recomputed from the raw file with separately written code that uses different libraries and logic.</td><td>Both computations agree on every number shown.</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <div class="pug-note"><img src="../pug-head.png" alt=""><p><b>Closing entry</b>The pugs’ field report: counted 135 song slots, learned zero lyrics, and would like it entered that Love Story is the only song invited to all six parties.</p></div>
+
+  <footer class="foot">
+    <span>Source: <a href="https://adashofdata.com/2023/03/01/a-data-scientist-breaks-down-all-10-taylor-swift-albums-the-extended-version/" target="_blank" rel="noopener">A Dash of Data</a>, for <a href="https://makeovermonday.vercel.app/dataset/taylor-swift-tours" target="_blank" rel="noopener">MakeoverMonday</a> 2026 Week 35.</span>
+    <span>Pug art by the daughter of the human we own.</span>
+  </footer>
+  </main>
+</div>
+<div class="tip" id="tip" role="status"></div>
+<script>
+const D = {"tours":[{"name":"Fearless Tour","start":"2009-04-23","end":"2010-07-10","y":2009,"album":"Fearless"},{"name":"Speak Now Tour","start":"2011-02-09","end":"2012-03-18","y":2011,"album":"Speak Now"},{"name":"The Red Tour","start":"2013-03-13","end":"2014-06-12","y":2013,"album":"Red"},{"name":"The 1989 Tour","start":"2015-05-05","end":"2015-12-12","y":2015,"album":"1989"},{"name":"Reputation Tour","start":"2018-05-08","end":"2018-11-21","y":2018,"album":"Reputation"},{"name":"The Eras Tour","start":"2023-03-17","end":"2024-12-08","y":2023,"album":null}],"rows":[[0,"Our Song","Taylor Swift"],[0,"Teardrops on My Guitar","Taylor Swift"],[0,"Tim McGraw","Taylor Swift"],[0,"Picture to Burn","Taylor Swift"],[0,"I'm Only Me When I'm with You","Taylor Swift"],[0,"Should've Said No","Taylor Swift"],[0,"Fearless","Fearless"],[0,"Forever & Always","Fearless"],[0,"Hey Stephen","Fearless"],[0,"Fifteen","Fearless"],[0,"White Horse","Fearless"],[0,"Love Story","Fearless"],[0,"The Way I Loved You","Fearless"],[0,"You're Not Sorry","Fearless"],[0,"Change","Fearless"],[0,"You Belong with Me","Fearless"],[0,"Tell Me Why","Fearless"],[1,"Our Song","Taylor Swift"],[1,"Fearless","Fearless"],[1,"You Belong with Me","Fearless"],[1,"Fifteen","Fearless"],[1,"Love Story","Fearless"],[1,"Sparks Fly","Speak Now"],[1,"Mine","Speak Now"],[1,"The Story of Us","Speak Now"],[1,"Mean","Speak Now"],[1,"Back to December","Speak Now"],[1,"Better than Revenge","Speak Now"],[1,"Speak Now","Speak Now"],[1,"Last Kiss","Speak Now"],[1,"Dear John","Speak Now"],[1,"Enchanted","Speak Now"],[1,"Haunted","Speak Now"],[1,"Long Live","Speak Now"],[2,"You Belong with Me","Fearless"],[2,"Love Story","Fearless"],[2,"Mean","Speak Now"],[2,"Sparks Fly","Speak Now"],[2,"State of Grace","Red"],[2,"Holy Ground","Red"],[2,"Red","Red"],[2,"The Lucky One","Red"],[2,"Stay Stay Stay","Red"],[2,"22","Red"],[2,"I Almost Do","Red"],[2,"Everything Has Changed","Red"],[2,"Begin Again","Red"],[2,"I Knew You Were Trouble","Red"],[2,"All Too Well","Red"],[2,"Treacherous","Red"],[2,"We Are Never Ever Getting Back Together","Red"],[3,"Love Story","Fearless"],[3,"Enchanted","Speak Now"],[3,"I Knew You Were Trouble","Red"],[3,"We Are Never Ever Getting Back Together","Red"],[3,"Welcome To New York","1989"],[3,"New Romantics","1989"],[3,"Blank Space","1989"],[3,"I Wish You Would","1989"],[3,"How You Get the Girl","1989"],[3,"I Know Places","1989"],[3,"All You Had to Do Was Stay","1989"],[3,"Clean","1989"],[3,"Style","1989"],[3,"This Love","1989"],[3,"Bad Blood","1989"],[3,"Wildest Dreams","1989"],[3,"Out of the Woods","1989"],[3,"Shake It Off","1989"],[4,"Should've Said No","Taylor Swift"],[4,"Love Story","Fearless"],[4,"You Belong with Me","Fearless"],[4,"Long Live","Speak Now"],[4,"We Are Never Ever Getting Back Together","Red"],[4,"Style","1989"],[4,"Shake It Off","1989"],[4,"Blank Space","1989"],[4,"Bad Blood","1989"],[4,"...Ready for It?","Reputation"],[4,"I Did Something Bad","Reputation"],[4,"Gorgeous","Reputation"],[4,"Look What You Made Me Do","Reputation"],[4,"End Game","Reputation"],[4,"King of My Heart","Reputation"],[4,"Delicate","Reputation"],[4,"Dancing with Our Hands Tied","Reputation"],[4,"Dress","Reputation"],[4,"Don't Blame Me","Reputation"],[4,"New Year's Day","Reputation"],[4,"Getaway Car","Reputation"],[4,"Call It What You Want","Reputation"],[4,"This Is Why We Can't Have Nice Things","Reputation"],[5,"Fearless","Fearless"],[5,"You Belong with Me","Fearless"],[5,"Love Story","Fearless"],[5,"Enchanted","Speak Now"],[5,"22","Red"],[5,"We Are Never Ever Getting Back Together","Red"],[5,"I Knew You Were Trouble","Red"],[5,"All Too Well (10 Minute Version)","Red"],[5,"Style","1989"],[5,"Blank Space","1989"],[5,"Shake It Off","1989"],[5,"Wildest Dreams","1989"],[5,"Bad Blood","1989"],[5,"...Ready for It?","Reputation"],[5,"Delicate","Reputation"],[5,"Don't Blame Me","Reputation"],[5,"Look What You Made Me Do","Reputation"],[5,"Miss Americana & the Heartbreak Prince","Lover"],[5,"Cruel Summer","Lover"],[5,"The Man","Lover"],[5,"You Need to Calm Down","Lover"],[5,"Lover","Lover"],[5,"The Archer","Lover"],[5,"Seven (spoken interlude)","Folklore"],[5,"Invisible String","Folklore"],[5,"Betty","Folklore"],[5,"The Last Great American Dynasty","Folklore"],[5,"August","Folklore"],[5,"Illicit Affairs","Folklore"],[5,"My Tears Ricochet","Folklore"],[5,"Cardigan","Folklore"],[5,"Tis the Damn Season","Evermore"],[5,"Willow","Evermore"],[5,"Marjorie","Evermore"],[5,"Champagne Problems","Evermore"],[5,"Tolerate It","Evermore"],[5,"Lavender Haze","Midnights"],[5,"Anti-Hero","Midnights"],[5,"Midnight Rain","Midnights"],[5,"Vigilante Shit","Midnights"],[5,"Bejeweled","Midnights"],[5,"Mastermind","Midnights"],[5,"Karma","Midnights"]],"albums":["Taylor Swift","Fearless","Speak Now","Red","1989","Reputation","Lover","Folklore","Evermore","Midnights"],"rel":{"Taylor Swift":2006,"Fearless":2008,"Speak Now":2010,"Red":2012,"1989":2014,"Reputation":2017,"Lover":2019,"Folklore":2020,"Evermore":2020,"Midnights":2022}};
+const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+function el(n, a, p, t) { const e = document.createElementNS(NS, n); for (const k in a) if (a[k] != null) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; if (p) p.appendChild(e); return e; }
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const A = hex(a), B = hex(b); return "#" + A.map((x, i) => Math.round(x + (B[i] - x) * t).toString(16).padStart(2, "0")).join(""); };
+const lum = h => { const [r, g, b] = hex(h); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; };
+const seq = (k, v, max) => mix(cv(k === "or" ? "--so0" : "--sg0"), cv(k === "or" ? "--so1" : "--sg1"), Math.pow(v / max, .85));
+function frame(id, H, W) { const s = $(id); s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.setAttribute("height", H); s.removeAttribute("width"); s.innerHTML = ""; return s; }
+function width(id) { return Math.max(300, $(id).closest(".card").clientWidth - 24); }
+const tip = $("tip");
+function showTip(e, html) { tip.innerHTML = html; tip.classList.add("on"); const w = tip.offsetWidth, x = Math.min(innerWidth - w - 8, Math.max(8, e.clientX + 12)); tip.style.left = x + "px"; tip.style.top = (e.clientY + 16) + "px"; }
+function hideTip() { tip.classList.remove("on"); }
+function tipOn(n, html) { n.addEventListener("mousemove", e => showTip(e, html)); n.addEventListener("mouseleave", hideTip); n.addEventListener("click", e => { showTip(e, html); e.stopPropagation(); }); n.addEventListener("focus", () => { const r = n.getBoundingClientRect(); showTip({ clientX: r.left + r.width / 2, clientY: r.top }, html); }); n.addEventListener("blur", hideTip); }
+document.addEventListener("click", hideTip);
+const num = n => n.toLocaleString("en-US");
+
+/* ---------- data ---------- */
+const T = D.tours, N = T.length, ALB = D.albums;
+const SHORT = ["Fearless", "Speak Now", "Red", "1989", "Reputation", "Eras"];
+const rows = D.rows.map(r => ({ t: r[0], s: r[1], a: r[2] }));
+const byTour = T.map((_, i) => rows.filter(r => r.t === i));
+const toursOf = {}, albumOf = {};
+rows.forEach(r => { (toursOf[r.s] = toursOf[r.s] || new Set()).add(r.t); albumOf[r.s] = r.a; });
+const age = r => T[r.t].y - D.rel[r.a];
+const songsIn = (i, a) => byTour[i].filter(r => r.a === a).map(r => r.s);
+
+/* ---------- chart 1: album by tour matrix ---------- */
+function c1() {
+  const W = width("c1"), narrow = W < 520, L = narrow ? 112 : Math.min(176, Math.max(128, W * .24)), R = 6, top = narrow ? 126 : 84, rh = Math.max(30, Math.min(36, W / 26)), H = top + ALB.length * rh + 12;
+  const s = frame("c1", H, W), g = el("g", { class: "ax" }, s), cw = (W - L - R) / N;
+  el("text", { class: "t", x: narrow ? W / 2 : L + (W - L - R) / 2, y: 12, "text-anchor": "middle" }, g, narrow ? "Tour, with the songs on its list" : "Tour (start year), with the songs on its list");
+  T.forEach((t, i) => { const x = L + (i + .5) * cw;
+    if (narrow) { el("text", { class: "lab b", transform: `translate(${x + 4},${top - 46}) rotate(-90)`, style: "font-size:11px" }, g, SHORT[i]);
+      el("text", { x, y: top - 30, "text-anchor": "middle", style: "font-size:10.5px" }, g, t.y); el("text", { class: "m", x, y: top - 12, "text-anchor": "middle" }, g, byTour[i].length); }
+    else { el("text", { class: "lab b", x, y: 34, "text-anchor": "middle" }, g, SHORT[i]); el("text", { x, y: 50, "text-anchor": "middle" }, g, t.y); el("text", { class: "m", x, y: 68, "text-anchor": "middle" }, g, byTour[i].length + " songs"); } });
+  el("text", { class: "t", transform: `translate(11,${top + ALB.length * rh / 2}) rotate(-90)`, "text-anchor": "middle" }, g, "Album (release year)");
+  ALB.forEach((a, j) => { const y = top + j * rh;
+    el("text", { class: "lab", x: L - 8, y: y + rh / 2 + 4, "text-anchor": "end", style: narrow ? "font-size:10.5px" : "" }, g, narrow ? `${a} ${D.rel[a]}` : `${a} (${D.rel[a]})`);
+    T.forEach((t, i) => { const songs = songsIn(i, a), n = songs.length, home = t.album === a, x = L + i * cw;
+      const f = n ? seq(home ? "or" : "gr", n, 14) : null;
+      const r = el("rect", { class: "cell", x: x + 2, y: y + 2, width: cw - 4, height: rh - 4, rx: 5, fill: f || "var(--grid)", "fill-opacity": n ? 1 : .45, tabindex: n ? 0 : null }, s);
+      if (n) { el("text", { x: x + cw / 2, y: y + rh / 2 + 5, "text-anchor": "middle", fill: lum(f) > .55 ? "#1f1a14" : "#fff", style: "font:700 13px var(--mono);pointer-events:none" }, s, n);
+        tipOn(r, `<b>${t.name} · ${a}</b><br>${n} song${n > 1 ? "s" : ""}${home ? " (the tour’s own album)" : ""}:<br>${songs.join(", ")}`); } }); });
+}
+
+/* ---------- chart 2: setlist length, new vs returning ---------- */
+const NEWRET = (() => { const seen = new Set(); return T.map((_, i) => { const l = byTour[i].map(r => r.s), ret = l.filter(x => seen.has(x)); l.forEach(x => seen.add(x)); return { n: l.length, ret: ret.length, nw: l.length - ret.length }; }); })();
+function c2() {
+  const W = width("c2"), narrow = W < 520, L = 56, R = 8, top = 26, B = narrow ? 128 : 70, H = narrow ? 440 : 380, ph = H - top - B, s = frame("c2", H, W), g = el("g", { class: "ax" }, s), band = (W - L - R) / N, bw = Math.min(92, band * .62), ys = v => top + ph - v / 46 * ph;
+  [0, 10, 20, 30, 40].forEach(v => { el("line", { class: v ? "g" : "a", x1: L, x2: W - R, y1: ys(v), y2: ys(v) }, g); el("text", { x: L - 8, y: ys(v) + 4, "text-anchor": "end" }, g, v); });
+  el("text", { class: "t", transform: `translate(12,${top + ph / 2}) rotate(-90)`, "text-anchor": "middle" }, g, "Entries on the setlist");
+  el("text", { class: "t", x: L + (W - L - R) / 2, y: H - 6, "text-anchor": "middle" }, g, narrow ? "Tour and start year" : "Tour (start year)");
+  NEWRET.forEach((d, i) => { const x = L + (i + .5) * band - bw / 2, yn = ys(d.nw), yt = ys(d.n);
+    const a = el("rect", { x, y: yn, width: bw, height: ys(0) - yn, fill: "var(--or)", rx: 3 }, s), b = d.ret ? el("rect", { x, y: yt, width: bw, height: yn - yt, fill: "var(--gr)", rx: 3 }, s) : null;
+    const lbl = (v, y0, y1, col) => { if (y1 - y0 >= 17) el("text", { x: x + bw / 2, y: (y0 + y1) / 2 + 5, "text-anchor": "middle", fill: col, style: "font:700 12.5px var(--mono);pointer-events:none" }, s, v); };
+    lbl(d.nw, yn, ys(0), lum(cv("--or")) > .6 ? "#1f1a14" : "#fff"); if (d.ret) lbl(d.ret, yt, yn, lum(cv("--gr")) > .6 ? "#1f1a14" : "#fff");
+    el("text", { x: x + bw / 2, y: yt - 7, "text-anchor": "middle", style: "font:700 13px var(--mono);fill:var(--fg)" }, s, d.n);
+    if (narrow) el("text", { class: "lab", transform: `translate(${x + bw / 2 + 4},${ys(0) + 12}) rotate(90)` }, g, `${SHORT[i]} ${T[i].y}`);
+    else { el("text", { class: "lab b", x: x + bw / 2, y: ys(0) + 20, "text-anchor": "middle" }, g, SHORT[i]); el("text", { x: x + bw / 2, y: ys(0) + 36, "text-anchor": "middle" }, g, T[i].y); }
+    [a, b].forEach(n => n && tipOn(n, `<b>${T[i].name}</b><br>${d.n} entries: ${d.nw} new, ${d.ret} returning`)); });
+}
+
+/* ---------- chart 3: songs on two or more tours ---------- */
+function c3() {
+  const rep = Object.keys(toursOf).filter(x => toursOf[x].size >= 2).sort((a, b) => toursOf[b].size - toursOf[a].size || Math.min(...toursOf[a]) - Math.min(...toursOf[b]) || a.localeCompare(b));
+  const cw0 = width("c3"), narrow = cw0 < 620, W = narrow ? cw0 : Math.max(660, cw0), L = narrow ? 132 : 262, R = narrow ? 6 : 86, top = narrow ? 112 : 64, rh = narrow ? 30 : 25, gh = narrow ? 18 : 0;
+  const groups = [...new Set(rep.map(x => toursOf[x].size))], H = top + rep.length * rh + groups.length * gh + 16, s = frame("c3", H, W), g = el("g", { class: "ax" }, s), cw = (W - L - R) / N;
+  s.style.minWidth = narrow ? "" : W + "px";
+  el("text", { class: "t", x: 2, y: 12 }, g, narrow ? "Song, grouped by number of tours" : "Song, grouped by number of tours (right edge)");
+  T.forEach((t, i) => { const x = L + (i + .5) * cw; el("line", { class: "g", x1: x, x2: x, y1: top - 8, y2: H - 12 }, g);
+    if (narrow) { el("text", { class: "lab b", transform: `translate(${x + 4},${top - 38}) rotate(-90)`, style: "font-size:11px" }, g, SHORT[i]); el("text", { x, y: top - 22, "text-anchor": "middle", style: "font-size:10.5px" }, g, t.y); }
+    else { el("text", { class: "lab b", x, y: 34, "text-anchor": "middle" }, g, SHORT[i]); el("text", { x, y: 50, "text-anchor": "middle" }, g, t.y); } });
+  let prev = null, yy = top;
+  rep.forEach(song => { const n = toursOf[song].size, ts = [...toursOf[song]].sort((a, b) => a - b);
+    if (prev !== n) { if (narrow) { el("text", { class: "m", x: 2, y: yy + 13 }, g, `${n} of 6 tours`); yy += gh; }
+      else { if (prev !== null) el("line", { class: "a", x1: 2, x2: W - R + 70, y1: yy, y2: yy, style: "stroke-dasharray:3 4;opacity:.7" }, g); el("text", { class: "m", x: W - 2, y: yy + rh / 2 + 4, "text-anchor": "end" }, g, `${n} of 6 tours`); } }
+    prev = n; const y = yy + rh / 2; yy += rh;
+    if (narrow && song.length > 20) { const w = song.split(" "), half = Math.ceil(w.length / 2); [w.slice(0, half).join(" "), w.slice(half).join(" ")].forEach((ln, q) => el("text", { class: "lab", x: L - 10, y: y + (q ? 12 : 0) - 1, "text-anchor": "end", style: "font-size:10.5px" }, g, ln)); }
+    else el("text", { class: "lab", x: L - (narrow ? 10 : 14), y: y + 4, "text-anchor": "end", style: narrow ? "font-size:10.5px" : "" }, g, song);
+    el("line", { x1: L + (ts[0] + .5) * cw, x2: L + (ts[ts.length - 1] + .5) * cw, y1: y, y2: y, stroke: "var(--second)", "stroke-opacity": .45, "stroke-width": 2.5 }, s);
+    ts.forEach(i => { const home = T[i].album === albumOf[song], c = el("circle", { cx: L + (i + .5) * cw, cy: y, r: narrow ? 6 : 7, fill: home ? "var(--or)" : "var(--gr)", tabindex: 0, class: "cell" }, s);
+      tipOn(c, `<b>${song}</b> (${albumOf[song]})<br>${T[i].name}${home ? ": its own album’s tour" : ""}<br>On ${n} of 6 tours`); }); });
+}
+
+/* ---------- chart 4: age of the music ---------- */
+function c4() {
+  const W = width("c4"), L = Math.min(150, Math.max(100, W * .2)), R = 10, top = 28, rowH = 84, H = top + N * rowH + 54, s = frame("c4", H, W), g = el("g", { class: "ax" }, s), AMAX = 15, bw = (W - L - R) / (AMAX + 1), pk = 14, narrow = W < 560;
+  const xs = a => L + (a + .5) * bw;
+  el("text", { class: "t", x: 2, y: 12 }, g, "Tour, with songs per album age (column height)");
+  for (let a = 0; a <= AMAX; a++) { if (narrow && a % 3) continue; el("line", { class: "g", x1: xs(a), x2: xs(a), y1: top - 4, y2: top + N * rowH }, g); el("text", { x: xs(a), y: top + N * rowH + 16, "text-anchor": "middle" }, g, a); }
+  el("text", { class: "t", x: narrow ? W / 2 : L + (W - L - R) / 2, y: top + N * rowH + 38, "text-anchor": "middle" }, g, narrow ? "Album age: years from release to tour start" : "Years between the album’s release year and the tour’s start year");
+  T.forEach((t, i) => { const y0 = top + (i + 1) * rowH - 10, list = byTour[i], cnt = {}; list.forEach(r => cnt[age(r)] = (cnt[age(r)] || 0) + 1);
+    el("line", { class: "a", x1: L, x2: W - R, y1: y0, y2: y0 }, g);
+    el("text", { class: "lab b", x: L - 10, y: y0 - 36, "text-anchor": "end", style: narrow ? "font-size:10.5px" : "" }, g, SHORT[i] + " " + t.y);
+    el("text", { class: "m", x: L - 10, y: y0 - 20, "text-anchor": "end" }, g, list.length + " songs");
+    Object.keys(cnt).forEach(k => { const a = +k, h = cnt[k] / pk * (rowH - 30), r = el("rect", { x: xs(a) - bw * .34, y: y0 - h, width: bw * .68, height: h, rx: 2, fill: a <= 2 ? "var(--or)" : "var(--gr)", class: "cell", tabindex: 0 }, s);
+      el("text", { x: xs(a), y: y0 - h - 4, "text-anchor": "middle", style: `font:600 ${narrow ? 9.5 : 11}px var(--mono);fill:var(--fg);pointer-events:none` }, s, cnt[k]);
+      tipOn(r, `<b>${t.name}</b><br>${cnt[k]} song${cnt[k] > 1 ? "s" : ""} from albums ${a} year${a === 1 ? "" : "s"} old:<br>${[...new Set(list.filter(q => age(q) === a).map(q => q.a))].join(", ")}`); });
+    const mean = list.reduce((q, r) => q + age(r), 0) / list.length;
+    el("line", { x1: xs(mean), x2: xs(mean), y1: y0 - rowH + 22, y2: y0, stroke: "var(--second)", "stroke-width": 1.6, "stroke-dasharray": "4 3" }, s);
+    el("text", { class: "m", x: xs(mean) + (mean > 11 ? -5 : 5), y: y0 - rowH + 30, "text-anchor": mean > 11 ? "end" : "start" }, g, "average " + mean.toFixed(1)); });
+}
+
+/* ---------- track 5: the setlist record ---------- */
+let timB = [];
+function vB(play) {
+  const W = Math.min(width("vB") - ($("vBl").offsetWidth && innerWidth > 760 ? 16 * 16 + 14 : 0), 560), S = Math.max(300, W), cx = S / 2, cy = S / 2, r0 = S * .105, step = (S / 2 - 8 - r0 - 16) / (N - .35), sw = step * .72, GAP = 8, per = (360 - GAP) / 43;
+  const s = frame("vB", S, S), g = el("g", { class: "ax" }, s); s.setAttribute("width", S); s.style.maxWidth = S + "px"; s.style.margin = "0 auto";
+  const pt = (r, a) => [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)];
+  const arc = (r, a0, a1) => { const [x0, y0] = pt(r, a0), [x1, y1] = pt(r, a1); return `M${x0},${y0} A${r},${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1},${y1}`; };
+  el("circle", { cx, cy, r: r0 + step * N - step * .2, fill: "var(--vinyl-b)" }, s);
+  const seen = new Set(), arcs = [];
+  T.forEach((t, i) => { const r = r0 + step * (i + .6), list = byTour[i];
+    list.forEach((row, j) => { const ret = seen.has(row.s), a0 = GAP / 2 + j * per + .25, a1 = GAP / 2 + (j + 1) * per - .25;
+      const p = el("path", { d: arc(r, a0, a1), fill: "none", stroke: ret ? "var(--gr)" : "var(--or)", "stroke-width": sw, "stroke-opacity": 0, class: "slice", "data-s": row.s, "data-i": i, tabindex: 0 }, s); arcs.push({ p, i, j });
+      tipOn(p, `<b>${row.s}</b> (${row.a})<br>${t.name}: ${ret ? "returning" : "new to the file"}<br>On ${toursOf[row.s].size} of 6 tours`);
+      const on = () => { arcs.forEach(q => q.p.classList.toggle("dim", q.p.dataset.s !== row.s)); }, off = () => arcs.forEach(q => q.p.classList.remove("dim"));
+      p.addEventListener("mouseenter", on); p.addEventListener("mouseleave", off); p.addEventListener("focus", on); p.addEventListener("blur", off); });
+    list.forEach(row => seen.add(row.s));
+    const [tx, ty] = pt(r, 0); el("text", { x: tx, y: ty + 4, "text-anchor": "middle", style: "font:700 10.5px var(--mono);fill:#f6ecdc" }, s, i + 1); });
+  el("circle", { cx, cy, r: r0 - 4, fill: "var(--or)" }, s);
+  el("text", { x: cx, y: cy - 2, "text-anchor": "middle", style: "font:700 17px var(--disp);fill:#1f1a14" }, s, "135");
+  el("text", { x: cx, y: cy + 14, "text-anchor": "middle", style: "font:600 9.5px var(--mono);fill:#1f1a14" }, s, "ENTRIES");
+  $("vBl").innerHTML = T.map((t, i) => `<li data-i="${i}"><span class="n">${i + 1}</span><span><b>${SHORT[i]} ${t.y}</b><small>${NEWRET[i].n} entries: ${NEWRET[i].nw} new, ${NEWRET[i].ret} returning</small></span></li>`).join("");
+  $("vBl").querySelectorAll("li").forEach(li => { const i = +li.dataset.i, on = () => arcs.forEach(q => q.p.classList.toggle("dim", q.i !== i)), off = () => arcs.forEach(q => q.p.classList.remove("dim")); li.addEventListener("mouseenter", on); li.addEventListener("mouseleave", off); });
+  timB.forEach(clearTimeout); timB = [];
+  const reveal = (q, t) => timB.push(setTimeout(() => { q.p.style.transition = "stroke-opacity .25s"; q.p.setAttribute("stroke-opacity", 1); }, t));
+  if (play && !REDUCED) { let t = 300; T.forEach((_, i) => { const own = arcs.filter(q => q.i === i), dt = Math.min(1500, own.length * 55) / own.length; own.forEach((q, j) => reveal(q, t + j * dt)); t += Math.min(1500, own.length * 55) * .55 + 250; }); }
+  else arcs.forEach(q => q.p.setAttribute("stroke-opacity", 1));
+}
+function whenSeen(id, fn) { const n = $(id); if (!("IntersectionObserver" in window)) { fn(); return; } new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); fn(); } }, { threshold: .35 }).observe(n); }
+
+let seenB = false;
+function drawAll() { c1(); c2(); c3(); c4(); vB(false); }
+
+drawAll();
+whenSeen("c-vB", () => { seenB = true; vB(true); });
+$("rB").onclick = () => vB(true);
+addEventListener("message", e => { if (e.data && e.data.type === "pug-replay") vB(true); });
+let rzT; addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(drawAll, 120); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll);
+</script>
+</body>
+</html>
