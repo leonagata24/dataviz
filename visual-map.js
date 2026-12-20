@@ -21,7 +21,7 @@ ${CFG.summary && !CFG.home ? `<details class="sum" id="sum"><summary>About this 
 
 ${CFG.home ? `<div class="mtools" id="mtools"><div class="msearch"><input id="msq" type="search" placeholder="Search studies and charts…" aria-label="Search studies and charts" autocomplete="off" spellcheck="false"><ul id="mres" class="mres" hidden></ul></div><div class="mchips" id="mchips" role="group" aria-label="Zoom to a theme"></div></div>` : ""}
 ${CFG.footer ? `<footer class="hfoot">${CFG.footer}</footer>` : ""}
-<div class="mz" role="group" aria-label="Zoom the map"><button type="button" id="mzin" aria-label="Zoom the map in">+</button><button type="button" id="mzout" aria-label="Zoom the map out">−</button><button type="button" id="mzfit" aria-label="Reset the map view">⟲</button></div>
+<div class="mz" role="group" aria-label="Zoom the map"><button type="button" id="mzin" aria-label="Zoom the map in">+</button><button type="button" id="mzout" aria-label="Zoom the map out">−</button><button type="button" id="mzfit" aria-label="Reset the map view">⟲</button>${CFG.home ? '<button type="button" class="lbl" id="mzlab" aria-pressed="false" aria-label="Show or hide the labels on the connectors">Labels</button>' : ""}</div>
 ${CFG.home ? "" : `<div class="bgcredit">${CFG.bg ? CFG.bg.credit : "Background photo: Hana Nagata, Fort Funston pioneer explorer"}</div>`}
 <canvas id="scene" tabindex="0" aria-label="A 3D map of ${CFG.nodes.length} charts. Drag to turn it, scroll or pinch to zoom, press a chart to open it."></canvas>
 <div class="tip" id="tip"></div>
@@ -481,6 +481,7 @@ function dolly(f) {
   const v = camera.position.clone().sub(controls.target); const L = Math.max(controls.minDistance, Math.min(controls.maxDistance, v.length() * f));
   camera.position.copy(controls.target).addScaledVector(v.normalize(), L);
 }
+let SHOWL = false; const mzl = $("#mzlab"); if (mzl) mzl.addEventListener("click", () => { SHOWL = !SHOWL; mzl.setAttribute("aria-pressed", String(SHOWL)); }); // connector labels are off until the viewer asks
 $("#mzin").addEventListener("click", () => dolly(.72)); $("#mzout").addEventListener("click", () => dolly(1.39));
 $("#mzfit").addEventListener("click", () => { if (current) return; if (CFG.home && activeTheme) { flyToTheme(null); return; } moved = false; fly(home.pos.clone(), home.target.clone(), 600); });
 
@@ -542,7 +543,7 @@ function loop(now) {
       const c = px(e.lab.position), r = pxPerUnit(e.lab.position), lw = e.lab.scale.x * r * .42, lh = e.lab.scale.y * r * .34;
       if (taken.some((t) => Math.abs(c[0] - t[0]) < lw + t[2] && Math.abs(c[1] - t[1]) < lh + t[3])) lf = 0; else taken.push([c[0], c[1], lw, lh]);
     }
-    e.cyl.material.opacity = e.op * f; e.cyl.visible = f > .02; e.lab.material.opacity = lf; e.lab.visible = lf > .02;
+    e.cyl.material.opacity = e.op * f; e.cyl.visible = f > .02; e.lab.material.opacity = lf; e.lab.visible = SHOWL && lf > .02;
   });
   renderer.render(scene, camera);
 }

@@ -84,6 +84,7 @@ body.open .hint { opacity: 0; }
 
 .mz { position: fixed; z-index: 3; right: max(12px, env(safe-area-inset-right)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; }
 .mz button { width: 40px; height: 40px; border-radius: 99px; border: 1px solid rgba(226,197,155,.45); background: rgba(21,16,12,.82); color: #F3E8D9; font: 700 20px/1 Sora, system-ui, sans-serif; cursor: pointer; }
+.mz { align-items: flex-end; } .mz button.lbl { width: auto; height: 34px; padding: 0 13px; font: 600 12.5px/1 Sora, system-ui, sans-serif; } .mz button[aria-pressed="true"] { background: #F3E8D9; color: #15100c; border-color: #F3E8D9; }
 .mz button:hover { background: rgba(60,44,30,.95); } .mz button:focus-visible { outline: 2px solid #ffb347; outline-offset: 2px; }
 body.open .mz { display: none; }
 .home-map { --fh: 30px; }
