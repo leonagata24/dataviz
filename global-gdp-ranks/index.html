@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Top Dog Economics: the pugs sniff out the world’s GDP pecking order · IMF 2026</title>
+<meta name="description" content="MakeoverMonday 2026 Week 34: 192 economies ranked by IMF nominal GDP. How many countries buy half of everything, how many Tuvalus fit in the United States, whether the leaderboard is a photo finish, and what changed between two releases of the same numbers. With a full data quality audit.">
+<script src="../visual-toggle.js?v=2"></script><script src="../embed.js?v=23">
+</script>
+<script defer src="../analytics.js"></script>
+<script defer src="../stat-info.js?v=1"></script>
+<script defer src="../feedback.js?v=2"></script>
+<link rel="stylesheet" href="../pug-header.css">
+<style>
+:root {
+  color-scheme: light;
+  --disp: "Sora", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --fg: #2a2118; --muted: #5e5240; --second: #3d3326; --bg: #ebe0c4; --panel: #f8f2e2; --line: #d5c5a0;
+  --grid: #e3d6b6; --axis: #8f7f5e; --soft: #efe6cd;
+  --or: #d9691a; --or-l: #f0a85d; --or-d: #9a4410;
+  --gr: #3f7d34; --gr-l: #9ccb83; --gr-d: #24531e;
+  --t1: var(--or-d); --t2: var(--or); --t3: var(--or-l); --t4: var(--gr);
+  --on1: #fff; --on2: #1b1409; --on3: #1b1409; --on4: #fff;
+  --nav-a: #4d4821; --nav-b: #1b190b; --sheet: #f1e8cf; --ring: #8f7f5e;
+  --ok: #2c6b22; --warn: #8a5800; --bad: #a3420c;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --fg: #f1e8d3; --muted: #bfb092; --second: #d9cdb2; --bg: #13110a; --panel: #1e1a10; --line: #3a3320;
+  --grid: #2b2617; --axis: #7d7050; --soft: #262113;
+  --or: #ff9a3c; --or-l: #ffc27d; --or-d: #e0701a;
+  --gr: #74d460; --gr-l: #b4e8a0; --gr-d: #46a83a;
+  --on1: #140f05; --on2: #140f05; --on3: #140f05; --on4: #0f1a0c;
+  --nav-a: #3a3718; --nav-b: #0b0a04; --sheet: #262113; --ring: #a99a78;
+  --ok: #7fd870; --warn: #e0a020; --bad: #ffb070;
+} }
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--disp); font-size: 14.5px; line-height: 1.55; }
+b, strong { font-weight: 600; }
+a { color: inherit; }
+.wrap { max-width: 70rem; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { padding-top: 16px; display: grid; gap: 10px; }
+.credits { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; align-items: center; }
+.disclaimer { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+/* hero: the pugs' map room, olive wall with a map graticule and the pinned world map */
+.hero { position: relative; margin-top: 14px; border-radius: 22px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  background: radial-gradient(120% 140% at 85% 10%, var(--nav-a), var(--nav-b)); color: #f6eedb; border: 2px solid #6b6430; }
+.hero::before { content: ""; position: absolute; inset: 0; opacity: .16; pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent 0 39px, rgba(246,238,219,.9) 39px 40px), repeating-linear-gradient(90deg, transparent 0 39px, rgba(246,238,219,.9) 39px 40px); }
+.hero-t, .hero-art { position: relative; z-index: 1; }
+.hero-t { padding: clamp(22px, 4vw, 44px); display: grid; gap: 14px; align-content: start; }
+.eyebrow { font: 500 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; margin: 0; color: #f0c48a; }
+.title { font-family: var(--disp); font-weight: 700; font-size: clamp(2rem, 5.2vw, 3.4rem); line-height: 1.05; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+.lede { line-height: 1.6; margin: 0; font-size: 15px; }
+.lede a { font-weight: 600; }
+.reading { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; font: 500 12px var(--mono); max-width: 38rem; border-top: 1.5px dashed rgba(246,238,219,.5); padding-top: 10px; }
+.reading dt { text-transform: uppercase; letter-spacing: .08em; color: #f0c48a; } .reading dd { margin: 0; }
+.hero-art { position: relative; min-height: 340px; }
+.hero-art img.ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+.hero-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--nav-b) 0%, rgba(27,25,11,.5) 22%, rgba(27,25,11,0) 55%); pointer-events: none; }
+.hero-art .badge { position: absolute; right: 14px; bottom: 34px; z-index: 2; width: 62px; height: 62px; border-radius: 50%; background: var(--nav-b); border: 2px solid #f0c48a; display: grid; place-items: center; }
+.hero-art .badge img { width: 46px; height: auto; display: block; }
+.hero-art .credit { position: absolute; right: 12px; bottom: 8px; max-width: calc(100% - 24px); z-index: 2; margin: 0; font: 500 10.5px var(--mono); color: #f6eedb; background: rgba(27,25,11,.82); padding: 2px 9px; border-radius: 99px; }
+@media (max-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr); } .hero-art { order: -1; min-height: 240px; } .hero-art::after { background: linear-gradient(0deg, var(--nav-b) 0%, rgba(27,25,11,0) 45%); } }
+
+main { display: grid; gap: 22px; padding-block: 22px 64px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: 12px; }
+.tile { display: grid; align-content: start; gap: 4px; background: var(--panel); border-radius: 16px; padding: 16px 16px 14px; border-top: 5px solid var(--tc, var(--or)); }
+.tile-l, .tile-s { font-size: 12.5px; color: var(--muted); }
+.tile-v { font-weight: 700; letter-spacing: -.03em; font-size: 1.9rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+.sec { position: relative; background: var(--panel); border-radius: 20px; padding: clamp(16px, 3vw, 28px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; border: 1px solid var(--line); }
+.fh { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: center; }
+.fb { grid-row: span 2; width: 58px; height: 74px; border-radius: 8px; background: var(--sheet); color: var(--fg); border: 1.5px solid var(--axis); border-top: 14px solid var(--or); display: grid; place-items: center; text-align: center; font: 600 10.5px/1.1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 2px 0 4px; }
+.fb b { display: block; font: 700 24px var(--disp); letter-spacing: 0; }
+.qn { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); align-self: end; }
+.fh h2 { margin: 0; font-weight: 700; font-size: clamp(1.15rem, 2.6vw, 1.6rem); line-height: 1.2; letter-spacing: -.02em; align-self: start; text-wrap: balance; }
+.sec p { margin: 0; }
+.ans { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; background: var(--bg); border-radius: 12px; padding: 10px 14px; }
+.stamp { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; border: 1.5px solid var(--or); color: var(--or-d); padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stamp { color: var(--or); } }
+.pen { font-style: italic; color: var(--muted); font-size: 13.5px; border-left: 3px solid var(--or); padding-left: 10px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 10px; position: relative; }
+.card > svg { width: 100%; height: auto; display: block; overflow: visible; }
+.card > svg + svg { margin-top: 14px; }
+.cap { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--second); margin: 2px 0 8px; align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
+.sw.dot { border-radius: 50%; }
+.sw.dia { border-radius: 1px; transform: rotate(45deg) scale(.82); }
+.sw.t1 { background: var(--t1); } .sw.t2 { background: var(--t2); } .sw.t3 { background: var(--t3); } .sw.t4 { background: var(--t4); }
+.sw.or { background: var(--or); } .sw.orl { background: var(--or-l); } .sw.ord { background: var(--or-d); } .sw.gr { background: var(--gr); } .sw.grd { background: var(--gr-d); } .sw.grl { background: var(--gr-l); }
+.sw.ln { width: 18px; height: 3px; border-radius: 2px; background: var(--second); opacity: .6; }
+.sw.ln.o { background: var(--or-d); opacity: 1; height: 4px; }
+.sw.bar { width: 20px; height: 8px; background: var(--or-l); opacity: .75; }
+.sw.band { background: var(--or-l); opacity: .45; width: 16px; }
+.cav { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; }
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; min-width: 760px; }
+table.sm { min-width: 0; } table.sm th, table.sm td { padding: 7px 6px; } @media (max-width: 560px) { table.sm { font-size: 11.5px; } table.sm th { font-size: 9.5px; letter-spacing: 0; } }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { background: var(--bg); font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--second); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+.v { font: 600 11px var(--mono); padding: 2px 7px; border-radius: 6px; white-space: nowrap; border: 1.5px solid currentColor; }
+.v.ok { color: var(--ok); } .v.warn { color: var(--warn); } .v.bad { color: var(--bad); }
+.pug-note { display: flex; gap: 14px; align-items: center; background: var(--panel); border: 1px dashed var(--or); border-radius: 16px; padding: 14px 18px; }
+.pug-note img { width: 56px; height: auto; flex: none; }
+.pug-note b { display: block; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.foot { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.note-box { background: var(--bg); border-radius: 12px; padding: 10px 14px; font-size: 13px; }
+
+/* chart text and marks (colors follow light and dark mode through the variables) */
+.ax text, .lab { fill: var(--second); font: 500 12px var(--disp); }
+.ax .t { fill: var(--muted); font: 600 11.5px var(--disp); }
+.ax .m { fill: var(--fg); font: 600 11.5px var(--mono); }
+.ax line.g { stroke: var(--grid); stroke-width: 1; }
+.ax line.a { stroke: var(--axis); stroke-width: 1.2; }
+.val { fill: var(--fg); font: 600 12px var(--mono); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
+.lab.b { font-weight: 700; fill: var(--fg); }
+.note-t { fill: var(--fg); font: 500 12px var(--disp); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
+.ref { stroke: var(--second); stroke-width: 1.3; stroke-dasharray: 4 4; opacity: .8; }
+.lead { stroke: var(--second); stroke-width: 1; opacity: .7; }
+.fit { stroke: var(--or-d); stroke-width: 2.4; fill: none; }
+.fit.x { stroke-dasharray: 6 5; }
+.cum { stroke: var(--or-d); stroke-width: 2.6; fill: none; stroke-linejoin: round; }
+.tl { font: 600 11.5px var(--disp); pointer-events: none; }
+.tl.s { font-weight: 500; }
+.tx1 { fill: var(--on1); } .tx2 { fill: var(--on2); } .tx3 { fill: var(--on3); } .tx4 { fill: var(--on4); }
+.fl1 { fill: var(--t1); } .fl2 { fill: var(--t2); } .fl3 { fill: var(--t3); } .fl4 { fill: var(--t4); }
+.mk-or { fill: var(--or); } .mk-orl { fill: var(--or-l); } .mk-ord { fill: var(--or-d); } .mk-gr { fill: var(--gr); } .mk-grd { fill: var(--gr-d); } .mk-grl { fill: var(--gr-l); }
+.ibar { fill: var(--or-l); opacity: .7; }
+.bandr { fill: var(--or-l); opacity: .3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ibar { opacity: .55; } :root:not([data-theme="light"]) .sw.bar { opacity: .55; } }
+.zero { stroke: var(--second); stroke-width: 1.4; }
+.ctrl { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 8px 0 2px; }
+.btn { font: 600 12px var(--disp); background: var(--panel); color: var(--fg); border: 1.5px solid var(--axis); border-radius: 99px; padding: 6px 16px; cursor: pointer; min-height: 34px; }
+.btn:hover, .btn:focus-visible { border-color: var(--or); outline: none; }
+.ctrl.replay { justify-content: flex-end; }
+.read { font: 600 13px var(--mono); color: var(--fg); margin: 4px 0 0; min-height: 20px; } .read b { color: var(--or-d); font-size: 17px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .read b { color: var(--or); } }
+.cell { transition: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="credits pug-hdr">
+      <a class="home pug-home" href="https://leonagata24.github.io/dataviz/">The Pugs’ Data Viz Studies</a>
+      <span class="pug-ai">Pugs do use AI assistants for science.</span>
+      <span><b>MakeoverMonday 2026 · Week 34</b></span>
+      <span>Project: <a href="https://makeovermonday.vercel.app/dataset/global-gdp-ranks" target="_blank" rel="noopener">MakeoverMonday</a></span>
+      <span>Article: <a href="https://statisticsoftheworld.com/gdp-by-country" target="_blank" rel="noopener">Statistics of the World, GDP by country</a></span>
+      <span>Data: <a href="https://www.imf.org/en/data" target="_blank" rel="noopener">IMF data</a></span>
+    </div>
+    <p class="disclaimer">Every figure on this page is computed from the MakeoverMonday file (an Excel sheet of 192 economies, mostly 2026 IMF projections in nominal U.S. dollars) and was recomputed with separately written code. Where the page compares the file with the article page, the article figures were read from its public table on December 19, 2026; they are rounded there and are not part of the file. The data belong to the International Monetary Fund; this page is not affiliated with the IMF or with Statistics of the World.</p>
+  </div>
+
+  <header class="hero">
+    <div class="hero-t">
+      <p class="eyebrow">192 economies · 2026 IMF projections · nominal U.S. dollars</p>
+      <h1 class="title">The pugs sniff out who is top dog in the world economy</h1>
+      <p class="lede">One sheet, 192 economies, ranked by size. The pugs asked four questions of the <b>IMF’s nominal GDP</b> numbers: <b>how many countries does it take to buy half of everything</b>, <b>how many Tuvalus fit in the United States</b>, whether the leaderboard is <b>a photo finish</b>, and whether it moved while the pugs were <b>napping between two releases</b> of the same figures.</p>
+      <dl class="reading">
+        <dt>Question</dt><dd>Is the pecking order real, or just well groomed?</dd>
+        <dt>Crowd</dt><dd>192 economies, $125.2 trillion</dd>
+        <dt>Team</dt><dd>Three pugs, pinning ranks to the wall</dd>
+      </dl>
+    </div>
+    <div class="hero-art">
+      <img class="ph" src="hero.jpg" width="1800" height="1196" alt="A vintage world map covered in colored push pins marking places people have visited" fetchpriority="high">
+      <span class="badge" aria-hidden="true"><img src="../pug-head.png" alt=""></span>
+      <p class="credit">Photo: <a href="https://unsplash.com/@drwmrk?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Andrew Stutesman</a> on <a href="https://unsplash.com/photos/blue-green-and-yellow-world-map-l68Z6eF2peA?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a></p>
+    </div>
+  </header>
+
+  <main>
+  <section class="tiles" aria-label="Key numbers">
+    <div class="tile" style="--tc:var(--or)"><span class="tile-l">Economies that make half of the total</span><span class="tile-v">4</span><span class="tile-s">United States, China, Germany and Japan: 50.4% of $125.2 trillion</span></div>
+    <div class="tile" style="--tc:var(--gr)"><span class="tile-l">Share of the smallest half of the list</span><span class="tile-v">1.4%</span><span class="tile-s">The 96 smallest economies together, $1.74 trillion</span></div>
+    <div class="tile" style="--tc:var(--or)"><span class="tile-l">Tuvalus in the United States</span><span class="tile-v">498,214</span><span class="tile-s">$32.4 trillion divided by $65 million</span></div>
+    <div class="tile" style="--tc:var(--gr)"><span class="tile-l">Economies at the same rank in two releases</span><span class="tile-v">39%</span><span class="tile-s">75 of 192 keep their exact rank; 141 are within one place</span></div>
+  </section>
+
+  <section class="sec" id="s1">
+    <div class="fh"><span class="fb">Entry<b>I</b></span><span class="qn">The reframe</span><h2>How many countries does it take to buy half of everything?</h2></div>
+    <div class="ans"><span class="stamp">Four, plus a bag of crumbs</span><span>The <b>United States, China, Germany and Japan</b> make <b>50.4%</b> of the $125.2 trillion on the list. <b>20 economies</b> make 80.7% and <b>39</b> make 90.3%. The smallest <b>96</b>, half of the list, share <b>1.4%</b>.</span></div>
+    <p>The United States alone is <b>25.9%</b> and China <b>16.6%</b>, so two economies hold 42.5%. The treemap gives every economy an area in proportion to its GDP, so the whole sheet fits in one rectangle. Only 21 economies are above $1 trillion, 80 are above $100 billion and 8 are below $1 billion. The <b>median economy</b> is worth $54 billion, between Macao and Latvia. The smallest 50 together ($261 billion) are worth less than Iraq alone ($265 billion), and the smallest 100 together ($1.97 trillion) are just above South Korea ($1.93 trillion) and below Spain ($2.09 trillion).</p>
+    <div class="card" id="card1">
+      <div class="legend"><span><i class="sw t1"></i>The 4 economies that make half</span><span><i class="sw t2"></i>Ranks 5 to 20 (to 80%)</span><span><i class="sw t3"></i>Ranks 21 to 39 (to 90%)</span><span><i class="sw t4"></i>The other 153 (the last 10%)</span></div>
+      <svg id="c1" role="img" aria-label="Treemap of 192 economies, each drawn with an area proportional to its 2026 nominal GDP. The United States and China fill about two fifths of the area; the smallest 96 economies are a speck in one corner."></svg>
+      <div class="ctrl replay"><button class="btn" id="c1Play" type="button">Replay</button></div>
+      <p class="read" id="c1Read" aria-live="off"></p>
+      <p class="cap">Source: MakeoverMonday 2026 Week 34 file (IMF World Economic Outlook figures), 192 economies, nominal GDP in current U.S. dollars, mostly 2026 projections (four rows are 2024 or 2025). Area is proportional to GDP; shares are shares of the 192 listed economies, not of world GDP. Labels are shown where they fit, with the three-letter code where the name does not.</p>
+    </div>
+    <div class="card" id="card1b">
+      <div class="legend"><span><i class="sw ln o"></i>Cumulative share of the total, economies counted from the largest down</span><span><i class="sw band"></i>The smallest 96 economies</span></div>
+      <svg id="c1b" role="img" aria-label="Line chart of the cumulative share of total GDP as economies are added from largest to smallest. It reaches 50.4% at 4 economies, 80.7% at 20 and 90.3% at 39, then flattens; the smallest 96 add 1.4%."></svg>
+      <p class="cap">Source: MakeoverMonday 2026 Week 34 file, 192 economies, sum $125,247,592 million. The 50%, 80% and 90% marks are the first number of economies whose cumulative share reaches them.</p>
+    </div>
+    <p class="pen">The pugs would like it noted that the speck in the corner is 96 countries, and that one pug has already tried to vacuum it.</p>
+  </section>
+
+  <section class="sec" id="s2">
+    <div class="fh"><span class="fb">Entry<b>II</b></span><span class="qn">Wait, really?</span><h2>How many Tuvalus fit in the United States?</h2></div>
+    <div class="ans"><span class="stamp">About half a million</span><span>The United States ($32.4 trillion) is <b>498,214 times</b> Tuvalu ($65 million). Among the top 50, each doubling of rank cuts GDP by a factor of about <b>2.2</b>. Past rank 50 the pattern breaks and the bottom falls away.</span></div>
+    <p>On a chart where both axes are logarithmic, the top 50 economies line up almost perfectly: a fitted line through them has a slope of <b>−1.17</b> (95% range −1.26 to −1.09 by bootstrap) and an R² of 0.98. In plain terms GDP at rank <i>r</i> is roughly proportional to 1 / <i>r</i><sup>1.17</sup>. Rank 25 is worth 2.3 times rank 50, and rank 10 is worth 2.3 times rank 20. Beyond rank 50 the ladder steepens: rank 50 is 6.1 times rank 100, and the top-50 rule would put the median economy at $165 billion (it is $54 billion) and Tuvalu at <b>$74 billion</b>, about 1,100 times too high. The pugs fitted the top 50 on purpose, because that is where a single straight line still describes the data; fits to the top 20, 30 and 100 give slopes of −1.01, −1.13 and −1.46.</p>
+    <div class="card" id="card2">
+      <div class="legend"><span><i class="sw dot or"></i>Top 50 economies (used for the fitted line)</span><span><i class="sw dot gr"></i>Ranks 51 to 192</span><span><i class="sw ln o"></i>Fitted line through the top 50, extended (dashed)</span></div>
+      <svg id="c2" role="img" aria-label="Log-log chart of GDP against rank for 192 economies. The top 50 follow a straight line with slope about minus 1.17; beyond rank 50 the points fall below the extended line, ending at Tuvalu, $65 million, about 1,100 times below the line."></svg>
+      <p class="cap">Source: MakeoverMonday 2026 Week 34 file. Both axes are logarithmic. Line: least squares on log10 GDP against log10 rank for ranks 1 to 50 (slope −1.165, R² 0.976); the 95% range of the slope comes from 5,000 bootstrap resamples of the 50 economies.</p>
+    </div>
+    <p>The steps between neighbors tell the same story. The median step down one rank is just <b>3.1%</b>, and 127 of the 191 steps are 5% or less, yet there are two cliffs: China to Germany is a <b>3.8×</b> drop, and Nauru to Tuvalu is <b>3.0×</b>.</p>
+    <p class="pen">The pugs would like it noted that a Tuvalu is a very small unit and that nobody has asked a pug to fit half a million of anything on a sofa.</p>
+  </section>
+
+  <section class="sec" id="s3">
+    <div class="fh"><span class="fb">Entry<b>III</b></span><span class="qn">The weirdest outlier</span><h2>Is the leaderboard a photo finish?</h2></div>
+    <div class="ans"><span class="stamp">Top three locked, the rest wobble</span><span>If every figure were off by a typical <b>5%</b>, the United States, China and Germany would keep ranks 1 to 3 in 99.8% or more of 20,000 simulated runs, and France would hold 7th in 97.5%. Japan, the United Kingdom and India would hold their exact places in only <b>56%, 40% and 54%</b> of runs.</span></div>
+    <p>The 5% is the pugs’ assumption, not an IMF figure. It is a stress test: each economy’s GDP is multiplied by a random factor with a typical size of 5%, 20,000 times, and the ranks are recomputed. Across all 192 economies only <b>38%</b> would keep their exact rank and <b>72%</b> would stay within one place. Real numbers behave the same way. The article page publishes a newer set of figures for the same economies, and re-ranked on the same 192 it keeps <b>39%</b> (75 of 192) in the exact same place and <b>73%</b> within one. Its rank lies inside the simulated 90% range for <b>174 of 192</b> economies (91%). The bars below show the simulated 90% range for the top 30, the dots are the file’s ranks and the diamonds are the article page’s.</p>
+    <div class="card" id="card3">
+      <div class="legend"><span><i class="sw bar"></i>90% range of rank if every figure were off by 5% (20,000 runs)</span><span><i class="sw dot ord"></i>Rank in the file</span><span><i class="sw dia grd"></i>Rank on the article page (Taiwan left out)</span></div>
+      <svg id="c3" role="img" aria-label="Range chart for the top 30 economies. Bars show the 90% range of rank if every GDP figure were off by 5%. United States, China, Germany and France have no range; Japan, the United Kingdom and India span ranks 4 to 6; Italy, Russia and Brazil span 8 to 11."></svg>
+      <p class="cap">Source: MakeoverMonday 2026 Week 34 file; article page figures read December 19, 2026 and re-ranked without Taiwan, which the file does not include. Simulation: independent lognormal noise with a standard deviation of 5%, 20,000 runs, seed 34; bars run from the 5th to the 95th percentile of simulated rank.</p>
+    </div>
+    <div class="tbl-wrap"><table class="sm" id="tierTbl">
+      <thead><tr><th>Rank tier</th><th class="n">Typical 90% range (places wide)</th><th class="n">Keep exact rank, simulated</th><th class="n">Keep exact rank, article page</th><th class="n">Article rank inside the range</th></tr></thead>
+      <tbody></tbody></table></div>
+    <p>Close finishes are everywhere. In <b>127 of 191</b> neighboring pairs the larger economy is less than 5% ahead, in 65 it is less than 2% ahead and in 37 less than 1%. In percent, the closest same-year pair is <b>Belize and Cabo Verde</b> (ranks 167 and 168): $3.450 billion against $3.448 billion, $2 million or 0.06% apart. The closest pair of all is <b>Chile and Pakistan</b>, 0.016% and $64 million apart, about one Tuvalu, but Pakistan’s figure is for 2025 and Chile’s is for 2026, so that finish is not like for like. The next closest same-year pair is Peru and Portugal ($263 million, 0.07% apart).</p>
+    <p class="pen">The pugs would like it noted that when three pugs race to the same bowl and call it a tie, the pugs call that a photo finish and the bowl calls it a Tuesday.</p>
+  </section>
+
+  <section class="sec" id="s4">
+    <div class="fh"><span class="fb">Entry<b>IV</b></span><span class="qn">The plot twist</span><h2>Did the leaderboard move while the pugs were napping?</h2></div>
+    <div class="ans"><span class="stamp">For 6 in 10, yes</span><span>Against the article page’s newer figures, <b>117 of 192</b> economies sit at a different rank and <b>51</b> differ by two places or more. <b>Italy and Russia swap places</b> in the top 10. The median value gap is <b>2.0%</b>, but one economy in ten differs by 9.9% or more.</span></div>
+    <p>The file does not say which IMF release it comes from. Its values differ from the article page, which cites the October 2026 World Economic Outlook, so the pugs treat the page as a second, probably newer, release of the same projections (they cannot confirm which came first). In the top 10 the largest change is <b>Russia</b>: the file has $2.66 trillion, the page $2.86 trillion, which lifts it from 9th to 8th and pushes Italy down. Lower in the list the gaps get bigger. The file’s <b>Bolivia</b> is 50% above the page ($80.7 billion against $53.8 billion) and <b>Sudan</b> 45% above ($44.7 billion against $30.9 billion); the file’s <b>Guinea</b> is 34% below ($29.9 billion against $45.3 billion), a difference of 18 places. The pugs do not know why. The file also has no row for <b>Taiwan</b>, which the article page ranks 22nd at about $1.02 trillion; with it, every economy from rank 22 down in the file would move one place lower.</p>
+    <div class="card" id="card4">
+      <div class="legend"><span><i class="sw grl"></i>Moved 0 or 1 place</span><span><i class="sw orl"></i>2 to 4 places</span><span><i class="sw ord"></i>5 places or more</span></div>
+      <svg id="c4" role="img" aria-label="Scatter of rank shift between the file and the article page for 192 economies. The top three do not move; most economies move by zero to three places; Bolivia, Sudan and Guinea move the most, by 10, 17 and 18 places."></svg>
+      <svg id="c4b" role="img" aria-label="Bar chart of how much the file’s GDP differs from the article page for the 10 largest economies: Russia is 7.1% lower in the file, China 3.2% lower, India 2.3% higher, Italy 1.4% higher and France 1.3% higher; the others are within 1%."></svg>
+      <p class="cap">Source: MakeoverMonday 2026 Week 34 file; article page figures read December 19, 2026, matched to the file by economy name (23 names needed manual matching) and re-ranked on the same 192 economies without Taiwan. Rank shift is the file’s rank minus the page’s rank. Page figures are rounded ($0.01 trillion in the top 10), so differences under about 0.2% are within that rounding. Four file rows carry 2024 or 2025 figures; for Pakistan and Sri Lanka the page has 2026.</p>
+    </div>
+    <p class="pen">The pugs would like it noted that the biggest mover, a place of 18 steps, is exactly what happens to a bone that is moved while a pug pretends to sleep.</p>
+  </section>
+
+  <section class="sec" id="cav">
+    <div class="fh"><span class="fb">Fine<br>print</span><span class="qn">Caveats</span><h2>What these charts cannot say</h2></div>
+    <ul class="cav">
+      <li><b>Nominal GDP is not wealth or living standards.</b> It is output valued in current U.S. dollars, so it moves with exchange rates and prices, and the file has no population or purchasing-power figures. A big economy is not a rich person.</li>
+      <li><b>2026 is a projection.</b> 188 of 192 figures are IMF projections for 2026, not measurements. Four rows carry older years (Pakistan 2025, Lebanon 2025, Afghanistan 2025, Sri Lanka 2024), so their ranks are not like for like.</li>
+      <li><b>The 5% noise is an assumption.</b> The pugs chose it and then checked it against the one real comparison they had. It matched (38% against 39% exact ranks, 72% against 73% within one place), which supports it but does not prove it: real revisions are not independent, because exchange-rate moves shift whole groups of economies together, and the real gaps have fat tails (Bolivia, Sudan).</li>
+      <li><b>The article page is a moving target.</b> Its figures were read on December 19, 2026, are rounded, and the page can change. The “October 2026 edition” label is the page’s own statement; the file does not say which release it comes from.</li>
+      <li><b>The top-50 rule is a description, not a law.</b> The cutoff is the pugs’ choice and the slope changes with it. It says how fast GDP falls with rank, not why.</li>
+      <li><b>192 is not “the world.”</b> The sheet lacks Taiwan, which the article page includes, and has no rows for several places such as Cuba, Syria, North Korea, Eritrea, Kosovo and Monaco. Shares are shares of the 192 listed economies. Some rows are not sovereign states (Hong Kong, Macao, Puerto Rico, Aruba), so “country” in the headlines means “economy”.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="audit">
+    <div class="fh"><span class="fb">Audit<br>✓</span><span class="qn">Data quality audit · one sheet, 192 rows</span><h2>Does this data smell right?</h2></div>
+    <div class="ans"><span class="stamp">Clean, with traps</span><span>The sheet has no blanks, no duplicates and a perfect ranking, but it is a mixed-year snapshot of one unnamed release, it is missing a major economy that the article page lists, and its units are never stated.</span></div>
+    <p class="pen">Smells like a very tidy dog bed that was assembled from two different catalogs and is missing one cushion.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Check</th><th>Result</th><th>What was found</th><th>What was done</th></tr></thead>
+      <tbody>
+      <tr><td>File format</td><td><span class="v ok">Clean</span></td><td>One Excel workbook, one sheet (“IMF GDP”), 192 rows and 5 columns: rank, code, country, value, year. Values are stored as numbers, ranks as integers.</td><td>None needed.</td></tr>
+      <tr><td>Blanks</td><td><span class="v ok">None</span></td><td>0 empty cells in all 5 columns.</td><td>None needed.</td></tr>
+      <tr><td>Duplicates and codes</td><td><span class="v ok">Clean</span></td><td>192 unique economy names and 192 unique three-letter codes, all well formed. No repeated rows.</td><td>None needed.</td></tr>
+      <tr><td>Ranking</td><td><span class="v ok">Consistent</span></td><td>Ranks run 1 to 192 without gaps, values fall strictly from rank 1 to rank 192, and there are no ties.</td><td>Ranks used as given.</td></tr>
+      <tr><td>Units and measure</td><td><span class="v warn">Not stated</span></td><td>The file never says the values are nominal GDP in current U.S. dollars. The pugs infer it from the article page, which says so, and from the size of the numbers ($65 million to $32.4 trillion). Every value is a whole number of millions of dollars.</td><td>Treated as nominal GDP in current U.S. dollars; labeled that way on every chart.</td></tr>
+      <tr><td>Years</td><td><span class="v warn">Mixed</span></td><td>188 rows carry 2026, which the article page says are IMF projections, not measured values. Four carry older years: Pakistan 2025 (rank 44), Lebanon 2025 (113), Afghanistan 2025 (137) and Sri Lanka 2024 (81). The file never says “projection”.</td><td>All rows used, but ranks near those four are flagged as not like for like (the Chile and Pakistan finish in Entry III).</td></tr>
+      <tr><td>Coverage</td><td><span class="v bad">Taiwan missing</span></td><td>The article page ranks 193 economies; the file has 192. The only one in the page and not in the file is Taiwan (22nd, about $1.02 trillion). Neither source has rows for Cuba, Syria, North Korea, Eritrea, Kosovo, Monaco or West Bank and Gaza.</td><td>File ranks used as given; the effect of the gap (one place lower from rank 22 down) is noted in Entry IV. Shares are shares of the listed economies.</td></tr>
+      <tr><td>Economy names</td><td><span class="v warn">Mixed style</span></td><td>Names follow a World Bank style (“Korea, Rep.”, “Egypt, Arab Rep.”, “Turkiye” without the umlaut, “Naoero” for Nauru). Some rows are territories or special regions: Hong Kong SAR, Macao SAR, Puerto Rico and Aruba.</td><td>Chart labels use short common names; the file’s names are kept for matching. “Country” in prose means “economy”.</td></tr>
+      <tr><td>Extreme values</td><td><span class="v warn">Check</span></td><td>The mean ($652 billion) is 12 times the median ($54 billion). The United States is 498,214 times Tuvalu. No value looks wrong: the smallest are small island economies and the largest are the two giants.</td><td>Log scales and medians for shape; no values removed.</td></tr>
+      <tr><td>Second release</td><td><span class="v warn">Differs</span></td><td>The article page, read December 19, 2026 and cited as the October 2026 edition, was matched to all 192 economies (23 names needed manual matching, for example “Korea, Rep.” to “South Korea”). 75 keep their exact rank, 141 are within one place, 176 within three, and 10 move five or more. The median absolute value gap is 2.0%, the 90th percentile 9.9%, the maximum 50.0% (Bolivia). The file’s total for the 192 is $125.25 trillion against $126.96 trillion for the same 192 on the page, 1.4% lower.</td><td>Used as an independent check on rank stability (Entries III and IV). Page figures are rounded and may change; they are not republished here beyond the top 10.</td></tr>
+      <tr><td>Float noise</td><td><span class="v ok">Harmless</span></td><td>Japan is stored as 4,379,252,999,999.99 (a floating-point artifact). All 192 values are within a dollar of a whole million.</td><td>Rounded to the nearest million.</td></tr>
+      <tr><td>Currency</td><td><span class="v warn">Release unknown</span></td><td>The file has no release date or edition. Its values are projections, and projections are revised from release to release.</td><td>Described as “IMF figures, edition not stated”.</td></tr>
+      <tr><td>Second opinion</td><td><span class="v ok">Matches</span></td><td>Every number on this page (shares, counts, fits, simulation results, rank comparisons) was recomputed from the raw sheet with separately written code in plain Python, with no data libraries and a different random generator: 121 checks, the exact ones identical and the simulation ones within sampling error. One check caught a wording slip (the closest pair in dollars is not the closest in percent) and the text was fixed.</td><td>Details in the closing entry.</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <div class="pug-note"><img src="../pug-head.png" alt=""><p><b>Closing entry</b>The pugs’ field report: 192 economies ranked, 4 of them holding half the biscuits, 498,214 Tuvalus measured against one United States, and three pugs who pinned every rank to the map, found the pins moving, and fell asleep on the one economy no pin could find.</p></div>
+
+  <footer class="foot">
+    <span>Source: <a href="https://statisticsoftheworld.com/gdp-by-country" target="_blank" rel="noopener">Statistics of the World</a> and <a href="https://www.imf.org/en/data" target="_blank" rel="noopener">IMF data</a>, for <a href="https://makeovermonday.vercel.app/dataset/global-gdp-ranks" target="_blank" rel="noopener">MakeoverMonday</a> 2026 Week 34.</span>
+    <span>Pug art by the daughter of the human we own.</span>
+  </footer>
+  </main>
+</div>
+<script>
+const D = {"rows":[[1,"USA","United States","United States",32383920000000.0,2026,1,1,1,1.0],[2,"CHN","China","China",20851593000000.0,2026,2,2,2,1.0],[3,"DEU","Germany","Germany",5452858000000.0,2026,3,3,3,0.998],[4,"JPN","Japan","Japan",4379252999999.99,2026,4,4,6,0.56],[5,"GBR","United Kingdom","United Kingdom",4264794000000.0,2026,5,4,6,0.404],[6,"IND","India","India",4153191000000.0,2026,6,4,6,0.542],[7,"FRA","France","France",3596094000000.0,2026,7,7,7,0.975],[8,"ITA","Italy","Italy",2738164000000.0,2026,9,8,11,0.521],[9,"RUS","Russia","Russian Federation",2656452000000.0,2026,8,8,11,0.324],[10,"BRA","Brazil","Brazil",2635912000000.0,2026,10,8,11,0.329],[11,"CAN","Canada","Canada",2507340000000.0,2026,11,9,11,0.611],[12,"AUS","Australia","Australia",2123963000000.0,2026,14,12,15,0.369],[13,"MEX","Mexico","Mexico",2120855000000.0,2026,13,12,15,0.318],[14,"ESP","Spain","Spain",2091222000000.0,2026,15,12,15,0.341],[15,"KOR","South Korea","Korea, Rep.",1931008000000.0,2026,12,13,15,0.764],[16,"TUR","Türkiye","Turkiye",1640223000000.0,2026,16,16,17,0.779],[17,"IDN","Indonesia","Indonesia",1539872000000.0,2026,17,16,18,0.596],[18,"NLD","Netherlands","Netherlands",1449704000000.0,2026,18,17,19,0.542],[19,"SAU","Saudi Arabia","Saudi Arabia",1388676000000.0,2026,19,17,19,0.696],[20,"CHE","Switzerland","Switzerland",1146911000000.0,2026,20,20,21,0.562],[21,"POL","Poland","Poland",1134248000000.0,2026,21,20,21,0.565],[22,"IRL","Ireland","Ireland",779381000000.0,2026,26,22,25,0.393],[23,"BEL","Belgium","Belgium",776730000000.0,2026,22,22,25,0.311],[24,"SWE","Sweden","Sweden",760481000000.0,2026,25,22,26,0.317],[25,"ISR","Israel","Israel",719848000000.0,2026,24,23,27,0.407],[26,"ARG","Argentina","Argentina",688378000000.0,2026,23,24,28,0.414],[27,"SGP","Singapore","Singapore",659572000000.0,2026,27,25,29,0.388],[28,"AUT","Austria","Austria",623719000000.0,2026,30,26,31,0.281],[29,"ARE","UAE","United Arab Emirates",621546000000.0,2026,28,27,31,0.277],[30,"NOR","Norway","Norway",599406000000.0,2026,29,27,32,0.316],[31,"THA","Thailand","Thailand",579996000000.0,2026,31,28,33,0.376],[32,"COL","Colombia","Colombia",539530000000.0,2026,32,31,37,0.284],[33,"VNM","Vietnam","Viet Nam",527265999999.999,2026,34,31,38,0.199],[34,"MYS","Malaysia","Malaysia",516428000000.0,2026,33,32,38,0.163],[35,"PHL","Philippines","Philippines",512222000000.0,2026,36,32,39,0.165],[36,"BGD","Bangladesh","Bangladesh",510705000000.0,2026,35,32,39,0.163],[37,"DNK","Denmark","Denmark",503772000000.0,2026,37,32,39,0.169],[38,"ROU","Romania","Romania",480834000000.0,2026,39,34,41,0.224],[39,"ZAF","South Africa","South Africa",479964000000.0,2026,38,34,41,0.248],[40,"HKG","Hong Kong","Hong Kong SAR, China",450138000000.0,2026,40,37,43,0.322],[41,"CZE","Czechia","Czechia",432597000000.0,2026,43,39,44,0.263],[42,"EGY","Egypt","Egypt, Arab Rep.",429645000000.0,2026,42,39,44,0.258],[43,"CHL","Chile","Chile",407850000000.0,2026,44,41,46,0.241],[44,"PAK","Pakistan","Pakistan",407786000000.0,2025,41,41,46,0.237],[45,"PER","Peru","Peru",380900000000.0,2026,45,43,48,0.206],[46,"PRT","Portugal","Portugal",380637000000.0,2026,48,43,48,0.244],[47,"NGA","Nigeria","Nigeria",377365000000.0,2026,47,43,48,0.24],[48,"KAZ","Kazakhstan","Kazakhstan",360456000000.0,2026,46,45,49,0.406],[49,"FIN","Finland","Finland",337669000000.0,2026,49,47,51,0.535],[50,"DZA","Algeria","Algeria",317173000000.0,2026,50,49,52,0.423],[51,"GRC","Greece","Greece",307554000000.0,2026,52,49,53,0.356],[52,"IRN","Iran","Iran, Islamic Rep.",300293000000.0,2026,51,50,53,0.389],[53,"NZL","New Zealand","New Zealand",278636000000.0,2026,53,52,55,0.402],[54,"HUN","Hungary","Hungary",271122000000.0,2026,54,52,55,0.367],[55,"IRQ","Iraq","Iraq",264784000000.0,2026,55,53,55,0.526],[56,"UKR","Ukraine","Ukraine",225337000000.0,2026,56,56,57,0.68],[57,"QAT","Qatar","Qatar",217416000000.0,2026,57,56,58,0.643],[58,"MAR","Morocco","Morocco",194333000000.0,2026,58,57,59,0.734],[59,"UZB","Uzbekistan","Uzbekistan",181502000000.0,2026,59,58,61,0.541],[60,"KWT","Kuwait","Kuwait",172920000000.0,2026,63,59,61,0.43],[61,"SVK","Slovakia","Slovak Republic",168897000000.0,2026,60,59,62,0.493],[62,"AGO","Angola","Angola",152354000000.0,2026,61,61,65,0.424],[63,"BGR","Bulgaria","Bulgaria",148121000000.0,2026,64,62,66,0.299],[64,"KEN","Kenya","Kenya",147265000000.0,2026,62,62,66,0.286],[65,"ECU","Ecuador","Ecuador",138194000000.0,2026,66,63,68,0.303],[66,"DOM","Dominican Republic","Dominican Republic",136148000000.0,2026,65,63,69,0.287],[67,"PRI","Puerto Rico","Puerto Rico (US)",129012000000.0,2026,67,65,71,0.229],[68,"GTM","Guatemala","Guatemala",128886000000.0,2026,68,65,72,0.219],[69,"COD","DR Congo","Congo, Dem. Rep.",123406000000.0,2026,72,66,74,0.195],[70,"ETH","Ethiopia","Ethiopia",121527000000.0,2026,70,67,75,0.17],[71,"GHA","Ghana","Ghana",118293000000.0,2026,69,68,77,0.146],[72,"OMN","Oman","Oman",117176000000.0,2026,73,68,77,0.142],[73,"HRV","Croatia","Croatia",116574000000.0,2026,74,68,78,0.126],[74,"CIV","Côte d'Ivoire","Cote d'Ivoire",112115000000.0,2026,78,70,80,0.118],[75,"SRB","Serbia","Serbia",112025000000.0,2026,76,70,80,0.13],[76,"VEN","Venezuela","Venezuela, RB",111303000000.0,2026,71,71,80,0.13],[77,"LUX","Luxembourg","Luxembourg",110417000000.0,2026,79,71,80,0.138],[78,"CRI","Costa Rica","Costa Rica",109931000000.0,2026,75,71,80,0.14],[79,"LTU","Lithuania","Lithuania",105907000000.0,2026,81,73,82,0.2],[80,"BLR","Belarus","Belarus",102042000000.0,2026,80,76,83,0.234],[81,"LKA","Sri Lanka","Sri Lanka",98964000000.0,2024,77,78,84,0.223],[82,"URY","Uruguay","Uruguay",96092000000.0,2026,84,79,85,0.217],[83,"PAN","Panama","Panama",95024000000.0,2026,82,80,85,0.242],[84,"TZA","Tanzania","Tanzania",94889000000.0,2026,83,80,85,0.246],[85,"SVN","Slovenia","Slovenia",86732000000.0,2026,86,83,88,0.349],[86,"MMR","Myanmar","Myanmar",83832000000.0,2026,87,84,89,0.272],[87,"TKM","Turkmenistan","Turkmenistan",83065000000.0,2026,88,85,89,0.261],[88,"BOL","Bolivia","Bolivia",80743000000.0,2026,98,85,90,0.295],[89,"AZE","Azerbaijan","Azerbaijan",78372000000.0,2026,85,86,90,0.401],[90,"UGA","Uganda","Uganda",73370000000.0,2026,89,88,91,0.677],[91,"CMR","Cameroon","Cameroon",65135000000.0,2026,92,91,94,0.414],[92,"JOR","Jordan","Jordan",64909000000.0,2026,91,91,94,0.345],[93,"TUN","Tunisia","Tunisia",60745000000.0,2026,94,91,96,0.314],[94,"PRY","Paraguay","Paraguay",60542000000.0,2026,93,91,96,0.314],[95,"ZWE","Zimbabwe","Zimbabwe",56713000000.0,2026,90,93,99,0.334],[96,"MAC","Macao","Macao SAR, China",54228000000.0,2026,96,94,100,0.223],[97,"LVA","Latvia","Latvia",53686000000.0,2026,99,95,100,0.198],[98,"LBY","Libya","Libya",52453000000.0,2026,95,95,101,0.182],[99,"KHM","Cambodia","Cambodia",52379000000.0,2026,97,95,101,0.193],[100,"EST","Estonia","Estonia",51634000000.0,2026,100,96,102,0.219],[101,"BHR","Bahrain","Bahrain",48849000000.0,2026,101,98,104,0.348],[102,"NPL","Nepal","Nepal",45844000000.0,2026,102,100,107,0.256],[103,"CYP","Cyprus","Cyprus",45171000000.0,2026,104,101,107,0.208],[104,"SDN","Sudan","Sudan",44688000000.0,2026,121,101,108,0.191],[105,"ISL","Iceland","Iceland",43800000000.0,2026,106,102,109,0.182],[106,"GEO","Georgia","Georgia",42716000000.0,2026,105,102,110,0.181],[107,"HND","Honduras","Honduras",41505000000.0,2026,108,104,111,0.171],[108,"ZMB","Zambia","Zambia",41243000000.0,2026,107,104,111,0.175],[109,"SEN","Senegal","Senegal",40469000000.0,2026,113,105,112,0.182],[110,"SLV","El Salvador","El Salvador",39838000000.0,2026,111,105,112,0.205],[111,"HTI","Haiti","Haiti",39180000000.0,2026,110,106,113,0.256],[112,"BIH","Bosnia & Herz.","Bosnia and Herzegovina",36771000000.0,2026,112,109,115,0.352],[113,"LBN","Lebanon","Lebanon",34497000000.0,2025,116,112,119,0.187],[114,"PNG","Papua New Guinea","Papua New Guinea",34403000000.0,2026,114,112,119,0.174],[115,"GUY","Guyana","Guyana",33961000000.0,2026,109,112,119,0.161],[116,"MLI","Mali","Mali",33847000000.0,2026,115,112,119,0.158],[117,"ALB","Albania","Albania",33333000000.0,2026,118,113,120,0.16],[118,"BFA","Burkina Faso","Burkina Faso",32513000000.0,2026,119,114,121,0.184],[119,"ARM","Armenia","Armenia",31873000000.0,2026,117,114,121,0.216],[120,"MLT","Malta","Malta",30712000000.0,2026,122,116,122,0.266],[121,"GIN","Guinea","Guinea",29930000000.0,2026,103,118,123,0.311],[122,"MNG","Mongolia","Mongolia",28450000000.0,2026,120,120,125,0.328],[123,"BEN","Benin","Benin",27786000000.0,2026,123,121,125,0.32],[124,"TTO","Trinidad & Tobago","Trinidad and Tobago",26836000000.0,2026,124,122,127,0.329],[125,"TCD","Chad","Chad",25628000000.0,2026,128,123,129,0.296],[126,"NER","Niger","Niger",24813000000.0,2026,131,124,131,0.232],[127,"NIC","Nicaragua","Nicaragua",24227000000.0,2026,127,125,132,0.191],[128,"KGZ","Kyrgyzstan","Kyrgyz Republic",23606000000.0,2026,125,125,133,0.159],[129,"GAB","Gabon","Gabon",23363000000.0,2026,126,126,134,0.151],[130,"MOZ","Mozambique","Mozambique",23275000000.0,2026,129,126,134,0.15],[131,"JAM","Jamaica","Jamaica",23028000000.0,2026,130,126,134,0.147],[132,"BWA","Botswana","Botswana",21937000000.0,2026,133,128,136,0.156],[133,"MDA","Moldova","Moldova",21889000000.0,2026,132,128,136,0.173],[134,"MKD","North Macedonia","North Macedonia",21605000000.0,2026,134,129,137,0.182],[135,"MDG","Madagascar","Madagascar",21185000000.0,2026,136,130,137,0.217],[136,"TJK","Tajikistan","Tajikistan",20418000000.0,2026,135,132,138,0.279],[137,"AFG","Afghanistan","Afghanistan",19662000000.0,2025,137,134,140,0.33],[138,"LAO","Laos","Lao PDR",18959000000.0,2026,141,136,141,0.323],[139,"MWI","Malawi","Malawi",18152000000.0,2026,142,137,144,0.255],[140,"RWA","Rwanda","Rwanda",17336000000.0,2026,140,138,145,0.153],[141,"NAM","Namibia","Namibia",17314000000.0,2026,144,138,145,0.15],[142,"MUS","Mauritius","Mauritius",17119000000.0,2026,145,139,145,0.152],[143,"BHS","Bahamas","Bahamas, The",17042000000.0,2026,143,139,145,0.166],[144,"COG","Rep. of Congo","Congo, Rep.",17027999999.9999,2026,138,139,145,0.173],[145,"BRN","Brunei","Brunei Darussalam",16863000000.0,2026,139,139,145,0.233],[146,"MRT","Mauritania","Mauritania",14352000000.0,2026,148,146,149,0.431],[147,"SOM","Somalia","Somalia, Fed. Rep.",14174000000.0,2026,146,146,149,0.324],[148,"GNQ","Equatorial Guinea","Equatorial Guinea",13722000000.0,2026,147,146,149,0.334],[149,"TGO","Togo","Togo",13437000000.0,2026,149,146,149,0.498],[150,"MNE","Montenegro","Montenegro",10227000000.0,2026,151,150,151,0.87],[151,"LIE","Liechtenstein","Liechtenstein",9442000000.0,2026,152,150,152,0.771],[152,"BRB","Barbados","Barbados",8483000000.0,2026,154,151,155,0.406],[153,"SLE","Sierra Leone","Sierra Leone",8270000000.0,2026,153,152,155,0.272],[154,"BDI","Burundi","Burundi",8137000000.0,2026,157,152,156,0.269],[155,"MDV","Maldives","Maldives",8130000000.0,2026,155,152,156,0.288],[156,"YEM","Yemen","Yemen, Rep.",7435000000.0,2026,150,154,156,0.772],[157,"FJI","Fiji","Fiji",6352000000.0,2026,158,157,159,0.625],[158,"SSD","South Sudan","South Sudan",6069000000.0,2026,156,157,161,0.353],[159,"SUR","Suriname","Suriname",5908000000.0,2026,160,157,161,0.294],[160,"SWZ","Eswatini","Eswatini",5792000000.0,2026,159,158,161,0.315],[161,"LBR","Liberia","Liberia",5642000000.0,2026,161,158,161,0.491],[162,"AND","Andorra","Andorra",4879000000.0,2026,163,162,164,0.535],[163,"DJI","Djibouti","Djibouti",4725000000.0,2026,164,162,164,0.376],[164,"ABW","Aruba","Aruba",4671000000.0,2026,165,162,164,0.473],[165,"BTN","Bhutan","Bhutan",3856000000.0,2026,166,165,166,0.842],[166,"CAF","Central African Rep.","Central African Republic",3492000000.0,2026,162,165,168,0.351],[167,"BLZ","Belize","Belize",3450000000.0,2026,167,166,168,0.322],[168,"CPV","Cabo Verde","Cabo Verde",3448000000.0,2026,168,166,168,0.343],[169,"GNB","Guinea-Bissau","Guinea-Bissau",2985000000.0,2026,171,169,172,0.429],[170,"LSO","Lesotho","Lesotho",2972000000.0,2026,169,169,172,0.357],[171,"GMB","Gambia","Gambia, The",2792000000.0,2026,170,169,172,0.374],[172,"LCA","St. Lucia","St. Lucia",2765000000.0,2026,172,170,172,0.46],[173,"SMR","San Marino","San Marino",2417000000.0,2026,173,173,175,0.487],[174,"ATG","Antigua & Barbuda","Antigua and Barbuda",2385000000.0,2026,174,173,175,0.403],[175,"SYC","Seychelles","Seychelles",2251000000.0,2026,175,173,176,0.459],[176,"TLS","Timor-Leste","Timor-Leste",2170000000.0,2026,176,174,176,0.636],[177,"SLB","Solomon Islands","Solomon Islands",1836000000.0,2026,177,177,178,0.557],[178,"COM","Comoros","Comoros",1814000000.0,2026,178,177,178,0.565],[179,"GRD","Grenada","Grenada",1483000000.0,2026,179,179,181,0.721],[180,"VUT","Vanuatu","Vanuatu",1396000000.0,2026,180,179,181,0.441],[181,"WSM","Samoa","Samoa",1376000000.0,2026,181,179,182,0.485],[182,"VCT","St. Vincent & Gren.","St. Vincent and the Grenadines",1236000000.0,2026,182,181,184,0.642],[183,"STP","São Tomé & Príncipe","Sao Tome and Principe",1161000000.0,2026,184,182,184,0.442],[184,"KNA","St. Kitts & Nevis","St. Kitts and Nevis",1143000000.0,2026,183,182,184,0.548],[185,"DMA","Dominica","Dominica",791000000.0,2026,185,185,186,0.919],[186,"TON","Tonga","Tonga",716000000.0,2026,186,185,186,0.919],[187,"FSM","Micronesia","Micronesia, Fed. Sts.",521000000.0,2026,187,187,187,1.0],[188,"KIR","Kiribati","Kiribati",401000000.0,2026,188,188,189,0.805],[189,"PLW","Palau","Palau",377000000.0,2026,189,188,190,0.728],[190,"MHL","Marshall Islands","Marshall Islands",342000000.0,2026,190,189,190,0.909],[191,"NRU","Nauru","Naoero",196000000.0,2026,191,191,191,1.0],[192,"TUV","Tuvalu","Tuvalu",65000000.0,2026,192,192,192,1.0]],"top10a":{"United States":32640000000000.0,"China":21550000000000.0,"Germany":5470000000000.0,"Japan":4340000000000.0,"United Kingdom":4269999999999.9995,"India":4059999999999.9995,"France":3550000000000.0,"Italy":2700000000000.0,"Russian Federation":2860000000000.0,"Brazil":2650000000000.0},"ci":[-1.2551864673344348,-1.0887617297041958],"tiers":[["1 to 3",0.0,0.9994166666666667,1.0,1.0],["4 to 10",2.0,0.5222428571428572,0.7142857142857143,1.0],["11 to 25",2.0,0.5047366666666667,0.5333333333333333,0.8666666666666667],["26 to 50",5.0,0.28160999999999997,0.4,0.96],["51 to 100",5.0,0.307923,0.26,0.9],["101 to 192",4.0,0.38708478260869567,0.391304347826087,0.8913043478260869]],"mc":{"S":20000,"sd":0.05,"seed":34},"sim_same":0.37642291666666666,"obs_same":0.390625,"sim_w1":0.72010390625,"obs_w1":0.734375,"inside":174};
+const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+function el(n, a, p, t) { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; if (p) p.appendChild(e); return e; }
+const num = n => n.toLocaleString("en-US");
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ROWS = D.rows.map(r => ({ rank: r[0], code: r[1], name: r[2], full: r[3], v: r[4], yr: r[5], ar: r[6], lo: r[7], hi: r[8], ps: r[9] }));
+const V = ROWS.map(r => r.v), N = ROWS.length, TOT = V.reduce((a, b) => a + b, 0);
+const CUM = []; { let s = 0; V.forEach(x => { s += x; CUM.push(s / TOT); }); }
+const money = x => x >= 1e12 ? "$" + (x / 1e12).toFixed(x >= 1e13 ? 1 : 2) + " trillion" : x >= 1e9 ? "$" + (x / 1e9).toFixed(x >= 1e10 ? 0 : 1) + " billion" : "$" + Math.round(x / 1e6) + " million";
+const tierOf = i => i < 4 ? 1 : i < 20 ? 2 : i < 39 ? 3 : 4;   // by rank index: 4 economies to 50%, 20 to 80%, 39 to 90%
+
+/* ---------- squarified treemap ---------- */
+function squarify(items, x, y, w, h) {
+  const out = []; let rest = items.slice(), rx = x, ry = y, rw = w, rh = h;
+  const worst = (row, side) => { let s = 0, mx = 0, mn = Infinity; row.forEach(r => { s += r.a; if (r.a > mx) mx = r.a; if (r.a < mn) mn = r.a; }); return Math.max(side * side * mx / (s * s), s * s / (side * side * mn)); };
+  while (rest.length) {
+    const side = Math.min(rw, rh); let row = [rest[0]], i = 1;
+    while (i < rest.length) { const nr = row.concat([rest[i]]); if (worst(nr, side) <= worst(row, side)) { row = nr; i++; } else break; }
+    const s = row.reduce((a, b) => a + b.a, 0);
+    if (rw >= rh) { const cw = s / rh; let cy = ry; row.forEach(it => { const ch = it.a / cw; out.push({ it, x: rx, y: cy, w: cw, h: ch }); cy += ch; }); rx += cw; rw -= cw; }
+    else { const ch = s / rw; let cx = rx; row.forEach(it => { const cw = it.a / ch; out.push({ it, x: cx, y: ry, w: cw, h: ch }); cx += cw; }); ry += ch; rh -= ch; }
+    rest = rest.slice(row.length);
+  }
+  return out;
+}
+
+/* ---------- Chart 1: treemap with a build-up animation ---------- */
+const A1 = { cells: [], k: N, playing: false, raf: 0, started: false };
+function draw1() {
+  const svg = $("c1"), W = Math.max(320, Math.round(svg.parentNode.clientWidth - 24)), H = Math.round(W < 560 ? W * 0.9 : W * 0.5), foot = 52;
+  svg.innerHTML = ""; svg.setAttribute("viewBox", `0 0 ${W} ${H + foot}`);
+  const items = ROWS.map((r, i) => ({ i, a: r.v / TOT * W * H }));
+  const rects = squarify(items, 0, 0, W, H);
+  A1.cells = [];
+  const g = el("g", {}, svg);
+  rects.forEach(r => {
+    const i = r.it.i, t = tierOf(i), row = ROWS[i], gap = Math.min(0.8, r.w / 3, r.h / 3);
+    const cg = el("g", { class: "cell" }, g);
+    const rc = el("rect", { x: r.x + gap, y: r.y + gap, width: Math.max(0.3, r.w - 2 * gap), height: Math.max(0.3, r.h - 2 * gap), class: "fl" + t }, cg);
+    el("title", {}, rc, `${row.name}: ${money(row.v)}, ${(row.v / TOT * 100).toFixed(row.v / TOT >= 0.01 ? 1 : 2)}% of the total, rank ${row.rank}`);
+    if (r.w > 30 && r.h > 22) {
+      const big = r.w > 96 && r.h > 50;
+      let fs = big ? Math.min(15, Math.max(11.5, r.w / 11)) : 11, label = row.name;
+      const tx = el("text", { x: r.x + 5, y: r.y + 4 + fs, class: "tl tx" + t, style: `font-size:${fs}px` }, cg, label);
+      const fits = () => tx.getComputedTextLength() <= r.w - 8;
+      while (!fits() && fs > 10) { fs -= 0.5; tx.setAttribute("style", `font-size:${fs}px`); tx.setAttribute("y", r.y + 4 + fs); }
+      if (!fits()) { tx.textContent = row.code; fs = Math.min(fs, 10.5); tx.setAttribute("style", `font-size:${fs}px`); }
+      if (!fits() || r.h < fs + 8) cg.removeChild(tx);
+      else if (r.h > 2 * fs + 14 && r.w > 52) el("text", { x: r.x + 5, y: r.y + 6 + fs * 2.05, class: "tl s tx" + t, style: "font-size:11px" }, cg, (row.v / TOT * 100).toFixed(1) + "%");
+    }
+    A1.cells[i] = cg;
+  });
+  // leader to the smallest 96 economies
+  const tail = rects.filter(r => r.it.i >= 96);
+  const tx0 = Math.min(...tail.map(r => r.x)), ty0 = Math.min(...tail.map(r => r.y)), tx1 = Math.max(...tail.map(r => r.x + r.w)), ty1 = Math.max(...tail.map(r => r.y + r.h));
+  const cx = (tx0 + tx1) / 2, bottom = H;
+  A1.tail = el("g", {}, svg);
+  el("rect", { x: tx0 - 1.5, y: ty0 - 1.5, width: tx1 - tx0 + 3, height: ty1 - ty0 + 3, fill: "none", class: "ref", "stroke-width": 1.5 }, A1.tail);
+  el("line", { x1: cx, y1: ty1 + 2, x2: cx, y2: H + 14, class: "lead" }, A1.tail);
+  const narrow = W < 560, ax = narrow ? 4 : Math.min(cx, W - 4), an = narrow ? "start" : (cx > W * 0.6 ? "end" : "start");
+  el("text", { x: ax, y: H + 30, "text-anchor": an, class: "note-t" }, A1.tail, narrow ? "The smallest 96 economies together:" : "The smallest 96 economies together: 1.4% of the total");
+  el("text", { x: ax, y: H + 46, "text-anchor": an, class: "lab", style: "font-size:11.5px" }, A1.tail, narrow ? "1.4% of the total (inside the dashed outline)" : "(inside the dashed outline)");
+  A1.W = W; A1.H = H;
+  apply1(A1.k);
+}
+function apply1(k) {
+  const full = Math.floor(k);
+  A1.cells.forEach((c, i) => { c.style.opacity = i < full ? 1 : i === full ? (k - full) : 0; });
+  A1.tail.style.opacity = k >= N - 0.5 ? 1 : 0;
+  const n = Math.min(N, full + (k - full > 0.5 ? 1 : 0)), share = n ? CUM[n - 1] * 100 : 0;
+  const rd = $("c1Read");
+  if (n === 0) rd.innerHTML = "";
+  else rd.innerHTML = `<b>${n}</b> economies counted: <b>${share.toFixed(1)}%</b> of the total` + (n >= 39 && n < N ? " " : "") + (n === 4 ? " · half the world is already here" : n === 20 ? " · four fifths" : n === 39 ? " · nine tenths" : n === N ? " · everyone present, including the smallest 96 (1.4%)" : "");
+}
+function timeToK(t) { // seconds -> economies counted; slow for the giants, fast for the crowd
+  const seg = [[0, 0, 0], [0.35, 0, 0], [2.0, 4, 0], [3.2, 20, 0], [4.2, 39, 0], [5.6, N, 0]];
+  for (let j = 1; j < seg.length; j++) if (t <= seg[j][0]) { const a = seg[j - 1], b = seg[j]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]); }
+  return N;
+}
+function play1() {
+  cancelAnimationFrame(A1.raf);
+  if (REDUCED) { A1.k = N; apply1(N); return; }
+  A1.playing = true; const t0 = performance.now();
+  const step = now => { const t = (now - t0) / 1000; A1.k = Math.min(N, timeToK(t)); apply1(A1.k); if (A1.k < N) A1.raf = requestAnimationFrame(step); else { A1.playing = false; A1.raf = 0; } };
+  A1.k = 0; apply1(0); A1.raf = requestAnimationFrame(step);
+}
+
+/* ---------- axis helpers ---------- */
+function xAxisLinear(g, sx, ticks, y0, y1, title, W, m, fmt) {
+  ticks.forEach(t => { el("line", { x1: sx(t), x2: sx(t), y1: y0, y2: y1, class: "g" }, g); el("text", { x: sx(t), y: y1 + 16, "text-anchor": "middle", class: "m" }, g, fmt ? fmt(t) : t); });
+  el("line", { x1: m.l, x2: W - m.r, y1: y1, y2: y1, class: "a" }, g);
+  el("text", { x: (m.l + W - m.r) / 2, y: y1 + 38, "text-anchor": "middle", class: "t" }, g, title);
+}
+
+/* ---------- Chart 1b: cumulative share ---------- */
+function draw1b() {
+  const svg = $("c1b"), W = Math.max(320, Math.round(svg.parentNode.clientWidth - 24)), H = W < 560 ? 320 : 330, m = { l: W < 560 ? 48 : 58, r: 16, t: 14, b: 54 };
+  svg.innerHTML = ""; svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const sx = i => m.l + (W - m.l - m.r) * i / N, sy = p => m.t + (H - m.t - m.b) * (1 - p / 100), y1 = H - m.b;
+  const g = el("g", { class: "ax" }, svg);
+  [0, 25, 50, 75, 100].forEach(p => { el("line", { x1: m.l, x2: W - m.r, y1: sy(p), y2: sy(p), class: "g" }, g); el("text", { x: m.l - 8, y: sy(p) + 4, "text-anchor": "end", class: "m" }, g, p + "%"); });
+  el("text", { transform: `translate(14 ${(m.t + y1) / 2}) rotate(-90)`, "text-anchor": "middle", class: "t" }, g, "Cumulative share of the total GDP");
+  // smallest 96 band
+  el("rect", { x: sx(96), y: m.t, width: sx(N) - sx(96), height: y1 - m.t, class: "bandr" }, svg);
+  xAxisLinear(g, sx, [0, 40, 80, 120, 160, 192], m.t, y1, (W < 560 ? "Economies counted, largest first" : "Number of economies counted, from the largest down"), W, m);
+  let d = `M${sx(0)} ${sy(0)}`; CUM.forEach((c, i) => { d += ` L${sx(i + 1)} ${sy(c * 100)}`; }); el("path", { d, class: "cum" }, svg);
+  [[4, 50, "4 economies: 50%"], [20, 80, "20: 80%"], [39, 90, "39: 90%"]].forEach(([n, p, t], j) => {
+    el("line", { x1: sx(n), x2: sx(n), y1: sy(CUM[n - 1] * 100), y2: y1, class: "ref" }, svg);
+    el("line", { x1: m.l, x2: sx(n), y1: sy(CUM[n - 1] * 100), y2: sy(CUM[n - 1] * 100), class: "ref" }, svg);
+    el("circle", { cx: sx(n), cy: sy(CUM[n - 1] * 100), r: 4.5, class: "mk-ord" }, svg);
+    el("text", { x: sx(n) + 8, y: sy(CUM[n - 1] * 100) + (j === 0 ? 18 : j === 1 ? 20 : 20) + (j === 2 ? 14 : 0), class: "note-t" }, svg, t);
+  });
+  el("text", { x: (sx(96) + sx(N)) / 2, y: sy(52), "text-anchor": "middle", class: "note-t" }, svg, "The smallest 96 economies");
+  el("text", { x: (sx(96) + sx(N)) / 2, y: sy(52) + 16, "text-anchor": "middle", class: "note-t" }, svg, "add only 1.4% in total");
+}
+
+/* ---------- Chart 2: log-log rank-size ---------- */
+function fitLine(lo, hi) { const xs = [], ys = []; for (let i = lo; i < hi; i++) { xs.push(Math.log10(i + 1)); ys.push(Math.log10(V[i])); } const n = xs.length, mx = xs.reduce((a, b) => a + b) / n, my = ys.reduce((a, b) => a + b) / n; let sxy = 0, sxx = 0; xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) ** 2; }); const k = sxy / sxx; return { k, a: my - k * mx }; }
+function draw2() {
+  const svg = $("c2"), W = Math.max(320, Math.round(svg.parentNode.clientWidth - 24)), H = W < 560 ? 400 : 440, m = { l: W < 560 ? 62 : 76, r: W < 560 ? 12 : 22, t: 16, b: 56 };
+  svg.innerHTML = ""; svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const lx0 = 0, lx1 = Math.log10(N), ly0 = 7.4, ly1 = 13.8;
+  const sx = r => m.l + (W - m.l - m.r) * (Math.log10(r) - lx0) / (lx1 - lx0), sy = v => m.t + (H - m.t - m.b) * (1 - (Math.log10(v) - ly0) / (ly1 - ly0)), y1 = H - m.b;
+  const g = el("g", { class: "ax" }, svg);
+  [[1e8, "$100M"], [1e9, "$1B"], [1e10, "$10B"], [1e11, "$100B"], [1e12, "$1T"], [1e13, "$10T"]].forEach(([v, t]) => { el("line", { x1: m.l, x2: W - m.r, y1: sy(v), y2: sy(v), class: "g" }, g); el("text", { x: m.l - 8, y: sy(v) + 4, "text-anchor": "end", class: "m" }, g, t); });
+  [1, 2, 5, 10, 20, 50, 100, 192].forEach(r => { el("line", { x1: sx(r), x2: sx(r), y1: m.t, y2: y1, class: "g" }, g); el("text", { x: sx(r), y: y1 + 16, "text-anchor": "middle", class: "m" }, g, r); });
+  el("line", { x1: m.l, x2: W - m.r, y1: y1, y2: y1, class: "a" }, g);
+  el("text", { x: (m.l + W - m.r) / 2, y: y1 + 38, "text-anchor": "middle", class: "t" }, g, "Rank (1 = largest economy; logarithmic scale)");
+  el("text", { transform: `translate(14 ${(m.t + y1) / 2}) rotate(-90)`, "text-anchor": "middle", class: "t" }, g, "Nominal GDP, current U.S. dollars (logarithmic)");
+  const f = fitLine(0, 50), fv = r => Math.pow(10, f.a + f.k * Math.log10(r));
+  el("line", { x1: sx(1), y1: sy(fv(1)), x2: sx(50), y2: sy(fv(50)), class: "fit" }, svg);
+  el("line", { x1: sx(50), y1: sy(fv(50)), x2: sx(N), y2: sy(fv(N)), class: "fit x" }, svg);
+  ROWS.forEach((r, i) => { const c = el("circle", { cx: sx(r.rank), cy: sy(r.v), r: 3.3, class: i < 50 ? "mk-or" : "mk-gr" }, svg); el("title", {}, c, `${r.name}: ${money(r.v)}, rank ${r.rank}`); });
+  // annotations
+  const narrow = W < 560;
+  el("text", { x: sx(1) + 10, y: sy(V[0]) - 8, class: "note-t" }, svg, narrow ? "United States" : "United States, $32.4 trillion");
+  const tu = ROWS[N - 1];
+  el("circle", { cx: sx(N), cy: sy(tu.v), r: 6, fill: "none", class: "ref", "stroke-width": 1.5 }, svg);
+  el("text", { x: sx(N) - 12, y: sy(tu.v) - 6, "text-anchor": "end", class: "note-t" }, svg, narrow ? "Tuvalu" : "Tuvalu, $65 million");
+  el("line", { x1: sx(N), y1: sy(fv(N)) + 3, x2: sx(N), y2: sy(tu.v) - 10, class: "lead" }, svg);
+  if (!narrow) {
+    el("line", { x1: sx(N) - 6, y1: sy(fv(N)) - 30, x2: sx(N) - 1, y2: sy(fv(N)) - 3, class: "lead" }, svg);
+    el("text", { x: sx(N) - 4, y: sy(fv(N)) - 36, "text-anchor": "end", class: "note-t" }, svg, `the top-50 rule says ${money(fv(N))}`);
+    el("text", { x: sx(N) - 70, y: (sy(fv(N)) + sy(tu.v)) / 2 - 22, "text-anchor": "end", class: "note-t" }, svg, `about ${num(Math.round(fv(N) / tu.v / 100) * 100)} times too high`);
+  }
+  // median marker
+  const med = (V[95] + V[96]) / 2;
+  el("line", { x1: m.l, x2: sx(96.5), y1: sy(med), y2: sy(med), class: "ref" }, svg);
+  el("text", { x: m.l + 8, y: sy(med) - 6, class: "note-t" }, svg, narrow ? "median: $54B" : "median economy: $54 billion");
+  const by = narrow ? sy(4e9) : sy(2.5e9);
+  el("text", { x: m.l + 12, y: by, class: "note-t" }, svg, `Top 50: slope ${f.k.toFixed(2).replace("-", "−")},`);
+  el("text", { x: m.l + 12, y: by + 16, class: "note-t" }, svg, `each doubling of rank cuts GDP ${Math.pow(2, -f.k).toFixed(1)}×`);
+  if (narrow) {
+    el("text", { x: m.l + 12, y: by + 36, class: "note-t" }, svg, `Top-50 rule for Tuvalu: ${money(fv(N)).replace(" billion", "B")},`);
+    el("text", { x: m.l + 12, y: by + 52, class: "note-t" }, svg, `actual $65M (about ${num(Math.round(fv(N) / tu.v / 100) * 100)}× too high)`);
+  }
+}
+
+/* ---------- Chart 3: rank ranges, top 30 ---------- */
+function draw3() {
+  const svg = $("c3"), W = Math.max(320, Math.round(svg.parentNode.clientWidth - 24)), rowH = W < 560 ? 19 : 20, n = 30, m = { l: W < 560 ? 112 : 132, r: 16, t: 26, b: 52 }, H = m.t + n * rowH + m.b;
+  svg.innerHTML = ""; svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const sx = r => m.l + (W - m.l - m.r) * (r - 0.5) / 32, y1 = H - m.b;
+  const g = el("g", { class: "ax" }, svg);
+  [1, 5, 10, 15, 20, 25, 30].forEach(t => { el("line", { x1: sx(t), x2: sx(t), y1: m.t - 6, y2: y1, class: "g" }, g); el("text", { x: sx(t), y: y1 + 16, "text-anchor": "middle", class: "m" }, g, t); });
+  el("line", { x1: m.l, x2: W - m.r, y1: y1, y2: y1, class: "a" }, g);
+  el("text", { x: (m.l + W - m.r) / 2, y: y1 + 38, "text-anchor": "middle", class: "t" }, g, "Rank (1 = largest economy)");
+  ROWS.slice(0, n).forEach((r, i) => {
+    const cy = m.t + i * rowH + rowH / 2;
+    el("text", { x: m.l - 10, y: cy + 4, "text-anchor": "end", class: "lab" + (r.rank <= 3 ? " b" : "") }, svg, `${r.rank}  ${r.name}`);
+    el("rect", { x: sx(r.lo) - (sx(1.5) - sx(0.5)) * 0.42, y: cy - 5, width: sx(r.hi) - sx(r.lo) + (sx(1.5) - sx(0.5)) * 0.84, height: 10, rx: 3, class: "ibar" }, svg);
+    const d = 6.2; el("path", { d: `M${sx(r.ar)} ${cy - d} L${sx(r.ar) + d} ${cy} L${sx(r.ar)} ${cy + d} L${sx(r.ar) - d} ${cy} Z`, class: "mk-grd" }, svg);
+    const c = el("circle", { cx: sx(r.rank), cy: cy, r: 3.2, class: "mk-ord" }, svg);
+    el("title", {}, c, `${r.name}: rank ${r.rank} in the file, simulated 90% range ${r.lo} to ${r.hi}, rank ${r.ar} on the article page; keeps its exact rank in ${(r.ps * 100).toFixed(0)}% of runs`);
+  });
+}
+function fillTiers() {
+  const tb = document.querySelector("#tierTbl tbody"); if (!tb) return;
+  tb.innerHTML = D.tiers.map(t => `<tr><td>${t[0]}</td><td class="n">${t[1].toFixed(0)}</td><td class="n">${Math.round(t[2] * 100)}%</td><td class="n">${Math.round(t[3] * 100)}%</td><td class="n">${Math.round(t[4] * 100)}%</td></tr>`).join("");
+}
+
+/* ---------- Chart 4: rank shift and top-10 gaps ---------- */
+function draw4() {
+  const svg = $("c4"), W = Math.max(320, Math.round(svg.parentNode.clientWidth - 24)), H = W < 560 ? 340 : 360, m = { l: W < 560 ? 52 : 62, r: 16, t: 16, b: 56 };
+  svg.innerHTML = ""; svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const sx = r => m.l + (W - m.l - m.r) * r / N, ym = 20, sy = s => m.t + (H - m.t - m.b) * (1 - (s + ym) / (2 * ym)), y1 = H - m.b;
+  const g = el("g", { class: "ax" }, svg);
+  [-20, -10, 0, 10, 20].forEach(t => { el("line", { x1: m.l, x2: W - m.r, y1: sy(t), y2: sy(t), class: "g" }, g); el("text", { x: m.l - 8, y: sy(t) + 4, "text-anchor": "end", class: "m" }, g, t > 0 ? "+" + t : String(t).replace("-", "−")); });
+  [1, 40, 80, 120, 160, 192].forEach(t => { el("text", { x: sx(t), y: y1 + 16 + 0, "text-anchor": "middle", class: "m" }, g, t); });
+  el("line", { x1: m.l, x2: W - m.r, y1: y1, y2: y1, class: "a" }, g);
+  el("text", { x: (m.l + W - m.r) / 2, y: y1 + 38, "text-anchor": "middle", class: "t" }, g, "Rank in the file (1 = largest economy)");
+  el("text", { transform: `translate(14 ${(m.t + y1) / 2}) rotate(-90)`, "text-anchor": "middle", class: "t" }, g, "Places gained (+) or lost (−) on the article page");
+  el("line", { x1: m.l, x2: W - m.r, y1: sy(0), y2: sy(0), class: "zero" }, svg);
+  ROWS.forEach(r => { const s = r.rank - r.ar, a = Math.abs(s); const c = el("circle", { cx: sx(r.rank), cy: sy(s), r: a >= 5 ? 4.2 : 3.1, class: a >= 5 ? "mk-ord" : a >= 2 ? "mk-orl" : "mk-grl" }, svg); el("title", {}, c, `${r.name}: rank ${r.rank} in the file, ${r.ar} on the article page`); });
+  const lab = (name, dx, dy, anchor) => { const r = ROWS.find(x => x.name === name), s = r.rank - r.ar; el("text", { x: sx(r.rank) + dx, y: sy(s) + dy, "text-anchor": anchor || "start", class: "note-t" }, svg, `${name}: ${r.rank} → ${r.ar}`); };
+  lab("Guinea", -8, 4, "end"); lab("Sudan", 8, 4); lab("Bolivia", 8, 4);
+  const it = ROWS.find(x => x.name === "Italy"), ru = ROWS.find(x => x.name === "Russia");
+  el("text", { x: sx(14), y: sy(11), class: "note-t" }, svg, W < 560 ? "Italy and Russia swap" : "Italy and Russia swap places (8th and 9th)");
+  el("line", { x1: sx(14) - 3, y1: sy(11) + 3, x2: sx(9), y2: sy(1.6), class: "lead" }, svg);
+  if (W >= 560) el("text", { x: m.l + 10, y: sy(-14.5), class: "note-t" }, svg, "Taiwan, 22nd on the page, is not in the file");
+  // second chart: top 10 value gaps
+  const b = $("c4b"), top = ROWS.slice(0, 10), bh = 22, mb = { l: W < 560 ? 70 : 112, r: 40, t: 12, b: W < 560 ? 92 : 76 }, H2 = mb.t + 10 * bh + mb.b;
+  b.innerHTML = ""; b.setAttribute("viewBox", `0 0 ${W} ${H2}`);
+  const lo = -11, hi = 4, sx2 = p => mb.l + (W - mb.l - mb.r) * (p - lo) / (hi - lo), gy1 = H2 - mb.b, g2 = el("g", { class: "ax" }, b);
+  (W < 560 ? [-8, -4, 0, 4] : [-10, -8, -6, -4, -2, 0, 2, 4]).forEach(t => { el("line", { x1: sx2(t), x2: sx2(t), y1: mb.t, y2: gy1, class: "g" }, g2); el("text", { x: sx2(t), y: gy1 + 16, "text-anchor": "middle", class: "m" }, g2, (t > 0 ? "+" : "") + String(t).replace("-", "−") + "%"); });
+  el("text", { x: (mb.l + W - mb.r) / 2, y: gy1 + 38, "text-anchor": "middle", class: "t" }, g2, W < 560 ? "File vs. article page (% difference)" : "File GDP compared with the article page (percent difference)");
+  top.forEach((r, i) => {
+    const a = D.top10a[r.full], p = (r.v / a - 1) * 100, cy = mb.t + i * bh + bh / 2;
+    el("text", { x: mb.l - 8, y: cy + 4, "text-anchor": "end", class: "lab" }, b, `${r.rank}  ${W < 560 ? (r.name === "United Kingdom" ? "UK" : r.name === "United States" ? "US" : r.name) : r.name}`);
+    el("rect", { x: Math.min(sx2(0), sx2(p)), y: cy - 7, width: Math.abs(sx2(p) - sx2(0)), height: 14, class: p < 0 ? "mk-or" : "mk-gr" }, b);
+    el("text", { x: p < 0 ? sx2(p) - 6 : sx2(p) + 6, y: cy + 4, "text-anchor": p < 0 ? "end" : "start", class: "val" }, b, (p > 0 ? "+" : "") + p.toFixed(1).replace("-", "−") + "%");
+  });
+  el("line", { x1: sx2(0), x2: sx2(0), y1: mb.t, y2: gy1, class: "zero" }, b);
+  // legend inside svg for the second chart (self-contained)
+  const ly = H2 - 8, nw = W < 560;
+  el("rect", { x: mb.l, y: (nw ? ly - 24 : ly) - 10, width: 12, height: 12, rx: 3, class: "mk-or" }, b); el("text", { x: mb.l + 18, y: nw ? ly - 24 : ly, class: "lab", style: "font-size:11.5px" }, b, "File lower than the page");
+  el("rect", { x: nw ? mb.l : mb.l + 176, y: ly - 10, width: 12, height: 12, rx: 3, class: "mk-gr" }, b); el("text", { x: (nw ? mb.l : mb.l + 176) + 18, y: ly, class: "lab", style: "font-size:11.5px" }, b, "File higher than the page");
+}
+
+function drawAll() { draw1(); draw1b(); draw2(); draw3(); draw4(); fillTiers(); }
+function init() {
+  drawAll();
+  $("c1Play").addEventListener("click", play1);
+  const wrap = $("card1");
+  const start = () => { if (!A1.started) { A1.started = true; play1(); } };
+  if (REDUCED) { A1.k = N; apply1(N); }
+  else { A1.k = 0; apply1(0); if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); start(); } }, { threshold: .35 }); io.observe(wrap); } else start(); }
+  addEventListener("message", e => { if (e.data && e.data.type === "pug-replay") play1(); });
+}
+init();
+let rzT; addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(() => { const keep = A1.k; drawAll(); }, 150); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll);
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Top Dog Economics · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  bg: {"img": "../bg-bw.webp?v=1", "pos": "center", "credit": "Background photo: <a href=\"https://unsplash.com/@drwmrk?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText\" target=\"_blank\" rel=\"noopener\">Andrew Stutesman</a> on <a href=\"https://unsplash.com/photos/blue-green-and-yellow-world-map-l68Z6eF2peA?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText\" target=\"_blank\" rel=\"noopener\">Unsplash</a>"},
+  summary: "Global GDP ranks from a 192-economy IMF-based file: four economies make half, a Zipf-like ladder that breaks at the bottom, a leaderboard of photo finishes, and how far ranks move between two data vintages.",
+  spread: 1.4, title: "Top Dog Economics", eyebrow: "MakeoverMonday 2026 · Week 34",
+  nodes: [
+  { id: "c1", key: "vm-gr-c1", short: "Half", title: "Four economies make half of the 192 in the file; the smallest 96 together make 1.4%",
+    sub: "The United States holds 25.9% and China 16.6%; 20 economies reach 80% and 39 reach 90%.",
+    src: "Source: MakeoverMonday 2026 Week 34 file (IMF World Economic Outlook figures), 192 economies, nominal GDP in current U.S. dollars. Area is proportional to GDP." },
+  { id: "c1b", key: "vm-gr-c1b", short: "Curve", title: "The cumulative curve is nearly flat after the 39th economy: the last 153 add only 10%",
+    sub: "The smallest 96 economies add up to $1.74 trillion, 1.4% of the total of $125.2 trillion.",
+    src: "Source: MakeoverMonday 2026 Week 34 file, 192 economies, nominal GDP in current U.S. dollars." },
+  { id: "c2", key: "vm-gr-c2", short: "Ladder", title: "The United States is about half a million times Tuvalu, and a Zipf-style line fitted to the top 50 overshoots Tuvalu about 1,100 times",
+    sub: "Slope −1.17 on log-log axes (R² 0.98, bootstrap 95% range −1.26 to −1.09) for the top 50; the tail falls off the line.",
+    src: "Source: MakeoverMonday 2026 Week 34 file, 192 economies. Both axes are logarithmic; least squares on log10 GDP against log10 rank, ranks 1 to 50." },
+  { id: "c3", key: "vm-gr-c3", short: "Photo finish", title: "If every figure were off by 5%, only about 38% of economies would keep their exact rank",
+    sub: "127 of the 191 steps between neighbors are under 5%; the 90% range is shown for each economy, with the article page’s rank on top.",
+    src: "Source: MakeoverMonday 2026 Week 34 file and statisticsoftheworld.com (read December 19, 2026). Simulation: lognormal noise with a standard deviation of 5%, 20,000 runs." },
+  { id: "c4", key: "vm-gr-c4", short: "Moved", title: "Against the article page, 75 of 192 economies hold the same rank and 10 move five places or more",
+    sub: "Bolivia’s figure is 50% above the page’s, Sudan’s 45%, Guinea’s 34% below; Italy and Russia swap places.",
+    src: "Source: MakeoverMonday 2026 Week 34 file and statisticsoftheworld.com (read December 19, 2026), re-ranked on the same 192 economies, Taiwan left out." }
+],
+  edges: [
+  ["c1", "c1b", 0.9, "the same shares, two views"],
+  ["c1", "c2", 0.6, "the long tail"],
+  ["c2", "c3", 0.5, "neighbors are close"],
+  ["c3", "c4", 0.9, "simulated vs. real rank wobble"]
+]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../visual-map.js"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>

@@ -39,6 +39,7 @@
     "da-skulls": ["#c2", ".card"],
     "ut-ts": ["#c-ts", ".card"],
     "tc-year": ["#card1v"],
+    "gr-tree": ["#card1"],
     "gb-bowl": ["#c4", ".card"],
     /*VM-BEGIN*/
     "vm-bw-c1": ["#c1",".card"],
@@ -151,6 +152,11 @@
     "vm-tc-c2b": ["#card2b"],
     "vm-tc-c3": ["#card3"],
     "vm-tc-c4": ["#card4"],
+    "vm-gr-c1": ["#card1"],
+    "vm-gr-c1b": ["#card1b"],
+    "vm-gr-c2": ["#card2"],
+    "vm-gr-c3": ["#card3"],
+    "vm-gr-c4": ["#card4"],
     /*VM-END*/
   };
 
