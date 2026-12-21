@@ -478,7 +478,7 @@ function buildGrid() {
   host.innerHTML = h + "</div>";
   host.querySelectorAll(".ph img").forEach((im, n) => { let tries = 0; const c = CARS[n]; im.addEventListener("error", () => { if (tries >= 3) { im.parentNode.classList.add("nophoto"); return; } tries++; im.removeAttribute("referrerpolicy"); setTimeout(() => { im.src = ph(c, [330, 250, 500][tries - 1]) + (tries > 1 ? "?r=" + tries : ""); }, 600 * tries); }); });
   host.querySelectorAll(".g-row").forEach((r, i) => r.style.setProperty("--i", i));
-  $("sortbar").innerHTML = `<span>Sort the starting grid by</span>` + [["rank", "Article rank"]].concat(MET.map(m => [m.k, m.l])).map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === sortKey}">${l}</button>`).join("");
+  $("sortbar").innerHTML = `<span>Sort the starting grid by (best first)</span>` + [["rank", "Article rank"]].concat(MET.map(m => [m.k, m.l])).map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === sortKey}">${l}</button>`).join("");
   $("glegend").innerHTML = `<span>Bar length and color: smaller<i class="ramp"></i>larger value in that column</span><span><em class="best" style="font-style:normal">best</em> = fastest, most power, most torque, most speed per hp; lowest for 0 to 100 time, price and units</span>`;
   const wins = {}; MET.forEach(m => (wins[m.win] = wins[m.win] || []).push(m.bl + (m.k === "kmh" ? " (a design target)" : "")));
   const names = Object.keys(wins).sort((a, b) => wins[b].length - wins[a].length);
@@ -490,11 +490,11 @@ function buildGrid() {
 function sortedOrder(k) {
   const idx = CARS.map((c, i) => i);
   if (k === "rank") return idx;
-  const m = MET.find(x => x.k === k), asc = m.best === "min" && k === "t100";
+  const m = MET.find(x => x.k === k), asc = m.best === "min";
   return idx.sort((a, b) => asc ? CARS[a][k] - CARS[b][k] || a - b : CARS[b][k] - CARS[a][k] || a - b);
 }
 function reorder(animate) {
-  const rows = $("grows"), els = [...rows.children], first = new Map(els.map(e => [e, e.getBoundingClientRect().top]));
+  const rows = $("grows"), els = [...rows.children].sort((a, b) => a.dataset.i - b.dataset.i), first = new Map(els.map(e => [e, e.getBoundingClientRect().top]));
   order = sortedOrder(sortKey);
   order.forEach(i => rows.appendChild(els[i]));
   els.forEach((e, p) => { e.style.setProperty("--i", p); });
