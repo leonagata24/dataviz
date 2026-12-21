@@ -14,6 +14,7 @@
     ".vtog .seg a:focus-visible{outline:2px solid #ffb347;outline-offset:2px}" +
     ".vtog .note{font-size:12px;color:var(--muted,#66594a);line-height:1.4}";
   document.head.appendChild(css);
+
   document.addEventListener("DOMContentLoaded", function () {
     var h = document.querySelector(".pug-hdr");
     if (!h || document.querySelector(".vtog")) return;
