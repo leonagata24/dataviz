@@ -231,22 +231,33 @@ D.forEach((d,i)=>{const y=d.ap?Y(d.ap):Y(28+(i*5%7)/7*(ph?4.4:2.6));s+=ball(d,X(
 s+=`<text class="axt" x="${(L+W-Rm)/2}" y="${H-8}" text-anchor="middle">${ph?"Estimated roster budget, midpoint ($M)":"Estimated roster budget, midpoint of the low and high estimates ($M)"}</text><text class="axt" transform="translate(13,${(T+H-B)/2}) rotate(-90)" text-anchor="middle">AP rank (1 = best)</text>`;
 setv("sc",W,H,s)}
 /* First chart: the footballs are thrown in from the lower left, land on their spot, then keep a slight tremble for 5 s as if still in the air. */
-const TH={anims:[],n:0};
-function throwStop(){TH.anims.forEach(a=>{try{a.cancel()}catch(e){}});TH.anims=[]}
+const TH={raf:0,n:0};
+function throwStop(){if(TH.raf){cancelAnimationFrame(TH.raf);TH.raf=0}if(TH.fin)TH.fin();TH.fin=null}
+// The football throw sets each ball's own transform attribute frame by frame (no CSS transform animation, no fill),
+// so the last frame is exactly the plotted position in every browser, including iPhone Safari.
 function throwBalls(){
   throwStop();if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const svg=document.getElementById("sc"),balls=[...svg.querySelectorAll("g[data-i]")];if(!balls.length)return;
-  const vb=svg.viewBox.baseVal,sx=vb.x+24,sy=vb.y+vb.height-30,FL=1100,SH=5000,FRAME=60,order=balls.map((b,i)=>i).sort((p,q)=>+balls[p].dataset.i-+balls[q].dataset.i);
-  balls.forEach((b,i)=>{
-    const m=/translate\(([-\d.]+)[ ,]([-\d.]+)\)/.exec(b.getAttribute("transform")||"");if(!m)return;
-    const x=+m[1],y=+m[2],fo=parseFloat(b.getAttribute("opacity")||1),delay=order.indexOf(i)*22+Math.random()*90,tot=FL+SH,kf=[];
-    const T=(px,py,r)=>`translate(${px.toFixed(2)}px,${py.toFixed(2)}px) rotate(${r.toFixed(1)}deg)`;
-    // flight: straight diagonal from the lower left, slowing as it arrives, with a spiral spin
-    for(let s=0;s<=12;s++){const u=s/12,e=1-Math.pow(1-u,3);kf.push({offset:u*FL/tot,opacity:u<.05?0:fo,transform:T(sx+(x-sx)*e,sy+(y-sy)*e,-35+(1-e)*-540)})}
-    // tremble: tiny random shifts and wobble, fading out so it settles exactly on its spot
-    const steps=Math.round(SH/FRAME);for(let s=1;s<=steps;s++){const k=1-s/steps,amp=1.5*(.35+.65*k);kf.push({offset:(FL+s*FRAME)/tot,opacity:fo,transform:s===steps?T(x,y,-35):T(x+(Math.random()-.5)*2*amp,y+(Math.random()-.5)*2*amp,-35+(Math.random()-.5)*10*amp)})}
-    TH.anims.push(b.animate(kf,{delay,duration:tot,fill:"both",easing:"linear"}));
-  });
+  const vb=svg.viewBox.baseVal,sx=vb.x+24,sy=vb.y+vb.height-30,FL=1100,SH=5000,FRAME=60,tot=FL+SH,order=balls.map((b,i)=>i).sort((p,q)=>+balls[p].dataset.i-+balls[q].dataset.i);
+  const items=balls.map((b,i)=>{
+    const m=/translate\(([-\d.]+)[ ,]([-\d.]+)\)/.exec(b.getAttribute("transform")||"");if(!m)return null;
+    const x=+m[1],y=+m[2],fo=parseFloat(b.getAttribute("opacity")||1),delay=order.indexOf(i)*22+Math.random()*90,kf=[];
+    for(let k=0;k<=12;k++){const u=k/12,e=1-Math.pow(1-u,3);kf.push({t:u*FL,o:u<.05?0:fo,x:sx+(x-sx)*e,y:sy+(y-sy)*e,r:-35+(1-e)*-540})}
+    const steps=Math.round(SH/FRAME);for(let k=1;k<=steps;k++){const q=1-k/steps,amp=1.5*(.35+.65*q);kf.push({t:FL+k*FRAME,o:fo,x:k===steps?x:x+(Math.random()-.5)*2*amp,y:k===steps?y:y+(Math.random()-.5)*2*amp,r:k===steps?-35:-35+(Math.random()-.5)*10*amp})}
+    return {b,x,y,fo,delay,kf,at:b.getAttribute("transform"),ao:b.getAttribute("opacity")};
+  }).filter(Boolean);
+  const put=(it,f)=>{it.b.setAttribute("transform",`translate(${f.x.toFixed(2)} ${f.y.toFixed(2)}) rotate(${f.r.toFixed(1)})`);it.b.setAttribute("opacity",f.o)};
+  const restore=()=>items.forEach(it=>{it.b.setAttribute("transform",it.at);if(it.ao===null)it.b.removeAttribute("opacity");else it.b.setAttribute("opacity",it.ao)});
+  TH.fin=restore;const t0=performance.now();
+  items.forEach(it=>put(it,Object.assign({},it.kf[0],{o:0})));
+  const tick=now=>{
+    const el=now-t0;let live=false;
+    items.forEach(it=>{const t=el-it.delay;if(t<=0){live=true;return}if(t>=tot){if(!it.done){it.done=true;it.b.setAttribute("transform",it.at);it.b.setAttribute("opacity",it.ao===null?it.fo:it.ao)}return}
+      live=true;const kf=it.kf;let j=1;while(j<kf.length-1&&kf[j].t<t)j++;const a=kf[j-1],c=kf[j],u=(t-a.t)/(c.t-a.t||1);
+      put(it,{x:a.x+(c.x-a.x)*u,y:a.y+(c.y-a.y)*u,r:a.r+(c.r-a.r)*u,o:a.o+(c.o-a.o)*u})});
+    if(live)TH.raf=requestAnimationFrame(tick);else{TH.raf=0;TH.fin=null}
+  };
+  TH.raf=requestAnimationFrame(tick);
 }
 const FS={t:-1};
 function decol(a,g){a.sort((p,q)=>p.y-q.y);let prev=-99;a.forEach(l=>{l.ly=Math.max(l.y,prev+g);prev=l.ly});return a}
