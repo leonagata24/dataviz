@@ -82,6 +82,12 @@
       }
       if (!ok && it.classList.contains("lf-item")) { it.classList.remove("lf-item"); it.removeAttribute("role"); it.removeAttribute("tabindex"); it.removeAttribute("aria-pressed"); }
     });
+    var uniq = this.colors.filter(function (c, i, a) { return a.indexOf(c) === i; });
+    if (uniq.length < 2) {
+      this.items.forEach(function (it) { it.classList.remove("lf-item"); it.removeAttribute("role"); it.removeAttribute("tabindex"); it.removeAttribute("aria-pressed"); });
+      var oh = this.legend.querySelector(".lf-hint"); if (oh) oh.remove();
+      this.colors = []; this.busy = false; return;
+    }
     if (this.colors.length >= 2 && !this.legend.querySelector(".lf-hint")) {
       var h = document.createElement("span"); h.className = "lf-hint"; h.textContent = "Select a color to spotlight it"; this.legend.appendChild(h);
     }

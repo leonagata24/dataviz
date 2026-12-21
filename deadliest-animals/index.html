@@ -626,5 +626,6 @@ addEventListener("message", (e) => { if (e.data && e.data.type === "pug-music") 
 document.addEventListener("visibilitychange", () => { if (document.hidden) musicStop(100); });
 if ("IntersectionObserver" in window) new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting && MU.on) musicStop(600); }), {threshold: 0.05}).observe($("#c2"));
 </script>
+<script src="../legend-filter.js?v=1"></script><script>addEventListener("load",function(){setTimeout(function(){LegendFilter.auto(".legend,.bb-legend,.wf-legend")},900)})</script>
 </body>
 </html>

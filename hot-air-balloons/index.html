@@ -522,5 +522,6 @@ function draw(){surv();makers();size();scale();animals();seen();comp()}
 draw();let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,120)});
 </script>
 <script>(function(){var i=document.getElementById("hero-photo");if(!i)return;function ok(){if(i.naturalWidth)document.getElementById("hero").classList.add("has-photo")}i.addEventListener("load",ok);i.addEventListener("error",function(){i.remove()});if(i.complete)ok()})();</script>
+<script src="../legend-filter.js?v=1"></script><script>addEventListener("load",function(){setTimeout(function(){LegendFilter.auto(".legend,.bb-legend,.wf-legend")},900)})</script>
 </body>
 </html>

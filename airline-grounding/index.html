@@ -595,5 +595,6 @@ if (io && !RM) io.observe(document.getElementById("card1")); else anim1 = true;
 document.getElementById("go-v").addEventListener("click",function(){try{localStorage.setItem("pug-view","visual")}catch(e){}});
 document.getElementById("go-w").addEventListener("click",function(){try{localStorage.setItem("pug-view","words")}catch(e){}});
 </script>
+<script src="../legend-filter.js?v=1"></script><script>addEventListener("load",function(){setTimeout(function(){LegendFilter.auto(".legend,.bb-legend,.wf-legend")},900)})</script>
 </body>
 </html>

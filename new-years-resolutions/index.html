@@ -386,5 +386,6 @@ else if ("IntersectionObserver" in window) { const io = new IntersectionObserver
 /* confetti in the hero */
 (function () { const cf = $("conf"), cols = ["#fffaf0", "#86c27c", "#ffd9a8", "#2e7d3c", "#f3a95e"]; for (let i = 0; i < 34; i++) { const e = document.createElement("i"); e.style.left = (Math.random() * 100).toFixed(1) + "%"; e.style.background = cols[i % cols.length]; e.style.setProperty("--d", (7 + Math.random() * 7).toFixed(1) + "s"); e.style.setProperty("--w", (-Math.random() * 12).toFixed(1) + "s"); e.style.setProperty("--r", (180 + Math.random() * 540) + "deg"); e.style.setProperty("--y", (Math.random() * 90).toFixed(0) + "%"); cf.appendChild(e); } })();
 </script>
+<script src="../legend-filter.js?v=1"></script><script>addEventListener("load",function(){setTimeout(function(){LegendFilter.auto(".legend,.bb-legend,.wf-legend")},900)})</script>
 </body>
 </html>

@@ -425,5 +425,6 @@ addEventListener("message", e => { if (e.data && e.data.type === "pug-replay") {
 if (RM) { $("replay").hidden = true; $("replay5").hidden = true; }
 else if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { c4(true); io.disconnect(); } }), { threshold: .35 }); io.observe($("c4")); const io5 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { c5(true); io5.disconnect(); } }), { threshold: .35 }); io5.observe($("c5")); }
 </script>
+<script src="../legend-filter.js?v=1"></script><script>addEventListener("load",function(){setTimeout(function(){LegendFilter.auto(".legend,.bb-legend,.wf-legend")},900)})</script>
 </body>
 </html>
