@@ -68,6 +68,7 @@ a { color: inherit; }
 .hero .badge { position: absolute; right: 14px; bottom: 36px; z-index: 2; width: 62px; height: 62px; border-radius: 50%; background: var(--sky-b); border: 2px solid #ffc07a; display: grid; place-items: center; }
 .hero .badge img { width: 46px; height: auto; display: block; }
 .hero .credit { position: absolute; right: 12px; bottom: 8px; max-width: calc(100% - 24px); z-index: 2; margin: 0; font: 500 10.5px var(--mono); color: #f2f8fb; background: rgba(5,20,31,.78); padding: 2px 9px; border-radius: 99px; }
+@media (max-width: 760px) { .hero-t { padding-bottom: 118px; } }
 @media (max-width: 760px) { .hero { min-height: 520px; } .hero::before { background: linear-gradient(0deg, rgba(5,20,31,.95) 0%, rgba(5,20,31,.86) 48%, rgba(5,20,31,.1) 100%); } .hero img.ph { object-position: 66% 30%; } }
 
 main { display: grid; gap: 22px; padding-block: 22px 64px; }

@@ -61,6 +61,7 @@ a { color: inherit; }
 .hero::before { content: ""; position: absolute; inset: 14px; border: 2px solid rgba(255,254,248,.55); border-radius: 12px; pointer-events: none; }
 .hero-t { position: relative; z-index: 1; max-width: 50rem; padding: clamp(28px, 4.6vw, 52px) clamp(26px, 4.6vw, 56px) 44px; display: grid; gap: 14px; }
 .hero-badge { position: absolute; z-index: 2; right: clamp(16px, 4vw, 48px); bottom: 14px; width: clamp(64px, 10vw, 104px); height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+@media (max-width: 760px) { .hero-t { padding-bottom: 104px; } }
 .eyebrow { font: 500 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; margin: 0; color: var(--hero-gold); }
 .title { font-family: var(--disp); font-weight: 700; font-size: clamp(2rem, 5.4vw, 3.5rem); line-height: 1.05; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
 .lede { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--hero-ink); }
