@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs’ Oil Relay · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  summary: "The pugs line up seven oil producers on one relay track, 1900 to 2024: who led each year, who sprinted from the first barrel, where the cliffs are, who is past their peak, and whether the US really came back.",
+  bg: {"img": "../bg-bw.webp?v=1", "pos": "center", "credit": "Background photo: <a href=\"https://unsplash.com/@zburival?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText\" target=\"_blank\" rel=\"noopener\">Zbynek Burival</a> on <a href=\"https://unsplash.com/photos/oil-pump-jack-silhouette-against-red-sunset-GrmwVnVSSdU?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText\" target=\"_blank\" rel=\"noopener\">Unsplash</a>"},
+  spread: 1.4, title: "The Pugs’ Oil Relay", eyebrow: "MakeoverMonday 2026 · Week 14",
+  nodes: [
+  { id: "baton", key: "vm-oil-baton", short: "Who led", title: "The US led 95 of 125 years; Saudi Arabia led the other 30",
+    sub: "The baton changed hands six times, between 1977 and 2017. No other producer in the file has ever led.",
+    src: "Source: Our World in Data (Energy Institute, Etemad & Luciani and U.S. EIA data), via MakeoverMonday 2026 Week 14." },
+  { id: "sprint", key: "vm-oil-sprint", short: "Fast starts", title: "The UAE needed 9 years from first oil to 500 TWh; Qatar needed 54",
+    sub: "Norway took 15, Saudi Arabia 18, Oman 29, Iraq 33. The US cannot be timed: the file starts in 1900 with oil flowing.",
+    src: "Source: Our World in Data (Energy Institute, Etemad & Luciani and U.S. EIA data), via MakeoverMonday 2026 Week 14." },
+  { id: "cliffs", key: "vm-oil-cliffs", short: "Cliffs", title: "Iraq fell 87% in one year (1991)",
+    sub: "It also lost 66% in 1981 and 36% in 2003, and Saudi Arabia fell 66% from 1980 to 1985. The file shows when, not why.",
+    src: "Source: Our World in Data (Energy Institute, Etemad & Luciani and U.S. EIA data), via MakeoverMonday 2026 Week 14." },
+  { id: "peak", key: "vm-oil-peak", short: "Past peak", title: "Only Norway is far past its peak: 53% of its 2001 high",
+    sub: "Saudi Arabia is at 87% of its 2016 peak; Iraq, Qatar, Oman and the UAE are within 8% of theirs; the US is at its peak.",
+    src: "Source: Our World in Data (Energy Institute, Etemad & Luciani and U.S. EIA data), via MakeoverMonday 2026 Week 14." },
+  { id: "comeback", key: "vm-oil-comeback", short: "US comeback", title: "The US fell 43% from 1970 to 2008, then rose 2.8 times to a record",
+    sub: "6,204 TWh in 1970, 3,515 in 2008 and 9,977 in 2024: 61% above its old high.",
+    src: "Source: Our World in Data (Energy Institute, Etemad & Luciani and U.S. EIA data), via MakeoverMonday 2026 Week 14." }
+],
+  edges: [
+  ["baton", "comeback", 0.9, "the US lead, lost and regained"],
+  ["baton", "cliffs", 0.6, "the passes and the drops"],
+  ["cliffs", "peak", 0.5, "below an old high"],
+  ["peak", "comeback", 0.6, "who is at the top today"],
+  ["sprint", "peak", 0.4, "early starts, late peaks"],
+  ["sprint", "baton", 0.3, "who got going first"]
+]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../questions.js?v=3"></script><script src="../../visual-map.js?v=28"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>

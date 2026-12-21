@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KF22G6CD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs’ Oil Relay: Seven Producers, 125 Years · MakeoverMonday Week 14</title>
+<meta name="description" content="MakeoverMonday 2026 Week 14: oil production of seven countries from 1900 to 2024 as one explorable relay track. The baton changed hands six times; the US led 95 of 125 years and sits at a record in 2024. With a full data quality audit.">
+<script src="../visual-toggle.js?v=3"></script><script src="../embed.js?v=32">
+</script>
+<script defer src="../analytics.js"></script>
+<script defer src="../stat-info.js?v=2"></script>
+<script defer src="../feedback.js?v=2"></script>
+<link rel="stylesheet" href="../pug-header.css">
+<style>
+:root {
+  color-scheme: light;
+  --disp: "Sora", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --fg: #2a1a10; --muted: #6d5646; --second: #4a3425; --bg: #fbf1e4; --panel: #fffaf3; --line: #ecd9c3;
+  --glow: #f6d3ae; --grid: #e9d3ba; --axis: #a98c75; --tile: #f6e8d6; --tile-on: #ffe6c7; --tile-h: #f1dcc2;
+  --or: #e8731a; --or-d: #a8480c; --gr: #4a9a2a; --gr-d: #2f6e18;
+  --c-us: #2f6e18; --c-no: #68a838; --c-sa: #8f3a07; --c-iq: #d4600c; --c-ae: #f08a2c; --c-qa: #dba016; --c-om: #b2652a;
+  --ok: #2f6e18; --warn: #8a5800; --bad: #a3420c; --shadow: 0 8px 24px rgba(42,26,16,.22);
+  --hero-a: #1a0903; --sheet: #fffaf3; --flag: #2a1a10; --flag-t: #fffaf3;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --fg: #fbeee0; --muted: #c9ad95; --second: #e6cfba; --bg: #120a06; --panel: #1c110b; --line: #3a261a;
+  --glow: #3a1a0c; --grid: #2a1a10; --axis: #8d725d; --tile: #281910; --tile-on: #3a2412; --tile-h: #33210f;
+  --or: #ff9a3c; --or-d: #e8731a; --gr: #7fd04a; --gr-d: #5fb52f;
+  --c-us: #7fd04a; --c-no: #b4e27c; --c-sa: #ff7a1f; --c-iq: #ffa24a; --c-ae: #ffc27a; --c-qa: #f3c53c; --c-om: #e0905a;
+  --ok: #8fd36a; --warn: #e0a020; --bad: #ffb070; --shadow: 0 8px 24px rgba(0,0,0,.65);
+  --sheet: #2a1a10; --flag: #fbeee0; --flag-t: #1c110b;
+} }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --fg: #fbeee0; --muted: #c9ad95; --second: #e6cfba; --bg: #120a06; --panel: #1c110b; --line: #3a261a;
+  --glow: #3a1a0c; --grid: #2a1a10; --axis: #8d725d; --tile: #281910; --tile-on: #3a2412; --tile-h: #33210f;
+  --or: #ff9a3c; --or-d: #e8731a; --gr: #7fd04a; --gr-d: #5fb52f;
+  --c-us: #7fd04a; --c-no: #b4e27c; --c-sa: #ff7a1f; --c-iq: #ffa24a; --c-ae: #ffc27a; --c-qa: #f3c53c; --c-om: #e0905a;
+  --ok: #8fd36a; --warn: #e0a020; --bad: #ffb070; --shadow: 0 8px 24px rgba(0,0,0,.65);
+  --sheet: #2a1a10; --flag: #fbeee0; --flag-t: #1c110b;
+}
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg) linear-gradient(180deg, var(--glow) 0, var(--bg) 420px) no-repeat; color: var(--fg); font-family: var(--disp); font-size: 14.5px; line-height: 1.55; }
+b, strong { font-weight: 600; }
+a { color: inherit; }
+.wrap { max-width: 70rem; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { padding-top: 16px; display: grid; gap: 10px; }
+.credits { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; align-items: center; }
+.disclaimer { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+/* hero: the pumpjack at dusk */
+.hero { position: relative; margin-top: 14px; border-radius: 22px; overflow: hidden; background: var(--hero-a); color: #fff3e6; min-height: clamp(340px, 40vw, 460px); display: grid; align-items: end; }
+.hero > img.ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; display: block; }
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(20,6,2,.92) 0%, rgba(20,6,2,.74) 36%, rgba(20,6,2,.08) 68%, rgba(20,6,2,0) 100%); }
+.hero-t { position: relative; z-index: 2; padding: clamp(20px, 4vw, 44px); display: grid; gap: 12px; align-content: end; max-width: min(100%, 40rem); }
+.eyebrow { font: 500 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; margin: 0; color: #ffb066; }
+.title { font-family: var(--disp); font-weight: 700; font-size: clamp(2rem, 5.2vw, 3.4rem); line-height: 1.05; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+.lede { line-height: 1.6; margin: 0; font-size: 15px; }
+.lede a { font-weight: 600; }
+.reading { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; font: 500 12px var(--mono); max-width: 36rem; border-top: 1.5px dashed rgba(255,243,230,.4); padding-top: 10px; margin: 0; }
+.reading dt { text-transform: uppercase; letter-spacing: .08em; color: #ffb066; } .reading dd { margin: 0; }
+.hero .badge { position: absolute; right: 14px; bottom: 38px; z-index: 3; width: 62px; height: 62px; border-radius: 50%; background: #1a0903; border: 2px solid #ffb066; display: grid; place-items: center; }
+.hero .badge img { width: 46px; height: auto; display: block; }
+.hero .credit { position: absolute; right: 12px; bottom: 10px; max-width: calc(100% - 24px); z-index: 3; margin: 0; font: 500 10.5px var(--mono); color: #fff3e6; background: rgba(20,6,2,.78); padding: 2px 9px; border-radius: 99px; }
+@media (max-width: 760px) { .eyebrow { padding-right: 72px; } .hero { min-height: 440px; } .hero::after { background: linear-gradient(0deg, rgba(20,6,2,.96) 0%, rgba(20,6,2,.82) 58%, rgba(20,6,2,.08) 100%); } .hero > img.ph { object-position: 70% 30%; } .hero .badge { bottom: auto; top: 14px; } }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 22px 64px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 12px; }
+.tile { display: grid; align-content: start; gap: 4px; background: var(--panel); border-radius: 16px; padding: 16px 16px 14px; border-top: 5px solid var(--tc, var(--or)); }
+.tile-l, .tile-s { font-size: 12.5px; color: var(--muted); }
+.tile-v { font-weight: 700; letter-spacing: -.03em; font-size: 1.9rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+.sec { position: relative; background: var(--panel); border-radius: 20px; padding: clamp(16px, 3vw, 28px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; border: 1px solid var(--line); }
+.fh { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: center; }
+.fb { grid-row: span 2; width: 58px; height: 74px; border-radius: 8px; background: var(--sheet); color: var(--fg); border: 1.5px solid var(--axis); border-top: 14px solid var(--or); display: grid; place-items: center; text-align: center; font: 600 10.5px/1.1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 2px 0 4px; }
+.qn { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); align-self: end; }
+.fh h2 { margin: 0; font-weight: 700; font-size: clamp(1.15rem, 2.6vw, 1.6rem); line-height: 1.2; letter-spacing: -.02em; align-self: start; text-wrap: balance; }
+.sec p { margin: 0; }
+.ans { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; background: var(--bg); border-radius: 12px; padding: 10px 14px; }
+.stamp { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; border: 1.5px solid var(--or); color: var(--or-d); padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stamp { color: var(--or); } }
+:root[data-theme="dark"] .stamp { color: var(--or); }
+.pen { font-style: italic; color: var(--muted); font-size: 13.5px; border-left: 3px solid var(--or); padding-left: 10px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 10px; position: relative; }
+.cap { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.cav { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; }
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; min-width: 760px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { background: var(--bg); font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--second); }
+tr:last-child td { border-bottom: 0; }
+.v { font: 600 11px var(--mono); padding: 2px 7px; border-radius: 6px; white-space: nowrap; border: 1.5px solid currentColor; }
+.v.ok { color: var(--ok); } .v.warn { color: var(--warn); } .v.bad { color: var(--bad); }
+.pug-note { display: flex; gap: 14px; align-items: center; background: var(--panel); border: 1px dashed var(--or); border-radius: 16px; padding: 14px 18px; }
+.pug-note img { width: 56px; height: auto; flex: none; }
+.pug-note b { display: block; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.foot { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; font-size: 12px; color: var(--muted); }
+
+/* ===== the relay track (one view) ===== */
+#c-oil { padding: clamp(12px, 2vw, 20px); }
+.pt-head h2 { margin: 0; font-weight: 700; font-size: clamp(1.25rem, 3vw, 1.9rem); line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
+.pt-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); max-width: 60rem; }
+.pt-q { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 8px; align-items: center; }
+.pt-q .lbl { flex: none; white-space: nowrap; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
+.chip { font: 600 12.5px/1.2 var(--disp); color: var(--fg); background: var(--tile); border: 0; border-radius: 99px; padding: 8px 14px; min-height: 36px; cursor: pointer; }
+.chip:hover { background: var(--tile-h); }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--panel); }
+.chip:focus-visible, .lb:focus-visible, #ov:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
+.pt-note { margin: 0 0 10px; padding: 10px 14px; border-radius: 12px; background: var(--tile); font-size: 13.5px; line-height: 1.5; min-height: 3.1em; border-left: 4px solid var(--or); }
+.pt-note b { font-weight: 700; }
+.pl { position: relative; }
+.pl svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--disp); }
+.pl text { fill: var(--second); }
+.pl .mono { font-family: var(--mono); }
+.pl .ttl { font: 600 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; fill: var(--muted); }
+.pl .axl { font: 500 10.5px var(--mono); fill: var(--muted); }
+.pl .axt { font: 500 11px var(--mono); fill: var(--muted); }
+.pl .ln { fill: none; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.pl .ar { stroke: none; fill-opacity: .34; }
+.pl .lane { transition: opacity .15s; }
+.pl.lens .lane { opacity: .2; }
+.pl.lens .lane.on { opacity: 1; }
+.pl.lens .rib { opacity: .25; } .pl.lens .rib.on { opacity: 1; }
+.pl .lb { cursor: pointer; }
+.pl .lb text.nm { font: 700 12.5px var(--disp); }
+.pl .lb:hover text.nm, .pl .lb:focus-visible text.nm { text-decoration: underline; }
+.pl .val { font: 600 11px var(--mono); }
+.pl .val2 { font: 500 10px var(--mono); fill: var(--muted); }
+.pl .ref { stroke: var(--axis); stroke-width: 1; stroke-dasharray: 2 4; opacity: .7; }
+.pl .elsewhere rect { fill: none; stroke: var(--axis); stroke-width: 1.2; stroke-dasharray: 5 4; rx: 8; }
+.pl .elsewhere text { font: italic 400 11.5px var(--disp); fill: var(--muted); }
+.pl .band { fill: var(--tile-on); opacity: .75; }
+.pl .flag rect { fill: var(--flag); }
+.pl .flag text { fill: var(--flag-t); font: 700 10.5px var(--mono); }
+.pl .flag line { stroke: var(--flag); stroke-width: 1.2; }
+.pl .flag circle { fill: var(--flag); stroke: var(--panel); stroke-width: 1.5; }
+.pl .rl { font: 600 11px var(--disp); fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.25); stroke-width: .6px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pl .rl { fill: #1a0903; stroke: none; } }
+:root[data-theme="dark"] .pl .rl { fill: #1a0903; stroke: none; }
+#ov { cursor: crosshair; touch-action: pan-y; }
+.leg { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 10px 0 0; font-size: 12px; color: var(--second); align-items: center; }
+.leg .it { display: inline-flex; align-items: center; gap: 7px; }
+.leg i { display: inline-block; width: 22px; height: 10px; border-radius: 3px; }
+.leg .or { background: var(--c-iq); } .leg .gr { background: var(--c-us); }
+.leg svg { width: 16px; height: 14px; color: var(--fg); }
+.leg .pk { width: 10px; height: 10px; border-radius: 50%; background: var(--fg); }
+
+/* tooltip */
+.tip { position: fixed; z-index: 30; width: min(340px, calc(100vw - 16px)); background: var(--panel); color: var(--fg); border-radius: 14px; box-shadow: var(--shadow); padding: 12px 14px 12px; font: 400 12.5px/1.45 var(--disp); opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .12s; border: 1px solid var(--line); }
+.tip.on { opacity: 1; visibility: visible; }
+.tip.pin { pointer-events: auto; }
+.tip .h { display: flex; gap: 10px; align-items: baseline; margin-bottom: 8px; flex-wrap: wrap; }
+.tip .hs { font: 700 26px/1 var(--disp); letter-spacing: -.04em; }
+.tip .h b { display: block; font-size: 13.5px; line-height: 1.25; }
+.tip .h small { color: var(--muted); font: 500 11px var(--mono); }
+.tip table { min-width: 0; width: 100%; font-size: 12px; margin: 0 0 6px; }
+.tip td { padding: 2px 6px 2px 0; border: 0; white-space: nowrap; }
+.tip td.n { text-align: right; font: 500 11.5px var(--mono); }
+.tip td.s { text-align: right; font: 500 11px var(--mono); color: var(--muted); }
+.tip tr.lead td { font-weight: 700; }
+.tip .sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.tip dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0 0 8px; font-size: 12px; }
+.tip dt { font: 600 10.5px/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tip dd { margin: 0; }
+.tip p { margin: 6px 0 0; }
+.tip .pn { font-style: italic; color: var(--muted); border-left: 3px solid var(--or); padding-left: 8px; }
+.tip .xt { font-size: 11.5px; color: var(--muted); }
+.tip.sheet { left: 8px !important; right: 8px; top: auto !important; bottom: 8px; width: auto; max-height: 62vh; overflow: auto; }
+@media (prefers-reduced-motion: reduce) { .tip, .pl .lane { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="credits pug-hdr">
+      <a class="home pug-home" href="https://leonagata24.github.io/dataviz/">The Pugs’ Data Viz Studies</a>
+      <span class="pug-ai">Pugs do use AI assistants for science.</span>
+      <span><b>MakeoverMonday 2026 · Week 14</b></span>
+      <span>Project: <a href="https://makeovermonday.vercel.app/dataset/2026w14" target="_blank" rel="noopener">MakeoverMonday</a></span>
+      <span>Article: <a href="https://ourworldindata.org/grapher/oil-production-by-country" target="_blank" rel="noopener">Our World in Data: Oil production by country</a></span>
+      <span>Data: <a href="https://ourworldindata.org/grapher/oil-production-by-country" target="_blank" rel="noopener">Our World in Data, 7 countries</a></span>
+    </div>
+    <p class="disclaimer"><b>Design: the pugs’ own.</b> Our World in Data shows this data as a line chart. The pugs kept the data and built something else: one relay track with a lane per producer, a scoreboard strip for who leads each year, question buttons that re-light the track, and hover or tap readouts for any year or country.</p>
+    <p class="disclaimer">Every figure on this page is computed from the MakeoverMonday file and was recomputed with separately written code. The file covers seven countries only, so every “share” and every “leader” is among these seven, not among all producers in the world. Values are in terawatt-hours (TWh) of energy per year. The data quality notes are in the <a href="#audit">audit at the bottom</a>.</p>
+  </div>
+
+  <header class="hero">
+    <img class="ph" src="hero.jpg" width="1800" height="1231" alt="The silhouette of an oil pumpjack against a deep red and orange sunset, with a yellow sun low over a dark tree line" fetchpriority="high">
+    <div class="hero-t">
+      <p class="eyebrow">1900 to 2024 · 7 producers · TWh per year</p>
+      <h1 class="title">The pugs’ oil relay: seven producers, six baton passes</h1>
+      <p class="lede" id="lede"></p>
+      <dl class="reading">
+        <dt>Question</dt><dd>Who has carried the baton, and who is still running?</dd>
+        <dt>Track</dt><dd>7 producers, 125 years, one shared scale</dd>
+        <dt>Team</dt><dd>Four pugs and one very patient derrick</dd>
+      </dl>
+    </div>
+    <span class="badge" aria-hidden="true"><img src="../pug-head.png" alt=""></span>
+    <p class="credit">Photo: <a href="https://unsplash.com/@zburival?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Zbynek Burival</a> on <a href="https://unsplash.com/photos/oil-pump-jack-silhouette-against-red-sunset-GrmwVnVSSdU?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a></p>
+  </header>
+
+  <main>
+  <section class="tiles" aria-label="Key numbers" id="tiles"></section>
+
+  <section class="card" id="c-oil" aria-labelledby="oil-h">
+    <div class="pt-head">
+      <h2 id="oil-h"></h2>
+      <p>One lane per producer, in the order each one struck oil. Lane height is oil produced per year on the same scale in every lane, so a taller lane is simply a bigger producer. The strip on top shows who led the seven each year. Hover or tap anywhere on the track for that year’s numbers, or on a country’s name for its story.</p>
+    </div>
+    <div class="pt-q" id="chips" role="group" aria-label="Pug track questions"><span class="lbl">Ask the pugs</span></div>
+    <p class="pt-note" id="note" role="status" aria-live="polite"></p>
+    <div class="pl lens-off" id="pl"></div>
+    <div class="leg" id="leg">
+      <span class="it"><i class="or"></i>Middle East producer</span>
+      <span class="it"><i class="gr"></i>Elsewhere</span>
+      <span class="it"><svg viewBox="0 0 24 20" aria-hidden="true"><use href="#pj"/></svg>first year of output</span>
+      <span class="it"><span class="pk"></span>peak year</span>
+      <span class="it">Strip on top: the leader of the seven that year</span>
+    </div>
+    <p class="cap chart-src">Source: Energy Institute, Statistical Review of World Energy (2026), with Etemad &amp; Luciani (1991) via The Shift Data Portal for earlier years and U.S. EIA (2026) for gaps, processed by <a href="https://ourworldindata.org/grapher/oil-production-by-country" target="_blank" rel="noopener">Our World in Data</a> (last updated June 30, 2026), via MakeoverMonday 2026 Week 14. Seven countries, 1900 to 2024, terawatt-hours of energy per year; values before 1965 are historical estimates. Hover or tap the track or a country name for details.</p>
+  </section>
+
+  <section class="sec" id="caveats">
+    <div class="fh"><span class="fb">Fine<br>print</span><span class="qn">What this track cannot say</span><h2>Caveats, in six bullets</h2></div>
+    <ul class="cav">
+      <li><b>Seven runners, not the whole race.</b> The file holds seven countries. Producers that are not in it could change who “leads,” and this file cannot tell. Every share and every “leader” here is among these seven.</li>
+      <li><b>Energy, not barrels.</b> Values are terawatt-hours of energy per year. Our World in Data’s description, as shown in the earlier Tableau view, says the measure covers crude oil, shale oil, oil sands, condensates and natural gas liquids, and leaves out biofuels. “Oil” here is broader than crude alone.</li>
+      <li><b>The old years are estimates.</b> Before 1965 the values are historical estimates from a different source than the years after. The US series steps up 13.6% in 1965, about three times its median year-to-year move of 4%, so the pugs do not read that year as real growth.</li>
+      <li><b>The drops have no reasons here.</b> The file shows that Iraq fell 87% in 1991 and Saudi Arabia 66% from 1980 to 1985. It does not say why, and the pugs do not assign causes.</li>
+      <li><b>Peaks depend on the window.</b> “Peak” means the highest year in this file (1900 to 2024). The latest year may be revised, so “record” means a record within these seven countries and these years.</li>
+      <li><b>A shared scale hides the small lanes.</b> On a scale built for the US, Oman’s lane is thin. The numbers on the right and in the tooltips carry the detail the shapes cannot.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="audit">
+    <div class="fh"><span class="fb">Audit<br>✓</span><span class="qn">Data quality audit · 7 countries × 125 years</span><h2>Does this data smell right?</h2></div>
+    <div class="ans"><span class="stamp">Clean file, narrow window</span><span>The file is tidy and complete. The trouble is what it leaves out and what it does not say: only seven countries, no unit or definition in the file itself, and a change of source around 1965.</span></div>
+    <p class="pen">Smells like a very well-kept ledger of seven families, with the neighbors’ pages torn out.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Check</th><th>Result</th><th>What was found</th><th>What was done</th></tr></thead>
+      <tbody id="audit-rows"></tbody></table></div>
+  </section>
+
+  <div class="pug-note"><img src="../pug-head.png" alt=""><p><b>Closing entry</b>The pugs’ relay report: seven runners, six baton passes and one record. No pug holds a lane, but one of them did sit on the starting line for the whole 125 years.</p></div>
+
+  <footer class="foot">
+    <span>Source: <a href="https://ourworldindata.org/grapher/oil-production-by-country" target="_blank" rel="noopener">Our World in Data</a>, for <a href="https://makeovermonday.vercel.app/dataset/2026w14" target="_blank" rel="noopener">MakeoverMonday</a> 2026 Week 14.</span>
+    <span>Pug art by the daughter of the human we own.</span>
+  </footer>
+  </main>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+<script>
+const RAW = {"Iraq":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.523,1.093,1.407,1.407,1.396,1.419,1.337,10.862,41.38,45.287,47.834,48.125,46.09,29.156,18.224,30.18,41.542,48.427,53.579,54.428,54.684,39.844,47.299,76.572,99.925,215.399,327.803,356.169,386.593,366.054,255.837,416.552,487.762,552.041,569.626,571.824,659.061,716.722,752.175,797.432,703.482,863.379,871.332,887.372,970.438,842.125,1156.047,1131.332,1299.107,1390.08,1348.989,1472.107,1996.281,1524.38,517.584,564.103,632.14,704.063,812.226,1083.797,1363.688,1589.812,1616.188,1224.649,162.156,304.085,259.721,288.364,302.686,332.232,664.59,1211.678,1491.811,1497.892,1440.634,1208.05,767.865,1162.373,1045.928,1139.989,1222.19,1387.679,1392.546,1405.062,1579.367,1759.795,1767.006,1846.959,2275.013,2530.715,2586.301,2640.155,2723.98,2349.7,2335.646,2573.837,2477.664,2507.699],"Norway":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.405,18.779,18.16,19.863,107.259,158.768,162.874,202.032,226.779,291.327,282.52,293.443,365.155,418.154,456.022,500.486,582.841,662.672,871.193,955.324,1091.385,1243.255,1327.313,1495.42,1609.588,1798.745,1816.931,1739.85,1740.705,1813.767,1893.862,1842.211,1794.847,1760.836,1622.053,1508.654,1390.942,1348.037,1274.321,1157.599,1096.347,1019.441,970.706,992.656,1022.895,1054.462,1039.177,975.305,920.804,1077.117,1096.569,1037.862,1102.619,998.779],"Oman":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,32.831,139.191,188.344,191.224,169.337,162.87,168.761,167.033,196.408,211.963,195.832,180.857,169.913,164.182,189.652,194.26,224.787,241.364,288.3,324.011,337.414,359.708,372.861,398.204,410.719,430.747,451.092,470.465,497.848,515.961,522.303,519.999,519.833,546.898,545.392,511.856,467.814,446.936,441.933,420.769,405.164,431.135,461.242,490.805,502.569,523.346,535.936,537.527,558.6,573.547,553.173,556.195,550.427,536.272,544.569,598.334,588.188,557.484],"Qatar":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.163,19.027,27.563,38.344,47.241,55.568,63.244,68.338,77.316,95.622,92.959,95.506,97.483,102.437,105.775,117.754,134.97,168.568,187.684,197.491,206.22,210.275,249.086,279.973,330.184,300.062,253.141,282.877,251.983,280.367,293.111,275.317,240.699,196.269,178.505,199.42,178.146,200.868,177.604,205.237,228.996,245.651,237.287,274.475,253.688,248.281,253.897,315.22,386.965,390.206,398.655,467.284,465.196,434.172,509.233,580.295,611.257,659.3,668.27,750.188,725.678,824.806,904.162,952.574,949.987,928.842,899.893,902.227,869.836,873.32,840.898,832.99,819.231,837.212,864.337,877.85],"Saudi Arabia":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.023,0.093,0.779,6.269,8.141,6.862,7.211,7.559,12.363,33.401,95.366,143.049,221.877,270.27,309.928,431.729,468.84,478.83,545.226,554.332,570.3,581.779,599.945,656.304,750.414,854.072,948.252,1031.918,1099.803,1291.211,1523.168,1643.169,1793.611,1892.793,2234.955,2800.442,3538.224,4466.09,4996.796,4179.089,5085.341,5447.446,4936.231,5675.566,5929.013,5888.819,3956.343,2794.45,2547.399,2001.202,2937.739,2484.262,3178.579,3153.742,3984.946,4981.662,5141.365,4992.883,5026.321,5015.587,5087.378,5024.416,5178.777,4751.157,5099.946,4974.114,4536.317,5355.612,5731.117,6008.386,5918.979,5686.37,5930.999,5338.254,5388.186,6079.007,6387.493,6261.744,6324.668,6606.237,6823.463,6504.885,6708.389,6472.84,6042.749,5989.718,6665.557,6151.179,5933.262],"United Arab Emirates":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,9.281,28.214,105.786,158.939,202.757,215.204,280.459,353.586,439.082,596.726,679.234,863.183,945.412,937.077,1093.598,1125.703,1030.965,1031.072,974.663,861.628,749.466,705.922,676.182,650.816,751.536,793.145,837.895,989.448,1083.352,1242.684,1368.617,1330.021,1341.041,1330.603,1359.769,1364.287,1413.3,1302.896,1413.317,1377.15,1267.883,1467.586,1526.739,1588.111,1693.98,1670.573,1689.221,1498.118,1561.255,1737.496,1801.531,1879.689,1895.009,2036.323,2112.09,2034.374,2046.398,2092.219,1941.367,1930.451,2157.318,2096.123,2090.457],"United States":[98.646,107.601,137.641,155.784,181.556,208.898,196.152,257.558,276.841,284.039,324.954,341.841,345.702,385.255,412.109,435.892,466.363,519.977,551.925,605.911,722.479,752.67,888.706,1167.315,1140.019,1216.754,1238.293,1436.142,1437.375,1606.149,1431.851,1357.023,1251.911,1425.094,1429.688,1566.27,1728.288,2010.42,1908.564,1988.102,2126.813,2203.838,2179.346,2365.635,2637.114,2693.299,2725.177,2918.572,3175.071,2894.928,3101.814,3532.659,3598.869,3704.562,3638.399,3904.703,4113.508,4112.903,3849.007,4046.414,4046.949,4120.544,4206.094,4326.372,4379.963,4974.086,5286.287,5631.498,5848.498,5947.02,6204.487,6116.076,6139.336,5985.406,5715.055,5463.43,5326.305,5382.408,5631.312,5547.409,5584.649,5568.406,5590.811,5616.855,5770.069,5799.941,5609.492,5434.237,5338.891,4989.655,4845.259,4918.289,4803.56,4617.185,4506.618,4460.73,4443.334,4418.819,4281.347,4101.04,4042.373,4006.665,3976.362,3867.633,3783.905,3593.534,3541.373,3546.877,3514.844,3751.68,3874.478,4028.887,4597.08,5216.947,6095.636,6590.36,6313.63,6678.759,7792.1,8735.463,8298.5,8349.484,8910.351,9647.618,9977.384]};
+(function () {
+"use strict";
+const $ = id => document.getElementById(id);
+const Y0 = 1900, Y1 = 2024, NY = Y1 - Y0 + 1;
+// lane order = year of first output
+const ORDER = ["United States", "Iraq", "Saudi Arabia", "Qatar", "United Arab Emirates", "Oman", "Norway"];
+const META = {
+  "United States": { s: "US", sh: "US", me: false, col: "--c-us" },
+  "Iraq": { s: "IQ", sh: "Iraq", me: true, col: "--c-iq" },
+  "Saudi Arabia": { s: "SA", sh: "Saudi Arabia", mshort: "Saudi", me: true, col: "--c-sa" },
+  "Qatar": { s: "QA", sh: "Qatar", me: true, col: "--c-qa" },
+  "United Arab Emirates": { s: "AE", sh: "UAE", me: true, col: "--c-ae" },
+  "Oman": { s: "OM", sh: "Oman", me: true, col: "--c-om" },
+  "Norway": { s: "NO", sh: "Norway", me: false, col: "--c-no" }
+};
+const C = ORDER.map((n, i) => { const m = META[n]; return Object.assign({ i, n, v: RAW[n] }, m); });
+const NC = C.length;
+const fmt = v => Math.round(v).toLocaleString("en-US");
+const pc = v => Math.round(v) + "%";
+const sgn = v => (v < 0 ? "−" : "+") + Math.abs(Math.round(v)) + "%";
+
+// ---------- derived numbers (everything on the page comes from here) ----------
+const yi = y => y - Y0;
+const tot = Array.from({ length: NY }, (_, t) => C.reduce((s, c) => s + c.v[t], 0));
+const lead = Array.from({ length: NY }, (_, t) => { let b = 0; for (let k = 1; k < NC; k++) if (C[k].v[t] > C[b].v[t]) b = k; return b; });
+C.forEach(c => {
+  c.first = Y0 + c.v.findIndex(x => x > 0);
+  let pi = 0; c.v.forEach((x, t) => { if (x > c.v[pi]) pi = t; });
+  c.pk = Y0 + pi; c.pkv = c.v[pi]; c.now = c.v[NY - 1]; c.ratio = c.now / c.pkv * 100;
+  c.t500 = Y0 + c.v.findIndex(x => x >= 500); c.yrs500 = c.t500 - c.first;
+  c.led = lead.filter(l => l === c.i).length;
+  c.share24 = c.now / tot[NY - 1] * 100;
+  // biggest one-year fall, only from a base of at least 100 TWh
+  let bd = { d: 0 };
+  for (let t = 1; t < NY; t++) if (c.v[t - 1] >= 100) { const d = (c.v[t] / c.v[t - 1] - 1) * 100; if (d < bd.d) bd = { d, y: Y0 + t, from: c.v[t - 1], to: c.v[t] }; }
+  c.drop = bd;
+});
+const US = C[0], IQ = C[1], SA = C[2], QA = C[3], AE = C[4], OM = C[5], NO = C[6];
+const passes = []; for (let t = 1; t < NY; t++) if (lead[t] !== lead[t - 1]) passes.push({ y: Y0 + t, to: lead[t] });
+const segs = []; { let s = 0; for (let t = 1; t <= NY; t++) if (t === NY || lead[t] !== lead[s]) { segs.push({ a: Y0 + s, b: Y0 + t - 1, k: lead[s] }); s = t; } }
+const TOT24 = tot[NY - 1]; const totPk = tot.indexOf(Math.max(...tot)) + Y0;
+const usLow = (() => { let m = 1e9, y = 0; for (let t = yi(1971); t < NY; t++) if (US.v[t] < m) { m = US.v[t]; y = Y0 + t; } return { v: m, y }; })();
+const us70 = US.v[yi(1970)];
+let usPast70 = 0; for (let t = yi(1971); t < NY; t++) if (US.v[t] > us70) { usPast70 = Y0 + t; break; }
+const saOld = (() => { let m = 0, y = 0; for (let t = yi(1970); t <= yi(1985); t++) if (SA.v[t] > m) { m = SA.v[t]; y = Y0 + t; } return { v: m, y }; })();
+const iqOld = (() => { let m = 0, y = 0; for (let t = yi(1970); t <= yi(1981); t++) if (IQ.v[t] > m) { m = IQ.v[t]; y = Y0 + t; } return { v: m, y }; })();
+const v = (c, y) => c.v[yi(y)];
+const usShare = y => US.v[yi(y)] / tot[yi(y)] * 100;
+const usShareLow = (() => { let m = 1e9, y = 0; for (let t = yi(1950); t < NY; t++) { const s = US.v[t] / tot[t] * 100; if (s < m) { m = s; y = Y0 + t; } } return { v: m, y }; })();
+const sprinters = C.filter(c => c.i !== 0).sort((a, b) => a.yrs500 - b.yrs500);
+const nPeakRecent = C.filter(c => c.pk >= 2012).length;
+const saRun = segs.filter(x => x.k === 2).sort((a, b) => (b.b - b.a) - (a.b - a.a))[0];
+const peakOthers = [QA, IQ, OM, AE];
+
+// ---------- lede, headline and tiles ----------
+$("lede").innerHTML = `Seven producers ran the same ${NY}-year track. The US led for <b>${US.led} of those years</b> and Saudi Arabia for <b>${SA.led}</b>, the baton changed hands <b>${passes.length} times</b>, and in ${Y1} it is back with the US at a record <b>${fmt(US.now)} TWh</b>. Pick a question to light up the track, or hover or tap anywhere on it. The data quality notes are in the <a href="#audit" style="color:inherit">audit at the bottom</a>.`;
+$("oil-h").textContent = `The baton changed hands ${passes.length} times in ${NY} years, and the US is back in front at a record`;
+const tiles = [
+  ["--or", "Produced by the seven in " + Y1, fmt(TOT24) + " TWh", `an all-time high for these seven (${totPk})`],
+  ["--gr", "Years the US led the seven", `${US.led} of ${NY}`, `Saudi Arabia led the other ${SA.led}`],
+  ["--or", "Baton passes", String(passes.length), passes.map(p => p.y).join(", ")],
+  ["--gr", `US output in ${Y1} vs. its ${usLow.y} low`, (US.now / usLow.v).toFixed(1) + "×", `${fmt(usLow.v)} to ${fmt(US.now)} TWh`]
+];
+$("tiles").innerHTML = tiles.map(t => `<div class="tile" style="--tc:var(${t[0]})"><span class="tile-l">${t[1]}</span><span class="tile-v">${t[2]}</span><span class="tile-s">${t[3]}</span></div>`).join("");
+
+// ---------- the pugs' read, per country (analysis sentence, optional pug sentence) ----------
+const READ = {
+  "United States": () => [`The only lane that is in the file from the first year, so its “first oil” is not visible. It led for ${US.led} years, fell ${pc((1 - usLow.v / us70) * 100)} from its ${fmt(us70)} TWh high of 1970 to ${fmt(usLow.v)} in ${usLow.y}, passed the old high in ${usPast70} and is at a record ${fmt(US.now)} in ${Y1}. Its share of the seven went from ${pc(usShare(1950))} in 1950 to ${pc(usShareLow.v)} in ${usShareLow.y}, then back to ${pc(US.share24)}.`, `The pugs note that the US napped below its 1970 peak for ${usPast70 - 1970} years and woke up taller.`],
+  "Iraq": () => [`Output began in ${IQ.first} and peaked at ${fmt(IQ.pkv)} TWh in ${IQ.pk}; it makes ${pc(IQ.ratio)} of that today. It has the roughest line of the seven: it fell ${pc((1 - v(IQ, 1981) / iqOld.v) * 100)} from ${iqOld.y} to 1981 and ${pc(-IQ.drop.d)} in ${IQ.drop.y} alone. The file shows the drops, not the reasons.`, null],
+  "Saudi Arabia": () => [`Led for ${SA.led} years, including a run of ${saRun.b - saRun.a + 1} years from ${saRun.a} to ${saRun.b}. It peaked at ${fmt(SA.pkv)} TWh in ${SA.pk} and is at ${pc(SA.ratio)} of that today. Its deepest fall was ${pc((1 - v(SA, 1985) / saOld.v) * 100)} from ${saOld.y} (${fmt(saOld.v)}) to 1985 (${fmt(v(SA, 1985))}); it was back at ${fmt(v(SA, 1991))} TWh by 1991.`, null],
+  "Qatar": () => [`First oil in ${QA.first}, and it took ${QA.yrs500} years to reach 500 TWh (${QA.t500}), the slowest start of the six that can be timed. It then kept climbing to ${fmt(QA.pkv)} TWh in ${QA.pk}, and is at ${pc(QA.ratio)} of that today.`, `The pugs approve of late bloomers.`],
+  "United Arab Emirates": () => [`The fastest start: first oil in ${AE.first} and ${AE.yrs500} years to reach 500 TWh (${AE.t500}). It passed 1,000 TWh in ${Y0 + AE.v.findIndex(x => x >= 1000)} and peaked at ${fmt(AE.pkv)} in ${AE.pk}, so it is at ${pc(AE.ratio)} of its peak.`, `The pugs only sprint like this toward dinner.`],
+  "Oman": () => [`The smallest lane: first oil in ${OM.first}, a peak of ${fmt(OM.pkv)} TWh in ${OM.pk}, and ${fmt(OM.now)} in ${Y1} (${pc(OM.ratio)} of the peak). It took ${OM.yrs500} years to reach 500 TWh.`, `The pugs are small too, and they too hold up the couch.`],
+  "Norway": () => [`The latecomer: first oil in ${NO.first}, a peak of ${fmt(NO.pkv)} TWh in ${NO.pk}, and ${fmt(NO.now)} in ${Y1}, which is ${pc(NO.ratio)} of the peak. It is the only lane that is far past its high.`, `The pugs respect a good downhill: the treats are at the bottom.`]
+};
+
+// ---------- notes for particular years (only what the file supports) ----------
+const YN = {
+  1927: "Iraq’s first year in the file.", 1936: "Saudi Arabia’s first year in the file: a trickle of 0.02 TWh.", 1949: "Qatar’s first year in the file.", 1962: "The UAE’s first year in the file.",
+  1965: "Source change: values before 1965 are historical estimates, and the US steps up 13.6% this year, about three times its median yearly move of 4%. The pugs read that as a splice, not as growth.",
+  1967: "Oman’s first year in the file.", 1971: "Norway’s first year in the file.",
+  1977: "Saudi Arabia edges past the US for the first time.", 1978: "The US takes the lead back.", 1979: "Saudi Arabia leads again.",
+  1981: "Iraq’s output is down 66% in one year. The file has the drop, not the cause.",
+  1982: "The US is back in front, and stays there until 1990.",
+  1985: "Saudi Arabia is 66% below its 1980 level. The file has the drop, not the cause.",
+  1991: "Iraq falls 87% in one year, the biggest one-year fall in the file. The file has the drop, not the cause.",
+  2003: "Iraq is down 36% in one year. The file has the drop, not the cause.",
+  2017: "The US passes Saudi Arabia again and has led since.",
+  2024: "The last year in the file, and a record for the US and for the seven together."
+};
+
+// ---------- the questions (lenses) ----------
+const LENS = [
+  { id: "baton", q: "Who carried the baton?", ribbon: true, lanes: [0, 2],
+    flags: () => [{ k: "rib", y: 1979.5, t: "1977–82: four passes", s: "1977–82" }, { k: "rib", y: 1991, t: "1991: Saudi back in front", s: "1991" }, { k: "rib", y: 2017, t: "2017: US back", s: "2017" }],
+    a: () => `<b>The US led ${US.led} of the ${NY} years and Saudi Arabia ${SA.led}.</b> The US led every year until 1976. Then the baton passed ${passes.length} times: Saudi Arabia in 1977, the US in 1978, Saudi Arabia in 1979, the US in 1982, Saudi Arabia in 1991 (for 26 years) and the US again in 2017. No other producer in the file has ever led.` },
+  { id: "sprint", q: "Who sprinted off the line?", lanes: [1, 2, 3, 4, 5, 6],
+    flags: () => sprinters.map(c => ({ k: "pt", c: c.i, y: c.t500, t: `${c.yrs500} years to 500 TWh`, s: `${c.yrs500} yrs` })),
+    a: () => `<b>The UAE sprinted: ${AE.yrs500} years from first oil to 500 TWh.</b> Then Norway (${NO.yrs500}), Saudi Arabia (${SA.yrs500}), Oman (${OM.yrs500}), Iraq (${IQ.yrs500}) and Qatar (${QA.yrs500}). The US cannot be timed, because the file starts in 1900 with oil already flowing.` },
+  { id: "cliffs", q: "Where are the cliffs?", lanes: [1, 2],
+    flags: () => [{ k: "pt", c: 1, y: 1981, t: `Iraq 1981: ${sgn(v(IQ, 1981) / v(IQ, 1980) * 100 - 100)}`, s: "Iraq 1981" }, { k: "pt", c: 1, y: 1991, t: `Iraq 1991: ${sgn(IQ.drop.d)}`, s: "Iraq 1991" }, { k: "pt", c: 1, y: 2003, t: `Iraq 2003: ${sgn(v(IQ, 2003) / v(IQ, 2002) * 100 - 100)}`, s: "2003" }, { k: "pt", c: 2, y: 1985, t: `Saudi Arabia 1980–85: ${sgn(v(SA, 1985) / saOld.v * 100 - 100)}`, s: "Saudi 1980–85" }],
+    a: () => `<b>Iraq fell ${pc(-IQ.drop.d)} in a single year (${IQ.drop.y}).</b> It also lost ${pc(-(v(IQ, 1981) / v(IQ, 1980) * 100 - 100))} in 1981 and ${pc(-(v(IQ, 2003) / v(IQ, 2002) * 100 - 100))} in 2003. Saudi Arabia fell ${pc((1 - v(SA, 1985) / saOld.v) * 100)} from ${saOld.y} to 1985. The file shows when, and the pugs do not guess why.` },
+  { id: "peak", q: "Who is past their peak?", lanes: [0, 1, 2, 3, 4, 5, 6],
+    flags: () => C.map(c => ({ k: "pk", c: c.i, y: c.pk, t: c.pk === Y1 ? `peak ${c.pk} · at the top` : `peak ${c.pk} · ${pc(c.ratio)} today`, s: c.pk === Y1 ? `${c.pk} · top` : `${c.pk} · ${pc(c.ratio)}` })),
+    a: () => `<b>Only Norway is far past its peak.</b> It makes ${pc(NO.ratio)} of its ${NO.pk} high. Saudi Arabia is at ${pc(SA.ratio)} of its ${SA.pk} peak and the other four are within ${Math.ceil(Math.max(...peakOthers.map(c => 100 - c.ratio)))}% of theirs (the US is at its peak in ${Y1}). ${nPeakRecent} of the 7 peaked in ${Math.min(...C.filter(c => c.pk >= 2012).map(c => c.pk))} or later.` },
+  { id: "comeback", q: "Did the US really come back?", lanes: [0],
+    flags: () => [{ k: "pt", c: 0, y: 1970, t: `1970: ${fmt(us70)} TWh`, s: "1970" }, { k: "pt", c: 0, y: usLow.y, t: `${usLow.y} low: ${fmt(usLow.v)}`, s: `${usLow.y}` }, { k: "pt", c: 0, y: Y1, t: `${Y1}: ${fmt(US.now)}`, s: `${Y1}` }],
+    a: () => `<b>Yes, and by a lot.</b> The US fell ${pc((1 - usLow.v / us70) * 100)} from ${fmt(us70)} TWh in 1970 to ${fmt(usLow.v)} in ${usLow.y}, then rose ${(US.now / usLow.v).toFixed(1)} times to ${fmt(US.now)} in ${Y1}, ${pc((US.now / us70 - 1) * 100)} above the 1970 high. Its share of the seven went from ${pc(usShare(2010))} in 2010 to ${pc(US.share24)}.` },
+  { id: "world", q: "Is this the whole world?", lanes: [], else: true,
+    flags: () => [],
+    a: () => `<b>No.</b> The file has seven countries, so “leader” and “share” mean among these seven. Producers that are not in the file cannot be compared here, and the pugs do not know their output from this file. The dashed lane at the bottom stands for everyone who is missing.` }
+];
+const DEFAULT_NOTE = "Pick a question to light up the track, or hover or tap anywhere on it for a year’s numbers.";
+
+// ---------- drawing ----------
+const NS = "http://www.w3.org/2000/svg";
+const pl = $("pl");
+let G = null, lens = null, curYear = null, pinned = null;
+function geom(W) {
+  const m = W < 640;
+  const g = { m, L: m ? 76 : 138, R: m ? 8 : 152, S: m ? 112 : 150, gap: m ? 18 : 22, top: m ? 94 : 96 };
+  g.PW = W - g.L - g.R;
+  g.x = y => g.L + (y - Y0) / (Y1 - Y0) * g.PW;
+  g.h = c => Math.max(8, c.pkv / 10000 * g.S);
+  let y = g.top; g.lanes = C.map(c => { const o = { top: y, h: g.h(c) }; o.base = y + o.h; y = o.base + g.gap; return o; });
+  g.el = { top: y, h: 24 }; y += 24;
+  g.axis = y + 12; g.H = y + 72; g.W = W;
+  g.rib = { y: 48, h: 16 };
+  return g;
+}
+const cv = c => `var(${c.col})`;
+const X = (g, yr) => g.x(yr);
+function draw() {
+  const W = Math.max(300, Math.round(pl.clientWidth)); const g = G = geom(W);
+  let s = `<svg id="svg" viewBox="0 0 ${W} ${g.H}" width="${W}" height="${g.H}" role="img" aria-label="Oil production of seven countries, 1900 to 2024, as seven lanes on one shared scale, with a strip on top showing which country led each year"><defs><symbol id="pj" viewBox="0 0 24 20"><path fill="currentColor" d="M0 6.5C0 4.3 1.8 3 4 3.4L5 5.6C3.8 5.6 3 6.4 3 7.6L2.2 11C1 10.5 0 8.9 0 6.5Z"/><path fill="currentColor" d="M3 5.2L20 2.6 20.6 5 4 8.2Z"/><circle fill="currentColor" cx="21" cy="6.2" r="2.6"/><path fill="currentColor" d="M10.6 6.6h2.2L16.6 20h-2.2L11.7 10.6 9 20H6.8Z"/><rect fill="currentColor" x="5" y="18.6" width="12" height="1.4" rx=".7"/></symbol></defs>`;
+  // year-grid
+  for (let y = 1900; y <= 2000; y += 25) s += `<line x1="${X(g, y)}" x2="${X(g, y)}" y1="${g.top - 10}" y2="${g.axis}" stroke="var(--grid)" stroke-width="1"/>`;
+  s += `<line x1="${X(g, 2024)}" x2="${X(g, 2024)}" y1="${g.top - 10}" y2="${g.axis}" stroke="var(--grid)" stroke-width="1"/>`;
+    // ribbon
+  s += `<text class="ttl" x="${g.L}" y="${g.rib.y - 10}">${g.m ? "Who led, each year" : "Who led the seven, each year"}</text>`;
+  s += `<g class="rib" id="rib">`;
+  segs.forEach(sg => {
+    const x1 = X(g, sg.a), x2 = X(g, sg.b + 1 > Y1 ? Y1 : sg.b + 1), w = Math.max(1.2, x2 - x1), c = C[sg.k];
+    s += `<rect x="${x1.toFixed(1)}" y="${g.rib.y}" width="${w.toFixed(1)}" height="${g.rib.h}" fill="${cv(c)}"/>`;
+    const nm = g.m ? c.s : c.sh;
+    if (w > (g.m ? 30 : 84)) s += `<text class="rl" x="${(x1 + w / 2).toFixed(1)}" y="${g.rib.y + 12}" text-anchor="middle">${nm}${w > 150 && !g.m ? " · " + (sg.b - sg.a + 1) + " yrs" : ""}</text>`;
+  });
+  s += `</g>`;
+  // lanes
+  C.forEach((c, i) => {
+    const L = g.lanes[i], base = L.base, k = L.h / c.pkv;
+    let d = `M${X(g, Y0).toFixed(1)} ${base.toFixed(1)}`, ln = "";
+    c.v.forEach((x, t) => { const px = X(g, Y0 + t).toFixed(1), py = (base - x * k).toFixed(1); d += ` L${px} ${py}`; ln += (t ? " L" : "M") + px + " " + py; });
+    d += ` L${X(g, Y1).toFixed(1)} ${base.toFixed(1)} Z`;
+    s += `<g class="lane" data-i="${i}">`;
+    s += `<path class="ar" d="${d}" fill="${cv(c)}"/>`;
+    // reference lines at multiples of 2,500 TWh
+    for (let r = 2500; r < c.pkv; r += 2500) { const yy = base - r * k; s += `<line class="ref" x1="${g.L}" x2="${g.L + g.PW}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}"/><text class="axl" x="${g.L + 3}" y="${(yy - 3).toFixed(1)}">${fmt(r)}</text>`; }
+    s += `<line x1="${g.L}" x2="${g.L + g.PW}" y1="${base.toFixed(1)}" y2="${base.toFixed(1)}" stroke="var(--axis)" stroke-width="1"/>`;
+    s += `<path class="ln" d="${ln.replace(/^M/, "M")}" stroke="${cv(c)}"/>`;
+    // first year of output
+    s += `<use href="#pj" x="${(X(g, c.first) - 1).toFixed(1)}" y="${(base - 13).toFixed(1)}" width="15" height="12.5" style="color:${cv(c)}"/>`;
+    // peak dot
+    s += `<circle cx="${X(g, c.pk).toFixed(1)}" cy="${(base - c.pkv * k).toFixed(1)}" r="3.4" fill="${cv(c)}" stroke="var(--panel)" stroke-width="1.5"/>`;
+    // name (button) and right-hand numbers
+    const ly = base - Math.min(L.h / 2, 12) + 4;
+    s += `<g class="lb" tabindex="0" role="button" data-i="${i}" aria-label="${c.n}: first oil ${c.first}, peak ${fmt(c.pkv)} TWh in ${c.pk}, ${fmt(c.now)} TWh in ${Y1}"><rect x="2" y="${(ly - 14).toFixed(1)}" width="${g.L - 8}" height="20" fill="transparent"/><text class="nm" x="${g.L - 10}" y="${ly.toFixed(1)}" text-anchor="end" style="fill:${cv(c)}">${g.m ? (c.mshort || c.sh) : c.sh}</text></g>`;
+    if (!g.m) s += `<text class="val mono" x="${g.L + g.PW + 12}" y="${(base - 11).toFixed(1)}" style="fill:var(--fg)">${fmt(c.now)} TWh</text><text class="val2" x="${g.L + g.PW + 12}" y="${(base + 1).toFixed(1)}">${c.ratio >= 99.95 ? "at its peak" : pc(c.ratio) + " of peak"}</text>`;
+    s += `</g>`;
+  });
+  if (!g.m) s += `<text class="ttl" x="${g.L + g.PW + 12}" y="${g.top - 14}">${Y1} · vs. own peak</text>`;
+  // everyone else
+  s += `<g class="elsewhere${lens === "world" ? " on" : ""}" id="else"><rect x="${g.L}" y="${g.el.top}" width="${g.PW}" height="${g.el.h}"/><text x="${g.L + g.PW / 2}" y="${g.el.top + 16}" text-anchor="middle">${g.m ? "everyone else: not in the file" : "everyone else: not in this file, so not on this track"}</text></g>`;
+  // axes
+  [1900, 1925, 1950, 1975, 2000].forEach(y => { s += `<line x1="${X(g, y)}" x2="${X(g, y)}" y1="${g.axis - 6}" y2="${g.axis}" stroke="var(--axis)"/><text class="axl" x="${X(g, y)}" y="${g.axis + 12}" text-anchor="middle">${y}</text>`; });
+  s += `<line x1="${X(g, 2024)}" x2="${X(g, 2024)}" y1="${g.axis - 6}" y2="${g.axis}" stroke="var(--axis)"/><text class="axl" x="${X(g, 2024)}" y="${g.axis + 12}" text-anchor="middle">2024</text>`;
+  s += `<line x1="${g.L}" x2="${g.L + g.PW}" y1="${g.axis}" y2="${g.axis}" stroke="var(--axis)"/>`;
+  s += `<text class="axt" x="${g.L + g.PW / 2}" y="${g.axis + 50}" text-anchor="middle">Year</text>`;
+  const cy = (g.top + g.lanes[NC - 1].base) / 2;
+  s += `<text class="axt" transform="translate(11 ${cy.toFixed(0)}) rotate(-90)" text-anchor="middle">${g.m ? "TWh per year, same scale in every lane" : "Oil produced, TWh per year (same scale in every lane; dotted lines every 2,500)"}</text>`;
+  // scrubber + flags + overlay
+  s += `<g id="scrub" style="display:none;pointer-events:none"><line id="scl" y1="${g.rib.y - 4}" y2="${g.axis}" stroke="var(--fg)" stroke-width="1.2"/>${C.map(c => `<circle class="scd" r="3.8" fill="${cv(c)}" stroke="var(--panel)" stroke-width="1.5"/>`).join("")}<g id="scy"><rect rx="7" height="15" fill="var(--fg)"/><text class="mono" font-size="10.5" font-weight="700" style="fill:var(--panel)"></text></g></g>`;
+  s += `<g id="flags"></g>`;
+  s += `<rect id="ov" x="${g.L}" y="${g.rib.y - 6}" width="${g.PW}" height="${g.axis - g.rib.y + 6}" fill="transparent" tabindex="0" role="application" aria-label="The track. Use the left and right arrow keys to read each year."/>`;
+  s += `</svg>`;
+  pl.innerHTML = s;
+  pl.classList.toggle("lens", !!lens);
+  applyLens();
+  if (pinned != null) showYear(pinned, null, true); else hideTip(true);
+}
+
+// flags are placed after drawing, using measured text so that pills never overlap
+function placeFlags(L, g) {
+  const host = $("flags"); host.innerHTML = "";
+  if (!L) return;
+  const list = L.flags();
+  const items = list.map(f => {
+    const txt = g.m ? f.s : f.t;
+    let ax, ay;
+    if (f.k === "rib") { ax = X(g, f.y); ay = g.rib.y - 4; }
+    else { const c = C[f.c], l = g.lanes[f.c], val = f.k === "pk" ? c.pkv : v(c, Math.round(f.y)); ax = X(g, f.y); ay = l.base - val * (l.h / c.pkv); }
+    return { f, txt, ax, ay };
+  });
+  // measure
+  const probe = document.createElementNS(NS, "text"); probe.setAttribute("style", "font:700 10.5px var(--mono)"); probe.setAttribute("class", "flagprobe"); $("svg").appendChild(probe);
+  items.forEach(it => { probe.textContent = it.txt; it.w = probe.getBBox().width * 1.06 + 16; });
+  probe.remove();
+  const H = 17, placed = [];
+  items.sort((a, b) => a.ax - b.ax).forEach(it => {
+    let x = Math.max(g.L, Math.min(g.L + g.PW - it.w, it.ax - it.w / 2));
+    let y = it.ay - 8 - H; if (it.f.k === "rib") y = it.ay - H;
+    for (let tries = 0; tries < 6; tries++) {
+      const hit = placed.find(p => x < p.x + p.w + 4 && x + it.w + 4 > p.x && y < p.y + H + 2 && y + H + 2 > p.y);
+      if (!hit) break; y = hit.y - H - 3;
+    }
+    y = Math.max(2, y);
+    it.x = x; it.y = y; placed.push(it);
+  });
+  let h = "";
+  placed.forEach(it => {
+    h += `<g class="flag"><line x1="${it.ax.toFixed(1)}" x2="${it.ax.toFixed(1)}" y1="${(it.y + H).toFixed(1)}" y2="${it.ay.toFixed(1)}"/>${it.f.k === "rib" ? "" : `<circle cx="${it.ax.toFixed(1)}" cy="${it.ay.toFixed(1)}" r="3.6"/>`}<rect x="${it.x.toFixed(1)}" y="${it.y.toFixed(1)}" width="${it.w.toFixed(1)}" height="${H}" rx="8.5"/><text x="${(it.x + it.w / 2).toFixed(1)}" y="${(it.y + 12).toFixed(1)}" text-anchor="middle">${it.txt}</text></g>`;
+  });
+  host.innerHTML = h;
+}
+function applyLens() {
+  const L = LENS.find(x => x.id === lens) || null;
+  pl.classList.toggle("lens", !!L);
+  pl.querySelectorAll(".lane").forEach(e => e.classList.toggle("on", !!L && L.lanes.includes(+e.dataset.i)));
+  const rb = $("rib"); if (rb) rb.classList.toggle("on", !!L && !!L.ribbon);
+  const el = $("else"); if (el) el.style.opacity = L && !L.else ? .35 : 1;
+  placeFlags(L, G);
+  $("note").innerHTML = L ? L.a() : DEFAULT_NOTE;
+}
+
+// ---------- questions (chips) ----------
+const chips = $("chips");
+LENS.forEach(L => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.dataset.id = L.id; b.setAttribute("aria-pressed", "false"); b.textContent = L.q; chips.appendChild(b); });
+function setLens(id) {
+  lens = id;
+  chips.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
+  if (G) applyLens();
+  hideTip(true); pinned = null;
+}
+chips.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; setLens(lens === b.dataset.id ? null : b.dataset.id); });
+
+// ---------- tooltips ----------
+const tip = $("tip");
+function yearHTML(y) {
+  const t = yi(y), order = C.map(c => c).sort((a, b) => b.v[t] - a.v[t]);
+  const ld = lead[t];
+  let h = `<div class="h"><span class="hs">${y}</span><span><b>${fmt(tot[t])} TWh from the seven</b><small>led by ${C[ld].n}</small></span></div><table>`;
+  order.forEach((c, r) => { const val = c.v[t]; h += `<tr class="${c.i === ld ? "lead" : ""}"><td><span class="sw" style="background:${cv(c)}"></span>${c.sh}</td><td class="n">${val > 0 ? fmt(val) : "–"}</td><td class="s">${val > 0 ? (val / tot[t] * 100).toFixed(val / tot[t] < .1 ? 1 : 0) + "%" : ""}</td></tr>`; });
+  h += `</table>`;
+  if (YN[y]) h += `<p class="pn">${YN[y]}</p>`;
+  h += `<p class="xt">TWh per year; the share is of these seven only.</p>`;
+  return h;
+}
+function laneHTML(c) {
+  const rd = READ[c.n]();
+  const per = c.n === "United States" ? "in the file from 1900 (first oil not visible)" : c.first;
+  return `<div class="h"><span class="hs" style="color:${cv(c)}">${c.s}</span><span><b>${c.n}</b><small>${c.me ? "Middle East" : "Outside the Middle East"} · lane ${c.i + 1} of 7</small></span></div>` +
+    `<dl><dt>First oil</dt><dd>${per}</dd>` +
+    `<dt>Peak</dt><dd>${fmt(c.pkv)} TWh in ${c.pk}</dd>` +
+    `<dt>${Y1}</dt><dd>${fmt(c.now)} TWh · ${c.ratio >= 99.95 ? "at its peak" : pc(c.ratio) + " of its peak"} · ${c.share24.toFixed(1)}% of the seven</dd>` +
+    `<dt>Led</dt><dd>${c.led} of ${NY} years</dd>` +
+    `<dt>Biggest fall</dt><dd>${sgn(c.drop.d)} in ${c.drop.y} (${fmt(c.drop.from)} to ${fmt(c.drop.to)} TWh)</dd></dl>` +
+    `<p><b>The pugs’ read:</b> ${rd[0]}</p>` + (rd[1] ? `<p class="pn">${rd[1]}</p>` : "");
+}
+function place(cx, cy, anchorEl) {
+  const mobile = innerWidth < 760;
+  tip.classList.toggle("sheet", mobile);
+  if (mobile) { tip.style.left = ""; tip.style.top = ""; return; }
+  const w = tip.offsetWidth, hh = tip.offsetHeight, vw = innerWidth, vh = innerHeight;
+  let x = cx + 16; if (x + w > vw - 6) x = cx - w - 16; if (x < 6) x = 6;
+  let y = cy - hh / 2; y = Math.max(6, Math.min(vh - hh - 6, y));
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+function hideTip(force) {
+  if (pinned != null && !force) return;
+  tip.classList.remove("on", "pin");
+  const sc = $("scrub"); if (sc) sc.style.display = "none";
+  curYear = null;
+}
+function showYear(y, ev, pin) {
+  y = Math.max(Y0, Math.min(Y1, y)); curYear = y; const g = G;
+  const sc = $("scrub"); sc.style.display = "";
+  const x = X(g, y);
+  $("scl").setAttribute("x1", x); $("scl").setAttribute("x2", x);
+  sc.querySelectorAll(".scd").forEach((d, i) => { const l = g.lanes[i], c = C[i]; d.setAttribute("cx", x); d.setAttribute("cy", l.base - c.v[yi(y)] * (l.h / c.pkv)); d.style.display = c.v[yi(y)] > 0 ? "" : "none"; });
+  const lab = sc.querySelector("#scy"), tx = lab.querySelector("text"); tx.textContent = y; const bw = tx.getBBox().width + 12;
+  const lx = Math.max(g.L, Math.min(g.L + g.PW - bw, x - bw / 2)), ry = g.axis + 17, rc = lab.querySelector("rect");
+  rc.setAttribute("x", lx); rc.setAttribute("y", ry); rc.setAttribute("width", bw); tx.setAttribute("x", lx + 6); tx.setAttribute("y", ry + 11);
+  tip.innerHTML = yearHTML(y); tip.classList.add("on"); tip.classList.toggle("pin", !!pin);
+  const r = $("ov").getBoundingClientRect(), k = r.width / g.PW;
+  const cx = ev ? ev.clientX : r.left + (x - g.L) * k, cy = ev ? ev.clientY : r.top + r.height / 2;
+  place(cx, cy);
+}
+function showLane(i, el, pin) {
+  const c = C[i]; tip.innerHTML = laneHTML(c); tip.classList.add("on"); tip.classList.toggle("pin", !!pin);
+  const sc = $("scrub"); if (sc) sc.style.display = "none"; curYear = null;
+  const r = el.getBoundingClientRect(); place(r.right + 4, r.top + r.height / 2);
+}
+function yearAt(ev) { const g = G, r = $("ov").getBoundingClientRect(); return Math.round(Y0 + (ev.clientX - r.left) / r.width * (Y1 - Y0)); }
+let laneOpen = null;
+pl.addEventListener("pointermove", e => {
+  if (e.pointerType !== "mouse") return;
+  if (e.target.closest && e.target.closest(".lb")) return;
+  if (e.target.id === "ov" && pinned == null) showYear(yearAt(e), e, false);
+});
+pl.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && pinned == null && laneOpen == null) hideTip(); });
+pl.addEventListener("pointerover", e => { const lb = e.target.closest(".lb"); if (lb && e.pointerType === "mouse" && pinned == null) { laneOpen = +lb.dataset.i; showLane(laneOpen, lb, false); } });
+pl.addEventListener("pointerout", e => { const lb = e.target.closest(".lb"); if (lb && e.pointerType === "mouse" && pinned == null && !lb.contains(e.relatedTarget)) { laneOpen = null; hideTip(); } });
+pl.addEventListener("click", e => {
+  const lb = e.target.closest(".lb");
+  if (lb) { const i = +lb.dataset.i; if (pinned === "lane" + i) { pinned = null; hideTip(true); return; } pinned = "lane" + i; laneOpen = i; showLane(i, lb, true); return; }
+  if (e.target.id === "ov") { const y = yearAt(e); if (pinned === y) { pinned = null; hideTip(true); return; } pinned = y; showYear(y, e, true); }
+});
+pl.addEventListener("keydown", e => {
+  const lb = e.target.closest && e.target.closest(".lb");
+  if (lb && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); lb.dispatchEvent(new MouseEvent("click", { bubbles: true })); return; }
+  if (e.target.id === "ov" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { e.preventDefault(); const y = (curYear == null ? Y1 : curYear) + (e.key === "ArrowLeft" ? -1 : 1); pinned = Math.max(Y0, Math.min(Y1, y)); showYear(pinned, null, true); }
+});
+pl.addEventListener("focusin", e => { const lb = e.target.closest && e.target.closest(".lb"); if (lb && pinned == null) showLane(+lb.dataset.i, lb, false); });
+pl.addEventListener("focusout", e => { if (pinned == null) hideTip(); });
+document.addEventListener("click", e => { if (pinned != null && !e.target.closest("#pl") && !e.target.closest("#tip")) { pinned = null; hideTip(true); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { pinned = null; hideTip(true); } });
+
+// ---------- audit table ----------
+const ar = [
+  ["File format", "ok", "Clean", `875 rows = 7 countries × ${NY} years (${Y0} to ${Y1}), four columns (name, ISO code, year, oil). No blank cells, no duplicate country-years, no negative values, and every country has every year.`, "None needed."],
+  ["Coverage", "warn", "7 countries", `Only seven producers: Iraq, Norway, Oman, Qatar, Saudi Arabia, the UAE and the US. Russia, Canada, Iran and Kuwait, for example, are not in it. “Leader” and “share” therefore mean among these seven.`, "Stated in the header, the caveats and a dashed lane on the track; no world totals are computed."],
+  ["Unit and definition", "warn", "Not in the file", `The file has a column called “Oil” and no unit. Our World in Data lists the unit as terawatt-hours. The description in the earlier Tableau view (copied from OWID’s metadata) says the measure covers crude oil, shale oil, oil sands, condensates and natural gas liquids and excludes biofuels; the OWID page the pugs could read did not repeat that text, and its “About this data” block mentions coal, which looks like a carry-over from another chart.`, "Unit labeled TWh everywhere; the definition is stated as OWID’s, not verified here."],
+  ["Zeros", "ok", "Plausible", `The zeros before each country’s first year are structural, not missing data: Iraq starts in ${IQ.first}, Saudi Arabia ${SA.first}, Qatar ${QA.first}, the UAE ${AE.first}, Oman ${OM.first}, Norway ${NO.first}. Saudi Arabia’s first values (1936 to 1938) are under 1 TWh. The US has values from 1900, so its start cannot be seen.`, "Zeros drawn as no lane; “first oil” marked only where the file shows it."],
+  ["Source change at 1965", "warn", "One step", `Per OWID, values before 1965 are historical estimates and the Energy Institute series takes over. The US shows a step at 1965 (+13.6% against a median year-to-year move of about 4%). The other six lanes move within their usual swings that year, so only the US looks spliced.`, "No US growth claim uses 1964 to 1965; noted in the 1965 tooltip."],
+  ["Big year-to-year jumps", "warn", "Real, not typos", `Largest one-year falls: Iraq ${sgn(IQ.drop.d)} in ${IQ.drop.y}, ${sgn(v(IQ, 1981) / v(IQ, 1980) * 100 - 100)} in 1981 and ${sgn(v(IQ, 2003) / v(IQ, 2002) * 100 - 100)} in 2003, Saudi Arabia ${sgn(SA.drop.d)} in ${SA.drop.y}. Most are level shifts that last for years (Iraq 1981 and 1991, Saudi Arabia 1980 to 1985); Iraq’s 2003 dip rebounds the next year. None looks like a digit-slip error, so the pugs treat them as real and report them without causes.`, "Left as they are."],
+  ["Last year", "warn", "2024 only", `The file ends in ${Y1}; OWID’s page lists later data. The latest year of any energy series can be revised, so “record” is a statement about this file.`, "“Record” always qualified as “in these seven and these years.”"],
+  ["Precision", "ok", "Over-precise", `Values carry up to seven digits (for example 9977.384), more precision than any estimate this old deserves.`, "Shown to the nearest TWh."],
+  ["Source and provenance", "warn", "Spliced", `OWID combines the Energy Institute (from 1965), Etemad &amp; Luciani via The Shift Data Portal (earlier years) and the U.S. EIA (gaps). The MakeoverMonday portal page did not load for the pugs, so its own notes were not checked.`, "Stated in the source line and the caveats."],
+  ["Second opinion", "ok", "Matches", `Every figure on this page (leader counts, baton passes, peaks, years to 500 TWh, one-year falls, shares and the US ratios) was recomputed from the raw CSV with separately written code and compared with what the page shows.`, "No differences."]
+];
+$("audit-rows").innerHTML = ar.map(r => `<tr><td>${r[0]}</td><td><span class="v ${r[1]}">${r[2]}</span></td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("");
+
+// ---------- start ----------
+const m = location.search.match(/[?&]potd=([\w-]+)/);
+const START = { "oil-baton": "baton", "vm-oil-baton": "baton", "vm-oil-sprint": "sprint", "vm-oil-cliffs": "cliffs", "vm-oil-peak": "peak", "vm-oil-comeback": "comeback", "vm-oil-world": "world" };
+lens = m && START[m[1]] ? START[m[1]] : null;
+chips.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === lens)));
+draw();
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (Math.round(pl.clientWidth) !== G.W) draw(); }, 120); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => draw());
+window.OIL = { C, lead, passes, segs, tot, setLens, draw };
+})();
+</script>
+</body>
+</html>
