@@ -526,5 +526,6 @@ addEventListener("message", e => { if (e.data && e.data.type === "pug-replay" &&
 drawAll(); mapInit(); let rzT; addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(drawAll, 120); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll);
 </script>
+<script src="../legend-filter.js?v=1"></script><script>addEventListener("load",function(){setTimeout(function(){LegendFilter.auto(".legend")},900)})</script>
 </body>
 </html>

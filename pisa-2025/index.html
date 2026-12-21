@@ -405,5 +405,6 @@ draw();let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw
 {const cols=[["country","Country"],["oecd","OECD"],["math","Math"],["read","Reading"],["sci","Science"],["dmath","Math change"],["ai","AI weekly"],["assess","Taught to assess AI"],["nodist","No distraction"],["ban","Phones not allowed"],["guide","Device guidelines"],["cap","Capacity index"]],P=new Set(["ai","assess","nodist","ban","guide"]);
  document.getElementById("tbl").innerHTML="<thead><tr>"+cols.map(c=>`<th>${c[1]}</th>`).join("")+"</tr></thead><tbody>"+D.map(d=>"<tr>"+cols.map(([k])=>`<td>${d[k]==null?"–":P.has(k)?pct(d[k]):k==="country"?nm(d[k]):d[k]}</td>`).join("")+"</tr>").join("")+"</tbody>"}
 </script>
+<script src="../legend-filter.js?v=1"></script><script>addEventListener("load",function(){setTimeout(function(){LegendFilter.auto(".legend")},900)})</script>
 </body>
 </html>

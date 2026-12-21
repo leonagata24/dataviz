@@ -532,5 +532,6 @@ drawC4();
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { drawC2(false); drawC3(false); drawC4(); drawLabels(MAPE.cur); }, 150); });
 addEventListener("message", e => { if (e.data && e.data.type === "pug-replay") { tour(); } });
 </script>
+<script src="../legend-filter.js?v=1"></script><script>addEventListener("load",function(){setTimeout(function(){LegendFilter.auto(".legend")},900)})</script>
 </body>
 </html>
