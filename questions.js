@@ -40,7 +40,7 @@ function Quiz(root, o) {
         '<h2 class="qq" id="qq' + i + '">' + esc(q.q) + '</h2>' +
         '<div class="qo" role="group" aria-labelledby="qq' + i + '">' + c.o.map(function (x, k) { return '<button type="button" class="qb" data-i="' + i + '" data-k="' + k + '">' + esc(x.t) + '</button>'; }).join("") + '</div>' +
         '<div class="qf" id="qf' + i + '" aria-live="polite"></div>' +
-        '<p class="ql"><a href="' + o.base + q.s + '/visual/#' + q.n + '">Open in Visual</a><a href="' + o.base + q.s + '/?view=words">Open in Words</a></p></article>';
+        '<p class="ql"><a href="' + o.base + q.s + '/visual/#' + q.n + '">Open in Visual</a><a href="' + o.base + q.s + '/?view=words&chart=' + encodeURIComponent(q.n) + '">Open in Words</a></p></article>';
     }).join("") + '</div><p class="qtally" id="qtally" aria-live="polite"></p>';
     root.querySelector("#qnew").addEventListener("click", function () { draw(); root.parentNode.scrollTop = 0; });
     root.querySelectorAll(".qb").forEach(function (b) { b.addEventListener("click", function () { answer(+b.dataset.i, +b.dataset.k); }); });
