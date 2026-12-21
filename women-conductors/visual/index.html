@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KF22G6CD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs Take the Podium · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css?v=27">
+</head>
+<body>
+<script>
+window.VMAP = {
+  bg: {"img": "../bg-bw.webp?v=1", "pos": "center", "credit": "Background photo: <a href=\"https://unsplash.com/@pir?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText\" target=\"_blank\" rel=\"noopener\">Pierre Goiffon</a> on <a href=\"https://unsplash.com/photos/conductor-leads-orchestra-during-a-performance-x_bYhvp0MEw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText\" target=\"_blank\" rel=\"noopener\">Unsplash</a>"},
+  summary: "The pugs read the Maestra timeline of women and nonbinary conductors and music directors on Broadway as one score, one line per woman: who gets a lead title, how recent the substitute bench is, how long the climb takes, who stays for a career, and what is on record in the 14 running shows.",
+  spread: 1.4, title: "The Pugs Take the Podium", eyebrow: "MakeoverMonday 2026 · Week 3",
+  nodes: [
+  { id: "baton", key: "vm-wc-baton", short: "Who gets the baton", title: "54 of the 103 women have held a lead title",
+    sub: "28 had one in their first production in the file and 26 climbed to it; a woman held a lead title in 111 of the 241 productions, from 29% in the 2000s to 59% in the 2010s.",
+    src: "Source: Maestra, “Timeline of Broadway Conductors and MDs” (women and nonbinary conductors and music directors; compiled by Sariva Goetz, 2025), via MakeoverMonday 2026 Week 3." },
+  { id: "bench", key: "vm-wc-bench", short: "Bench", title: "40 of the file’s 50 substitute credits are from 2010 or later",
+    sub: "Held by 31 women in all; before 2000 there are 5. The file cannot say whether the job grew or only began to be credited.",
+    src: "Source: Maestra, “Timeline of Broadway Conductors and MDs” (women and nonbinary conductors and music directors; compiled by Sariva Goetz, 2025), via MakeoverMonday 2026 Week 3." },
+  { id: "climb", key: "vm-wc-climb", short: "The climb", title: "The median climb to a lead title took 4.5 years",
+    sub: "26 women began below a lead title and reached one (range 1 to 14 years); 49 of the 103 never did.",
+    src: "Source: Maestra, “Timeline of Broadway Conductors and MDs” (women and nonbinary conductors and music directors; compiled by Sariva Goetz, 2025), via MakeoverMonday 2026 Week 3." },
+  { id: "lifers", key: "vm-wc-lifers", short: "Career or one night", title: "43 women appear in one production; 9 women hold 108 of the 342 credits",
+    sub: "Kimberly Grigsby has 15 productions, Annbritt duChateau and Mary-Mitchell Campbell 14 each.",
+    src: "Source: Maestra, “Timeline of Broadway Conductors and MDs” (women and nonbinary conductors and music directors; compiled by Sariva Goetz, 2025), via MakeoverMonday 2026 Week 3." },
+  { id: "running", key: "vm-wc-running", short: "In the pit now", title: "6 of the 14 productions still running list a woman with a lead title",
+    sub: "In the other 8 the women on record are supervisors, associates or substitute conductors; the file rarely records when someone left.",
+    src: "Source: Maestra, “Timeline of Broadway Conductors and MDs” (women and nonbinary conductors and music directors; compiled by Sariva Goetz, 2025), via MakeoverMonday 2026 Week 3." },
+  { id: "firsts", key: "vm-wc-firsts", short: "Firsts", title: "The oldest credits are 1915, 1943 and 1957, then the file fills in",
+    sub: "Only three productions open before 1959; the file says nothing about whether it was complete back then.",
+    src: "Source: Maestra, “Timeline of Broadway Conductors and MDs” (women and nonbinary conductors and music directors; compiled by Sariva Goetz, 2025), via MakeoverMonday 2026 Week 3." },
+  { id: "ladder", key: "vm-wc-ladder", short: "The ladder", title: "The ladder has a top rung, and 49 of the 103 women never reached it",
+    sub: "28 women started with a lead title and 26 climbed to one; of 25 who began on the bench, 7 reached a lead title and 10 are still there.",
+    src: "Source: Maestra, “Timeline of Broadway Conductors and MDs” (women and nonbinary conductors and music directors; compiled by Sariva Goetz, 2025), via MakeoverMonday 2026 Week 3." }
+],
+  edges: [
+  ["ladder", "climb", 0.9, "the ladder, and the time it takes"],
+  ["ladder", "baton", 0.8, "who ends at the top"],
+  ["ladder", "bench", 0.5, "where the bench leads"],
+  ["baton", "climb", 0.9, "lead titles, and the way up"],
+  ["baton", "bench", 0.7, "the title and the stand-in"],
+  ["baton", "lifers", 0.6, "who holds the titles"],
+  ["baton", "running", 0.6, "leads in the long runs"],
+  ["climb", "lifers", 0.5, "the long careers"],
+  ["bench", "running", 0.4, "covers for the long runs"],
+  ["firsts", "baton", 0.4, "how it began"],
+  ["firsts", "lifers", 0.3, "early careers"]
+]
+};
+
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../questions.js?v=3"></script><script src="../../visual-map.js?v=28"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>
