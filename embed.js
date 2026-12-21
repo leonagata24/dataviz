@@ -45,6 +45,7 @@
     "ts-record": ["#c-vB"],
     "pt-table": ["#c-pt"],
     "oil-baton": ["#c-oil"],
+    "lpi-half": ["#c-lpi"],
     "wc-score": ["#c-score"],
     "wc-ladder": ["#c-ladder"],
     "gr-tree": ["#card1"],
@@ -187,6 +188,12 @@
     "vm-oil-cliffs": ["#c-oil"],
     "vm-oil-peak": ["#c-oil"],
     "vm-oil-comeback": ["#c-oil"],
+    "vm-lpi-drop": ["#c-lpi"],
+    "vm-lpi-half": ["#c-lpi"],
+    "vm-lpi-hurt": ["#c-lpi"],
+    "vm-lpi-slow": ["#c-lpi"],
+    "vm-lpi-sure": ["#c-lpi"],
+    "vm-lpi-up": ["#c-lpi"],
     "vm-wc-baton": ["#c-score"],
     "vm-wc-bench": ["#c-score"],
     "vm-wc-climb": ["#c-score"],
@@ -244,7 +251,7 @@
     }
     // on the home page the chart is a preview: remove the simulation controls and selections (they live on the full page)
     var CTRL = {
-      "pt-table": [".chart-src"], "oil-baton": [".chart-src"], "wc-score": [".chart-src"], "wc-ladder": [".chart-src"], "pk-morph": [".chart-src"], "mn-dist": [".note"], "hb-surv": [".replay", ".note", ".chart-src"], "cc-map": [".note-s", ".why", ".chart-src"],
+      "pt-table": [".chart-src"], "lpi-half": [".chart-src"], "vm-lpi-drop": [".chart-src"], "vm-lpi-half": [".chart-src"], "vm-lpi-hurt": [".chart-src"], "vm-lpi-slow": [".chart-src"], "vm-lpi-sure": [".chart-src"], "vm-lpi-up": [".chart-src"], "oil-baton": [".chart-src"], "wc-score": [".chart-src"], "wc-ladder": [".chart-src"], "pk-morph": [".chart-src"], "mn-dist": [".note"], "hb-surv": [".replay", ".note", ".chart-src"], "cc-map": [".note-s", ".why", ".chart-src"],
       "lk-matrix": [".cap"], "sq-map": [".cap"], "dc-map": [".replay", ".replay-row", ".chart-src"], "pz-ai": [".chart-src"], "mc-trend": [".hint", ".chart-src"], "tn-offseason": [".chart-src"], "tn-map": [".chart-src"],
       "bb-stops": [".bb-note", ".chart-src"], "bw-animals": [".cstat", ".sec-p", ".chart-src", ".tbl"], "uf-rate": [".cstat", ".sec-p", ".chart-src"], "cf-scatter": [".chart-src"], "hk-dots": [], "ap-map": [".mcap"], "ap-c1": [".cap"], "ap-c2": [".cap"], "ap-c3": [".cap"], "ap-mapv": [".mcap"], "tc-year": [".chart-src"], "st-yard": [".replay", ".chart-src"], "ts-record": [".chart-src", ".replay-row"], "cr-c1": [".cap"], "cr-c2": [".cap"], "cr-c3": [".cap"], "cr-grid": [".chart-src", ".trophy"], "da-skulls": [".mag"], "ut-ts": [".replay-row", ".chart-src"]
     }[key] || (VMK ? [".chart-src", ".replay", ".replay-row", ".swipe"] : []); /*VMCTRL*/
@@ -267,7 +274,7 @@
         if (rule.test(tn.nodeValue)) tn.nodeValue = tn.nodeValue.replace(rule, rep);
       }
     }
-    var KEEP = { "pt-table": ".pt-q", "oil-baton": ".pt-q", "wc-score": ".pt-q, .leg", "wc-ladder": ".pt-q, .leg", "pk-morph": ".ctrl", "mn-dist": ".ctrl", "cc-map": ".slider, .ticks", "sq-map": "#sel", "tn-map": ".controls, .anim", "bb-stops": ".bb-chips", "bw-animals": ".controls", "uf-rate": ".controls", "cf-scatter": ".fp", "hk-dots": ".nB", "ap-map": ".dchips", "tc-year": ".replay .sl", "ut-ts": ".ctl", "cr-grid": ".cr-sort" };
+    var KEEP = { "pt-table": ".pt-q", "oil-baton": ".pt-q", "lpi-half": ".pt-q", "wc-score": ".pt-q, .leg", "wc-ladder": ".pt-q, .leg", "pk-morph": ".ctrl", "mn-dist": ".ctrl", "cc-map": ".slider, .ticks", "sq-map": "#sel", "tn-map": ".controls, .anim", "bb-stops": ".bb-chips", "bw-animals": ".controls", "uf-rate": ".controls", "cf-scatter": ".fp", "hk-dots": ".nB", "ap-map": ".dchips", "tc-year": ".replay .sl", "ut-ts": ".ctl", "cr-grid": ".cr-sort" };
     // clicks, taps and keys on the chart's buttons, inputs and marks do nothing here (hover tooltips and info icons still work)
     var block = function (ev) {
       var t = ev.target;

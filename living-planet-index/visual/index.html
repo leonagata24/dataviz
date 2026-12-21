@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nature From Pug Height · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  summary: "The pugs line up nine Living Planet Index series, global, five regions and three habitats, on one shared scale from 1970 to 2020: how big the drop is, when the index halved, where it hurts most, whether the slide is slowing, how sure anyone can be, and whether anywhere rose before it fell.",
+  bg: {"img": "../bg-bw.webp?v=1", "pos": "center", "credit": "Photo: <a href=\"https://unsplash.com/@bhautik_patel3?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText\" target=\"_blank\" rel=\"noopener\">Bhautik Patel</a> on <a href=\"https://unsplash.com/photos/two-hands-are-holding-a-small-earth-globe-rK-MCUCezNk?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText\" target=\"_blank\" rel=\"noopener\">Unsplash</a>"},
+  spread: 1.4, title: "Nature From Pug Height", eyebrow: "MakeoverMonday 2026 · Week 7",
+  nodes: [
+  { id: "drop", key: "vm-lpi-drop", short: "How big", title: "The average monitored population fell 73% from 1970 to 2020",
+    sub: "The index stands at 0.27 of its 1970 size, and the 95% interval runs from a 67% fall to a 78% fall. It is an average of population trends, not a headcount.",
+    src: "Source: Living Planet Index, Zoological Society of London and WWF (2024 edition, data to 2020), via MakeoverMonday 2026 Week 7." },
+  { id: "half", key: "vm-lpi-half", short: "Halved", title: "The global index crossed one half in 1997",
+    sub: "Latin America & Caribbean got there in 1984, Africa in 1987 and freshwater in 1990. Europe & Central Asia and North America had not reached it by 2020.",
+    src: "Source: Living Planet Index, Zoological Society of London and WWF (2024 edition, data to 2020), via MakeoverMonday 2026 Week 7." },
+  { id: "hurt", key: "vm-lpi-hurt", short: "Hardest hit", title: "Latin America & Caribbean fell 95%, freshwater 85%",
+    sub: "Africa fell 76%, terrestrial 69%, Asia & Pacific 60%, marine 56%, North America 39% and Europe & Central Asia 35%.",
+    src: "Source: Living Planet Index, Zoological Society of London and WWF (2024 edition, data to 2020), via MakeoverMonday 2026 Week 7." },
+  { id: "slow", key: "vm-lpi-slow", short: "Slowing?", title: "The global slide eased from 2.9% a year to 1.4% a year after 2010",
+    sub: "Marine, freshwater and Asia & Pacific eased; Africa and Latin America did not; terrestrial, Europe & Central Asia and North America sped up.",
+    src: "Source: Living Planet Index, Zoological Society of London and WWF (2024 edition, data to 2020), via MakeoverMonday 2026 Week 7." },
+  { id: "sure", key: "vm-lpi-sure", short: "How sure", title: "Africa’s 76% fall could be anywhere from 49% to 89%",
+    sub: "Latin America & Caribbean has the narrowest 2020 interval, 0.07 index points wide. Europe & Central Asia, North America, Asia & Pacific and Africa span about 0.40 to 0.44.",
+    src: "Source: Living Planet Index, Zoological Society of London and WWF (2024 edition, data to 2020), via MakeoverMonday 2026 Week 7." },
+  { id: "up", key: "vm-lpi-up", short: "Rises", title: "Europe & Central Asia stood above its 1970 level for 28 years, peaking at 1.28 in 1990",
+    sub: "Asia & Pacific peaked at 1.08 in 1975. North America never rose above its 1970 level.",
+    src: "Source: Living Planet Index, Zoological Society of London and WWF (2024 edition, data to 2020), via MakeoverMonday 2026 Week 7." }
+],
+  edges: [
+  ["drop", "half", 0.9, "the same line, read as a date"],
+  ["drop", "hurt", 0.7, "the average and its extremes"],
+  ["half", "hurt", 0.6, "first to halve, steepest fall"],
+  ["half", "slow", 0.5, "the fall behind it, the pace ahead"],
+  ["hurt", "sure", 0.6, "how big, and how certain"],
+  ["slow", "sure", 0.4, "a pace change inside an interval"],
+  ["hurt", "up", 0.4, "the mildest falls started highest"],
+  ["up", "sure", 0.3, "a rise and a wide band"]
+]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../questions.js?v=3"></script><script src="../../visual-map.js?v=28"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>

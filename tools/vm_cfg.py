@@ -17,6 +17,8 @@ PAGES={
  "new-years-resolutions":("ny",[("c1","#c1",C,6),("c2","#c2",C,6),("c3","#c3",C,6),("c4","#c4",C,9)]),
  "periodic-table-ai":("pt",[("money","#c-pt",C,6),("mom","#c-pt",C,6),("chase","#c-pt",C,6),("checks","#c-pt",C,6),("claim","#c-pt",C,6)]),
  "women-conductors":("wc",[(i,"#c-score",C,6) for i in "baton bench climb lifers running firsts".split()]+[("ladder","#c-ladder",C,6)]),
+ "living-planet-index":("lpi",[("drop","#c-lpi",C,6),("half","#c-lpi",C,6),("hurt","#c-lpi",C,6),("slow","#c-lpi",C,6),("sure","#c-lpi",C,6),("up","#c-lpi",C,6)]),
+
  "oil-production":("oil",[("baton","#c-oil",C,6),("sprint","#c-oil",C,6),("cliffs","#c-oil",C,6),("peak","#c-oil",C,6),("comeback","#c-oil",C,6)]),
  "pisa-2025":("pz",[("ai","#c-ai",C,9),("bd","#c-bd",C,9),("bm","#c-bm",C,9),("cor","#c-cor",C,9),("aa","#c-aa",C,9)]),
  "services-trade":("st",[("c1","#c1",C,6),("c2","#c2",C,6),("c3","#c3",C,6),("c4","#c4",C,10),("c5","#c5",C,10)]),
