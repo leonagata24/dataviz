@@ -164,7 +164,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
       <span>Article: <a href="https://www.flightaware.com/miserymap/" target="_blank" rel="noopener">FlightAware MiseryMap</a></span>
       <span>Data: <a href="https://www.flightaware.com/live/cancelled" target="_blank" rel="noopener">FlightAware cancelled flights</a></span>
     </div>
-    <div class="vtog"><span class="seg" role="group" aria-label="Page view"><a href="./?view=words" aria-current="page" id="go-w">Words</a><a href="visual/" id="go-v">Visual</a></span><span class="note"><b>Words</b> has detailed explanations. <b>Visual</b> is mostly charts and headlines.</span></div>
+    <div class="vtog"><span class="seg" role="group" aria-label="Page view"><a href="./?view=words" aria-current="page" id="go-w">Words</a><a href="visual/" id="go-v">Visual</a><a href="visual/?view=questions" id="go-q">Questions</a></span><span class="note"><b>Words</b> has detailed explanations. <b>Visual</b> is mostly charts and headlines. <b>Questions</b> tests what you remember.</span></div>
     <p class="disclaimer">Every figure on this page is computed from the four-sheet FlightAware file and was recomputed a second time with separately written code. FlightAware and the FAA are not affiliated with this page.</p>
   </div>
 
@@ -593,7 +593,7 @@ let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() 
 if (matchMedia("(prefers-color-scheme: dark)").addEventListener) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll);
 const io = "IntersectionObserver" in window ? new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting && !anim1) { play1(); io.disconnect(); } }); }, { threshold: .35 }) : null;
 if (io && !RM) io.observe(document.getElementById("card1")); else anim1 = true;
-document.getElementById("go-v").addEventListener("click",function(){try{localStorage.setItem("pug-view","visual")}catch(e){}});
+document.getElementById("go-v").addEventListener("click",function(){try{localStorage.setItem("pug-view","visual")}catch(e){}});document.getElementById("go-q").addEventListener("click",function(){try{localStorage.setItem("pug-view","visual")}catch(e){}});
 document.getElementById("go-w").addEventListener("click",function(){try{localStorage.setItem("pug-view","words")}catch(e){}});
 </script>
 <script src="../legend-filter.js?v=1"></script><script>addEventListener("load",function(){setTimeout(function(){LegendFilter.auto(".legend,.bb-legend,.wf-legend")},900)})</script>

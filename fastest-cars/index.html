@@ -179,7 +179,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
       <span>Article: <a href="https://www.rankred.com/fastest-cars-in-the-world/" target="_blank" rel="noopener">RankRed, 8 Fastest Cars in the World</a></span>
       <span>Data: <a href="https://www.rankred.com/fastest-cars-in-the-world/" target="_blank" rel="noopener">RankRed</a></span>
     </div>
-    <div class="vtog"><span class="seg" role="group" aria-label="Page view"><a href="./?view=words" aria-current="page" id="go-w">Words</a><a href="visual/" id="go-v">Visual</a></span><span class="note"><b>Words</b> has detailed explanations. <b>Visual</b> is mostly charts and headlines.</span></div>
+    <div class="vtog"><span class="seg" role="group" aria-label="Page view"><a href="./?view=words" aria-current="page" id="go-w">Words</a><a href="visual/" id="go-v">Visual</a><a href="visual/?view=questions" id="go-q">Questions</a></span><span class="note"><b>Words</b> has detailed explanations. <b>Visual</b> is mostly charts and headlines. <b>Questions</b> tests what you remember.</span></div>
     <p class="disclaimer">Every figure on this page is computed from the eight-row workbook and was recomputed a second time with separately written code. RankRed and the car makers are not affiliated with this page. Car photos come from Wikimedia Commons; credits sit under the chart.</p>
   </div>
 
@@ -522,6 +522,7 @@ let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(dra
 matchMedia("(prefers-color-scheme: dark)").addEventListener && matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => setTimeout(drawAll, 50));
 addEventListener("message", e => { if (e.data && e.data.type === "pug-replay") { if (document.documentElement.classList.contains('pug-embed')) { const k = ((location.search.match(/potd=([\w-]+)/) || [])[1] || "").replace(/^vm-/, ""); if (k === "cr-grid") play4(); else if (k === "cr-c1") play1(); else if (k === "cr-c2") play2(); else if (k === "cr-c3") play3(); } else play4(); } });
 $("go-v").addEventListener("click", () => { try { localStorage.setItem("pug-view", "visual"); } catch (e) {} });
+$("go-q").addEventListener("click", () => { try { localStorage.setItem("pug-view", "visual"); } catch (e) {} });
 $("go-w").addEventListener("click", () => { try { localStorage.setItem("pug-view", "words"); } catch (e) {} });
 </script>
 </body>
