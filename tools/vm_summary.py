@@ -2,6 +2,7 @@
 Edit SUM below, then run: python3 tools/vm_summary.py   (idempotent; safe to rerun after regenerating pages)"""
 import json,re,os
 SUM={
+"gpu-price-performance":"The pugs check 51 AI and graphics chips from 2008 to 2023 for speed per dollar: who set the records, how gaming cards compare with data center chips, what a bigger price buys, and what changes when the math switches to the kind AI uses.",
 "big-mac":"The pugs take $20 on a world tour and count how many Big Macs it buys in 54 places, then look at which burgers have vanished since April 2000, who is stingier than the United States, and what inflation changes.",
 "airline-grounding":"The pugs follow one week of U.S. flight cancellations and delays after a failure reported near Chicago: which days and airports took the hit, which airlines flinched, and whether the rest of the world noticed.",
 "bears-will-be-boys":"The pugs count the cast of children’s books: which animals appear most, how often the characters are boys or girls, whether luck alone explains the gap, how it changed by decade, and whether readers rate the books differently.",

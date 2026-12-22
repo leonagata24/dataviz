@@ -19,6 +19,7 @@ PAGES={
  "periodic-table-ai":("pt",[("money","#c-pt",C,6),("mom","#c-pt",C,6),("chase","#c-pt",C,6),("checks","#c-pt",C,6),("claim","#c-pt",C,6)]),
  "women-conductors":("wc",[(i,"#c-score",C,6) for i in "baton bench climb lifers running firsts".split()]+[("ladder","#c-ladder",C,6)]),
  "twelve-days-christmas":("xm",[("swans","#c-xm",C,6),("cost","#c-xm",C,6),("movers","#c-xm",C,6),("online","#c-xm",C,6),("flip","#c-xm",C,6),("return","#c-xm",C,6)]),
+  "gpu-price-performance":("gpu",[(i,"#c-gpu",C,6) for i in "flip records rack price".split()]),
   "living-planet-index":("lpi",[("drop","#c-lpi",C,6),("half","#c-lpi",C,6),("hurt","#c-lpi",C,6),("slow","#c-lpi",C,6),("sure","#c-lpi",C,6),("up","#c-lpi",C,6)]),
 
  "oil-production":("oil",[("baton","#c-oil",C,6),("sprint","#c-oil",C,6),("cliffs","#c-oil",C,6),("peak","#c-oil",C,6),("comeback","#c-oil",C,6)]),

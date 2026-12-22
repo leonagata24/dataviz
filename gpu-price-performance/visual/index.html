@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs Go Jacket Shopping · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  summary: "The pugs check 51 AI and graphics chips from 2008 to 2023 for speed per dollar: who set the records, how gaming cards compare with data center chips, what a bigger price buys, and what changes when the math switches to the kind AI uses.",
+  bg: {"img": "../bg-bw.webp?v=1", "pos": "center", "credit": "Photo: <a href=\"https://unsplash.com/@lealea_leaa?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText\" target=\"_blank\" rel=\"noopener\">Lea Øchel</a> on <a href=\"https://unsplash.com/photos/black-leather-zip-up-jacket-on-white-textile-nsRBbE6-YLs?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText\" target=\"_blank\" rel=\"noopener\">Unsplash</a>"},
+  spread: 1.4,
+  title: "The Pugs Go Jacket Shopping",
+  eyebrow: "MakeoverMonday 2026 · Week 21",
+  nodes: [{"id": "flip", "key": "vm-gpu-flip", "short": "AI math", "title": "The RTX 4090 still beats the H100 on AI math, by 7 times instead of 26", "sub": "Tensor FP16 per dollar for the 14 chips that have a rating.", "src": "Source: Epoch AI via Our World in Data; MakeoverMonday 2026 Week 21. Data to December 2023."}, {"id": "records", "key": "vm-gpu-records", "short": "Records", "title": "Every speed-per-dollar record belongs to a gaming card", "sub": "The best value rose 87 times from 2008 to 2022, on plain FP32 math.", "src": "Source: Epoch AI via Our World in Data; MakeoverMonday 2026 Week 21. Data to December 2023."}, {"id": "rack", "key": "vm-gpu-rack", "short": "Who is typical", "title": "The typical gaming card gives 8 times the value of a data center chip", "sub": "Medians on plain FP32 math; the groups come from different years.", "src": "Source: Epoch AI via Our World in Data; MakeoverMonday 2026 Week 21. Data to December 2023."}, {"id": "price", "key": "vm-gpu-price", "short": "Bigger price", "title": "A bigger price tag did not mean more speed per dollar", "sub": "Data center chips cost more at launch and gave less FP32 speed per dollar.", "src": "Source: Epoch AI via Our World in Data; MakeoverMonday 2026 Week 21. Data to December 2023."}],
+  edges: [["flip", "rack", 0.8, "does the math change the gap"], ["rack", "price", 0.7, "cost against value"], ["records", "rack", 0.5, "best against typical"], ["price", "records", 0.3, "cheap record holders"]]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../questions.js?v=8"></script><script src="../../visual-map.js?v=28"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>

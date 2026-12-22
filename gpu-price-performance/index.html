@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KF22G6CD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs Go Jacket Shopping: GPU speed per dollar · MakeoverMonday Week 21</title>
+<meta name="description" content="MakeoverMonday 2026 Week 21: 51 AI and graphics chips, 2008 to 2023. On plain FP32 math gaming cards give the most speed per dollar; switch to tensor math and data center chips climb. With a full data quality audit.">
+<script src="../visual-toggle.js?v=3"></script><script src="../embed.js?v=35"></script>
+<script defer src="../analytics.js"></script>
+<script defer src="../stat-info.js?v=2"></script>
+<script defer src="../feedback.js?v=2"></script>
+<link rel="stylesheet" href="../pug-header.css">
+<style>
+:root{color-scheme:light;--disp:"Sora",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+--fg:#171614;--muted:#5d5952;--second:#36332e;--bg:#efeeeb;--panel:#fbfaf8;--line:#d6d3cc;--or:#a9410a;--gr:#0a6b47;--ok:#0a6b47;--warn:#855700;--bad:#a3380c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--fg:#f1efea;--muted:#aaa69e;--second:#d5d2cb;--bg:#0b0b0b;--panel:#171716;--line:#34332f;--or:#ff9a4d;--gr:#63d28a;--ok:#8be0a8;--warn:#e7a93a;--bad:#ffb070}}
+:root[data-theme="dark"]{color-scheme:dark;--fg:#f1efea;--muted:#aaa69e;--second:#d5d2cb;--bg:#0b0b0b;--panel:#171716;--line:#34332f;--or:#ff9a4d;--gr:#63d28a;--ok:#8be0a8;--warn:#e7a93a;--bad:#ffb070}
+[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--disp);font-size:14.5px;line-height:1.55}
+b,strong{font-weight:600}a{color:inherit}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.top{padding-top:16px;display:grid;gap:10px}.credits{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;align-items:center}
+.disclaimer{margin:0;font-size:12.5px;color:var(--muted)}
+.zip{height:12px;background:repeating-linear-gradient(90deg,#b9bcc0 0 4px,transparent 4px 9px) 0 0/100% 5px no-repeat,repeating-linear-gradient(90deg,transparent 0 4px,#8d9196 4px 9px) 0 6px/100% 5px no-repeat}
+.hero{margin-top:14px;border-radius:22px;overflow:hidden;background:#121211;color:#f4f2ee;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);position:relative;border:1px solid #34332f}
+.hero-t{padding:clamp(20px,3.4vw,42px);padding-bottom:84px;display:grid;gap:12px;align-content:center}
+.ph-w{position:relative;min-height:380px}.ph-w img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 45%}
+.eyebrow{font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin:0;color:#ffad6b}
+.title{font-weight:700;font-size:clamp(1.8rem,3.1vw,2.5rem);line-height:1.06;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.lede{margin:0;font-size:14.5px;color:#dedbd4}
+.hero .badge{position:absolute;left:16px;bottom:16px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#c3c6ca 45%,#7c8085);border:2px solid #d8dadd;display:grid;place-items:center}
+.hero .badge img{width:38px;display:block}
+.hero .credit{position:absolute;right:10px;bottom:10px;margin:0;font:500 10.5px var(--mono);background:rgba(10,10,10,.82);color:#f4f2ee;padding:2px 9px;border-radius:99px;max-width:calc(100% - 20px)}
+@media (max-width:760px){.hero{display:block}.hero-t{padding:18px 18px 18px}.ph-w{min-height:0;height:330px}.ph-w img{object-position:40% 40%}.hero .badge{bottom:auto;left:auto;right:12px;top:auto;margin-top:-108px}}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-block:18px 56px}
+.card{background:#151515;color:#f1efea;border:1px solid #34332f;border-radius:18px;padding:clamp(10px,1.4vw,18px);position:relative;--muted:#b3afa6;--fg:#f1efea}
+.pt-head h2{margin:0;font-weight:700;font-size:clamp(1.1rem,1.9vw,1.35rem);line-height:1.2;letter-spacing:-.03em;text-wrap:balance}
+.pt-q,.ctl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px;align-items:center}
+.lbl{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#b3afa6;margin-right:2px}
+.chip{font:600 11.5px/1.2 var(--disp);color:#f1efea;background:#262624;border:0;border-radius:99px;padding:7px 11px;min-height:32px;cursor:pointer}
+.chip[aria-pressed="true"]{background:#e9e7e2;color:#151515}
+.chip:focus-visible,.lg:focus-visible,.dot:focus-visible{outline:3px solid #e7a93a;outline-offset:1px}
+.pt-note{margin:0 0 6px;padding:6px 12px;border-radius:10px;background:#222220;font-size:12.5px;line-height:1.45;min-height:3.4em;border-left:4px solid #c2410c}
+.leg{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:12px;margin:0}
+.lg{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:5px 7px;border-radius:6px;min-height:30px}
+.lg[aria-pressed="true"]{background:#33322f}
+.lg svg{width:13px;height:13px}
+#plot svg{display:block;width:100%;overflow:visible;touch-action:manipulation}
+#plot text{font-family:var(--mono);font-size:10.5px;fill:#b3afa6}
+#plot text.lab{fill:#f1efea;font-weight:600;paint-order:stroke;stroke:#151515;stroke-width:3px}
+#plot text.ax{fill:#d5d2cb;font-size:11px}
+.dot{cursor:pointer}
+.detail{margin:6px 0 0;font-size:12.5px;min-height:3.2em;background:#222220;border-radius:10px;padding:7px 12px}
+.foot-r{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-top:6px}
+.cap{font-size:10.5px;line-height:1.4;color:#b3afa6;margin:0}.replay{flex:none}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.sec h2{margin:0;font-size:clamp(1.15rem,2.4vw,1.5rem);line-height:1.2;letter-spacing:-.02em}.sec p{margin:0}
+.cav{margin:0;padding-left:1.1rem;display:grid;gap:8px}
+.tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;max-height:520px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:680px}th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--second)}tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);text-align:right;white-space:nowrap}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.v{font:600 11px var(--mono);padding:2px 7px;border-radius:6px;white-space:nowrap;border:1.5px solid currentColor}.v.ok{color:var(--ok)}.v.warn{color:var(--warn)}.v.bad{color:var(--bad)}
+.pug-note{display:flex;gap:14px;align-items:center;border:1px dashed var(--or);border-radius:16px;padding:14px 18px;background:var(--panel)}.pug-note img{width:52px}.pug-note p{margin:0}
+.foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;font-size:12px;color:var(--muted)}
+</style>
+<script src="../words-jump.js?v=5"></script>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+ <div class="credits pug-hdr">
+  <a class="home pug-home" href="https://leonagata24.github.io/dataviz/">The Pugs’ Data Viz Studies</a>
+  <span class="pug-ai">Pugs do use AI assistants for science.</span>
+  <span><b>MakeoverMonday 2026 · Week 21</b></span>
+  <span>Project: <a href="https://makeovermonday.vercel.app/dataset/gpu-computational-performance-per-dollar" target="_blank" rel="noopener">MakeoverMonday</a></span>
+  <span>Article: <a href="https://ourworldindata.org/grapher/gpu-price-performance" target="_blank" rel="noopener">Our World in Data: GPU computational performance per dollar</a></span>
+  <span>Data: <a href="https://ourworldindata.org/grapher/gpu-price-performance" target="_blank" rel="noopener">Epoch AI via Our World in Data, 2008 to 2023</a></span>
+ </div>
+ <p class="disclaimer"><b>Old data:</b> the newest chip in this file is from December 2023, three years ago. See the <a href="#audit">audit at the bottom</a>.</p>
+</div>
+<header class="hero">
+ <div class="hero-t">
+  <p class="eyebrow">51 chips · 2008 to 2023 · one jacket</p>
+  <h1 class="title">The pugs go jacket shopping: which chip gives the most bark per buck?</h1>
+  <p class="lede">On plain math a <b>$1,599 gaming card</b> gives <b>26 times</b> the speed per dollar of a data center H100. Switch to AI math and the gap shrinks to <b>7 times</b>.</p>
+ </div>
+ <div class="ph-w">
+  <img src="hero.jpg" width="1800" height="1509" alt="A black biker-style leather jacket with silver snaps and zippers, on a hanger on white linen" fetchpriority="high">
+  <p class="credit">Photo: <a href="https://unsplash.com/@lealea_leaa?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Lea Øchel</a> on <a href="https://unsplash.com/photos/black-leather-zip-up-jacket-on-white-textile-nsRBbE6-YLs?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a></p>
+ </div>
+ <span class="badge" aria-hidden="true"><img src="../pug-head.png" alt=""></span>
+</header>
+<main>
+<div class="zip" aria-hidden="true"></div>
+<section class="card" id="c-gpu" aria-labelledby="gpu-h">
+ <div class="pt-head"><h2 id="gpu-h">Gaming cards look like the bargain, until the chips switch to AI math</h2></div>
+ <div class="pt-q" id="chips" role="group" aria-label="Pug questions"><span class="lbl">Ask pugs</span></div>
+ <p class="pt-note" id="note" role="status" aria-live="polite"></p>
+ <div class="ctl" id="mode" role="group" aria-label="Kind of math"><span class="lbl">Math</span><button type="button" class="chip" data-t="0">Plain (FP32, the file)</button><button type="button" class="chip" data-t="1">AI (tensor FP16)</button></div>
+ <div class="leg" id="leg"></div>
+ <div id="plot"></div>
+ <p class="detail" id="detail" aria-live="polite"></p>
+ <div class="foot-r"><p class="cap chart-src">Data from 2008 to 2023 (old: newest chip is December 2023). Source: Epoch AI via Our World in Data; tensor FP16 and launch prices from Epoch AI’s hardware file. Peak rated speed per launch price in 2024 US$. Log scales.</p><button type="button" class="chip replay" id="replay">Replay</button></div>
+</section>
+<section class="sec">
+ <details><summary>All 51 chips as a table</summary><div class="tbl-wrap"><table><thead><tr><th>Chip</th><th>Released</th><th>Type</th><th>Launch price, US$</th><th>FP32: billion FLOP/s per 2024 $</th><th>Tensor FP16: same unit</th></tr></thead><tbody id="all-rows"></tbody></table></div></details>
+</section>
+<section class="sec" id="caveats">
+ <h2>What this price tag cannot say</h2>
+ <ul class="cav">
+  <li><b>Speed is not the whole chip.</b> Memory size, links between chips, power and the server around the chip are all left out. A data center buys those too.</li>
+  <li><b>Rated, not raced.</b> These are peak figures from spec sheets, not timed AI jobs.</li>
+  <li><b>Tensor math is not identical everywhere.</b> Makers build and rate these units differently, so treat cross-brand gaps as rough.</li>
+  <li><b>Not a shopping list.</b> Launch prices are not today’s prices, and these are not all the chips ever sold.</li>
+  <li><b>Chip types are the pugs’ sorting.</b> Gaming includes the TITAN cards; workstation is Quadro and RTX A or Ada; the rest count as data center.</li>
+ </ul>
+</section>
+<section class="sec" id="audit">
+ <h2>Data quality audit: can the pugs trust the price tags?</h2>
+ <p><b>The arithmetic, yes. The meaning needs care.</b> All 51 values in the file can be rebuilt from Epoch AI’s hardware data.</p>
+ <div class="tbl-wrap"><table><thead><tr><th>Check</th><th>Result</th><th>What was found</th><th>What was done</th></tr></thead><tbody id="audit-rows"></tbody></table></div>
+</section>
+<div class="pug-note"><img src="../pug-head.png" alt=""><p>The pugs would buy the gaming card, then discover they also wanted to train a very large model about squirrels.</p></div>
+<footer class="foot"><span>Source: <a href="https://epoch.ai/data/machine-learning-hardware" target="_blank" rel="noopener">Epoch AI</a> via <a href="https://ourworldindata.org/grapher/gpu-price-performance" target="_blank" rel="noopener">Our World in Data</a>, for MakeoverMonday 2026 Week 21.</span><span>Pug art by the daughter of the human we own.</span></footer>
+</main>
+</div>
+<script>
+(function(){
+"use strict";
+const RAW=[{"e":"NVIDIA GeForce GTX 280","day":"2008-06-16","v":657610993,"price":649.0,"fp32":0.6221,"t16":null,"real":946.0},{"e":"NVIDIA GeForce GTX 580","day":"2010-11-09","v":2201949860,"price":499.0,"fp32":1.581,"t16":null,"real":718.0},{"e":"NVIDIA Tesla K20X","day":"2012-11-12","v":374084989,"price":7699.0,"fp32":3.935,"t16":null,"real":10519.0},{"e":"NVIDIA Tesla K20c","day":"2012-11-12","v":805307709,"price":3199.0,"fp32":3.52,"t16":null,"real":4371.0},{"e":"NVIDIA GeForce GTX TITAN","day":"2013-02-19","v":3501115241,"price":999.0,"fp32":4.709,"t16":null,"real":1345.0},{"e":"NVIDIA Quadro K4000","day":"2013-03-01","v":727911059,"price":1269.0,"fp32":1.244,"t16":null,"real":1709.0},{"e":"NVIDIA GeForce GTX 780","day":"2013-05-23","v":4755148741,"price":649.0,"fp32":4.156,"t16":null,"real":874.0},{"e":"NVIDIA Quadro K6000","day":"2013-07-23","v":732863187,"price":5265.0,"fp32":5.196,"t16":null,"real":7090.0},{"e":"NVIDIA Tesla K40t","day":"2013-11-22","v":486736760,"price":7699.0,"fp32":5.046,"t16":null,"real":10367.0},{"e":"NVIDIA Tesla K40s","day":"2013-11-22","v":486736760,"price":7699.0,"fp32":5.046,"t16":null,"real":10367.0},{"e":"NVIDIA GeForce GTX Titan Black","day":"2014-02-18","v":4263595166,"price":999.0,"fp32":5.645,"t16":null,"real":1324.0},{"e":"NVIDIA GeForce GTX 980","day":"2014-09-19","v":6851444291,"price":549.0,"fp32":4.981,"t16":null,"real":727.0},{"e":"NVIDIA Tesla K80","day":"2014-11-17","v":1226566037,"price":5000.0,"fp32":8.126,"t16":null,"real":6625.0},{"e":"NVIDIA GeForce GTX TITAN X","day":"2015-03-17","v":5061270801,"price":999.0,"fp32":6.691,"t16":null,"real":1322.0},{"e":"NVIDIA M40","day":"2015-11-10","v":478029666,"price":10799.0,"fp32":6.832,"t16":null,"real":14292.0},{"e":"NVIDIA P100","day":"2016-04-05","v":1248489730,"price":5699.0,"fp32":9.3,"t16":null,"real":7449.0},{"e":"NVIDIA GeForce GTX 1080","day":"2016-05-27","v":11332056194,"price":599.0,"fp32":8.873,"t16":null,"real":783.0},{"e":"NVIDIA P40","day":"2016-09-13","v":1578735400,"price":5699.0,"fp32":11.76,"t16":null,"real":7449.0},{"e":"NVIDIA Quadro P6000","day":"2016-10-01","v":1610763933,"price":5999.0,"fp32":12.63,"t16":null,"real":7841.0},{"e":"NVIDIA Quadro P5000","day":"2016-10-01","v":2716778934,"price":2499.0,"fp32":8.873,"t16":null,"real":3266.0},{"e":"NVIDIA Quadro P4000","day":"2017-02-06","v":5085330776,"price":815.0,"fp32":5.304,"t16":null,"real":1043.0},{"e":"NVIDIA Quadro P600","day":"2017-02-07","v":5245614035,"price":178.0,"fp32":1.196,"t16":null,"real":228.0},{"e":"NVIDIA GeForce GTX 1080 Ti","day":"2017-03-10","v":12670391061,"price":699.0,"fp32":11.34,"t16":null,"real":895.0},{"e":"NVIDIA TITAN Xp","day":"2017-04-06","v":7920469361,"price":1199.0,"fp32":12.15,"t16":null,"real":1534.0},{"e":"NVIDIA Tesla V100 PCIe 16 GB","day":"2017-06-21","v":1035392393,"price":10664.0,"fp32":14.13,"t16":112.0,"real":13647.0},{"e":"NVIDIA Tesla V100 SXM2","day":"2017-07-01","v":1064755045,"price":11500.0,"fp32":15.67,"t16":125.0,"real":14717.0},{"e":"NVIDIA Titan V","day":"2017-12-01","v":3882230328,"price":2999.0,"fp32":14.9,"t16":null,"real":3838.0},{"e":"NVIDIA Tesla V100 PCIe 32 GB","day":"2018-03-27","v":987145452,"price":11458.0,"fp32":14.13,"t16":112.0,"real":14314.0},{"e":"NVIDIA Tesla V100 SXM2 32 GB","day":"2018-03-27","v":1094732429,"price":11458.0,"fp32":15.67,"t16":125.0,"real":14314.0},{"e":"NVIDIA Quadro RTX 5000","day":"2018-08-13","v":3880960668,"price":2300.0,"fp32":11.15,"t16":null,"real":2873.0},{"e":"NVIDIA Quadro RTX 6000","day":"2018-08-13","v":2072426937,"price":6300.0,"fp32":16.31,"t16":null,"real":7870.0},{"e":"NVIDIA GeForce RTX 2080 Ti 11GB","day":"2018-09-20","v":10777243589,"price":999.0,"fp32":13.45,"t16":113.8,"real":1248.0},{"e":"NVIDIA Quadro RTX 4000","day":"2018-11-13","v":6339269813,"price":899.0,"fp32":7.119,"t16":null,"real":1123.0},{"e":"NVIDIA A100 SXM4 40 GB","day":"2020-05-14","v":1071998239,"price":15000.0,"fp32":19.49,"t16":312.0,"real":18181.0},{"e":"NVIDIA GeForce RTX 3080","day":"2020-09-01","v":35147579693,"price":699.0,"fp32":29.77,"t16":null,"real":847.0},{"e":"NVIDIA GeForce RTX 3090","day":"2020-09-01","v":19581728123,"price":1499.0,"fp32":35.58,"t16":null,"real":1817.0},{"e":"NVIDIA RTX A6000","day":"2020-10-05","v":6867790594,"price":4649.0,"fp32":38.7,"t16":null,"real":5635.0},{"e":"NVIDIA A10 PCIe","day":"2021-04-12","v":9639000308,"price":2800.0,"fp32":31.24,"t16":null,"real":3241.0},{"e":"NVIDIA RTX A5000","day":"2021-04-12","v":10660268714,"price":2250.0,"fp32":27.77,"t16":null,"real":2605.0},{"e":"NVIDIA RTX A4000","day":"2021-04-12","v":16554404145,"price":1000.0,"fp32":19.17,"t16":null,"real":1158.0},{"e":"AMD Radeon Instinct MI250X","day":"2021-11-08","v":2851781246,"price":14500.0,"fp32":47.87,"t16":383.0,"real":16786.0},{"e":"Huawei Ascend 910B","day":"2022-03-17","v":5203432050,"price":16854.0,"fp32":94.0,"t16":376.0,"real":18065.0},{"e":"NVIDIA GeForce RTX 3090 Ti","day":"2022-03-29","v":18665422305,"price":1999.0,"fp32":40.0,"t16":160.0,"real":2143.0},{"e":"NVIDIA GeForce RTX 4080","day":"2022-09-20","v":37929961089,"price":1199.0,"fp32":48.74,"t16":null,"real":1285.0},{"e":"NVIDIA GeForce RTX 4090","day":"2022-09-20","v":48191365227,"price":1599.0,"fp32":82.6,"t16":330.0,"real":1714.0},{"e":"NVIDIA H100 SXM5 80GB","day":"2022-09-20","v":1857837012,"price":33600.0,"fp32":66.91,"t16":989.5,"real":36015.0},{"e":"AMD Radeon RX 7900 XTX","day":"2022-11-03","v":57348272642,"price":999.0,"fp32":61.42,"t16":null,"real":1071.0},{"e":"NVIDIA RTX 6000 Ada Generation","day":"2022-12-03","v":12494511525,"price":6799.0,"fp32":91.06,"t16":null,"real":7288.0},{"e":"NVIDIA L20 PCle","day":"2023-09-16","v":13409399005,"price":4299.0,"fp32":59.35,"t16":119.5,"real":4426.0},{"e":"NVIDIA HGX H20","day":"2023-11-09","v":3561599481,"price":12000.0,"fp32":44.0,"t16":148.0,"real":12354.0},{"e":"AMD Instinct MI300X","day":"2023-12-06","v":10581530889,"price":15000.0,"fp32":163.4,"t16":1307.4,"real":15442.0}];
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
+const type=e=>/^(NVIDIA GeForce|AMD Radeon RX|NVIDIA TITAN|NVIDIA Titan)/.test(e)?"g":/^NVIDIA (Quadro|RTX)/.test(e)?"w":"d";
+const C={g:{n:"Gaming",c:"#44b866"},w:{n:"Workstation",c:"#0a7d52"},d:{n:"Data center",c:"#c2410c"}};
+const D=RAW.map((r,i)=>{const t=Date.parse(r.day);return{i,name:r.e.replace("PCle","PCIe"),short:r.e.replace(/^(NVIDIA |AMD |Huawei )/,"").replace(/^GeForce |^Radeon (Instinct )?|^Instinct /,"").replace(/ (SXM5? ?|PCIe )?\d+ ?GB$/,"").replace(/ (SXM4|SXM5|PCIe|PCle|SXM2)$/,""),
+ date:r.day.slice(0,10),yr:2000+(t-Date.UTC(2000,0,1))/31557600000,type:type(r.e),v:r.v/1e9,price:r.price,real:r.real,fp32:r.fp32,v16:r.t16?r.t16*1e12/r.real/1e9:null,t16:r.t16}});
+const med=a=>{a=a.slice().sort((x,y)=>x-y);const n=a.length;return n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2};
+const MED={};for(const k in C)MED[k]={v:med(D.filter(d=>d.type===k).map(d=>d.v)),p:med(D.filter(d=>d.type===k).map(d=>d.real))};
+const REC=[];D.slice().sort((a,b)=>a.yr-b.yr).forEach(d=>{if(!REC.length||d.v>REC[REC.length-1].v)REC.push(d)});
+const money=v=>"$"+Math.round(v).toLocaleString("en-US");
+const num=v=>v>=100?Math.round(v).toString():v>=10?v.toFixed(0):v.toFixed(1);
+const by=s=>D.find(d=>d.name===s);
+const H=by("NVIDIA H100 SXM5 80GB"),R=by("NVIDIA GeForce RTX 4090");
+const LENS=[
+ {id:"flip",q:"What if it’s AI work?",note:"<b>The zipper goes up.</b> Fourteen chips also have a tensor FP16 rating, the faster math used in AI. The H100 climbs 15 times, the RTX 4090 4 times. The 4090 still leads, but by 7 times over the H100, not 26."},
+ {id:"records",q:"Who set the records?",note:"<b>Every record is a gaming card.</b> From the GTX 280 in 2008 to the RX 7900 XTX in 2022, the best plain-math value rose 87 times."},
+ {id:"rack",q:"Gaming or data center?",note:`<b>Typical value differs 8 times.</b> Median billions per dollar: gaming ${num(MED.g.v)}, workstation ${num(MED.w.v)}, data center ${num(MED.d.v)}. Plain math only, and the three groups come from different years.`},
+ {id:"price",q:"Does a bigger price buy more?",note:`<b>Not per dollar, on plain math.</b> The median data center chip cost ${money(MED.d.p)} at launch and the median gaming card ${money(MED.g.p)} (2024 dollars), yet the gaming card delivered more for each dollar.`}];
+let lens="flip",tmode=1,filt=null,sel=null,prog=1,raf=0,hasRun=false;
+const q=location.search.match(/[?&]potd=vm-gpu-(\w+)/);if(q&&LENS.some(l=>l.id===q[1]))lens=q[1];
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const shape=(k,r)=>k==="g"?{t:"circle",a:{r}}:k==="w"?{t:"rect",a:{x:-r*.9,y:-r*.9,width:r*1.8,height:r*1.8,rx:1}}:{t:"path",a:{d:`M0 ${-r*1.3}L${r*1.3} 0L0 ${r*1.3}L${-r*1.3} 0Z`}};
+let nodes=[],zips=[],labs,geo;
+function build(){
+ const box=$("plot"),W=Math.max(280,box.clientWidth),narrow=W<600;
+ const Hh=narrow?430:Math.round(Math.max(380,Math.min(500,innerHeight-330)));
+ const m={l:44,r:narrow?8:20,t:28,b:40};
+ box.textContent="";
+ const s=el("svg",{viewBox:`0 0 ${W} ${Hh}`,height:Hh,role:"group","aria-label":"Speed per dollar for 51 chips. Tap a mark for details; the full table is below."},box);
+ const L=v=>Math.log10(v),Y0=L(.3),Y1=L(300);
+ const y=v=>Hh-m.b-(L(v)-Y0)/(Y1-Y0)*(Hh-m.t-m.b);
+ const isP=lens==="price";
+ const x=isP?d=>m.l+(L(d.real)-L(150))/(L(50000)-L(150))*(W-m.l-m.r):d=>m.l+(d.yr-2008)/16.3*(W-m.l-m.r);
+ [.3,1,3,10,30,100,300].forEach(v=>{el("line",{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:"#34332f"},s);el("text",{x:m.l-6,y:y(v)+3.5,"text-anchor":"end"},s).textContent=v});
+ el("text",{x:0,y:12,class:"ax"},s).textContent=narrow?"Billion FLOP/s per 2024 $ (log)":"Speed per dollar: billion FLOP/s per 2024 US$ (log scale)";
+ const ticks=isP?[[200,"$200"],[1000,"$1k"],[5000,"$5k"],[20000,"$20k"],[50000,"$50k"]]:[2008,2011,2014,2017,2020,2023].map(v=>[v,v]);
+ ticks.forEach(t=>el("text",{x:isP?x({real:t[0]}):x({yr:t[0]+.01}),y:Hh-m.b+16,"text-anchor":t[0]===50000?"end":"middle"},s).textContent=t[1]);
+ el("text",{x:(m.l+W-m.r)/2,y:Hh-4,"text-anchor":"middle",class:"ax"},s).textContent=isP?"Launch price, 2024 US$ (log scale)":"Release date";
+ const under=el("g",{},s);
+ if(lens==="records"){let p="";REC.forEach((d,i)=>{p+=i?`H${x(d)}V${y(d.v)}`:`M${x(d)} ${y(d.v)}`});el("path",{d:p+`H${W-m.r}`,fill:"none",stroke:"#e9e7e2","stroke-width":1.5},under)}
+ if(lens==="rack")for(const k in C){if(filt&&filt!==k)continue;el("line",{x1:m.l,x2:W-m.r,y1:y(MED[k].v),y2:y(MED[k].v),stroke:C[k].c,"stroke-width":2,"stroke-dasharray":k==="g"?"":k==="w"?"2 4":"8 5"},under);
+   el("text",{x:m.l+4,y:y(MED[k].v)-5,class:"lab"},under).textContent=`${C[k].n} median ${num(MED[k].v)}`}
+ zips=[];nodes=[];
+ D.forEach(d=>{const inF=lens==="flip"&&d.v16;if(inF)zips.push([el("line",{stroke:"#c3c6ca","stroke-width":2,"stroke-dasharray":"2 3"},under),d]);
+  const g=el("g",{class:"dot",tabindex:0,role:"button","aria-label":`${d.name}, ${d.date}, ${num(d.v)} billion per dollar`},s);
+  const sh=shape(d.type,narrow?4:5);el(sh.t,Object.assign({fill:C[d.type].c},sh.a),g);
+  el("circle",{r:narrow?9:11,fill:"transparent"},g);
+  g.addEventListener("click",()=>{sel=sel===d.i?null:d.i;paint();detail()});
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();sel=sel===d.i?null:d.i;paint();detail()}});
+  g.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")detail(d.i)});g.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")detail()});
+  nodes.push([g,d])});
+ labs=el("g",{},s);geo={x,y,W,Hh,m,narrow};paint();
+}
+const pos=d=>{const {x,y}=geo;let v=d.v;if(lens==="flip"&&d.v16&&tmode!=null){v=Math.pow(10,Math.log10(d.v)+(Math.log10(d.v16)-Math.log10(d.v))*prog)}return[x(d),y(v),v]};
+function paint(){
+ nodes.forEach(([g,d])=>{const p=pos(d);g.setAttribute("transform",`translate(${p[0]} ${p[1]})`);
+  let o=1;if(lens==="flip"&&!d.v16)o=.18;if(lens==="records"&&!REC.includes(d))o=.25;if(filt&&d.type!==filt)o=.1;if(sel===d.i)o=1;g.setAttribute("opacity",o)});
+ zips.forEach(([l,d])=>{const p=pos(d);l.setAttribute("x1",p[0]);l.setAttribute("x2",p[0]);l.setAttribute("y1",geo.y(d.v));l.setAttribute("y2",p[1]);l.setAttribute("opacity",filt&&d.type!==filt?.05:.6)});
+ label();
+}
+function label(){
+ labs.textContent="";const n=geo.narrow;
+ let want={flip:["NVIDIA GeForce RTX 4090","NVIDIA H100 SXM5 80GB","AMD Instinct MI300X","NVIDIA A100 SXM4 40 GB","NVIDIA GeForce RTX 2080 Ti 11GB","Huawei Ascend 910B"],
+  records:["AMD Radeon RX 7900 XTX","NVIDIA GeForce GTX 280","NVIDIA GeForce RTX 3080","NVIDIA GeForce GTX 1080","NVIDIA GeForce GTX 580","NVIDIA GeForce GTX 980"],
+  rack:[],price:["AMD Radeon RX 7900 XTX","NVIDIA H100 SXM5 80GB","NVIDIA GeForce GTX 280","NVIDIA Quadro P600","NVIDIA M40"]}[lens].map(by);
+ if(sel!=null)want=[D[sel],...want.filter(d=>d!==D[sel])];
+ const placed=nodes.filter(([g])=>+g.getAttribute("opacity")>.5).map(([g,d])=>{const p=pos(d);return[p[0]-6,p[1]-6,p[0]+6,p[1]+6]});
+ want.forEach(d=>{if(filt&&d.type!==filt&&sel!==d.i)return;const p=pos(d),t=el("text",{class:"lab"},labs);t.textContent=d.short+(n?"":" · "+num(p[2]));
+  const w=t.getComputedTextLength()||t.textContent.length*6.4,opts=[[9,4],[-9-w,4],[-w/2,-10],[-w/2,19],[9,-8],[-9-w,-8],[9,16],[-9-w,16],[-w/2,-22],[-w/2,31]];
+  for(const o of (lens==="records"&&sel==null?[[-9-w,-7],[-w/2,-12],[-9-w,-18],...opts]:opts)){const a=p[0]+o[0],b=p[1]+o[1],r=[a-1,b-9,a+w+1,b+3];
+   if(r[0]<geo.m.l||r[2]>geo.W-1||r[1]<16||r[3]>geo.Hh-geo.m.b)continue;
+   if(placed.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]))continue;
+   t.setAttribute("x",a);t.setAttribute("y",b);placed.push(r);return}
+  t.remove()});
+}
+function detail(h){
+ const i=h!=null?h:sel;
+ $("detail").innerHTML=i==null?"Tap or hover a mark for the chip’s price tag.":(d=>`<b>${d.name}</b> (${C[d.type].n.toLowerCase()}, ${d.date}): launched at ${money(d.price)}, ${money(d.real)} in 2024 dollars. Plain FP32: <b>${num(d.v)}</b> billion per dollar.${d.v16?` Tensor FP16: <b>${num(d.v16)}</b>.`:" No tensor FP16 figure in Epoch’s file."}`)(D[i]);
+}
+function run(){
+ cancelAnimationFrame(raf);
+ if(lens!=="flip"){prog=0;paint();return}
+ const from=prog,to=tmode;if(still){prog=to;paint();return}
+ const t0=performance.now();
+ const step=now=>{const k=Math.min(1,(now-t0)/1600),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;prog=from+(to-from)*e;paint();if(k<1)raf=requestAnimationFrame(step)};
+ raf=requestAnimationFrame(step);
+}
+function ui(){
+ $("chips").querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.id===lens)));
+ $("mode").hidden=lens!=="flip";$("replay").hidden=lens!=="flip";
+ $("mode").querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.t===tmode)));
+ $("leg").querySelectorAll(".lg").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===filt)));
+ $("note").innerHTML=LENS.find(l=>l.id===lens).note;detail();
+}
+function setLens(id){cancelAnimationFrame(raf);lens=id;sel=null;filt=null;tmode=1;prog=0;ui();build();if(id==="flip")run()}
+LENS.forEach(l=>{const b=document.createElement("button");b.type="button";b.className="chip";b.dataset.id=l.id;b.textContent=l.q;b.onclick=()=>setLens(l.id);$("chips").appendChild(b)});
+$("mode").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{tmode=+b.dataset.t;ui();run()});
+$("replay").onclick=()=>{tmode=1;prog=0;ui();run()};
+for(const k in C){const b=document.createElement("button");b.type="button";b.className="lg";b.dataset.k=k;const sh=shape(k,4.5);
+ b.innerHTML=`<svg viewBox="-7 -7 14 14" aria-hidden="true"></svg>${C[k].n}`;el(sh.t,Object.assign({fill:C[k].c},sh.a),b.firstChild);
+ b.onclick=()=>{filt=filt===k?null:k;ui();build()};$("leg").appendChild(b)}
+$("all-rows").innerHTML=D.slice().sort((a,b)=>b.v-a.v).map(d=>`<tr><td>${d.name}</td><td>${d.date}</td><td>${C[d.type].n}</td><td class="n">${money(d.price)}</td><td class="n">${d.v.toFixed(2)}</td><td class="n">${d.v16?d.v16.toFixed(1):"not listed"}</td></tr>`).join("");
+const ep='<a href="https://epoch.ai/data/machine-learning-hardware" target="_blank" rel="noopener">Epoch’s hardware data</a>';
+const AUDIT=[
+["Rebuild from source","ok","Pass",`All 51 values equal FP32 peak speed divided by launch price in 2024 dollars, using ${ep}. The inflation factor is consistent for every chip released in the same year.`,"Values used as they are."],
+["What is measured","bad","Narrow","Only FP32. AI work mostly uses tensor cores: the H100 is rated 67 trillion FLOP/s in FP32 and about 989 in tensor FP16 (<a href=\"https://www.nvidia.com/en-us/data-center/h100/\" target=\"_blank\" rel=\"noopener\">NVIDIA</a>).","Shown both ways where possible."],
+["Rated vs. measured","warn","Care","The source page mentions AI benchmark tests, but the values match spec-sheet peak ratings.","Called rated speed."],
+["Prices","warn","Mixed","Launch prices without bulk discounts. The H100 has no official price; Epoch uses an analyst-reported $33,600. H20 and L20 prices come from a reseller listing.","Treated as approximate."],
+["Age","warn","Old","Newest chip: December 6, 2023. Newer chips are missing.","Labeled on the page and chart."],
+["Tensor coverage","warn","Gap","Epoch lists tensor FP16 for only 14 of the 51. A blank does not mean a chip has none.","Only those 14 move."],
+["Twins","warn","Repeat","Tesla K40s and K40t have identical values, and V100 appears in four versions.","Kept; they are separate rows at source."],
+["Coverage","warn","Selective","Only chips used to train notable AI models or built for machine learning: 47 NVIDIA, 3 AMD, 1 Huawei.","No brand comparisons."]];
+$("audit-rows").innerHTML=AUDIT.map(a=>`<tr><td>${a[0]}</td><td><span class="v ${a[1]}">${a[2]}</span></td><td>${a[3]}</td><td>${a[4]}</td></tr>`).join("");
+ui();prog=0;build();
+let w=$("plot").clientWidth;addEventListener("resize",()=>{const n=$("plot").clientWidth;if(n!==w){w=n;build()}});
+if(document.fonts)document.fonts.ready.then(label);
+const go=()=>{if(!hasRun){hasRun=true;if(lens==="flip")run()}};
+if(window.PUG_EMBED||!window.IntersectionObserver)setTimeout(go,700);
+else new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(go,500)}},{threshold:.5}).observe($("plot"));
+window.GPU={setLens};
+})();
+</script>
+</body>
+</html>
