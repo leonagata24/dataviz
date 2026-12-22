@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KF22G6CD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who fills the workslop can? · MakeoverMonday Week 13</title>
+<meta name="description" content="MakeoverMonday 2026 Week 13: 200 coffee cups show who admits to sending AI workslop. 53% of all surveyed, 63% of AI users. With a full data quality audit.">
+<script src="../visual-toggle.js?v=3"></script><script src="../embed.js?v=36"></script>
+<script defer src="../analytics.js"></script>
+<script defer src="../stat-info.js?v=2"></script>
+<script defer src="../feedback.js?v=4"></script>
+<link rel="stylesheet" href="../pug-header.css">
+<style>
+:root{color-scheme:light;--disp:"Sora",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+--fg:#2b1a0f;--muted:#6f5a47;--bg:#f2e9da;--panel:#fffaf1;--line:#e2d2b8;--tile:#efe2cb;--hi:#ffe2bd;
+--cup:#e6d5b6;--clean:#3f8a52;--lid:#b4aca2;--lidtop:#8d857b;--light:#f0902c;--heavy:#a8360f;--accent:#b4480c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--fg:#f6ecdc;--muted:#bfa98f;--bg:#150e08;--panel:#21170e;--line:#43311f;--tile:#33251a;--hi:#4a2e12;--cup:#6b5942;--clean:#5fc478;--lid:#5d574f;--lidtop:#857d73;--light:#ff9d2e;--heavy:#e0441a;--accent:#ffa552}}
+:root[data-theme="dark"]{color-scheme:dark;--fg:#f6ecdc;--muted:#bfa98f;--bg:#150e08;--panel:#21170e;--line:#43311f;--tile:#33251a;--hi:#4a2e12;--cup:#6b5942;--clean:#5fc478;--lid:#5d574f;--lidtop:#857d73;--light:#ff9d2e;--heavy:#e0441a;--accent:#ffa552}
+[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--disp);font-size:14.5px;line-height:1.55}
+b,strong{font-weight:600}a{color:inherit}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.top{padding-top:16px;display:grid;gap:10px}.credits{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;align-items:center}
+.disclaimer{margin:0;font-size:12.5px;color:var(--muted)}
+.hero{position:relative;margin-top:14px;border-radius:22px;overflow:hidden;background:#24170d;color:#fff6e8;display:grid;grid-template-columns:5fr 7fr;min-height:380px}
+.hero .pic{position:relative;min-height:380px}.hero img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%}
+.hero-t{padding:clamp(20px,3.4vw,44px);padding-bottom:64px;display:grid;gap:12px;align-content:center}
+.eyebrow{font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin:0;color:#ffb866}
+.title{font-weight:700;font-size:clamp(1.8rem,3.1vw,2.5rem);line-height:1.08;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.lede{margin:0;font-size:15px}
+.hero .badge{position:absolute;right:14px;bottom:36px;width:56px;height:56px;border-radius:50%;background:#24170d;border:2px solid #ffb866;display:grid;place-items:center}
+.hero .badge img{width:40px;display:block}
+.hero .credit{position:absolute;right:12px;bottom:8px;margin:0;font:500 10.5px var(--mono);background:rgba(20,12,6,.8);padding:2px 9px;border-radius:99px}
+@media (max-width:760px){.hero{display:block;min-height:0}.hero .pic{min-height:0;height:300px}.hero-t{padding:16px 18px 100px}}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-block:18px 56px}
+.card,.sec{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(12px,2vw,22px)}
+h2{margin:0;font-weight:700;font-size:clamp(1.12rem,2.2vw,1.45rem);line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+.q{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px;align-items:center}
+.q .lbl{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.chip,.replay{font:600 12px/1.2 var(--disp);color:var(--fg);background:var(--tile);border:0;border-radius:99px;padding:7px 12px;min-height:32px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--panel)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.note{margin:0 0 10px;padding:7px 12px;border-radius:10px;background:var(--tile);border-left:4px solid var(--accent);font-size:13px;min-height:3.6em}
+#cups{display:block;width:100%;height:auto}#cups g{transition:opacity .25s;cursor:pointer}
+.menu{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:10px}
+.menu button{border:0;background:none;color:inherit;font:inherit;padding:4px 0;border-radius:8px;cursor:pointer;display:grid;justify-items:center;gap:2px}
+.menu button[aria-pressed="true"]{background:var(--hi)}
+.menu svg{width:26px;height:36px}.menu b{font:600 12px var(--mono)}.menu small{font:500 10px/1.2 var(--mono);color:var(--muted)}
+.menu-t{margin:14px 0 0;font:600 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:640px){.menu{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.pour{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.pour h3{margin:0 0 6px;font-size:14.5px;line-height:1.3}
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden}.bar span{display:block;height:100%}
+.keys{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12px;margin-top:6px}.keys i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.foot-row{display:flex;gap:10px;justify-content:space-between;align-items:start;margin-top:10px}
+.cap{font-size:10.5px;line-height:1.45;color:var(--muted);margin:0}
+.sec{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.sec p{margin:0}.cav{margin:0;padding-left:1.1rem;display:grid;gap:8px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:640px}th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase}tr:last-child td{border-bottom:0}
+.v{font:600 11px var(--mono);padding:2px 7px;border-radius:6px;white-space:nowrap;border:1.5px solid currentColor}
+.pug-note{display:flex;gap:14px;align-items:center;border:1px dashed var(--accent);border-radius:16px;padding:14px 18px;background:var(--panel)}.pug-note img{width:52px}.pug-note p{margin:0}
+.foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){#cups g{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+ <div class="credits pug-hdr">
+  <a class="home pug-home" href="https://leonagata24.github.io/dataviz/">The Pugs’ Data Viz Studies</a>
+  <span class="pug-ai">Pugs do use AI assistants for science.</span>
+  <span><b>MakeoverMonday 2026 · Week 13</b></span>
+  <span>Project: <a href="https://makeovermonday.vercel.app/dataset/2026w13-ai-workslop" target="_blank" rel="noopener">MakeoverMonday</a></span>
+  <span>Article: <a href="https://hbr.org/2026/01/why-people-create-ai-workslop-and-how-to-stop-it" target="_blank" rel="noopener">HBR: Why People Create AI “Workslop”</a></span>
+  <span>Data: <a href="https://hbr.org/resources/images/article_assets/2026/01/W260114_NEIDERHOFFER_AI_WORKSLOP_360.png" target="_blank" rel="noopener">HBR chart, self-reported survey</a></span>
+ </div>
+ <p class="disclaimer">These are people’s <b>own grades of their own work</b>. See the <a href="#audit">data quality audit at the bottom</a>.</p>
+</div>
+<header class="hero">
+ <div class="pic"><img class="ph" src="hero.jpg" width="1200" height="1799" alt="A street trash can overflowing with coffee cups and bottles" fetchpriority="high"></div>
+ <div class="hero-t">
+  <p class="eyebrow">The pugs go bin diving</p>
+  <h1 class="title">Who keeps filling the workslop can?</h1>
+  <p class="lede">Workslop is AI work that looks done but leaves the real work to whoever gets it. <b>53%</b> of all surveyed say they have sent some. Among those who used AI, it is <b>63%</b>.</p>
+ </div>
+ <span class="badge" aria-hidden="true"><img src="../pug-head.png" alt=""></span>
+ <p class="credit">Photo: <a href="https://unsplash.com/@nilsschirmer?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Nils Schirmer</a> on <a href="https://unsplash.com/photos/a-trash-can-filled-with-lots-of-bottles-L3YAeUX8qBc?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a></p>
+</header>
+<main>
+<section class="card" id="c-slop" aria-labelledby="h">
+ <h2 id="h">Most slop senders spill a little. One AI user in eight says half or more is slop</h2>
+ <div class="q" id="chips" role="group" aria-label="Pug questions"><span class="lbl">Ask pugs</span></div>
+ <p class="note" id="note" role="status" aria-live="polite"></p>
+ <svg id="cups" role="img" aria-label="200 cups, each half a percent of respondents. 34 did not use AI, 60 sent no workslop, 85 say 10 to 40 percent of their AI work is slop, 21 say 50 percent or more."></svg>
+ <p class="menu-t">The menu: how much of your AI work is slop? (% of all respondents · tap a cup)</p>
+ <div class="menu" id="menu"></div>
+ <div class="pour" id="pour">
+  <h3>Pour it all into one can: about 18% of the AI work sent is slop, and the heaviest 1 in 8 pour almost half of it</h3>
+  <div class="bar" role="img" aria-label="All AI work sent: 82 percent fine, 9.6 percent slop from light senders, 8.5 percent slop from heavy senders"><span style="width:81.97%;background:var(--cup)"></span><span style="width:9.57%;background:var(--light)"></span><span style="width:8.46%;background:var(--heavy)"></span></div>
+  <div class="keys"><span><i style="background:var(--cup)"></i>Not slop 82%</span><span><i style="background:var(--light)"></i>Slop from 10–40% senders 9.6%</span><span><i style="background:var(--heavy)"></i>Slop from 50%+ senders 8.5%</span></div>
+  <p class="cap">Pug estimate, not a survey result: it assumes every AI user sends the same amount of AI work, and reads each answer as its exact value.</p>
+ </div>
+ <div class="foot-row"><p class="cap chart-src">Source: BetterUp Labs and Stanford Social Media Lab survey, published in Harvard Business Review, January 2026. 1 cup = 0.5% of respondents.</p><button type="button" class="replay" id="replay">Replay</button></div>
+</section>
+<section class="sec" id="caveats">
+ <h2>What these cups cannot say</h2>
+ <ul class="cav">
+  <li><b>Who is actually sloppy.</b> A careful person may grade themselves harshly; a careless one may see nothing wrong.</li>
+  <li><b>Why.</b> The article links workslop to overload and vague AI mandates, but this file holds only the answer levels.</li>
+  <li><b>Everyone, everywhere.</b> The survey covers full-time employees in the U.S.</li>
+ </ul>
+</section>
+<section class="sec" id="audit">
+ <h2>Data quality audit: what is in the can?</h2>
+ <p><b>Good enough for shares, not for volume.</b> Twelve rows that agree with the article’s headlines, with limits worth knowing.</p>
+ <div class="tbl-wrap"><table><thead><tr><th>Check</th><th>Result</th><th>What was found</th><th>What was done</th></tr></thead><tbody><tr><td><b>Totals</b></td><td><span class="v">Care</span></td><td>The 12 rows add to 100.3%. Rounding can explain it; weighting is not mentioned.</td><td>Shares shown as published. Cups are apportioned from 100.3.</td></tr><tr><td><b>Match with the article</b></td><td><span class="v">Pass</span></td><td>Levels above 0% add to 52.8% (article: 53%). Levels of 50% or more add to 10.4% (article: one in 10).</td><td>Both headlines reproduced.</td></tr><tr><td><b>Who is the 53% of?</b></td><td><span class="v">Care</span></td><td>It only works if “did not use AI” stays in the base. Without those 17%, the share is 63%.</td><td>Both bases shown.</td></tr><tr><td><b>Mixed column</b></td><td><span class="v">Care</span></td><td>“Did not use AI” sits in the same column as the slop levels, and the file does not say if it means no AI at all or no AI work sent.</td><td>Treated as its own group, never as 0%.</td></tr><tr><td><b>Self-report</b></td><td><span class="v">Limit</span></td><td>People grade their own work. The data cannot show how much slop was really sent.</td><td>Worded as “admit” and “say”.</td></tr><tr><td><b>Sample</b></td><td><span class="v">Limit</span></td><td>The article cites 1,150 full-time U.S. employees. Dates, sampling method and question routing were not found.</td><td>If it were a random sample, 53% would carry about ±3 points.</td></tr><tr><td><b>Small groups</b></td><td><span class="v">Limit</span></td><td>Levels from 50% to 100% hold 0.6% to 2.8% each. 70% sits above 60%, which may be noise or a taste for some numbers.</td><td>No story told from single high levels.</td></tr><tr><td><b>Volume</b></td><td><span class="v">Missing</span></td><td>The data has the share of each person’s AI work, not how much AI work each person sends.</td><td>The pour-it-out view assumes equal volume, and says so.</td></tr></tbody></table></div>
+</section>
+<div class="pug-note"><img src="../pug-head.png" alt=""><p>The pugs have sent zero workslop. They have also sent zero work.</p></div>
+<footer class="foot"><span>Source: <a href="https://hbr.org/2026/01/why-people-create-ai-workslop-and-how-to-stop-it" target="_blank" rel="noopener">Harvard Business Review</a>, for <a href="https://makeovermonday.vercel.app/dataset/2026w13-ai-workslop" target="_blank" rel="noopener">MakeoverMonday</a> 2026 Week 13.</span><span>Pug art by the daughter of the human we own.</span></footer>
+</main>
+</div>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+/* level: -1 = did not use AI. n = cups out of 200 */
+const L=[[-1,17,34],[0,30.3,60],[10,20.3,41],[20,11.2,22],[30,6.6,13],[40,4.3,9],[50,2.8,6],[60,1.7,3],[70,2.8,6],[80,1.8,4],[90,.7,1],[100,.6,1]];
+const lv=[];L.slice(1).concat([L[0]]).forEach(a=>{for(let i=0;i<a[2];i++)lv.push(a[0])});
+const NS="http://www.w3.org/2000/svg";
+function cup(level,f){ /* 20x28 box; no outlines */
+ const top=5,bot=27,x=y=>2+(y-top)/(bot-top)*3;
+ const shape=y=>`M${x(y)} ${y}H${20-x(y)}L15 ${bot}H5Z`;
+ let s=`<path d="${shape(top)}" style="fill:var(${level<0?"--lid":level===0?"--clean":"--cup"})"/>`;
+ if(level>0){const y=bot-(bot-top)*level/100*f;s+=`<path class="liq" d="${shape(y)}" style="fill:var(${level>=50?"--heavy":"--light"})"/>`}
+ if(level<0)s+=`<path d="M1 5V3.5H4V1.5H16V3.5H19V5Z" style="fill:var(--lidtop)"/>`;
+ return s;
+}
+const LENS=[
+{id:"all",q:"The whole table",t:()=>true,n:"<b>200 cups, everyone surveyed.</b> Lids: did not use AI (17%). Green: none of their AI work was slop (30%). Orange and red: the fill is the share they call slop."},
+{id:"clean",q:"Who’s clean?",t:l=>l===0,n:"<b>30% of everyone says none of it is slop.</b> That is 36% of AI users. Pugs would like to see the receipts."},
+{id:"send",q:"Who spills?",t:l=>l>0,n:"<b>53% of everyone has sent some slop.</b> The most common amount is the smallest one on the menu: 10%."},
+{id:"users",q:"Lids off, please",t:l=>l>=0,n:"<b>Drop the people who did not use AI and 53% becomes 63%.</b> Nearly two in three AI users admit to sending some. The typical (median) AI user says 10%."},
+{id:"heavy",q:"Who fills the can?",t:l=>l>=50,n:"<b>10% of everyone, or one AI user in eight, says half or more is slop.</b> By the pugs’ estimate they pour about 47% of it."}];
+let lens="all",pick=null,f=1,raf=0;
+const svg=$("cups");let cols=0;
+function layout(){
+ const c=svg.clientWidth&&svg.clientWidth<600?10:25;if(c===cols)return;cols=c;
+ svg.setAttribute("viewBox",`0 0 ${c*24} ${Math.ceil(200/c)*32}`);svg.innerHTML="";
+ lv.forEach((l,i)=>{const g=document.createElementNS(NS,"g");g.setAttribute("transform",`translate(${i%c*24+2} ${Math.floor(i/c)*32+2})`);g.dataset.l=l;g.innerHTML=cup(l,f)+'<rect width="20" height="28" fill="transparent"/>';g.addEventListener("click",()=>{pick=pick===l?null:l;draw()});svg.appendChild(g)});
+ draw();
+}
+function fill(v){f=v;svg.querySelectorAll("g").forEach(g=>{const p=g.querySelector(".liq");if(!p)return;const l=+g.dataset.l;const y=27-22*l/100*v,x=2+(y-5)/22*3;p.setAttribute("d",`M${x} ${y}H${20-x}L15 27H5Z`)})}
+function play(){cancelAnimationFrame(raf);if(matchMedia("(prefers-reduced-motion:reduce)").matches){fill(1);return}let s=null;fill(0);const step=t=>{if(s===null)s=t;const k=Math.min(1,(t-s)/2200);fill(1-Math.pow(1-k,3));if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+const menu=$("menu");
+L.forEach(a=>{const b=document.createElement("button");b.type="button";b.dataset.l=a[0];b.innerHTML=`<svg viewBox="0 0 20 28" aria-hidden="true">${cup(a[0],1)}</svg><b>${a[1]}%</b><small>${a[0]<0?"no AI":a[0]+"% slop"}</small>`;b.onclick=()=>{pick=pick===a[0]?null:a[0];draw()};menu.appendChild(b)});
+LENS.forEach(l=>{const b=document.createElement("button");b.type="button";b.className="chip";b.dataset.id=l.id;b.textContent=l.q;b.onclick=()=>{lens=l.id;pick=null;draw()};$("chips").appendChild(b)});
+function draw(){
+ const q=LENS.find(x=>x.id===lens);
+ svg.querySelectorAll("g").forEach(g=>{const l=+g.dataset.l;g.style.opacity=(pick!==null?l===pick:q.t(l))?1:.12});
+ $("chips").querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",String(pick===null&&b.dataset.id===lens)));
+ menu.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(pick!==null&&+b.dataset.l===pick)));
+ if(pick===null)$("note").innerHTML=q.n;
+ else{const a=L.find(x=>x[0]===pick);$("note").innerHTML=pick<0?"<b>17% did not use AI.</b> Their cups stay lidded.":`<b>${a[1]}% of everyone says ${pick}% of the AI work they send is slop.</b> Among AI users that is ${(a[1]/83.3*100).toFixed(1)}%.`}
+}
+const m=location.search.match(/[?&]potd=vm-slop-(\w+)/);if(m&&LENS.some(l=>l.id===m[1]))lens=m[1];
+layout();addEventListener("resize",layout);
+$("replay").onclick=play;
+if("IntersectionObserver" in window){fill(0);const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){o.disconnect();play()}},{threshold:.2});o.observe(svg)}
+})();
+</script>
+</body>
+</html>

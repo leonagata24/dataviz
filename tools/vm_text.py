@@ -133,3 +133,12 @@ P("services-trade","Source: U.S. Bureau of Economic Analysis, via Voronoi (Makeo
  ("c4","Sum","Across the 15 rows the net deficit is −$184.5B; without Mexico it is −$5.5B","Services trim the goods deficit by a third overall and by 94% without Mexico.",None),
  ("c5","Yard","Mexico’s goods deficit is about 182 containers; services cancel 2.5 of them","Three yards hold about 318 containers of $1B each, and services cancel about 48 (15%).",None),
 ],[("c1","c2",.8,"from big customers to the kibble bill"),("c1","c3",.7,"services, partner by partner"),("c2","c4",.8,"from offsets to the grand total"),("c3","c4",.4,"who leans on services"),("c1","c4",.5,"the ranking, summed up"),("c5","c2",.9,"the same three partners, as containers"),("c5","c4",.5,"Mexico moves the needle"),("c2","c3",.4,"services against goods")])
+
+P("ai-workslop","Source: BetterUp Labs and Stanford Social Media Lab survey, Harvard Business Review, January 2026, via MakeoverMonday 2026 Week 13. Self-reported.",[
+ ('all', 'The table', '200 cups: who fills the workslop can', 'Each cup is 0.5% of respondents, filled to the share of AI work they call slop.', None),
+ ('clean', 'Clean cups', '30% say none of their AI work is slop', 'That is 36% of AI users, by their own grading.', None),
+ ('send', 'Who spills', '53% of everyone admits to sending some', 'The most common amount above zero is the smallest: 10%.', None),
+ ('users', 'AI users only', 'Lids off: 63% of AI users admit to it', 'The 53% includes the 17% who did not use AI.', None),
+ ('heavy', 'Heavy pourers', 'One AI user in eight says half or more is slop', '10.4% of everyone.', None),
+ ('pour', 'One big can', 'Pooled, about 18% of AI work sent is slop', 'A pug estimate assuming equal amounts of AI work; the heaviest 1 in 8 pour about 47%.', None)
+],[('all', 'clean', 0.6, 'the green cups'), ('all', 'send', 0.8, 'everyone who spills'), ('send', 'users', 0.8, 'same people, new base'), ('send', 'heavy', 0.7, 'the fullest cups'), ('heavy', 'pour', 0.7, 'what they add up to'), ('clean', 'users', 0.4, 'two sides of AI users')])
