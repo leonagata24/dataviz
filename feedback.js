@@ -2,7 +2,7 @@
    Net wags = wag - undo-wag - switch-wag-to-meh + switch-meh-to-wag (same for meh).
    Pug-flavored thumbs feedback ("Wag" / "Meh") for The Pugs' Data Viz Studies.
    Study pages: auto-mounts at the end of the page. Home page: window.pugFeedback(container, key).
-   Counts go to GoatCounter as events (feedback/<key>/wag or /meh). No cookies; one vote per
+   Counts also go to Google Analytics as a pug_feedback dataLayer event. Counts go to GoatCounter as events (feedback/<key>/wag or /meh). No cookies; one vote per
    study per browser is remembered in localStorage (casual repeat guard only). */
 (function () {
   var css = ".pf{--pf-bg:#F6EBDA;--pf-ink:#241B16;--pf-muted:#6F5B47;--pf-line:#E6D3B8;--pf-acc:#8A5A36;--pf-on:#241B16;--pf-onink:#F6EBDA}" +
@@ -41,6 +41,14 @@
       try {
         if (window.goatcounter && window.goatcounter.count)
           window.goatcounter.count({ path: "feedback/" + key + "/" + name, title: label + ": " + key, event: true });
+      } catch (err) {}
+      // Google Analytics (through Tag Manager): one custom event per click. In Tag Manager, a Custom Event trigger
+      // named pug_feedback fires a GA4 event tag that sends feedback_study, feedback_vote and feedback_action.
+      try {
+        var act = name.indexOf("undo-") === 0 ? "undo" : name.indexOf("switch-") === 0 ? "switch" : "vote";
+        var vote = act === "undo" ? name.slice(5) : act === "switch" ? name.split("-to-")[1] : name;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "pug_feedback", feedback_study: key, feedback_vote: vote, feedback_action: act, feedback_detail: name });
       } catch (err) {}
     }
     var cur = get(key) || "";
