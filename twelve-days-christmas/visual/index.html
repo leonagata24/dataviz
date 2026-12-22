@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs’ Christmas Receipt · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  summary: "The pugs put the 12 gifts of the 2026 PNC Christmas Price Index on one receipt, with 43 years of restated prices: what the flat swans hide, who costs most, what got pricier in 2026, where online shopping differs, and what a pug would send back.",
+  bg: {"img": "../bg-bw.webp?v=1", "pos": "center", "credit": "Photo: <a href=\"https://unsplash.com/@ondealfa?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText\" target=\"_blank\" rel=\"noopener\">Antonio Ristallo</a> on <a href=\"https://unsplash.com/photos/white-swan-on-water-during-daytime-ZEzHmf_PLiM?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText\" target=\"_blank\" rel=\"noopener\">Unsplash</a>"},
+  spread: 1.4, title: "The Pugs’ Christmas Receipt", eyebrow: "MakeoverMonday 2026 · Week 51",
+  nodes: [
+  {"id": "swans", "key": "vm-xm-swans", "short": "The swans", "title": "Without the swans, the list grew 5.7 times since 1984", "sub": "With swans it grew 2.6 times and consumer prices 3.2 times. Seven swans rose 2% on PNC’s restated history.", "src": "Source: PNC Christmas Price Index 2026 (history as restated by PNC), via MakeoverMonday 2026 Week 51."},
+  {"id": "cost", "key": "vm-xm-cost", "short": "Who costs most", "title": "Lords cost most per day, swans across the whole song", "sub": "Ten lords are $17,000. All 42 swans come to $80,325 of the $223,603 True Cost.", "src": "Source: PNC Christmas Price Index 2026 (history as restated by PNC), via MakeoverMonday 2026 Week 51."},
+  {"id": "movers", "key": "vm-xm-movers", "short": "2026 movers", "title": "Drummers and pipers rose fastest in 2026", "sub": "Drummers 8.4% and pipers 7.3%; doves, calling birds, rings and geese did not move.", "src": "Source: PNC Christmas Price Index 2026 (history as restated by PNC), via MakeoverMonday 2026 Week 51."},
+  {"id": "online", "key": "vm-xm-online", "short": "Online", "title": "Geese cost 290% more online, pipers 15% less", "sub": "The full set is $57,217 online and $52,983 in person.", "src": "Source: PNC Christmas Price Index 2026 (history as restated by PNC), via MakeoverMonday 2026 Week 51."},
+  {"id": "flip", "key": "vm-xm-flip", "short": "Birds or people", "title": "The basket flipped from birds and rings to people", "sub": "Birds and rings were 70% of one set in 1984 and 34% in 2026.", "src": "Source: PNC Christmas Price Index 2026 (history as restated by PNC), via MakeoverMonday 2026 Week 51."},
+  {"id": "return", "key": "vm-xm-return", "short": "Send back", "title": "The pugs would return swans, geese, lords and drummers", "sub": "An opinion from the pugs, not a finding.", "src": "Source: PNC Christmas Price Index 2026 (history as restated by PNC), via MakeoverMonday 2026 Week 51."}
+],
+  edges: [["swans", "flip", 0.8, "the same shift, two views"], ["swans", "cost", 0.7, "the biggest single bill"], ["cost", "return", 0.5, "what a pug hands back"], ["movers", "flip", 0.5, "performers lead the rise"], ["movers", "online", 0.4, "2026 prices, two ways to shop"], ["online", "cost", 0.3, "where to pay less"]]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../questions.js?v=7"></script><script src="../../visual-map.js?v=28"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>
