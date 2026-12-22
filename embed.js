@@ -47,6 +47,7 @@
     "oil-baton": ["#c-oil"],
     "lpi-half": ["#c-lpi"],
     "xm-swans": ["#c-xm"],
+    "bm-menu": ["#c-bm"],
     "wc-score": ["#c-score"],
     "wc-ladder": ["#c-ladder"],
     "gr-tree": ["#card1"],
@@ -195,6 +196,12 @@
     "vm-lpi-slow": ["#c-lpi"],
     "vm-lpi-sure": ["#c-lpi"],
     "vm-lpi-up": ["#c-lpi"],
+    "vm-bm-feast": ["#c-bm"],
+    "vm-bm-lost": ["#c-bm"],
+    "vm-bm-home": ["#c-bm"],
+    "vm-bm-then": ["#c-bm"],
+    "vm-bm-infl": ["#c-bm"],
+    "vm-bm-same": ["#c-bm"],
     "vm-xm-swans": ["#c-xm"],
     "vm-xm-cost": ["#c-xm"],
     "vm-xm-movers": ["#c-xm"],
@@ -258,7 +265,7 @@
     }
     // on the home page the chart is a preview: remove the simulation controls and selections (they live on the full page)
     var CTRL = {
-      "pt-table": [".chart-src"], "xm-swans": [".chart-src"], "vm-xm-swans": [".chart-src"], "vm-xm-cost": [".chart-src"], "vm-xm-movers": [".chart-src"], "vm-xm-online": [".chart-src"], "vm-xm-flip": [".chart-src"], "vm-xm-return": [".chart-src"], "lpi-half": [".chart-src"], "vm-lpi-drop": [".chart-src"], "vm-lpi-half": [".chart-src"], "vm-lpi-hurt": [".chart-src"], "vm-lpi-slow": [".chart-src"], "vm-lpi-sure": [".chart-src"], "vm-lpi-up": [".chart-src"], "oil-baton": [".chart-src"], "wc-score": [".chart-src"], "wc-ladder": [".chart-src"], "pk-morph": [".chart-src"], "mn-dist": [".note"], "hb-surv": [".replay", ".note", ".chart-src"], "cc-map": [".note-s", ".why", ".chart-src"],
+      "pt-table": [".chart-src"], "xm-swans": [".chart-src"], "bm-menu": [".chart-src"], "vm-bm-feast": [".chart-src"], "vm-bm-lost": [".chart-src"], "vm-bm-home": [".chart-src"], "vm-bm-then": [".chart-src"], "vm-bm-infl": [".chart-src"], "vm-bm-same": [".chart-src"], "vm-xm-swans": [".chart-src"], "vm-xm-cost": [".chart-src"], "vm-xm-movers": [".chart-src"], "vm-xm-online": [".chart-src"], "vm-xm-flip": [".chart-src"], "vm-xm-return": [".chart-src"], "lpi-half": [".chart-src"], "vm-lpi-drop": [".chart-src"], "vm-lpi-half": [".chart-src"], "vm-lpi-hurt": [".chart-src"], "vm-lpi-slow": [".chart-src"], "vm-lpi-sure": [".chart-src"], "vm-lpi-up": [".chart-src"], "oil-baton": [".chart-src"], "wc-score": [".chart-src"], "wc-ladder": [".chart-src"], "pk-morph": [".chart-src"], "mn-dist": [".note"], "hb-surv": [".replay", ".note", ".chart-src"], "cc-map": [".note-s", ".why", ".chart-src"],
       "lk-matrix": [".cap"], "sq-map": [".cap"], "dc-map": [".replay", ".replay-row", ".chart-src"], "pz-ai": [".chart-src"], "mc-trend": [".hint", ".chart-src"], "tn-offseason": [".chart-src"], "tn-map": [".chart-src"],
       "bb-stops": [".bb-note", ".chart-src"], "bw-animals": [".cstat", ".sec-p", ".chart-src", ".tbl"], "uf-rate": [".cstat", ".sec-p", ".chart-src"], "cf-scatter": [".chart-src"], "hk-dots": [], "ap-map": [".mcap"], "ap-c1": [".cap"], "ap-c2": [".cap"], "ap-c3": [".cap"], "ap-mapv": [".mcap"], "tc-year": [".chart-src"], "st-yard": [".replay", ".chart-src"], "ts-record": [".chart-src", ".replay-row"], "cr-c1": [".cap"], "cr-c2": [".cap"], "cr-c3": [".cap"], "cr-grid": [".chart-src", ".trophy"], "da-skulls": [".mag"], "ut-ts": [".replay-row", ".chart-src"]
     }[key] || (VMK ? [".chart-src", ".replay", ".replay-row", ".swipe"] : []); /*VMCTRL*/
@@ -281,7 +288,7 @@
         if (rule.test(tn.nodeValue)) tn.nodeValue = tn.nodeValue.replace(rule, rep);
       }
     }
-    var KEEP = { "pt-table": ".pt-q", "oil-baton": ".pt-q", "lpi-half": ".pt-q", "xm-swans": ".pt-q, .leg", "wc-score": ".pt-q, .leg", "wc-ladder": ".pt-q, .leg", "pk-morph": ".ctrl", "mn-dist": ".ctrl", "cc-map": ".slider, .ticks", "sq-map": "#sel", "tn-map": ".controls, .anim", "bb-stops": ".bb-chips", "bw-animals": ".controls", "uf-rate": ".controls", "cf-scatter": ".fp", "hk-dots": ".nB", "ap-map": ".dchips", "tc-year": ".replay .sl", "ut-ts": ".ctl", "cr-grid": ".cr-sort" };
+    var KEEP = { "pt-table": ".pt-q", "oil-baton": ".pt-q", "lpi-half": ".pt-q", "xm-swans": ".pt-q, .leg", "bm-menu": ".pt-q, .leg, .ctl", "wc-score": ".pt-q, .leg", "wc-ladder": ".pt-q, .leg", "pk-morph": ".ctrl", "mn-dist": ".ctrl", "cc-map": ".slider, .ticks", "sq-map": "#sel", "tn-map": ".controls, .anim", "bb-stops": ".bb-chips", "bw-animals": ".controls", "uf-rate": ".controls", "cf-scatter": ".fp", "hk-dots": ".nB", "ap-map": ".dchips", "tc-year": ".replay .sl", "ut-ts": ".ctl", "cr-grid": ".cr-sort" };
     // clicks, taps and keys on the chart's buttons, inputs and marks do nothing here (hover tooltips and info icons still work)
     var block = function (ev) {
       var t = ev.target;

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs’ $20 World Tour · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+ "summary": "The pugs take $20 on a world tour and count how many Big Macs it buys in 54 places, then look at which burgers have vanished since April 2000, who is stingier than the United States, and what inflation changes.",
+ "bg": {
+  "img": "../bg-bw.webp?v=1",
+  "pos": "center",
+  "credit": "Photo: <a href=\"https://unsplash.com/@amir_v_ali?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText\" target=\"_blank\" rel=\"noopener\">amirali mirhashemian</a> on <a href=\"https://unsplash.com/photos/double-patty-burger-pjGnlZTtQ-Y?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText\" target=\"_blank\" rel=\"noopener\">Unsplash</a>"
+ },
+ "spread": 1.4,
+ "title": "The Pugs’ $20 World Tour",
+ "eyebrow": "MakeoverMonday 2026 · Week 6",
+ "nodes": [
+  {
+   "id": "feast",
+   "key": "vm-bm-feast",
+   "short": "Furthest",
+   "title": "Taiwan serves the most: 8.4 Big Macs for $20",
+   "sub": "Indonesia, India, Egypt and South Africa follow, all above 7.",
+   "src": "Source: The Economist Big Mac index data (April 2000 to January 2025), via MakeoverMonday 2026 Week 6."
+  },
+  {
+   "id": "lost",
+   "key": "vm-bm-lost",
+   "short": "Eaten",
+   "title": "Poland went from 15.6 burgers for $20 to 3.8",
+   "sub": "All 27 places with both dates now serve fewer than in April 2000.",
+   "src": "Source: The Economist Big Mac index data (April 2000 to January 2025), via MakeoverMonday 2026 Week 6."
+  },
+  {
+   "id": "home",
+   "key": "vm-bm-home",
+   "short": "Worse than home",
+   "title": "Six places serve fewer burgers than the United States",
+   "sub": "Switzerland is last with 2.5; the United States is at 3.5.",
+   "src": "Source: The Economist Big Mac index data (April 2000 to January 2025), via MakeoverMonday 2026 Week 6."
+  },
+  {
+   "id": "then",
+   "key": "vm-bm-then",
+   "short": "Back in 2000",
+   "title": "In April 2000 the median bowl held 10.3 burgers",
+   "sub": "The same 27 places served 4.3 in January 2025.",
+   "src": "Source: The Economist Big Mac index data (April 2000 to January 2025), via MakeoverMonday 2026 Week 6."
+  },
+  {
+   "id": "infl",
+   "key": "vm-bm-infl",
+   "short": "Inflation",
+   "title": "Even with $37, 21 of 27 places serve fewer",
+   "sub": "$37 is the old $20 after US consumer price inflation.",
+   "src": "Source: The Economist Big Mac index data (April 2000 to January 2025), via MakeoverMonday 2026 Week 6."
+  },
+  {
+   "id": "same",
+   "key": "vm-bm-same",
+   "short": "Barely moved",
+   "title": "Taiwan and Japan lost less than one burger each",
+   "sub": "Taiwan 8.7 to 8.4, Japan 7.2 to 6.4.",
+   "src": "Source: The Economist Big Mac index data (April 2000 to January 2025), via MakeoverMonday 2026 Week 6."
+  }
+ ],
+ "edges": [
+  [
+   "feast",
+   "home",
+   0.7,
+   "the two ends of the menu"
+  ],
+  [
+   "lost",
+   "then",
+   0.8,
+   "before and after"
+  ],
+  [
+   "lost",
+   "infl",
+   0.7,
+   "same loss, adjusted"
+  ],
+  [
+   "lost",
+   "same",
+   0.5,
+   "most and least eaten"
+  ],
+  [
+   "home",
+   "same",
+   0.3,
+   "the US as yardstick"
+  ],
+  [
+   "feast",
+   "lost",
+   0.5,
+   "today against 2000"
+  ]
+ ]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../questions.js?v=7"></script><script src="../../visual-map.js?v=28"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>
