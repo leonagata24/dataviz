@@ -79,6 +79,10 @@ a { color: inherit; }
 @media (max-width: 760px) { .eyebrow { padding-right: 72px; } .hero { min-height: 560px; } .hero::after { background: linear-gradient(0deg, rgba(10,14,8,.96) 0%, rgba(10,14,8,.84) 52%, rgba(10,14,8,.04) 100%); } .hero > img.ph { object-position: 50% 28%; } .hero .badge { bottom: 44px; } .hero-t { padding-bottom: 118px; } }
 
 main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 22px 64px; }
+.defn { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--b0); border-radius: 14px; padding: 14px 16px; display: grid; gap: 6px; font-size: 14px; line-height: 1.55; }
+.defn h2 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+.defn p { margin: 0; }
+.defn .ex { color: var(--muted); font-size: 13px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 12px; }
 .tile { display: grid; align-content: start; gap: 4px; background: var(--panel); border-radius: 16px; padding: 16px 16px 14px; border-top: 5px solid var(--tc, var(--b1)); }
 .tile-l, .tile-s { font-size: 12.5px; color: var(--muted); }
@@ -259,12 +263,18 @@ tr:last-child td { border-bottom: 0; }
   </header>
 
   <main>
+  <section class="defn" id="defn" aria-labelledby="defn-h">
+    <h2 id="defn-h">What the Living Planet Index measures</h2>
+    <p>It tracks how the size of wildlife populations changes, on average. Scientists follow 34,836 monitored populations of 5,495 mammal, bird, fish, reptile and amphibian species, and compare each one with its own size in 1970. The index is the average of those changes, set to 1.00 in 1970.</p>
+    <p class="ex"><b>How to read it:</b> 1.00 means no change, 0.50 means the typical monitored population is half its 1970 size, and 0.27 means about a quarter. It is not a count of animals, and it does not say how many species were lost.</p>
+  </section>
+
   <section class="tiles" aria-label="Key numbers" id="tiles"></section>
 
   <section class="card" id="c-lpi" aria-labelledby="lpi-h">
     <div class="pt-head">
       <h2 id="lpi-h"></h2>
-      <p>One shared scale in all nine panels, so the lines can be compared directly. Every line starts at 1.0 in 1970 by construction: the panels compare how far and how fast each series moved, not how much wildlife each place has. Hover or tap a panel for a year across all nine, or tap a name for the pugs’ read.</p>
+      <p>The index is the average size of monitored populations compared with 1970, which is 1.0. One shared scale in all nine panels, so the lines can be compared directly. Every line starts at 1.0 in 1970 by construction: the panels compare how far and how fast each series moved, not how much wildlife each place has. Hover or tap a panel for a year across all nine, or tap a name for the pugs’ read.</p>
     </div>
     <div class="pt-q" id="chips" role="group" aria-label="Pug questions"><span class="lbl">Ask the pugs</span></div>
     <p class="pt-note" id="note" role="status" aria-live="polite"></p>
@@ -369,7 +379,7 @@ const lc = s => s.grp === 2 ? s.name.toLowerCase() : s.name;
 const BINLAB = ["Under 50% down", "50% to 75% down", "Over 75% down"];
 
 // ---------- lede, headline and tiles ----------
-$("lede").innerHTML = `The Living Planet Index follows monitored vertebrate populations. Its global value fell from 1.00 in 1970 to <b>${f2(G.end)} in 2020</b>: an average decline of <b>${pcs(G.decl)}</b>, and the 95% interval says anywhere from ${pcs(G.declLo)} to ${pcs(G.declHi)}. The index halved in <b>${G.half}</b>. Pick a question below to light up the panels.`;
+$("lede").innerHTML = `The Living Planet Index is the average change in size of monitored wildlife populations, with 1970 set to 1.00. Its global value fell from 1.00 in 1970 to <b>${f2(G.end)} in 2020</b>: an average decline of <b>${pcs(G.decl)}</b>, and the 95% interval says anywhere from ${pcs(G.declLo)} to ${pcs(G.declHi)}. The index halved in <b>${G.half}</b>. Pick a question below to light up the panels.`;
 $("lpi-h").textContent = `The average monitored population is at ${f2(G.end)} of its 1970 size, and it fell fastest in fresh water and in Latin America`;
 const sortedReg = REG.slice().sort((a, b) => b.decl - a.decl), sortedHab = HAB.slice().sort((a, b) => b.decl - a.decl);
 const tiles = [
