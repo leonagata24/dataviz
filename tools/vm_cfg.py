@@ -1,6 +1,7 @@
 # id, selector, closest, wait(s)   (selector may be an #id or a full selector; closest container to show)
 C=".card"
 PAGES={
+ "mario-pipes":("mp",[(i,"#c-mp",C,6) for i in "wide again rerun once time".split()]),
  "big-mac":("bm",[(i,"#c-bm",C,6) for i in "feast lost home then infl same".split()]),
  "park-amenities":("pk",[("c1","#card1",C,6),("c1b","#card1b",C,6),("c2","#card2",C,9),("c2b","#card2b",C,6),("c3","#card3",C,6),("c4","#card4",C,6)]),
  "bears-will-be-boys":("bw",[("c1","#c1",C,6),("c1b","#c1b",C,6),("c1c","#c1c",C,6),("c2","#c2",C,6),("c3","#c3",C,6)]),

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KF22G6CD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs’ Plumbing Co. · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+</head>
+<body>
+<script>
+window.VMAP = {
+  summary: "The pugs run 441.8 million copies of Super Mario platform games through a set of pipes, one per adventure, and separate the first release from every later port, remake and collection: which adventure sold the most, which was sold again the most, and which reruns beat the original.",
+ "spread": 1.4,
+ "title": "The Pugs’ Plumbing Co.",
+ "eyebrow": "MakeoverMonday 2026 · Week 10",
+ "nodes": [
+  {
+   "id": "wide",
+   "key": "vm-mp-wide",
+   "short": "Widest pipe",
+   "title": "Super Mario Bros. sold 65.9M copies, 15% of the total",
+   "sub": "Spread over nine releases.",
+   "src": "Source: Video Game Sales Wiki, Super Mario series table (MakeoverMonday 2026 Week 10 file)."
+  },
+  {
+   "id": "again",
+   "key": "vm-mp-again",
+   "short": "Second helpings",
+   "title": "Super Mario Bros., 64 and New Super Mario Bros. U were sold again the most",
+   "sub": "25.7M, 20.4M and 18.8M copies.",
+   "src": "Source: Video Game Sales Wiki, Super Mario series table (MakeoverMonday 2026 Week 10 file)."
+  },
+  {
+   "id": "rerun",
+   "key": "vm-mp-rerun",
+   "short": "Rerun wins",
+   "title": "Three reruns outsold the first release",
+   "sub": "New Super Mario Bros. U, 3D World and Super Mario 64.",
+   "src": "Source: Video Game Sales Wiki, Super Mario series table (MakeoverMonday 2026 Week 10 file)."
+  },
+  {
+   "id": "once",
+   "key": "vm-mp-once",
+   "short": "Sold once",
+   "title": "Eleven adventures show no second release",
+   "sub": "Collections are filed under one adventure, which hides some.",
+   "src": "Source: Video Game Sales Wiki, Super Mario series table (MakeoverMonday 2026 Week 10 file)."
+  },
+  {
+   "id": "time",
+   "key": "vm-mp-time",
+   "short": "Old and new",
+   "title": "Older adventures recirculate more: 34% against 18%",
+   "sub": "Before 2000 against 2000 and later; newer games have had less time.",
+   "src": "Source: Video Game Sales Wiki, Super Mario series table (MakeoverMonday 2026 Week 10 file)."
+  }
+ ],
+ "edges": [
+  [
+   "wide",
+   "again",
+   0.8,
+   "all copies, then the repeats"
+  ],
+  [
+   "again",
+   "rerun",
+   0.9,
+   "when repeats win"
+  ],
+  [
+   "again",
+   "once",
+   0.6,
+   "and no repeats"
+  ],
+  [
+   "rerun",
+   "time",
+   0.4,
+   "old favorites"
+  ],
+  [
+   "once",
+   "time",
+   0.5,
+   "age matters"
+  ]
+ ]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../questions.js?v=8"></script><script src="../../visual-map.js?v=29"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>
