@@ -255,6 +255,7 @@ if(document.fonts)document.fonts.ready.then(label);
 const go=()=>{if(!hasRun){hasRun=true;if(lens==="flip")run()}};
 if(window.PUG_EMBED||!window.IntersectionObserver)setTimeout(go,700);
 else new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(go,500)}},{threshold:.5}).observe($("plot"));
+addEventListener("message",e=>{if(e.data&&e.data.type==="pug-replay"&&lens==="flip")$("replay").click()});
 window.GPU={setLens};
 })();
 </script>
