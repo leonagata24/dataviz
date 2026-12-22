@@ -76,6 +76,7 @@ a { color: inherit; }
 .hero .badge img { width: 46px; height: auto; display: block; }
 .hero .credit { position: absolute; right: 12px; bottom: 10px; max-width: calc(100% - 24px); z-index: 3; margin: 0; font: 500 10.5px var(--mono); color: #f3f7e8; background: rgba(10,14,8,.78); padding: 2px 9px; border-radius: 99px; }
 .hero .credit a { color: inherit; }
+@media (min-width: 761px) { .hero > img.ph { left: auto; right: 0; width: 68%; object-position: 50% 50%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%); mask-image: linear-gradient(90deg, transparent 0, #000 22%); } .hero::after { background: linear-gradient(90deg, rgba(10,14,8,.9) 0%, rgba(10,14,8,.55) 36%, rgba(10,14,8,0) 58%); } }
 @media (max-width: 760px) { .eyebrow { padding-right: 72px; } .hero { min-height: 560px; } .hero::after { background: linear-gradient(0deg, rgba(10,14,8,.96) 0%, rgba(10,14,8,.84) 52%, rgba(10,14,8,.04) 100%); } .hero > img.ph { object-position: 50% 28%; } .hero .badge { bottom: 44px; } .hero-t { padding-bottom: 118px; } }
 
 main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 22px 64px; }
