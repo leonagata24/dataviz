@@ -281,17 +281,29 @@
         if (hit) { el.appendChild(hit.cloneNode(true)); break; }
       }
     }
+    // house rule: every chart shows its source wherever it appears; if the card has none, borrow the page's own source line
+    if (!el.querySelector(".chart-src")) {
+      var cs = el.querySelectorAll(".cap"); for (var q = 0; q < cs.length; q++) if (/^\s*source/i.test(cs[q].textContent)) cs[q].classList.add("chart-src");
+    }
+    if (!el.querySelector(".chart-src")) {
+      var ps = document.querySelector(".chart-src") || document.querySelector("footer.foot span, footer span");
+      if (ps && /source/i.test(ps.textContent)) {
+        var sp = document.createElement("p"); sp.className = "cap chart-src pug-src-fallback";
+        sp.textContent = ps.textContent.replace(/\s+/g, " ").trim().slice(0, 260);
+        el.appendChild(sp);
+      }
+    }
     // on the home page the chart is a preview: remove the simulation controls and selections (they live on the full page)
     var CTRL = {
-      "pt-table": [".chart-src"], "mp-pipes": [".chart-src"], "vm-mp-wide": [".chart-src", ".replay"], "vm-mp-again": [".chart-src", ".replay"], "vm-mp-rerun": [".chart-src", ".replay"], "vm-mp-once": [".chart-src", ".replay"], "vm-mp-time": [".chart-src", ".replay"], "gpu-zipper": [".chart-src"], "xm-swans": [".chart-src"], "slop-cups": [".chart-src"], "bm-menu": [".chart-src"], "vm-bm-feast": [".chart-src"], "vm-bm-lost": [".chart-src"], "vm-bm-home": [".chart-src"], "vm-bm-then": [".chart-src"], "vm-bm-infl": [".chart-src"], "vm-bm-same": [".chart-src"], "vm-xm-swans": [".chart-src"], "vm-xm-cost": [".chart-src"], "vm-xm-movers": [".chart-src"], "vm-xm-online": [".chart-src"], "vm-xm-flip": [".chart-src"], "vm-xm-return": [".chart-src"], "lpi-half": [".chart-src"], "vm-lpi-drop": [".chart-src"], "vm-lpi-half": [".chart-src"], "vm-lpi-hurt": [".chart-src"], "vm-lpi-slow": [".chart-src"], "vm-lpi-sure": [".chart-src"], "vm-lpi-up": [".chart-src"], "oil-baton": [".chart-src"], "wc-score": [".chart-src"], "wc-ladder": [".chart-src"], "pk-morph": [".chart-src"], "mn-dist": [".note"], "hb-surv": [".replay", ".note", ".chart-src"], "cc-map": [".note-s", ".why", ".chart-src"],
-      "lk-matrix": [".cap"], "sq-map": [".cap"], "dc-map": [".replay", ".replay-row", ".chart-src"], "pz-ai": [".chart-src"], "mc-trend": [".hint", ".chart-src"], "tn-offseason": [".chart-src"], "tn-map": [".chart-src"],
-      "bb-stops": [".bb-note", ".chart-src"], "bw-animals": [".cstat", ".sec-p", ".chart-src", ".tbl"], "uf-rate": [".cstat", ".sec-p", ".chart-src"], "cf-scatter": [".chart-src"], "hk-dots": [], "ap-map": [".mcap"], "ap-c1": [".cap"], "ap-c2": [".cap"], "ap-c3": [".cap"], "ap-mapv": [".mcap"], "tc-year": [".chart-src"], "st-yard": [".replay", ".chart-src"], "ts-record": [".chart-src", ".replay-row"], "cr-c1": [".cap"], "cr-c2": [".cap"], "cr-c3": [".cap"], "cr-grid": [".chart-src", ".trophy"], "da-skulls": [".mag"], "ut-ts": [".replay-row", ".chart-src"]
-    }[key] || (VMK ? [".chart-src", ".replay", ".replay-row", ".swipe"] : []); /*VMCTRL*/
+      "pt-table": [], "mp-pipes": [], "vm-mp-wide": [".replay"], "vm-mp-again": [".replay"], "vm-mp-rerun": [".replay"], "vm-mp-once": [".replay"], "vm-mp-time": [".replay"], "gpu-zipper": [], "xm-swans": [], "slop-cups": [], "bm-menu": [], "vm-bm-feast": [], "vm-bm-lost": [], "vm-bm-home": [], "vm-bm-then": [], "vm-bm-infl": [], "vm-bm-same": [], "vm-xm-swans": [], "vm-xm-cost": [], "vm-xm-movers": [], "vm-xm-online": [], "vm-xm-flip": [], "vm-xm-return": [], "lpi-half": [], "vm-lpi-drop": [], "vm-lpi-half": [], "vm-lpi-hurt": [], "vm-lpi-slow": [], "vm-lpi-sure": [], "vm-lpi-up": [], "oil-baton": [], "wc-score": [], "wc-ladder": [], "pk-morph": [], "mn-dist": [".note"], "hb-surv": [".replay", ".note"], "cc-map": [".note-s", ".why"],
+      "lk-matrix": [".cap"], "sq-map": [".cap"], "dc-map": [".replay", ".replay-row"], "pz-ai": [], "mc-trend": [".hint"], "tn-offseason": [], "tn-map": [],
+      "bb-stops": [".bb-note"], "bw-animals": [".cstat", ".sec-p", ".tbl"], "uf-rate": [".cstat", ".sec-p"], "cf-scatter": [], "hk-dots": [], "ap-map": [".mcap"], "ap-c1": [".cap"], "ap-c2": [".cap"], "ap-c3": [".cap"], "ap-mapv": [".mcap"], "tc-year": [], "st-yard": [".replay"], "ts-record": [".replay-row"], "cr-c1": [".cap"], "cr-c2": [".cap"], "cr-c3": [".cap"], "cr-grid": [".trophy"], "da-skulls": [".mag"], "ut-ts": [".replay-row"]
+    }[key] || (VMK ? [".replay", ".replay-row", ".swipe"] : []); /*VMCTRL*/
     for (var c = 0; c < CTRL.length; c++) {
       var hits = el.querySelectorAll(CTRL[c]);
       for (var h = 0; h < hits.length; h++) {
         var hide = CTRL[c] === ".chip" ? hits[h].parentElement : hits[h];
-        if (hide) hide.style.setProperty("display", "none", "important");
+        if (hide && !(/^\s*(data[^.]*\.\s*)?source/i.test(hide.textContent || "") && CTRL[c] !== ".chip")) hide.style.setProperty("display", "none", "important"); // sources stay visible
       }
     }
     // cowbell: the decade buttons stay visible and clickable on the home page (clicking one stops the animation and lights that decade)

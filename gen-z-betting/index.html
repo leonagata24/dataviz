@@ -14,7 +14,7 @@
 <meta name="description" content="MakeoverMonday 2026 Week 33: Betterment's 2026 survey of 1,000 U.S. retail investors. 52% of Gen Z say they moved investing money to sports betting at least once in a year, against 4% of Boomers; the pugs test the gaps, the age-versus-generation question and what the headline average hides.">
 <script>if(/[?&]potd=gb-bowl/.test(location.search))document.documentElement.classList.add("potd-day");</script>
 <script src="../visual-toggle.js?v=5"></script>
-<script src="../embed.js?v=36"></script>
+<script src="../embed.js?v=37"></script>
 <script defer src="../analytics.js"></script>
 <script defer src="../stat-info.js?v=2"></script>
 <script defer src="../feedback.js?v=4"></script>
@@ -108,7 +108,7 @@ main { display: grid; gap: 22px; padding-block: 22px 64px; }
 .replay:hover, .replay:focus-visible { border-color: var(--or); outline: none; }
 html.pug-embed .replay, html.pug-embed .bowl label, html.pug-embed .bowl input { display: none; }
 html.pug-embed .bowl { margin-top: 2px; }
-html.potd-day .cap { display: none; }
+html.potd-day .cap:not(.chart-src) { display: none; }
 .cav { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; }
 .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
 table { border-collapse: collapse; width: 100%; font-size: 12.5px; min-width: 760px; }
