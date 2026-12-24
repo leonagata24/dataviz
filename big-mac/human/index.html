@@ -25,7 +25,10 @@ a{color:var(--gr)}
 .seg a[aria-current=page]{background:var(--fg);color:var(--bg)}
 .vtog .note{font-size:12px;color:var(--muted)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(12px,1.6vw,20px)}
-.intro{border-left:4px solid var(--gr)}.intro p{margin:6px 0 0}
+.intro{border-left:4px solid var(--gr)}.intro p{margin:10px 0 0}.intro{margin:0}
+.intro summary{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;list-style:none}.intro summary::-webkit-details-marker{display:none}
+.intro .more{font:600 11.5px/1.2 "Sora",system-ui,sans-serif;color:var(--fg);background:var(--tile);border-radius:99px;padding:6px 11px;min-height:30px;display:inline-flex;align-items:center}
+.intro .more::after{content:"Read the intro"}.intro[open] .more::after{content:"Hide"}
 .eyebrow{font:500 11.5px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--gr);margin:0}
 h1{margin:0;font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.1;letter-spacing:-.03em;color:var(--or)}
 .obs{margin:8px 0 0}
@@ -65,10 +68,10 @@ svg text{font:500 11px "JetBrains Mono",monospace;fill:var(--muted)}
  </div>
  <div class="vtog"><span class="seg" role="group" aria-label="Page view"><a href="../?view=words">Words</a><a href="../visual/">Visual</a><a href="../visual/?view=questions">Questions</a><a href="./" aria-current="page">Human</a></span></div>
 </div>
-<section class="card intro">
- <p class="eyebrow">The human perspective on this data</p>
+<details class="card intro">
+ <summary><span class="eyebrow">The human perspective on this data</span><span class="more"></span></summary>
  <p>We give the human we own a little space to share his point of view on the insights we presented. It’s not pathetic, it’s “cute.” And we need to protect that species so it can continue to serve our lifestyle.</p>
-</section>
+</details>
 <section class="card">
  <h1>Big Macs got pricier, even beyond inflation.</h1>
  <p class="obs">For the typical place, US$20 bought 58% fewer Big Macs in January 2025 than in April 2000. US inflation explains much of that. But even with the same buying power, it still bought 22% fewer: in 21 of 27 places, the Big Mac’s dollar price rose faster than US consumer prices.</p>
