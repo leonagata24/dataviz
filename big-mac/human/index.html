@@ -112,10 +112,18 @@ D.c.forEach(c=>{c.V=c.V||[];c.T=c.T||[];const v=c.raw.map((v,i)=>v==null?null:v*
 MX[a]=Math.ceil(Math.max(...D.c.flatMap(c=>c.V[a].filter(Boolean)))/5)*5});
 const few=()=>sel.size>0&&sel.size<=8;
 const color=c=>few()?SH[D.c.filter(x=>sel.has(x.k)).indexOf(c)]:"#ffa033";
-function axes(w,h,MAX,step,ylab){
- const X=i=>46+(yr(i)-yr(0))/(yr(L)-yr(0))*(w-58),Y=v=>h-40-v/MAX*(h-52);
+function range(l,ks,med){
+ const must=[],act=[];l.forEach(c=>ks.forEach(k=>{if(mode!=="act")c.T[k].forEach(v=>{if(v!=null)must.push(v)});if(mode!=="trend")c.V[k].forEach(v=>{if(v!=null)(mode==="act"?must:act).push(v)})}));
+ if(med)ks.forEach(k=>must.push(...M[k]));
+ act.sort((a,b)=>a-b);if(act.length)must.push(act[Math.floor(act.length*.02)],act[Math.ceil((act.length-1)*.97)]);
+ if(!must.length)return [0,10,2];
+ let lo=Math.min(...must),hi=Math.max(...must);const pad=(hi-lo)*.06||.5;lo=Math.max(0,lo-pad);hi+=pad;
+ const step=[.2,.5,1,2,5,10].find(x=>(hi-lo)/x<=5)||10;return [Math.floor(lo/step)*step,Math.ceil(hi/step)*step,step];
+}
+function axes(w,h,MAX,step,ylab,MIN=0){
+ const X=i=>46+(yr(i)-yr(0))/(yr(L)-yr(0))*(w-58),Y=v=>h-40-(v-MIN)/(MAX-MIN)*(h-52);
  const path=v=>{let s="",on=false;v.forEach((p,i)=>{if(p==null)return;s+=(on?"L":"M")+X(i).toFixed(1)+" "+Y(p).toFixed(1);on=true});return s};
- let s="";for(let v=0;v<=MAX;v+=step)s+=`<line x1="46" x2="${w-12}" y1="${Y(v)}" y2="${Y(v)}" stroke="#24313a"/><text x="38" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+ let s="";for(let n=0;n<=Math.round((MAX-MIN)/step);n++){const v=+(MIN+n*step).toFixed(2);s+=`<line x1="46" x2="${w-12}" y1="${Y(v)}" y2="${Y(v)}" stroke="#24313a"/><text x="38" y="${Y(v)+4}" text-anchor="end">${v}</text>`}
  (w<500?[2000,2010,2020]:[2000,2005,2010,2015,2020,2025]).forEach(y=>{const x=46+Math.max(0,y-yr(0))/(yr(L)-yr(0))*(w-58);s+=`<text x="${x}" y="${h-23}" text-anchor="middle">${y}</text>`});
  s+=`<text x="${(w+34)/2}" y="${h-5}" text-anchor="middle">Survey year</text><text transform="translate(12 ${(h-28)/2}) rotate(-90)" text-anchor="middle">${ylab}</text>`;
  return {X,Y,path,s};
@@ -129,8 +137,10 @@ function summary(){
  s+=`<circle cx="${a.X(L)}" cy="${a.Y(M[0][L])}" r="4" fill="#f6efe2"/><text x="${a.X(L)}" y="${a.Y(M[0][L])+28}" text-anchor="end" style="fill:#f6efe2;font-weight:700;font-size:13px">${M[0][L].toFixed(1)} in 2025</text>`;
  $("sumc").innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Median Big Macs for US$20: not adjusted falls from ${M[0][0].toFixed(1)} to ${M[0][L].toFixed(1)}; adjusted from ${M[1][0].toFixed(1)} to ${M[1][L].toFixed(1)}">${s}</svg>`;
 }
-function chart(list,w,h,title,noMed,ks,MAX){
- const a=axes(w,h,MAX,5,ks.length>1?"Big Macs for US$20":ks[0]?"Big Macs for US$20 (2025 money)":"Big Macs for US$20"),path=a.path;let s=a.s;
+let clipN=0;
+function chart(list,w,h,title,noMed,ks,MAX,fit){
+ const [lo,hi,step]=fit||[0,MAX,5],id="clip"+(clipN++);
+ const a=axes(w,h,hi,step,ks.length>1?"Big Macs for US$20":ks[0]?"Big Macs for US$20 (2025 money)":"Big Macs for US$20",lo),path=a.path;let s=a.s+`<clipPath id="${id}"><rect x="46" y="10" width="${w-58}" height="${h-49}"/></clipPath><g clip-path="url(#${id})">`;
  const solo=list.length===1,op=few()||solo?1:list.length>20?.55:.75,wd=few()||solo?2.6:1.5;
  const aop=few()||solo?.55:list.length>20?.16:.3,col=(c,k)=>few()&&!(solo&&ks.length>1)?color(c):COL[k];
  list.forEach(c=>{const d=hot&&c.k!==hot?.45:1;ks.forEach(k=>{
@@ -139,6 +149,7 @@ function chart(list,w,h,title,noMed,ks,MAX){
  if(!noMed)ks.forEach(k=>s+=`<path d="${path(M[k])}" fill="none" stroke="#fff3dc" stroke-width="3" stroke-dasharray="7 4"/>`);
  const hc=list.find(c=>c.k===hot);if(hc)ks.forEach(k=>{if(mode!=="trend")s+=line(path(hc.V[k]),"#fff3dc",1.4,.9);if(mode!=="act")s+=line(path(hc.T[k]),"#fff3dc",3.2,1)});
  list.forEach(c=>ks.forEach(k=>s+=`<path data-k="${c.k}" d="${path(mode==="act"?c.V[k]:c.T[k])}" fill="none" stroke="transparent" stroke-width="8" pointer-events="stroke"/>`));
+ s+="</g>";
  return `<div>${title?`<h3>${title}</h3>`:""}<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Big Macs for US$20 over time${title?", "+title:""}">${s}</svg></div>`;
 }
 function draw(){
@@ -146,15 +157,16 @@ function draw(){
  const ks=cmp?[0,1]:[+infl],MAX=MX[cmp?0:+infl];
  P.classList.toggle("reg",layout==="reg");P.classList.toggle("place",layout==="place");P.classList.toggle("pair",cmp&&layout!=="place");
  const big=phone?300:Math.max(340,Math.min(460,window.innerHeight-300));
- if(layout==="place")P.innerHTML=list.map(c=>chart([c],phone?W:Math.floor((W-30)/4),200,c.n,true,ks,MAX)).join("");
- else if(layout==="reg")P.innerHTML=REG.map(r=>{const l=list.filter(c=>c.r===r),t=r+" ("+l.length+")";
-  return cmp?ks.map(k=>chart(l,phone?W:Math.floor((W-10)/2),240,t+": "+NAME[k],false,[k],MAX)).join(""):chart(l,phone?W:Math.floor((W-20)/3),phone?220:250,t,false,ks,MAX)}).join("");
+ if(layout==="place")P.innerHTML=list.map(c=>chart([c],phone?W:Math.floor((W-30)/4),200,c.n,true,ks,MAX,range([c],ks,false))).join("");
+ else if(layout==="reg")P.innerHTML=REG.map(r=>{const l=list.filter(c=>c.r===r),t=r+" ("+l.length+")",fit=range(l,ks,true);
+  return cmp?ks.map(k=>chart(l,phone?W:Math.floor((W-10)/2),240,t+": "+NAME[k],false,[k],MAX,fit)).join(""):chart(l,phone?W:Math.floor((W-20)/3),phone?220:250,t,false,ks,MAX,fit)}).join("");
  else P.innerHTML=cmp?ks.map(k=>chart(list,phone?W:Math.floor((W-10)/2),big,NAME[k],false,[k],MAX)).join(""):chart(list,W,big,"",false,ks,MAX);
  const ln=(col,hh,o)=>`<i style="background:${col};height:${hh}px;opacity:${o}"></i>`;
  let leg=few()&&layout!=="place"?list.map(c=>`<span>${ln(color(c),3,1)}${c.n}</span>`).join(""):`<span><b>${list.length} shown</b></span>`+ks.map(k=>`<span>${ln(COL[k],4,1)}${NAME[k]}</span>`).join("");
  if(mode!=="act")leg+=`<span>${ln("#a9b4b0",4,1)}Thick: smoothed trend</span>`;
  if(mode!=="trend")leg+=`<span>${ln("#a9b4b0",1,1)}Thin: actual surveys</span>`;
  if(layout!=="place")leg+=`<span><i style="background:repeating-linear-gradient(90deg,#fff3dc 0 6px,transparent 6px 9px)"></i>Median of actuals (27 places)</span>`;
+ if(layout!=="one")leg+=`<span><b>Y-axes are fitted to each ${layout==="reg"?"region":"place"}: compare shapes, not heights. Some do not start at zero, and tall spikes may run off the top.</b></span>`;
  $("leg").innerHTML=leg;
  $("sum").textContent=`Choose places (${list.length} of ${D.c.length} selected)`;
  [["one","one"],["byreg","reg"],["byplace","place"]].forEach(([id,v])=>$(id).setAttribute("aria-pressed",layout===v));
