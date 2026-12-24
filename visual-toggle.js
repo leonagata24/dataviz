@@ -20,7 +20,7 @@
     if (!h || document.querySelector(".vtog")) return;
     var d = document.createElement("div");
     d.className = "vtog";
-    d.innerHTML = '<span class="seg" role="group" aria-label="Page view"><a href="./?view=words" aria-current="page" id="go-w">Words</a><a href="visual/" id="go-v">Visual</a><a href="visual/?view=questions" id="go-q">Questions</a></span><span class="note"><b>Words</b> has detailed explanations. <b>Visual</b> is mostly charts and headlines. <b>Questions</b> tests what you remember.</span>';
+    d.innerHTML = '<span class="seg" role="group" aria-label="Page view"><a href="./?view=words" aria-current="page" id="go-w">Words</a><a href="visual/" id="go-v">Visual</a><a href="visual/?view=questions" id="go-q">Questions</a>' + (/\/big-mac\//.test(location.pathname) ? '<a href="human/">Human</a>' : '') + '</span><span class="note"><b>Words</b> has detailed explanations. <b>Visual</b> is mostly charts and headlines. <b>Questions</b> tests what you remember.</span>';
     h.parentNode.insertBefore(d, h.nextSibling);
     // Take colors from the page itself so the pill is readable on any theme, light or dark.
     try {

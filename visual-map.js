@@ -13,7 +13,7 @@ ${CFG.home ? `<header class="hdr"><a class="hlogo" href="../"><img src="../pug-r
   <a class="home" href="https://leonagata24.github.io/dataviz/">The Pugs’ Data Viz Studies</a>
   <span class="ttl"><b>${CFG.title}</b> · ${CFG.eyebrow}</span>
   ${CFG.home ? `<div class="vt"><span class="note">${CFG.homeNote || ""}</span></div>` : `<div class="vt">
-    <span class="seg" role="group" aria-label="Page view"><a href="../" id="go-words">Words</a><a href="./"${QMODE ? "" : ' aria-current="page"'}>Visual</a><a href="./?view=questions"${QMODE ? ' aria-current="page"' : ""}>Questions</a></span>
+    <span class="seg" role="group" aria-label="Page view"><a href="../" id="go-words">Words</a><a href="./"${QMODE ? "" : ' aria-current="page"'}>Visual</a><a href="./?view=questions"${QMODE ? ' aria-current="page"' : ""}>Questions</a>${CFG.human ? `<a href="${CFG.human}">Human</a>` : ""}</span>
     <span class="note"><b>Words</b> has detailed explanations. <b>Visual</b> is mostly charts and headlines. <b>Questions</b> tests what you remember.</span>
   </div>`}
 </div>
