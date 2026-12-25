@@ -21,7 +21,7 @@ ${CFG.summary && !CFG.home ? `<details class="sum" id="sum"><summary>About this 
 
 ${CFG.home ? `<div class="mtools" id="mtools"><div class="msearch"><input id="msq" type="search" placeholder="Search studies and charts…" aria-label="Search studies and charts" autocomplete="off" spellcheck="false"><ul id="mres" class="mres" hidden></ul></div><div class="mchips" id="mchips" role="group" aria-label="Zoom to a theme"></div></div>` : ""}
 ${CFG.footer ? `<footer class="hfoot">${CFG.footer}</footer>` : ""}
-<div class="mz" role="group" aria-label="Zoom the map"><button type="button" id="mzin" aria-label="Zoom the map in">+</button><button type="button" id="mzout" aria-label="Zoom the map out">−</button><button type="button" id="mzfit" aria-label="Reset the map view">⟲</button>${CFG.home ? '<button type="button" class="lbl" id="mzlab" aria-pressed="false" aria-label="Show or hide the labels on the connectors">Labels</button>' : ""}</div>
+<div class="mz" role="group" aria-label="Zoom the map"><button type="button" id="mzin" aria-label="Zoom the map in">+</button><button type="button" id="mzout" aria-label="Zoom the map out">−</button><button type="button" id="mzfit" aria-label="Reset the map view">⟲</button>${'<button type="button" class="lbl" id="mzlab" aria-pressed="false" aria-label="Show or hide the labels on the connectors">Labels</button>'}</div>
 ${CFG.home ? "" : `<div class="bgcredit">${CFG.bg ? CFG.bg.credit : "Background photo: Hana Nagata, Fort Funston pioneer explorer"}</div>`}
 <canvas id="scene" tabindex="0" aria-label="A 3D map of ${CFG.nodes.length} charts. Drag to turn it, scroll or pinch to zoom, press a chart to open it."></canvas>
 <div class="tip" id="tip"></div>
