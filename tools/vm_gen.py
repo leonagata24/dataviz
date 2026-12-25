@@ -47,6 +47,7 @@ window.VMAP = {{
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="../../visual-map.js"></script>
 <script defer src="../../analytics.js"></script>
+<script defer src="../../feedback.js?v=5"></script>
 </body>
 </html>
 '''

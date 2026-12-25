@@ -134,7 +134,7 @@ body.open .mtools { display: none; }
   .mchips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; flex: 1 1 100%; margin-right: -12px; padding-right: 12px; }
   .mchips::-webkit-scrollbar { display: none; }
   .mchips button { height: 32px; font-size: 11.5px; }
-  .mz { top: auto; bottom: calc(var(--fh, 0px) + 44px); transform: none; }
+  .mz { top: auto; bottom: calc(var(--fh, 0px) + 104px); transform: none; }
 }
 
 .panel .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin-top: 6px; min-height: 38px; }

@@ -17,13 +17,19 @@
     ".pf button svg{width:16px;height:16px;fill:currentColor}" +
     ".pf button[aria-pressed=true]{background:var(--pf-on);color:var(--pf-onink);border-color:var(--pf-on)}" +
     ".pf.pf-done button:not([aria-pressed=true]){opacity:.45}" +
-    ".pf-t{width:100%;color:var(--pf-muted)}";
+    ".pf-t{width:100%;color:var(--pf-muted)}" +
+    ".pf.pf-fl{position:fixed;z-index:60;right:max(12px,env(safe-area-inset-right));bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--pf-lift,0px));width:auto;max-width:none;margin:0;padding:5px 7px;gap:2px;border-radius:99px;flex-wrap:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.28)}" +
+    ".pf-fl .pf-b{gap:2px}.pf-fl button{border:0;padding:5px 7px;gap:0}.pf-fl button svg{width:28px;height:28px}.pf-fl.pf-done button:not([aria-pressed=true]){opacity:.4}" +
+    ".pf-fl .pf-t{position:absolute;right:calc(100% + 8px);bottom:50%;transform:translateY(50%);width:max-content;max-width:220px;background:var(--pf-bg);color:var(--pf-ink);border:1px solid var(--pf-line);border-radius:10px;padding:7px 11px;font-size:12.5px;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}.pf-fl .pf-t.on{opacity:1}" +
+    "body.open .pf-fl.pf-onmap{display:none}.pf-pad{padding-bottom:72px}";
   var paw = '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5.5" ry="4.6"/><ellipse cx="5.2" cy="10" rx="2.2" ry="2.8"/><ellipse cx="9.5" cy="5.8" rx="2.2" ry="2.9"/><ellipse cx="14.5" cy="5.8" rx="2.2" ry="2.9"/><ellipse cx="18.8" cy="10" rx="2.2" ry="2.8"/></svg>';
+  var up = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/><g fill="var(--pf-bg)"><ellipse cx="14" cy="16.6" rx="2.9" ry="2.3"/><ellipse cx="10.9" cy="12.6" rx="1.05" ry="1.4"/><ellipse cx="13.2" cy="11" rx="1.05" ry="1.4"/><ellipse cx="15.7" cy="11.4" rx="1.05" ry="1.4"/><ellipse cx="17.7" cy="13" rx="1" ry="1.3"/></g></svg>';
+  var down = up.replace("<svg ", '<svg style="transform:scaleY(-1)" ');
   var flat = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18v2.4H3z"/></svg>';
   var msg = { wag: "Tail wag logged. The pugs thank you.", meh: "Noted. The pugs will try harder." };
   function get(k) { try { return localStorage.getItem("pugfb:" + k); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem("pugfb:" + k, v); } catch (e) {} }
-  function mount(host, key, inline, q) {
+  function mount(host, key, inline, q, fl) {
     if (!host || host.querySelector(".pf")) return;
     if (!document.getElementById("pf-css")) { var s = document.createElement("style"); s.id = "pf-css"; s.textContent = css; document.head.appendChild(s); }
     var box = document.createElement("div");
@@ -31,11 +37,17 @@
     box.setAttribute("role", "group");
     box.setAttribute("aria-label", "Feedback");
     box.innerHTML = '<span class="pf-q">' + (q || "Did this one earn a tail wag?") + '</span><span class="pf-b"><button type="button" data-v="wag" aria-pressed="false">' + paw + 'Wag wag</button><button type="button" data-v="meh" aria-pressed="false">' + flat + 'Meh</button></span><span class="pf-t" role="status" aria-live="polite"></span>';
+    if (fl) {
+      box.className = "pf pf-fl";
+      box.innerHTML = '<span class="pf-b"><button type="button" data-v="wag" aria-pressed="false" aria-label="Wag wag: I liked this page" title="Wag wag">' + up + '</button><button type="button" data-v="meh" aria-pressed="false" aria-label="Meh: this page could be better" title="Meh">' + down + '</button></span><span class="pf-t" role="status"></span>';
+    }
     var note = box.querySelector(".pf-t");
+    var tmr;
     function show(v) {
       box.classList.toggle("pf-done", !!v);
       box.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === v ? "true" : "false"); });
-      note.textContent = v ? msg[v] + " Tap again to undo or switch." : "";
+      note.textContent = v ? msg[v] + (fl ? "" : " Tap again to undo or switch.") : "";
+      if (fl) { note.classList.toggle("on", !!v); clearTimeout(tmr); if (v) tmr = setTimeout(function () { note.classList.remove("on"); }, 2600); }
     }
     function log(name, label) {
       try {
@@ -65,10 +77,16 @@
     host.appendChild(box);
   }
   window.pugFeedback = function (host, key, q) { mount(host, key, true, q); };
-  var m = location.pathname.match(/\/dataviz\/([^\/]+)\/?(?:index\.html)?$/) || location.pathname.match(/^\/([^\/]+)\/?(?:index\.html)?$/);
-  var slug = m && m[1] !== "dataviz" ? m[1] : null;
-  if (slug && !document.getElementById("potd") && !/[?&]potd=/.test(location.search)) {
-    var go = function () { mount(document.body, slug, false); };
+  window.pugFeedbackFloat = function (key) { mount(document.body, key, false, null, true); };
+  if (!/[?&]potd=/.test(location.search) && window.top === window) {
+    var parts = location.pathname.replace(/^\/dataviz\//, "/").replace(/index\.html$/, "").split("/").filter(Boolean);
+    var key = parts.length ? parts.join("/") : "home";
+    var go = function () {
+      mount(document.body, key, false, null, true);
+      var f = document.querySelector(".pf-fl"), hasMap = document.querySelector(".mz");
+      if (f && hasMap) f.classList.add("pf-onmap"); if (f && hasMap) f.style.setProperty("--pf-lift", "calc(var(--fh, 0px) + 32px)");
+      if (!hasMap) document.body.classList.add("pf-pad");
+    };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
   }
 })();
