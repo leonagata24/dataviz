@@ -4,17 +4,19 @@
 (function () {
 "use strict";
 const CFG = window.VMAP;
+const HMODE = !!CFG.humanView; /* the home map's Human view: the studies that have a human page */
 const QMODE = /[?&]view=questions/.test(location.search) && !!window.PugQuiz; /* the Questions view: the quiz instead of the map */
 let bgm = null;
 if (CFG.bg && !CFG.home) { const st = document.createElement("style"); st.textContent = "html,body{background-image:url(\"" + CFG.bg.img + "\") !important;background-position:" + (CFG.bg.pos || "center") + " !important;background-size:" + (CFG.bg.size || "cover") + " !important}" + (CFG.bg.mpos || CFG.bg.msize ? "@media (max-width:700px){html,body{background-position:" + (CFG.bg.mpos || CFG.bg.pos || "center") + " !important;background-size:" + (CFG.bg.msize || CFG.bg.size || "cover") + " !important}}" : ""); document.head.appendChild(st); }
 if (CFG.home) document.documentElement.classList.add("home-map");
+if (HMODE) document.documentElement.classList.add("human-map");
 document.body.insertAdjacentHTML("afterbegin", `
-${CFG.home ? `<header class="hdr"><a class="hlogo" href="../"><img src="../pug-rock.png" alt=""><span class="ht"><b>The Pugs’ Data Viz Studies</b><i class="htag"><strong>The Pug factor:</strong> the right amount of random thinking and creativity that makes life and data a lot more interesting.</i></span></a><span class="hnote">${CFG.homeNote || ""}</span><span class="hview" role="group" aria-label="Home page view"><a href="../map/" id="vvis"${QMODE ? "" : ' aria-current="page"'}>Visual</a><a href="../?view=cards" id="vcards" onclick="try{localStorage.setItem('pug-home-view','cards')}catch(e){}">Cards</a><a href="../map/?view=questions" id="vq"${QMODE ? ' aria-current="page"' : ""}>Questions</a></span></header>` : `<div class="bar">
+${CFG.home ? `<header class="hdr"><a class="hlogo" href="../"><img src="../pug-rock.png" alt=""><span class="ht"><b>The Pugs’ Data Viz Studies</b><i class="htag"><strong>The Pug factor:</strong> the right amount of random thinking and creativity that makes life and data a lot more interesting.</i></span></a><span class="hnote">${CFG.homeNote || ""}</span><span class="hview" role="group" aria-label="Home page view"><a href="../map/" id="vvis"${QMODE || HMODE ? "" : ' aria-current="page"'}>Visual</a><a href="../?view=cards" id="vcards" onclick="try{localStorage.setItem('pug-home-view','cards')}catch(e){}">Cards</a><a href="../map/?view=questions" id="vq"${QMODE ? ' aria-current="page"' : ""}>Questions</a><a href="../map/?view=human" id="vhum"${HMODE ? ' aria-current="page"' : ""}>Human</a></span></header>` : `<div class="bar">
   <a class="home" href="https://leonagata24.github.io/dataviz/">The Pugs’ Data Viz Studies</a>
   <span class="ttl"><b>${CFG.title}</b> · ${CFG.eyebrow}</span>
   ${CFG.home ? `<div class="vt"><span class="note">${CFG.homeNote || ""}</span></div>` : `<div class="vt">
-    <span class="seg" role="group" aria-label="Page view"><a href="../" id="go-words">Words</a><a href="./"${QMODE ? "" : ' aria-current="page"'}>Visual</a><a href="./?view=questions"${QMODE ? ' aria-current="page"' : ""}>Questions</a>${CFG.human ? `<a href="${CFG.human}">Human</a>` : ""}</span>
-    <span class="note"><b>Words</b> has detailed explanations. <b>Visual</b> is mostly charts and headlines. <b>Questions</b> tests what you remember.</span>
+    <span class="seg" role="group" aria-label="Page view"><a href="../" id="go-words">Words</a><a href="./"${QMODE ? "" : ' aria-current="page"'}>Visual</a><a href="./?view=questions"${QMODE ? ' aria-current="page"' : ""}>Questions</a><a href="${CFG.human || "../../map/?view=human"}">Human</a></span>
+    <span class="note"><b>Words</b> has detailed explanations. <b>Visual</b> is mostly charts and headlines. <b>Questions</b> tests what you remember. <b>Human</b> is where the human the pugs own takes over.</span>
   </div>`}
 </div>
 ${CFG.summary && !CFG.home ? `<details class="sum" id="sum"><summary>About this study</summary><span>${CFG.summary}</span></details>` : ""}`}
@@ -186,7 +188,7 @@ function textureFor(n) {
     if (n.mesh) { n.mesh.scale.set(n.sz, n.aspect * n.sz, 1); refit(); }
   };
   n.aspect = .8; draw(null);
-  img.onload = () => draw(img); img.src = `${n.img}-${dark ? "dark" : "light"}.webp`;
+  img.onload = () => draw(img); img.src = `${n.img}-${dark ? "dark" : "light"}.webp?v=2`;
   (document.fonts && document.fonts.load ? document.fonts.load("700 52px Sora").then(() => draw(img.complete && img.naturalWidth ? img : null)).catch(() => {}) : 0);
   return tex;
 }

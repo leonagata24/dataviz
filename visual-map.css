@@ -122,13 +122,14 @@ body.open .mtools { display: none; }
 .mchips button[aria-pressed=true] { background: #F3E8D9; color: #15100c; }
 .mchips button:focus-visible { outline: 2px solid #ffb347; outline-offset: 2px; }
 @media (max-width: 700px) {
-  .home-map { --hh: 84px; }
+  .home-map { --hh: 94px; }
   .hdr { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 10px; row-gap: 3px; padding: 6px max(12px, env(safe-area-inset-left)) 6px; }
   .hlogo, .hlogo .ht { display: contents; }
   .hlogo img { grid-column: 1; grid-row: 1; height: 38px; }
   .hlogo b { grid-column: 2; grid-row: 1; font-size: 15.5px; }
-  .hlogo .htag { display: block; grid-column: 1 / -1; grid-row: 2; font-size: 10.5px; line-height: 1.3; }
-  .hview { grid-column: 3; grid-row: 1; margin: 0; }
+  .hlogo .htag { display: none; } /* phones: the four-way switch takes the second row instead */
+  .hview { grid-column: 1 / -1; grid-row: 2; margin: 0; display: flex; }
+  .hview a { flex: 1; justify-content: center; }
   .mtools { right: 12px; gap: 6px; }
   .msearch { flex: 1 1 100%; }
   .mchips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; flex: 1 1 100%; margin-right: -12px; padding-right: 12px; }
@@ -254,3 +255,13 @@ body.open .vdock { opacity: 0; visibility: hidden; pointer-events: none; }
 .qab summary:focus-visible { outline: 2px solid #ffb347; outline-offset: 2px; border-radius: 10px; }
 .qpage > .qwrap > .qab, .qwrap > .qab { background: rgba(21,16,12,.78); border-color: rgba(226,197,155,.35); margin-bottom: 12px; }
 .qwrap > .qab summary { color: #E2C59B; } .qwrap > .qab span { color: #F3E8D9; }
+/* phones: keep the hint clear of the floating paw pill; tiny phones drop the tagline so the header never overlaps the search box */
+@media (max-width: 700px) { .hint { left: 12px; right: 124px; text-align: left; } }
+@media (max-width: 360px) { .hlogo .htag { display: none; } }
+
+/* home map, Human view: the same dune photo in a dark blue scale, and no theme chips or study search */
+html.human-map, html.human-map body { background-image: url(bg-pug-dune-blue.webp?v=1); }
+@media (max-width: 700px) { html.human-map, html.human-map body { background-image: url(bg-pug-dune-blue-m.webp?v=1); } }
+.human-map .mtools { display: none; }
+.human-map .hdr { background: #0a1322; border-bottom-color: rgba(150,184,235,.25); }
+@media (max-width: 1000px) { .hnote { display: none; } }
