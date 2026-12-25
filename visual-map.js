@@ -294,6 +294,7 @@ function distFor(n) { /* distance that makes the chart fill most of the view */
 }
 let lastFocus = null, moved = false;
 function openNode(n, fromList) {
+  if (n.direct && n.href) { location.href = n.href; return; } /* Human map: a thumbnail goes straight to the full human page */
   if (current === n) return;
   const first = !current; if (first) { home.pos.copy(camera.position); home.target.copy(controls.target); }
   current = n; lastFocus = document.activeElement;
