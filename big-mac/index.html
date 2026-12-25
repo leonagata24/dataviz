@@ -16,7 +16,7 @@
 <style>
 :root,:root[data-theme]{color-scheme:dark;--disp:"Sora",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 --fg:#f6efe2;--muted:#a9b4b0;--second:#d6ddd6;--bg:#080c11;--panel:#10171e;--line:#24313a;--axis:#607079;--tile:#1a242d;
---or:#ffa033;--gr:#5fdc8c;--red:#ff6a4d;--ok:#8be0a8;--warn:#f0b445;--bad:#ff9a7a}
+--or:#ffa033;--gr:#91c3fc;--red:#ff6a4d;--ok:#a4cefd;--warn:#f0b445;--bad:#ff9a7a}
 [hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--fg);font-family:var(--disp);font-size:14.5px;line-height:1.55}
 b,strong{font-weight:600}a{color:inherit}
@@ -153,7 +153,7 @@ const US=C.find(c=>c.k==="USA");
 const f=v=>v.toFixed(1);
 /* burger glyphs */
 document.body.insertAdjacentHTML("afterbegin",'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+
-'<symbol id="bg" viewBox="0 0 18 16"><path fill="#ffa033" d="M1 7C1 2.8 4.6 1 9 1s8 1.8 8 6z"/><path fill="#5fdc8c" d="M.5 8h17l-1.6 2-2.4-1-2.2 1.3L9 9.1l-2.4 1.2L4.2 9 2 10z"/><path fill="#b85a12" d="M1.2 10.4h15.6v2H1.2z"/><path fill="#ffa033" d="M1.5 13h15c0 1.4-1 2.2-2.4 2.2H3.9C2.5 15.200 1.500 14.400 1.500 13z"/></symbol>'+
+'<symbol id="bg" viewBox="0 0 18 16"><path fill="#ffa033" d="M1 7C1 2.8 4.6 1 9 1s8 1.8 8 6z"/><path fill="#91c3fc" d="M.5 8h17l-1.6 2-2.4-1-2.2 1.3L9 9.1l-2.4 1.2L4.2 9 2 10z"/><path fill="#b85a12" d="M1.2 10.4h15.6v2H1.2z"/><path fill="#ffa033" d="M1.5 13h15c0 1.4-1 2.2-2.4 2.2H3.9C2.5 15.200 1.500 14.400 1.500 13z"/></symbol>'+
 '<symbol id="gh" viewBox="0 0 18 16"><path fill="#ff6a4d" d="M1 7C1 2.8 4.6 1 9 1s8 1.8 8 6zM1.200 10.400h15.600v2H1.200zM1.500 13h15c0 1.400-1 2.2-2.400 2.2H3.900C2.500 15.200 1.500 14.400 1.500 13z"/></symbol></defs></svg>');
 const icon=(id,i,frac,op)=>`<svg x="${i*W}" y="0" width="${(18*frac).toFixed(2)}" height="16" viewBox="0 0 ${(18*frac).toFixed(2)} 16" preserveAspectRatio="xMinYMid meet" opacity="${op}" style="height:16px;width:${(18*frac).toFixed(2)}px"><use href="#${id}" width="18" height="16"/></svg>`;
 function glyphs(val,ref){
@@ -212,11 +212,11 @@ function open(c){
  let s="";for(let v=0;v<=max;v+=5)s+=`<line x1="70" x2="620" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="62" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
  [2000,2005,2010,2015,2020,2025].forEach(y=>s+=`<text x="${70+(y-2000.25)/24.75*550}" y="252" text-anchor="middle">${y}</text>`);
  s+=`<text x="345" y="280" text-anchor="middle">Survey year</text><text transform="translate(20 128) rotate(-90)" text-anchor="middle">Big Macs for $20</text>`;
- if(c!==US)s+=`<path d="${path(all[1])}" fill="none" stroke="#5fdc8c" stroke-width="1.6" stroke-dasharray="5 3"/>`;
+ if(c!==US)s+=`<path d="${path(all[1])}" fill="none" stroke="#91c3fc" stroke-width="1.6" stroke-dasharray="5 3"/>`;
  s+=`<path d="${path(all[0])}" fill="none" stroke="#ffa033" stroke-width="2.6"/>`;
  $("dlg-h").textContent=c.n+(DAG[c.k]?" †":"");
  const first=c.p.findIndex(p=>p);
- $("dlg-p").innerHTML=`${lab(first)}: <b>${f(20/c.p[first])}</b> burgers. ${lab(LAST)}: <b>${f(c.now)}</b>, at ${c.local.toLocaleString("en-US")} ${c.cur} each. <span style="color:#ffa033">Solid orange: ${c.n}.</span>${c!==US?' <span style="color:#5fdc8c">Dashed green: United States.</span>':""}`;
+ $("dlg-p").innerHTML=`${lab(first)}: <b>${f(20/c.p[first])}</b> burgers. ${lab(LAST)}: <b>${f(c.now)}</b>, at ${c.local.toLocaleString("en-US")} ${c.cur} each. <span style="color:#ffa033">Solid orange: ${c.n}.</span>${c!==US?' <span style="color:#91c3fc">Dashed blue: United States.</span>':""}`;
  $("dlg-c").innerHTML=`<svg viewBox="0 0 652 288" role="img" aria-label="Big Macs for $20 over time in ${c.n}">${s}</svg>`;
  dlg.showModal();
 }

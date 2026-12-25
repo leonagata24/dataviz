@@ -23,30 +23,30 @@
   --fg: #16231a; --muted: #4f5f53; --second: #2c3b30; --bg: #e6ece4; --panel: #f7faf5; --line: #c9d5c8;
   --grid: #dbe4d9; --axis: #8a9a8c; --land: #e3eadf; --landline: #b4c2b3;
   --or: #e0701a; --or-l: #f3a95e; --or-d: #a8480c;
-  --gr: #2e7d3c; --gr-l: #86c27c; --gr-d: #1b5628;
-  --c-op: #1b5e2b; --c-ap: #7cc47a; --c-pr: #e0701a; --c-su: #f2b04a; --c-ca: #c4321c;
+  --gr: #2b6cb0; --gr-l: #78b4f7; --gr-d: #1b4a7a;
+  --c-op: #1b5086; --c-ap: #71b4fd; --c-pr: #e0701a; --c-su: #f2b04a; --c-ca: #c4321c;
   --rack-a: #16251c; --rack-b: #0a120d; --sheet: #f7faf5;
-  --ok: #1f6b2f; --warn: #8a5800; --bad: #a3420c; --shadow: 0 6px 20px rgba(10,30,15,.18);
+  --ok: #1d5b9a; --warn: #8a5800; --bad: #a3420c; --shadow: 0 6px 20px rgba(10,26,43,.18);
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   color-scheme: dark;
   --fg: #e8f2e6; --muted: #aebfae; --second: #cfdccd; --bg: #0b110d; --panel: #131c15; --line: #26352a;
   --grid: #1d2a20; --axis: #5d7061; --land: #1b271e; --landline: #2f4234;
   --or: #ff9a3c; --or-l: #ffc07a; --or-d: #e0701a;
-  --gr: #5fd16f; --gr-l: #9fe29f; --gr-d: #36a64a;
-  --c-op: #3fd060; --c-ap: #a6e8a0; --c-pr: #ff9a3c; --c-su: #ffd070; --c-ca: #ff6a4d;
+  --gr: #7bb9ff; --gr-l: #acd2fe; --gr-d: #308fed;
+  --c-op: #74b4fc; --c-ap: #b5d7ff; --c-pr: #ff9a3c; --c-su: #ffd070; --c-ca: #d03e22;
   --rack-a: #0f1a13; --rack-b: #060b08; --sheet: #1b271e;
-  --ok: #6fd07f; --warn: #e0a020; --bad: #ffb070; --shadow: 0 6px 20px rgba(0,0,0,.55);
+  --ok: #82bbfb; --warn: #e0a020; --bad: #ffb070; --shadow: 0 6px 20px rgba(0,0,0,.55);
 } }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --fg: #e8f2e6; --muted: #aebfae; --second: #cfdccd; --bg: #0b110d; --panel: #131c15; --line: #26352a;
   --grid: #1d2a20; --axis: #5d7061; --land: #1b271e; --landline: #2f4234;
   --or: #ff9a3c; --or-l: #ffc07a; --or-d: #e0701a;
-  --gr: #5fd16f; --gr-l: #9fe29f; --gr-d: #36a64a;
-  --c-op: #3fd060; --c-ap: #a6e8a0; --c-pr: #ff9a3c; --c-su: #ffd070; --c-ca: #ff6a4d;
+  --gr: #7bb9ff; --gr-l: #acd2fe; --gr-d: #308fed;
+  --c-op: #74b4fc; --c-ap: #b5d7ff; --c-pr: #ff9a3c; --c-su: #ffd070; --c-ca: #d03e22;
   --rack-a: #0f1a13; --rack-b: #060b08; --sheet: #1b271e;
-  --ok: #6fd07f; --warn: #e0a020; --bad: #ffb070; --shadow: 0 6px 20px rgba(0,0,0,.55);
+  --ok: #82bbfb; --warn: #e0a020; --bad: #ffb070; --shadow: 0 6px 20px rgba(0,0,0,.55);
 }
 [hidden] { display: none !important; }
 *, *::before, *::after { box-sizing: border-box; }
@@ -60,28 +60,28 @@ a { color: inherit; }
 
 /* hero: a server rack faceplate, with the photo as the back of the room */
 .hero { position: relative; margin-top: 14px; border-radius: 22px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
-  background: linear-gradient(180deg, var(--rack-a), var(--rack-b)); color: #eaf5e6; border: 2px solid #26412d; }
+  background: linear-gradient(180deg, var(--rack-a), var(--rack-b)); color: #eaf5e6; border: 2px solid #273b52; }
 .hero::before { content: ""; position: absolute; inset: 0; opacity: .5; pointer-events: none;
-  background: repeating-linear-gradient(180deg, transparent 0 46px, rgba(160,210,170,.16) 46px 47px); }
+  background: repeating-linear-gradient(180deg, transparent 0 46px, rgba(160,199,244,.16) 46px 47px); }
 .hero-t, .hero-art { position: relative; z-index: 1; }
 .hero-t { padding: clamp(22px, 4vw, 44px); display: grid; gap: 14px; align-content: start; }
-.eyebrow { font: 500 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; margin: 0; color: #a9d7ad; }
+.eyebrow { font: 500 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; margin: 0; color: #a6cdf9; }
 .leds { display: flex; gap: 7px; align-items: center; }
-.leds i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: #3fd060; box-shadow: 0 0 8px 1px currentColor; color: #3fd060; animation: blink 2.6s infinite; }
-.leds i:nth-child(2) { background: #a6e8a0; color: #a6e8a0; animation-delay: .5s; }
+.leds i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: #74b4fc; box-shadow: 0 0 8px 1px currentColor; color: #74b4fc; animation: blink 2.6s infinite; }
+.leds i:nth-child(2) { background: #b5d7ff; color: #b5d7ff; animation-delay: .5s; }
 .leds i:nth-child(3) { background: #ff9a3c; color: #ff9a3c; animation-delay: 1.1s; }
 .leds i:nth-child(4) { background: #ffd070; color: #ffd070; animation-delay: 1.7s; }
-.leds i:nth-child(5) { background: #ff6a4d; color: #ff6a4d; animation-delay: 2.1s; }
+.leds i:nth-child(5) { background: #d03e22; color: #d03e22; animation-delay: 2.1s; }
 @keyframes blink { 0%, 62%, 100% { opacity: 1; } 70%, 78% { opacity: .18; } }
 .title { font-family: var(--disp); font-weight: 700; font-size: clamp(2rem, 5.2vw, 3.4rem); line-height: 1.05; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
 .lede { line-height: 1.6; margin: 0; font-size: 15px; }
 .lede a { font-weight: 600; }
-.reading { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; font: 500 12px var(--mono); max-width: 38rem; border-top: 1.5px dashed rgba(200,235,205,.45); padding-top: 10px; }
-.reading dt { text-transform: uppercase; letter-spacing: .08em; color: #a9d7ad; } .reading dd { margin: 0; }
+.reading { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; font: 500 12px var(--mono); max-width: 38rem; border-top: 1.5px dashed rgba(204,227,253,.45); padding-top: 10px; }
+.reading dt { text-transform: uppercase; letter-spacing: .08em; color: #a6cdf9; } .reading dd { margin: 0; }
 .hero-art { position: relative; min-height: 360px; }
 .hero-art img.ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block; }
 .hero-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--rack-b) 0%, rgba(8,16,11,.55) 22%, rgba(8,16,11,0) 55%); pointer-events: none; }
-.hero-art .badge { position: absolute; right: 14px; bottom: 34px; z-index: 2; width: 62px; height: 62px; border-radius: 50%; background: var(--rack-b); border: 2px solid #a9d7ad; display: grid; place-items: center; }
+.hero-art .badge { position: absolute; right: 14px; bottom: 34px; z-index: 2; width: 62px; height: 62px; border-radius: 50%; background: var(--rack-b); border: 2px solid #a6cdf9; display: grid; place-items: center; }
 .hero-art .badge img { width: 46px; height: auto; display: block; }
 .hero-art .credit { position: absolute; right: 12px; bottom: 8px; max-width: calc(100% - 24px); z-index: 2; margin: 0; font: 500 10.5px var(--mono); color: #eaf5e6; background: rgba(8,16,11,.8); padding: 2px 9px; border-radius: 99px; }
 @media (max-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr); } .hero-art { order: -1; min-height: 260px; } .hero-art::after { background: linear-gradient(0deg, var(--rack-b) 0%, rgba(8,16,11,0) 45%); } }
@@ -216,7 +216,7 @@ html.pug-embed .replay-row { display: none; }
   <section class="sec" id="s1" style="--uc:var(--c-op)">
     <div class="fh"><span class="fb">Unit<b>I</b></span><span class="qn">The reframe</span><h2>Where are all the blinking lights?</h2></div>
     <div class="ans"><span class="stamp">Four states hold 59%</span><span><b>Virginia (460), Texas (205), Georgia (180) and Pennsylvania (106)</b> account for 951 of the 1,621 records. Loudoun County, Virginia, alone has <b>189</b>.</span></div>
-    <p>Each light is one site, colored by status: operating or expanding in dark green, approved or under construction in light green, proposed in orange, suspended in amber, cancelled in red. Click a status in the legend to switch its lights off. The file’s own README says its main focus is proposals and that existing sites are “slowly being added,” so this is a map of what advocates have tracked, not of where all the servers are.</p>
+    <p>Each light is one site, colored by status: operating or expanding in dark blue, approved or under construction in light blue, proposed in orange, suspended in amber, cancelled in red. Click a status in the legend to switch its lights off. The file’s own README says its main focus is proposals and that existing sites are “slowly being added,” so this is a map of what advocates have tracked, not of where all the servers are.</p>
     <div class="card" id="c-map">
       <div class="legend" id="lg-map"></div>
       <div class="stl" id="stl" role="group" aria-label="Top states: pick one to find it on the map"></div>

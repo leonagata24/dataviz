@@ -16,9 +16,9 @@
 <style>
 :root{color-scheme:light;--disp:"Sora",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 --fg:#2b1a0f;--muted:#6f5a47;--bg:#f2e9da;--panel:#fffaf1;--line:#e2d2b8;--tile:#efe2cb;--hi:#ffe2bd;
---cup:#e6d5b6;--clean:#3f8a52;--lid:#b4aca2;--lidtop:#8d857b;--light:#f0902c;--heavy:#a8360f;--accent:#b4480c}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--fg:#f6ecdc;--muted:#bfa98f;--bg:#150e08;--panel:#21170e;--line:#43311f;--tile:#33251a;--hi:#4a2e12;--cup:#6b5942;--clean:#5fc478;--lid:#5d574f;--lidtop:#857d73;--light:#ff9d2e;--heavy:#e0441a;--accent:#ffa552}}
-:root[data-theme="dark"]{color-scheme:dark;--fg:#f6ecdc;--muted:#bfa98f;--bg:#150e08;--panel:#21170e;--line:#43311f;--tile:#33251a;--hi:#4a2e12;--cup:#6b5942;--clean:#5fc478;--lid:#5d574f;--lidtop:#857d73;--light:#ff9d2e;--heavy:#e0441a;--accent:#ffa552}
+--cup:#e6d5b6;--clean:#417ab8;--lid:#b4aca2;--lidtop:#8d857b;--light:#f0902c;--heavy:#a8360f;--accent:#b4480c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--fg:#f6ecdc;--muted:#bfa98f;--bg:#150e08;--panel:#21170e;--line:#43311f;--tile:#33251a;--hi:#4a2e12;--cup:#6b5942;--clean:#68affd;--lid:#5d574f;--lidtop:#857d73;--light:#ff9d2e;--heavy:#e0441a;--accent:#ffa552}}
+:root[data-theme="dark"]{color-scheme:dark;--fg:#f6ecdc;--muted:#bfa98f;--bg:#150e08;--panel:#21170e;--line:#43311f;--tile:#33251a;--hi:#4a2e12;--cup:#6b5942;--clean:#68affd;--lid:#5d574f;--lidtop:#857d73;--light:#ff9d2e;--heavy:#e0441a;--accent:#ffa552}
 [hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--fg);font-family:var(--disp);font-size:14.5px;line-height:1.55}
 b,strong{font-weight:600}a{color:inherit}
@@ -140,7 +140,7 @@ function cup(level,f){ /* 20x28 box; no outlines */
  return s;
 }
 const LENS=[
-{id:"all",q:"The whole table",t:()=>true,n:"<b>200 cups, everyone surveyed.</b> Lids: did not use AI (17%). Green: none of their AI work was slop (30%). Orange and red: the fill is the share they call slop."},
+{id:"all",q:"The whole table",t:()=>true,n:"<b>200 cups, everyone surveyed.</b> Lids: did not use AI (17%). Blue: none of their AI work was slop (30%). Orange and red: the fill is the share they call slop."},
 {id:"clean",q:"Who’s clean?",t:l=>l===0,n:"<b>30% of everyone says none of it is slop.</b> That is 36% of AI users. Pugs would like to see the receipts."},
 {id:"send",q:"Who spills?",t:l=>l>0,n:"<b>53% of everyone has sent some slop.</b> The most common amount is the smallest one on the menu: 10%."},
 {id:"users",q:"Lids off, please",t:l=>l>=0,n:"<b>Drop the people who did not use AI and 53% becomes 63%.</b> Nearly two in three AI users admit to sending some. The typical (median) AI user says 10%."},

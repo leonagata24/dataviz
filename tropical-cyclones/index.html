@@ -23,20 +23,20 @@
   --fg: #12202c; --muted: #4a5b69; --second: #2b3b48; --bg: #e5ecf1; --panel: #f8fbfd; --line: #cbd8e2;
   --grid: #dbe5ec; --axis: #8399a9; --soft: #eaf0f5;
   --or: #e0701a; --or-l: #f3a95e; --or-d: #a8480c;
-  --gr: #2e7d3c; --gr-l: #86c27c; --gr-d: #1b5628;
-  --b-wp: #a8480c; --b-na: #e0701a; --b-ep: #f3a95e; --b-ni: #fad7b0; --b-si: #1b5628; --b-sp: #86c27c;
+  --gr: #2b6cb0; --gr-l: #78b4f7; --gr-d: #1b4a7a;
+  --b-wp: #a8480c; --b-na: #e0701a; --b-ep: #f3a95e; --b-ni: #fad7b0; --b-si: #1b4a7a; --b-sp: #78b4f7;
   --nav-a: #12385a; --nav-b: #07141f; --sheet: #eef3f7; --ring: #6f8798;
-  --ok: #1f6b2f; --warn: #8a5800; --bad: #a3420c;
+  --ok: #1d5b9a; --warn: #8a5800; --bad: #a3420c;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   color-scheme: dark;
   --fg: #e8f1f8; --muted: #a9bccb; --second: #cfdde8; --bg: #0b131b; --panel: #121d27; --line: #263645;
   --grid: #1c2a37; --axis: #5c7386; --soft: #172431;
   --or: #ff9a3c; --or-l: #ffc07a; --or-d: #e0701a;
-  --gr: #5fd16f; --gr-l: #9fe29f; --gr-d: #36a64a;
-  --b-wp: #d0610f; --b-na: #ff8a2a; --b-ep: #ffb468; --b-ni: #ffd9ae; --b-si: #2f9a45; --b-sp: #8fe08f;
+  --gr: #7bb9ff; --gr-l: #acd2fe; --gr-d: #308fed;
+  --b-wp: #d0610f; --b-na: #ff8a2a; --b-ep: #ffb468; --b-ni: #ffd9ae; --b-si: #2c84dc; --b-sp: #a2cdfd;
   --nav-a: #0d2c49; --nav-b: #040b11; --sheet: #172431; --ring: #8fa7b8;
-  --ok: #6fd07f; --warn: #e0a020; --bad: #ffb070;
+  --ok: #82bbfb; --warn: #e0a020; --bad: #ffb070;
 } }
 [hidden] { display: none !important; }
 *, *::before, *::after { box-sizing: border-box; }
@@ -215,7 +215,7 @@ tr:last-child td { border-bottom: 0; }
   <section class="sec" id="s2">
     <div class="fh"><span class="fb">Entry<b>II</b></span><span class="qn">Wait, really?</span><h2>Do storms get the zoomies once they leave the tropics?</h2></div>
     <div class="ans"><span class="stamp">About four times faster</span><span>The median storm center moves <b>11.7 km/h</b> within 5° of the equator, <b>14.8</b> at 10° to 15°, <b>28.6</b> at 35° to 40° and <b>50.1 km/h</b> beyond 45° of latitude (95% range 42.9 to 54.9). A brisk human walk is about 5 km/h.</span></div>
-    <p>The pugs measured how far each storm’s reported center moved over six hours, for 241,104 six-hour moves by 4,863 storms from 1980 to 2025. The overall median is 15.8 km/h (16.9 in the Northern Hemisphere, 13.5 in the Southern). Bars show the middle half of moves, the whisker reaches the fastest tenth of moves, and the green line is the 95% range of the median (bootstrap, resampling whole storms). The textbook explanation, which is outside this file, is that storms leaving the tropics get picked up by the faster westerly winds of the mid-latitudes.</p>
+    <p>The pugs measured how far each storm’s reported center moved over six hours, for 241,104 six-hour moves by 4,863 storms from 1980 to 2025. The overall median is 15.8 km/h (16.9 in the Northern Hemisphere, 13.5 in the Southern). Bars show the middle half of moves, the whisker reaches the fastest tenth of moves, and the blue line is the 95% range of the median (bootstrap, resampling whole storms). The textbook explanation, which is outside this file, is that storms leaving the tropics get picked up by the faster westerly winds of the mid-latitudes.</p>
     <div class="card" id="card2">
       <div class="legend"><span><i class="sw orl"></i>Middle half of moves (25th to 75th percentile)</span><span><i class="sw ln o"></i>Whisker to the 90th percentile</span><span><i class="sw dot ord"></i>Median</span><span><i class="sw ln g"></i>95% range of the median</span></div>
       <svg id="c2" role="img" aria-label="Chart of storm center speed in kilometers per hour by absolute latitude band, from 0 to 5 degrees up to 45 and beyond. The median rises from 11.7 near the equator to 14.8 at 10 to 15 degrees, 28.6 at 35 to 40 degrees and 50.1 beyond 45 degrees."></svg>

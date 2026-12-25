@@ -42,7 +42,7 @@ html.pug-embed #map #mplay{display:none}
 .plate .map path.state.nd{fill:var(--nodata)}
 /* the plates are old paper in every theme: in dark mode they keep the sepia sheet and its dark ink, like a scan laid on a dark desk */
 .plate{color-scheme:light;color:var(--ink);--plate:#F7E1B3;--ink:#14202a;--ink-2:#47525c;--muted:#6f7a83;--accent:#b8402c;--accent-ink:#9c3221;
-  --s-ne:#2a78d6;--s-s:#eb6834;--s-mw:#1baf7a;--s-w:#eda100;--hatch:rgba(20,32,42,.38);--good:#0ca30c;--note:#c98500;--fix:#2a78d6}
+  --s-ne:#2a78d6;--s-s:#eb6834;--s-mw:#4d98e8;--s-w:#eda100;--hatch:rgba(20,32,42,.38);--good:#1888ec;--note:#c98500;--fix:#2a78d6}
 </style>
 <title>The Census Century</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -54,10 +54,10 @@ html.pug-embed #map #mplay{display:none}
 :root{
   --paper:#f4f5f1; --plate:#F7E1B3; --surface:#fcfcfb; --ink:#14202a; --ink-2:#47525c; --muted:#6f7a83; --rule:#d7dbd3; --rule-2:#e7eae3;
   --accent:#b8402c; --accent-ink:#9c3221;
-  --s-ne:#2a78d6; --s-s:#eb6834; --s-mw:#1baf7a; --s-w:#eda100;
+  --s-ne:#2a78d6; --s-s:#eb6834; --s-mw:#4d98e8; --s-w:#eda100;
   --seq1:#cde2fb; --seq2:#9ec5f4; --seq3:#6da7ec; --seq4:#3987e5; --seq5:#256abf; --seq6:#184f95; --seq7:#0d366b;
   --neg1:#f3b3ae; --neg2:#c9372f; --nodata:#e6e8e2; --hatch:rgba(20,32,42,.38);
-  --good:#0ca30c; --note:#c98500; --fix:#2a78d6;
+  --good:#1888ec; --note:#c98500; --fix:#2a78d6;
   --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --f-body:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
@@ -65,17 +65,17 @@ html.pug-embed #map #mplay{display:none}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --paper:#111417; --plate:#2A2418; --surface:#181c20; --ink:#edf0ec; --ink-2:#b8c0c5; --muted:#8a949b; --rule:#2d3338; --rule-2:#22272c;
   --accent:#e2664f; --accent-ink:#f08572;
-  --s-ne:#3987e5; --s-s:#d95926; --s-mw:#199e70; --s-w:#c98500;
+  --s-ne:#3987e5; --s-s:#d95926; --s-mw:#478ad1; --s-w:#c98500;
   --seq1:#0d366b; --seq2:#184f95; --seq3:#256abf; --seq4:#3987e5; --seq5:#6da7ec; --seq6:#9ec5f4; --seq7:#cde2fb;
-  --neg1:#7a2a27; --neg2:#e66767; --nodata:#262b30; --hatch:rgba(237,240,236,.42);
-  --good:#2fc02f; --note:#e0a020; --fix:#6da7ec; color-scheme:dark}}
+  --neg1:#7a2a27; --neg2:#b93e42; --nodata:#262b30; --hatch:rgba(237,240,236,.42);
+  --good:#51a4fc; --note:#e0a020; --fix:#6da7ec; color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#111417; --plate:#2A2418; --surface:#181c20; --ink:#edf0ec; --ink-2:#b8c0c5; --muted:#8a949b; --rule:#2d3338; --rule-2:#22272c;
   --accent:#e2664f; --accent-ink:#f08572;
-  --s-ne:#3987e5; --s-s:#d95926; --s-mw:#199e70; --s-w:#c98500;
+  --s-ne:#3987e5; --s-s:#d95926; --s-mw:#478ad1; --s-w:#c98500;
   --seq1:#0d366b; --seq2:#184f95; --seq3:#256abf; --seq4:#3987e5; --seq5:#6da7ec; --seq6:#9ec5f4; --seq7:#cde2fb;
-  --neg1:#7a2a27; --neg2:#e66767; --nodata:#262b30; --hatch:rgba(237,240,236,.42);
-  --good:#2fc02f; --note:#e0a020; --fix:#6da7ec; color-scheme:dark}
+  --neg1:#7a2a27; --neg2:#b93e42; --nodata:#262b30; --hatch:rgba(237,240,236,.42);
+  --good:#51a4fc; --note:#e0a020; --fix:#6da7ec; color-scheme:dark}
 
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;

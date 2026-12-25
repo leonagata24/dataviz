@@ -23,18 +23,18 @@
   --fg: #1c2327; --muted: #566066; --second: #36424a; --bg: #e8e5de; --panel: #fbfaf6; --line: #d4cfc3;
   --grid: #e3dfd5; --axis: #98a0a2; --rib: rgba(40,56,64,.09);
   --or: #e0701a; --or-l: #f3a95e; --or-d: #a8480c;
-  --gr: #2e7d3c; --gr-l: #86c27c; --gr-d: #1b5628;
+  --gr: #2b6cb0; --gr-l: #78b4f7; --gr-d: #1b4a7a;
   --steel-a: #34464f; --steel-b: #1a262c; --sheet: #fbfaf6; --ring: #6c777c;
-  --ok: #1f6b2f; --warn: #8a5800; --bad: #a3420c; --shadow: 0 6px 20px rgba(20,30,35,.16);
+  --ok: #1d5b9a; --warn: #8a5800; --bad: #a3420c; --shadow: 0 6px 20px rgba(20,30,35,.16);
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   color-scheme: dark;
   --fg: #eef2f3; --muted: #b6c0c4; --second: #d5dde0; --bg: #0f1518; --panel: #192227; --line: #2c3a41;
   --grid: #243037; --axis: #63727a; --rib: rgba(220,235,240,.07);
   --or: #ff9a3c; --or-l: #ffc07a; --or-d: #cf5b10;
-  --gr: #5fd16f; --gr-l: #9fe29f; --gr-d: #36a64a;
+  --gr: #7bb9ff; --gr-l: #acd2fe; --gr-d: #308fed;
   --steel-a: #22323a; --steel-b: #0c1418; --sheet: #222d33; --ring: #b6c0c4;
-  --ok: #6fd07f; --warn: #e0a020; --bad: #ffb070; --shadow: 0 6px 20px rgba(0,0,0,.55);
+  --ok: #82bbfb; --warn: #e0a020; --bad: #ffb070; --shadow: 0 6px 20px rgba(0,0,0,.55);
 } }
 [hidden] { display: none !important; }
 *, *::before, *::after { box-sizing: border-box; }
@@ -337,7 +337,7 @@ function c3() {
     el("rect", { class: "mk-gr", x: xs(0), y: y - bh / 2, width: wS, height: bh, rx: 2 }, s);
     el("rect", { class: "mk-grl", x: xs(r.p), y: y - bh / 2, width: wG, height: bh, rx: 2 }, s);
     if (wS > 40) el("text", { x: xs(0) + wS / 2, y: y + 4, "text-anchor": "middle", style: "fill:#fff;font:600 12px var(--mono)" }, s, Math.round(r.p) + "%");
-    else el("text", { x: xs(r.p) + 6, y: y + 4, style: "fill:#10300f;font:600 12px var(--mono)" }, s, Math.round(r.p) + "%");
+    else el("text", { x: xs(r.p) + 6, y: y + 4, style: "fill:#0a2948;font:600 12px var(--mono)" }, s, Math.round(r.p) + "%");
     if (!narrow) el("text", { class: "val", x: xs(100) + 10, y: y + 4 }, s, "$" + r.s.toFixed(1) + "B of $" + r.w.toFixed(1) + "B");
   });
 }

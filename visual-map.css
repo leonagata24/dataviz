@@ -228,13 +228,13 @@ body.open .vdock { opacity: 0; visibility: hidden; pointer-events: none; }
 .qb:hover:not(:disabled) { border-color: var(--ink); }
 .qb:disabled { cursor: default; opacity: .62; }
 .qb.good, .qb.bad { opacity: 1; color: #fff; }
-.qb.good { background: #1E6B3A; border-color: #1E6B3A; } .qb.good::before { content: "\2713\00a0\00a0"; font-weight: 700; }
+.qb.good { background: #265c95; border-color: #265c95; } .qb.good::before { content: "\2713\00a0\00a0"; font-weight: 700; }
 .qb.bad { background: #A8520F; border-color: #A8520F; } .qb.bad::before { content: "\2717\00a0\00a0"; font-weight: 700; }
 .qf:empty { display: none; }
 .qf { margin-top: 12px; font-size: 13.5px; line-height: 1.45; }
 .qv { margin: 0 0 8px; color: var(--ink); } .qv b { color: var(--ink); }
-.isgood .qv b { color: #1E6B3A; } .isbad .qv b { color: #A8520F; }
-@media (prefers-color-scheme: dark) { .isgood .qv b { color: #7FD39A; } .isbad .qv b { color: #F0A25C; } }
+.isgood .qv b { color: #265c95; } .isbad .qv b { color: #A8520F; }
+@media (prefers-color-scheme: dark) { .isgood .qv b { color: #8dc1fc; } .isbad .qv b { color: #F0A25C; } }
 .qp { margin: 0; display: flex; gap: 9px; align-items: flex-start; padding: 9px 11px; border-radius: 12px; background: var(--chip); color: var(--ink); }
 .qp img { flex: none; margin-top: 2px; } .qp b { font-weight: 700; }
 .ql { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }

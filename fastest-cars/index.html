@@ -9,22 +9,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Pugs Run the Hypercar Zoomies · The world’s fastest cars</title>
 <meta name="description" content="MakeoverMonday 2026 Week 11: the eight fastest cars in the world as RankRed lists them for 2026. Does horsepower buy speed, what does each km/h cost, who is quickest off the line, and who wins what? The pugs check every figure against the article.">
-<script>try{if(!/[?&](potd|view)=/.test(location.search)&&localStorage.getItem("pug-view")!=="words")location.replace("visual/"+location.hash)}catch(e){}</script>
+<script>try{if(!/[?&](potd|view)=/.test(location.search)&&localStorage.getItem("pug-view")!=="words")location.replace("visual/"+location.search+location.hash)}catch(e){}</script>
 <style>
 :root {
   color-scheme: light;
   --disp: "Sora", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --fg: #1d1618; --muted: #66565a; --bg: #eeeae6; --panel: #faf8f6; --line: #dbd0cb; --grid: #e5dcd8; --axis: #94858a;
-  --or: #e0620f; --or-d: #a8400a; --or-l: #f6b98a; --gr: #2e8b57; --gr-d: #1c6a40; --gr-l: #a9d9bd;
-  --ramp0: #fde1c7; --ramp1: #bf3f08; --band: #f8e6d6; --ok: #1c6a40; --warn: #9a5a00; --bad: #a8400a; --shadow: 0 6px 20px rgba(60,25,10,.12);
+  --or: #e0620f; --or-d: #a8400a; --or-l: #f6b98a; --gr: #3d7aba; --gr-d: #2a5c90; --gr-l: #aecff5;
+  --ramp0: #fde1c7; --ramp1: #bf3f08; --band: #f8e6d6; --ok: #2a5c90; --warn: #9a5a00; --bad: #a8400a; --shadow: 0 6px 20px rgba(60,25,10,.12);
   --track: #0f0b0d; --track-2: #1b1417; --glow: #ff8a3d; --on-track: #f6ecec; --on-track-m: #c9b8bb;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   color-scheme: dark;
   --fg: #f5eeee; --muted: #cbbcbf; --bg: #0e0b0c; --panel: #171214; --line: #34292c; --grid: #271f22; --axis: #8f8083;
-  --or: #ff7a2f; --or-d: #ff5a0a; --or-l: #8a4a2a; --gr: #52d68a; --gr-d: #36b36c; --gr-l: #2c6a47;
-  --ramp0: #ffcfa8; --ramp1: #ff4a00; --band: #2c1c14; --ok: #6fd88f; --warn: #f0b04a; --bad: #ff9a5c; --shadow: 0 6px 20px rgba(0,0,0,.55);
+  --or: #ff7a2f; --or-d: #ff5a0a; --or-l: #8a4a2a; --gr: #83bdfe; --gr-d: #4a9cf2; --gr-l: #355e8b;
+  --ramp0: #ffcfa8; --ramp1: #ff4a00; --band: #2c1c14; --ok: #8ec2fd; --warn: #f0b04a; --bad: #ff9a5c; --shadow: 0 6px 20px rgba(0,0,0,.55);
 } }
 [hidden] { display: none !important; }
 *, *::before, *::after { box-sizing: border-box; }
@@ -130,7 +130,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
 .m .ml { display: none; font: 500 10px var(--mono); color: var(--muted); }
 .m .mv { font: 600 12.5px var(--mono); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .best { font: 700 9px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--gr-d); border-radius: 99px; padding: 1px 6px; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .best { color: #06210f; background: var(--gr); } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .best { color: #081c30; background: var(--gr); } }
 .m .bar { height: 10px; width: 100%; background: transparent; position: relative; }
 .m .bar i { display: block; height: 100%; width: calc(var(--w) * 100%); background: color-mix(in srgb, var(--ramp1) calc(var(--t) * 100%), var(--ramp0)); border-radius: 2px; transform-origin: left center; }
 .g-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--muted); margin: 10px 0 0; align-items: center; }
@@ -233,7 +233,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
   <section class="sec" id="s3">
     <div class="fh"><span class="fb">Sector<b>III</b></span><span class="qn">Plot twist</span><h2>Is the fastest car also the quickest off the line?</h2></div>
     <div class="ans"><span class="stamp">No, almost the opposite</span><span>The <b>Rimac C Two</b> is last by top speed (8th) and first to 100 km/h at <b>1.97 s</b>. The top-speed champion, the <b>Venom F5</b>, is 4th at <b>2.6 s</b>. Only the Chiron SS 300+ is near the front both ways (2nd and 2nd).</span></div>
-    <p>Each line connects a car’s rank by top speed with its rank by 0 to 100 km/h time. Green lines go to a better place off the line than at the top; orange lines go down. Ties are marked T (Tuatara and Jesko tie at 482.8 km/h; Tuatara ties with Venom GT at 2.7 s, Jesko with Agera RS at 2.8 s), and differences of 0.1 s are rounding-level. Across all eight, a higher top speed goes with a <i>slower</i> time to 100 km/h, but weakly: r = <b>0.44</b> (p = 0.28). One more flag: the article gives no 0 to 100 km/h times for seven of the eight cars, so those figures came into the workbook from somewhere else.</p>
+    <p>Each line connects a car’s rank by top speed with its rank by 0 to 100 km/h time. Blue lines go to a better place off the line than at the top; orange lines go down. Ties are marked T (Tuatara and Jesko tie at 482.8 km/h; Tuatara ties with Venom GT at 2.7 s, Jesko with Agera RS at 2.8 s), and differences of 0.1 s are rounding-level. Across all eight, a higher top speed goes with a <i>slower</i> time to 100 km/h, but weakly: r = <b>0.44</b> (p = 0.28). One more flag: the article gives no 0 to 100 km/h times for seven of the eight cars, so those figures came into the workbook from somewhere else.</p>
     <div class="card" id="card3">
       <div class="legend" id="lg3"></div>
       <svg id="c3" role="img" aria-label="Slope chart connecting each car’s rank by top speed with its rank by 0 to 100 kilometers per hour time"></svg>

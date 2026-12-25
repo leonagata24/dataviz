@@ -20,23 +20,23 @@
   color-scheme: light;
   --disp: "Sora", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --fg: #17261a; --muted: #4b5d4d; --second: #2c4030; --bg: #e4ebd6; --panel: #fbfaf0; --line: #ccd6b6;
-  --grid: #dae1c7; --axis: #80927b; --soft: #edf1de;
+  --fg: #17261a; --muted: #4b5d4d; --second: #2c3c4e; --bg: #e4ebd6; --panel: #fbfaf0; --line: #bdd4ee;
+  --grid: #cddff5; --axis: #7b8ea4; --soft: #edf1de;
   --or: #e0701a; --or-l: #f3a95e; --or-d: #a8480c;
-  --gr: #2e7d3c; --gr-l: #86c27c; --gr-d: #1b5628;
-  --nav-a: #2c5632; --nav-b: #0d2012; --sheet: #eef3e0; --ring: #6b8567;
+  --gr: #2b6cb0; --gr-l: #78b4f7; --gr-d: #1b4a7a;
+  --nav-a: #2a4d73; --nav-b: #0e1c2c; --sheet: #eef3e0; --ring: #657f9c;
   --brass: #d8b45c; --brass-d: #8b6b1f; --brass-ink: #2a2008;
-  --ok: #1f6b2f; --warn: #8a5800; --bad: #a3420c;
+  --ok: #1d5b9a; --warn: #8a5800; --bad: #a3420c;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   color-scheme: dark;
-  --fg: #e9f2e3; --muted: #a8bca8; --second: #cde0c9; --bg: #0b140d; --panel: #132015; --line: #243628;
-  --grid: #1a2a1d; --axis: #587258; --soft: #19281c;
+  --fg: #e9f2e3; --muted: #a6b8cc; --second: #c8dcf2; --bg: #0b140d; --panel: #132015; --line: #243628;
+  --grid: #1a2a1d; --axis: #556c87; --soft: #19281c;
   --or: #ff9a3c; --or-l: #ffc07a; --or-d: #e0701a;
-  --gr: #5fd16f; --gr-l: #9fe29f; --gr-d: #36a64a;
-  --nav-a: #1f3d26; --nav-b: #06100a; --sheet: #19281c; --ring: #8fae8c;
+  --gr: #7bb9ff; --gr-l: #acd2fe; --gr-d: #308fed;
+  --nav-a: #1f3750; --nav-b: #06100a; --sheet: #19281c; --ring: #89a7c9;
   --brass: #c9a24a; --brass-d: #6e531a; --brass-ink: #1a1305;
-  --ok: #6fd07f; --warn: #e0a020; --bad: #ffb070;
+  --ok: #82bbfb; --warn: #e0a020; --bad: #ffb070;
 } }
 [hidden] { display: none !important; }
 *, *::before, *::after { box-sizing: border-box; }
@@ -51,7 +51,7 @@ a { color: inherit; }
 
 /* hero: a bench at golden hour, forest green with a sunbeam and a brass plaque */
 .hero { position: relative; margin-top: 14px; border-radius: 22px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
-  background: radial-gradient(90% 120% at 100% 0%, rgba(243,169,94,.34), transparent 55%), radial-gradient(120% 140% at 10% 100%, var(--nav-a), var(--nav-b)); color: #f1f5e6; border: 2px solid #3f6e45; }
+  background: radial-gradient(90% 120% at 100% 0%, rgba(243,169,94,.34), transparent 55%), radial-gradient(120% 140% at 10% 100%, var(--nav-a), var(--nav-b)); color: #f1f5e6; border: 2px solid #3c648f; }
 .hero-t, .hero-art { position: relative; z-index: 1; }
 .hero-t { padding: clamp(22px, 4vw, 44px); display: grid; gap: 14px; align-content: start; }
 .eyebrow { font: 500 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; margin: 0; color: #f3c987; }
@@ -65,12 +65,12 @@ a { color: inherit; }
 .plaque dt { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; } .plaque dd { margin: 0; }
 .hero-art { position: relative; min-height: 360px; }
 .hero-art img.ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; display: block; }
-.hero-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--nav-b) 0%, rgba(13,32,18,.45) 20%, rgba(13,32,18,0) 50%); pointer-events: none; }
+.hero-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--nav-b) 0%, rgba(14,28,44,.45) 20%, rgba(14,28,44,0) 50%); pointer-events: none; }
 .hero-art .badge { position: absolute; right: 14px; bottom: 34px; z-index: 2; width: 62px; height: 62px; border-radius: 50%; background: var(--nav-b); border: 2px solid #f3c987; display: grid; place-items: center; }
 .hero-art .badge img { width: 46px; height: auto; display: block; }
 .hero-art .credit { position: absolute; right: 12px; bottom: 8px; max-width: calc(100% - 24px); z-index: 2; margin: 0; font: 500 10.5px var(--mono); color: #f1f5e6; background: rgba(8,20,11,.82); padding: 2px 9px; border-radius: 99px; }
 .hero-art .credit a { text-decoration: underline; text-underline-offset: 2px; }
-@media (max-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr); } .hero-art { order: -1; min-height: 260px; } .hero-art::after { background: linear-gradient(0deg, var(--nav-b) 0%, rgba(13,32,18,0) 45%); } }
+@media (max-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr); } .hero-art { order: -1; min-height: 260px; } .hero-art::after { background: linear-gradient(0deg, var(--nav-b) 0%, rgba(14,28,44,0) 45%); } }
 
 main { display: grid; gap: 22px; padding-block: 22px 64px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: 12px; }

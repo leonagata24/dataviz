@@ -22,27 +22,27 @@
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --fg: #17211c; --muted: #55655c; --second: #2f4036; --bg: #f1f4ec; --panel: #ffffff; --line: #d6dfd0;
   --grid: #e3e9dd; --axis: #93a399; --tile: #f3f6ee; --tile-on: #fff1de; --tile-h: #ecf1e4;
-  --or: #e8731a; --or-d: #a8480c; --gr: #4a9a2a; --gr-d: #2f6e18;
-  --t1: #cfe5a8; --t2: #9fcf63; --t3: #5ea62f; --t4: #2a6f1c; --dot: #7d8d83;
-  --ok: #2f6e18; --warn: #8a5800; --bad: #a3420c; --shadow: 0 8px 24px rgba(23,33,28,.2);
+  --or: #e8731a; --or-d: #a8480c; --gr: #2486e3; --gr-d: #115ea6;
+  --t1: #c2deff; --t2: #8cc1fd; --t3: #3293f2; --t4: #105fa7; --dot: #7d8d83;
+  --ok: #115ea6; --warn: #8a5800; --bad: #a3420c; --shadow: 0 8px 24px rgba(23,33,28,.2);
   --hero-a: #050b18; --sheet: #ffffff;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   color-scheme: dark;
   --fg: #eaf3ec; --muted: #a4b7ab; --second: #d0ddd3; --bg: #0b1210; --panel: #121c18; --line: #26362f;
   --grid: #1c2a24; --axis: #6f8578; --tile: #1a2823; --tile-on: #2e2314; --tile-h: #22342d;
-  --or: #ff9a3c; --or-d: #e8731a; --gr: #7fd04a; --gr-d: #5fb52f;
-  --t1: #d6efae; --t2: #a9dd6c; --t3: #63c034; --t4: #2fa22b; --dot: #86998d;
-  --ok: #8fd36a; --warn: #e0a020; --bad: #ffb070; --shadow: 0 8px 24px rgba(0,0,0,.6);
+  --or: #ff9a3c; --or-d: #e8731a; --gr: #81bbfc; --gr-d: #469ffc;
+  --t1: #d1e6ff; --t2: #a4cefd; --t3: #5eaafc; --t4: #0489f3; --dot: #86998d;
+  --ok: #8ec1fc; --warn: #e0a020; --bad: #ffb070; --shadow: 0 8px 24px rgba(0,0,0,.6);
   --sheet: #1a2823;
 } }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --fg: #eaf3ec; --muted: #a4b7ab; --second: #d0ddd3; --bg: #0b1210; --panel: #121c18; --line: #26362f;
   --grid: #1c2a24; --axis: #6f8578; --tile: #1a2823; --tile-on: #2e2314; --tile-h: #22342d;
-  --or: #ff9a3c; --or-d: #e8731a; --gr: #7fd04a; --gr-d: #5fb52f;
-  --t1: #d6efae; --t2: #a9dd6c; --t3: #63c034; --t4: #2fa22b; --dot: #86998d;
-  --ok: #8fd36a; --warn: #e0a020; --bad: #ffb070; --shadow: 0 8px 24px rgba(0,0,0,.6);
+  --or: #ff9a3c; --or-d: #e8731a; --gr: #81bbfc; --gr-d: #469ffc;
+  --t1: #d1e6ff; --t2: #a4cefd; --t3: #5eaafc; --t4: #0489f3; --dot: #86998d;
+  --ok: #8ec1fc; --warn: #e0a020; --bad: #ffb070; --shadow: 0 8px 24px rgba(0,0,0,.6);
   --sheet: #1a2823;
 }
 [hidden] { display: none !important; }
@@ -258,7 +258,7 @@ tr:last-child td { border-bottom: 0; }
   <section class="card" id="c-pt" aria-labelledby="pt-h">
     <div class="pt-head">
       <h2 id="pt-h">58 cents of every AI dollar sit in the slowest-growing element</h2>
-      <p>One tile per category of AI startup, grouped by layer of the stack. The orange bar is money, the green bar is momentum, and each dot is a startup. Hover or tap a tile for the numbers, examples and the pugs’ read.</p>
+      <p>One tile per category of AI startup, grouped by layer of the stack. The orange bar is money, the blue bar is momentum, and each dot is a startup. Hover or tap a tile for the numbers, examples and the pugs’ read.</p>
     </div>
     <div class="pt-q" id="chips" role="group" aria-label="Pug lab questions"><span class="lbl">Ask the pugs</span></div>
     <p class="pt-note" id="note" role="status" aria-live="polite"></p>

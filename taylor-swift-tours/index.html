@@ -23,20 +23,20 @@
   --fg: #241b12; --muted: #6b5b45; --second: #43362a; --bg: #f4ecdc; --panel: #fcf8ee; --line: #e0d3b6;
   --grid: #eadfc6; --axis: #a89677;
   --or: #e0701a; --or-l: #f3a95e; --or-d: #a8480c;
-  --gr: #5b7d2a; --gr-l: #a3c26b; --gr-d: #3c5a18;
-  --so0: #fde3c4; --so1: #b8500e; --sg0: #e0efc4; --sg1: #3c5a18;
+  --gr: #3773b2; --gr-l: #7bb9fe; --gr-d: #215184;
+  --so0: #fde3c4; --so1: #b8500e; --sg0: #d9eafe; --sg1: #215184;
   --vinyl-a: #2a211a; --vinyl-b: #100c09; --sheet: #fcf8ee; --ring: #8a7a62;
-  --ok: #3c6b1f; --warn: #8a5800; --bad: #a3420c; --shadow: 0 6px 20px rgba(60,40,10,.18);
+  --ok: #215e9d; --warn: #8a5800; --bad: #a3420c; --shadow: 0 6px 20px rgba(60,40,10,.18);
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   color-scheme: dark;
   --fg: #f3eadb; --muted: #b9a98f; --second: #d9cbb0; --bg: #15110d; --panel: #201a14; --line: #3a3027;
   --grid: #2d261e; --axis: #7a6c58;
   --or: #ff9a3c; --or-l: #ffc07a; --or-d: #e0701a;
-  --gr: #9acb57; --gr-l: #c5e08c; --gr-d: #6fa032;
-  --so0: #ffd9a8; --so1: #c65a0a; --sg0: #d8f0a8; --sg1: #4f8a12;
+  --gr: #85bdfc; --gr-l: #b6d7fc; --gr-d: #4192e6;
+  --so0: #ffd9a8; --so1: #c65a0a; --sg0: #d3e7fe; --sg1: #1e79cf;
   --vinyl-a: #1f1812; --vinyl-b: #080605; --sheet: #2a2219; --ring: #b9a98f;
-  --ok: #8fd36a; --warn: #e0a020; --bad: #ffb070; --shadow: 0 6px 20px rgba(0,0,0,.55);
+  --ok: #8ec1fc; --warn: #e0a020; --bad: #ffb070; --shadow: 0 6px 20px rgba(0,0,0,.55);
 } }
 [hidden] { display: none !important; }
 *, *::before, *::after { box-sizing: border-box; }
@@ -184,7 +184,7 @@ tr:last-child td { border-bottom: 0; }
   <section class="sec" id="s1">
     <div class="fh"><span class="fb">Track<b>1</b></span><span class="qn">The reframe</span><h2>Do pugs only love the newest puppy?</h2></div>
     <div class="ans"><span class="stamp">Yes, until the Eras Tour</span><span>On each of the first five tours the namesake album supplied <b>61% to 78%</b> of the setlist, from <b>11 of 17</b> songs on the Fearless Tour to <b>14 of 18</b> on the 1989 Tour. The Eras Tour has no namesake album, and its biggest block, Folklore, is <b>8 of 43 (19%)</b>.</span></div>
-    <p>Each row is an album, each column a tour, and each cell counts the songs from that album on that tour’s list. Orange cells are the tour’s own album, green cells are everything else, and darker means more songs. The diagonal story holds until the end: Fearless, Speak Now, Red, 1989 and Reputation each fill most of their own tour. The 1989 Tour borrowed just four songs from the four albums before it (one Fearless, one Speak Now, two Red). The debut album went from 6 songs on the Fearless Tour to 1 on Speak Now, 1 on Reputation and none anywhere else. The Eras Tour list draws on nine albums, with 1 to 8 songs from each.</p>
+    <p>Each row is an album, each column a tour, and each cell counts the songs from that album on that tour’s list. Orange cells are the tour’s own album, blue cells are everything else, and darker means more songs. The diagonal story holds until the end: Fearless, Speak Now, Red, 1989 and Reputation each fill most of their own tour. The 1989 Tour borrowed just four songs from the four albums before it (one Fearless, one Speak Now, two Red). The debut album went from 6 songs on the Fearless Tour to 1 on Speak Now, 1 on Reputation and none anywhere else. The Eras Tour list draws on nine albums, with 1 to 8 songs from each.</p>
     <div class="card" id="c-mat">
       <div class="legend"><span><i class="sw so"></i>The tour’s own album (darker: more songs)</span><span><i class="sw sg"></i>Any other album (darker: more songs)</span><span>Empty cell: no songs</span></div>
       <svg id="c1" role="img" aria-label="Heat map of songs per album on each of six tours; each of the first five tours is dominated by its own album, while the Eras Tour spreads over nine albums"></svg>
@@ -196,7 +196,7 @@ tr:last-child td { border-bottom: 0; }
   <section class="sec" id="s2">
     <div class="fh"><span class="fb">Track<b>2</b></span><span class="qn">Personify and exaggerate</span><h2>Why is the last walk so long?</h2></div>
     <div class="ans"><span class="stamp">A very long leash</span><span>Setlists held <b>17, 17, 17, 18 and 23</b> entries, then the Eras Tour held <b>43</b>: <b>20 more</b> than Reputation (87% more) and <b>26 more</b> than Fearless. Its <b>27 new songs</b> alone outnumber the whole Reputation list.</span></div>
-    <p>Orange is a song that had not been on any earlier tour in the file, and green is a song that had. The Eras Tour is not just a longer list of the same songs: 27 of its 43 entries (63%) are new to the file and 16 (37%) came back. Returning songs were 5 of 17 on Speak Now (29%), 4 of 17 on Red (24%), 4 of 18 on 1989 (22%) and 9 of 23 on Reputation (39%). These are slots on a list, not minutes: the file has no running times.</p>
+    <p>Orange is a song that had not been on any earlier tour in the file, and blue is a song that had. The Eras Tour is not just a longer list of the same songs: 27 of its 43 entries (63%) are new to the file and 16 (37%) came back. Returning songs were 5 of 17 on Speak Now (29%), 4 of 17 on Red (24%), 4 of 18 on 1989 (22%) and 9 of 23 on Reputation (39%). These are slots on a list, not minutes: the file has no running times.</p>
     <div class="card" id="c-len">
       <div class="legend"><span><i class="sw sq or"></i>New: not on any earlier tour in the file</span><span><i class="sw sq gr"></i>Returning: on at least one earlier tour</span></div>
       <svg id="c2" role="img" aria-label="Stacked column chart of setlist entries per tour, split into new and returning songs: 17, 17, 17, 18, 23 and 43 entries"></svg>
@@ -234,7 +234,7 @@ tr:last-child td { border-bottom: 0; }
     <div class="ans"><span class="stamp">Only Eras goes all the way around</span><span>One ring per tour, one slice per song. The first five rings stop part of the way; the Eras ring runs the whole turn with <b>43 slices, 27 new and 16 returning</b>. Hover a song to light up its slice on every ring: Love Story is on all six.</span></div>
     <div class="card" id="c-vB">
       <div class="legend"><span><i class="sw sq or"></i>New: not on an earlier tour in the file</span><span><i class="sw sq gr"></i>Returning: on an earlier tour</span><span>One slice = one setlist entry; rings run inner to outer, oldest to newest tour</span></div>
-      <div class="vrow"><svg id="vB" role="img" aria-label="Concentric rings, one per tour, each made of one slice per song; slices are orange if new and green if returning; the Eras ring goes all the way around"></svg><ol class="vlist" id="vBl"></ol></div>
+      <div class="vrow"><svg id="vB" role="img" aria-label="Concentric rings, one per tour, each made of one slice per song; slices are orange if new and blue if returning; the Eras ring goes all the way around"></svg><ol class="vlist" id="vBl"></ol></div>
       <p class="cap chart-src">Source: MakeoverMonday 2026 Week 35 file; slice width is the same on every ring, so ring length shows list length. Hover or tap a slice for its song.</p>
       <div class="cta replay-row"><button type="button" class="rp" id="rB">Replay</button></div>
     </div>

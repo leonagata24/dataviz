@@ -5,7 +5,7 @@
   if (/[?&]potd=/.test(q)) return; // home-page embeds never redirect or show the switch
   var pref = "visual";
   try { pref = localStorage.getItem("pug-view") || "visual"; } catch (e) {}
-  if (!/[?&]view=/.test(q) && pref !== "words") { location.replace("visual/" + location.hash); return; }
+  if (!/[?&]view=/.test(q) && pref !== "words") { location.replace("visual/" + location.search + location.hash); return; }
   var css = document.createElement("style");
   css.textContent = ".vtog{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:10px 0 0;font-family:'Sora',system-ui,sans-serif}" +
     ".vtog .seg{display:inline-flex;background:var(--panel,#fbf8f2);border:1px solid var(--line,rgba(127,127,127,.35));border-radius:99px;padding:3px;gap:2px}" +

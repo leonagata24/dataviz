@@ -17,7 +17,7 @@
   --font-anthropic-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-anthropic-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
   --color-fg: #141413; --color-fg-muted: #6b6a65; --color-bg: #f9f9f7; --color-panel: #fcfcfb;
-  --color-border-line: #e1e0d9; --color-ok: #006300; --color-warn: #a86b00; --color-bad: #d03b3b;
+  --color-border-line: #e1e0d9; --color-ok: #035193; --color-warn: #a86b00; --color-bad: #d03b3b;
   --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 16px; --cds-gap-lg: 24px; --cds-gap-xl: 40px;
   --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 12px; --cds-pad-lg: 20px; --cds-pad-xl: 32px;
   --cds-radius: 8px;
@@ -30,7 +30,7 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   color-scheme: dark;
   --color-fg: #f0efec; --color-fg-muted: #a3a29b; --color-bg: #121211; --color-panel: #1a1a19;
-  --color-border-line: #2f2f2c; --color-ok: #2fc02f; --color-warn: #e0a020; --color-bad: #e66767;
+  --color-border-line: #2f2f2c; --color-ok: #51a4fc; --color-warn: #e0a020; --color-bad: #e66767;
   --cds-chart-grid: #2a2a28; --cds-chart-axis: #45453f; --cds-chart-reference: #898781; --cds-chart-muted: #5e5d57;
   --cds-surface-popover: #232321; --cds-border: rgba(255,255,255,.12); --cds-shadow-popover: 0 6px 20px rgba(0,0,0,.5);
   --cds-text-secondary: #c3c2b7;
@@ -64,8 +64,8 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
 (() => {
   const DATASETS = { laps: 'data/laps_2026.csv', runners: 'data/runner_results.csv', nations: 'data/nation_years.csv' };
   const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const colors = dark ? ['#3987e5', '#d95926', '#199e70', '#c98500', '#d55181', '#008300', '#9085e9', '#e66767']
-                      : ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#6250d6', '#e34948'];
+  const colors = dark ? ['#3987e5', '#d95926', '#478ad1', '#c98500', '#d55181', '#066cc1', '#9085e9', '#e66767']
+                      : ['#2a78d6', '#eb6834', '#4d98e8', '#eda100', '#e87ba4', '#066cc1', '#6250d6', '#e34948'];
   const raw = {}; const calcs = {}; const cache = {}; const draws = {}; let ready = false; let failed = null;
   const value = (id) => {
     if (id in raw) return raw[id];
@@ -1096,8 +1096,8 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
   });
 
   // ---------- header illustration: runners by nation ----------
-  const NATION_COLOR = { USA: '#3b5bb5', AUS: '#1a9a5a', BEL: '#e3a400', JPN: '#d0283c', GBR: '#2a3f8f', FRA: '#3f7fe0', POL: '#e4566a', NZL: '#7a7a7a', CAN: '#e0442f', AIN: '#9aa0a6',
-    NOR: '#b02a45', SWE: '#e8b800', MEX: '#2e8b57', HUN: '#4f8f3a', DEU: '#c99700', NLD: '#f07a1a', AUT: '#c23b3b', ITA: '#1e7fd6', DNK: '#c8203a', ISL: '#2160c4' };
+  const NATION_COLOR = { USA: '#3b5bb5', AUS: '#3784d4', BEL: '#e3a400', JPN: '#d0283c', GBR: '#2a3f8f', FRA: '#3f7fe0', POL: '#e4566a', NZL: '#7a7a7a', CAN: '#e0442f', AIN: '#9aa0a6',
+    NOR: '#b02a45', SWE: '#e8b800', MEX: '#3d7aba', HUN: '#377fca', DEU: '#c99700', NLD: '#f07a1a', AUT: '#c23b3b', ITA: '#1e7fd6', DNK: '#c8203a', ISL: '#2160c4' };
   let flagSeq = 0;
   const drawFlag = (g, code, w, h) => {
     const id = `bbflag-${code}-${flagSeq++}`;
@@ -1131,12 +1131,12 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
       case 'SWE': nordic('#006aa7', '#fecc02'); break;
       case 'DNK': nordic('#c8102e', '#fff'); break;
       case 'ISL': nordic('#02529c', '#dc1e35', '#fff'); break;
-      case 'MEX': vert(['#006847', '#fff', '#ce1126']); dot(w / 2, h / 2, h * 0.14, '#8c6a3c'); break;
-      case 'HUN': horiz(['#ce2939', '#fff', '#477050']); break;
+      case 'MEX': vert(['#29598d', '#fff', '#ce1126']); dot(w / 2, h / 2, h * 0.14, '#8c6a3c'); break;
+      case 'HUN': horiz(['#ce2939', '#fff', '#47678b']); break;
       case 'DEU': horiz(['#000', '#dd0000', '#ffce00']); break;
       case 'NLD': horiz(['#ae1c28', '#fff', '#21468b']); break;
       case 'AUT': horiz(['#ed2939', '#fff', '#ed2939']); break;
-      case 'ITA': vert(['#009246', '#fff', '#ce2b37']); break;
+      case 'ITA': vert(['#227bd1', '#fff', '#ce2b37']); break;
       default: rect(0, 0, w, h, '#fff'); // AIN: neutral athletes, no national flag
     }
     g.append('rect').attr('width', w).attr('height', h).attr('fill', 'none').attr('stroke', 'rgba(0,0,0,.35)').attr('stroke-width', 0.5);

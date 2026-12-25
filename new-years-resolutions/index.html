@@ -23,18 +23,18 @@
   --fg: #2a1f14; --muted: #6b5844; --second: #46372a; --bg: #f7ecd9; --panel: #fffcf5; --line: #e6d4b6;
   --grid: #efe2c9; --axis: #b9a58a;
   --or: #e0701a; --or-l: #f3a95e; --or-d: #a8480c;
-  --gr: #2e7d3c; --gr-l: #86c27c; --gr-d: #1b5628;
+  --gr: #2b6cb0; --gr-l: #78b4f7; --gr-d: #1b4a7a;
   --band: #f7d3a8; --sheet: #fffcf5; --ring: #8d7a62; --hero-a: #f0a24a; --hero-b: #e0701a;
-  --ok: #1f6b2f; --warn: #8a5800; --bad: #a3420c; --shadow: 0 6px 20px rgba(80,50,10,.16);
+  --ok: #1d5b9a; --warn: #8a5800; --bad: #a3420c; --shadow: 0 6px 20px rgba(80,50,10,.16);
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   color-scheme: dark;
   --fg: #f6ebda; --muted: #cdbb9f; --second: #e4d4ba; --bg: #16120d; --panel: #211a13; --line: #3b2f22;
   --grid: #2d241a; --axis: #6f5f4a;
   --or: #ff9a3c; --or-l: #ffc07a; --or-d: #e0701a;
-  --gr: #5fd16f; --gr-l: #9fe29f; --gr-d: #36a64a;
+  --gr: #7bb9ff; --gr-l: #acd2fe; --gr-d: #308fed;
   --band: #5a3414; --sheet: #2a2117; --ring: #cdbb9f; --hero-a: #7a3f10; --hero-b: #3d2208;
-  --ok: #6fd07f; --warn: #e0a020; --bad: #ffb070; --shadow: 0 6px 20px rgba(0,0,0,.55);
+  --ok: #82bbfb; --warn: #e0a020; --bad: #ffb070; --shadow: 0 6px 20px rgba(0,0,0,.55);
 } }
 [hidden] { display: none !important; }
 *, *::before, *::after { box-sizing: border-box; }
@@ -383,7 +383,7 @@ addEventListener("message", e => { if (e.data && e.data.type === "pug-replay") c
 if (RM) $("replay").hidden = true;
 else if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { c4(true); io.disconnect(); } }), { threshold: .35 }); io.observe($("c4")); }
 /* confetti in the hero */
-(function () { const cf = $("conf"), cols = ["#fffaf0", "#86c27c", "#ffd9a8", "#2e7d3c", "#f3a95e"]; for (let i = 0; i < 34; i++) { const e = document.createElement("i"); e.style.left = (Math.random() * 100).toFixed(1) + "%"; e.style.background = cols[i % cols.length]; e.style.setProperty("--d", (7 + Math.random() * 7).toFixed(1) + "s"); e.style.setProperty("--w", (-Math.random() * 12).toFixed(1) + "s"); e.style.setProperty("--r", (180 + Math.random() * 540) + "deg"); e.style.setProperty("--y", (Math.random() * 90).toFixed(0) + "%"); cf.appendChild(e); } })();
+(function () { const cf = $("conf"), cols = ["#fffaf0", "#78b4f7", "#ffd9a8", "#2b6cb0", "#f3a95e"]; for (let i = 0; i < 34; i++) { const e = document.createElement("i"); e.style.left = (Math.random() * 100).toFixed(1) + "%"; e.style.background = cols[i % cols.length]; e.style.setProperty("--d", (7 + Math.random() * 7).toFixed(1) + "s"); e.style.setProperty("--w", (-Math.random() * 12).toFixed(1) + "s"); e.style.setProperty("--r", (180 + Math.random() * 540) + "deg"); e.style.setProperty("--y", (Math.random() * 90).toFixed(0) + "%"); cf.appendChild(e); } })();
 </script>
 <script src="../legend-filter.js?v=1"></script><script>addEventListener("load",function(){setTimeout(function(){LegendFilter.auto(".legend,.bb-legend,.wf-legend")},900)})</script>
 </body>
