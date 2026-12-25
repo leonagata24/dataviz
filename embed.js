@@ -62,6 +62,7 @@
     "vm-mp-once": ["#c-mp"],
     "vm-mp-time": ["#c-mp"],
     "bm-menu": ["#c-bm"],
+    "an-dots": ["#c-an"],
     "wc-score": ["#c-score"],
     "wc-ladder": ["#c-ladder"],
     "gr-tree": ["#card1"],
@@ -295,7 +296,7 @@
     }
     // on the home page the chart is a preview: remove the simulation controls and selections (they live on the full page)
     var CTRL = {
-      "pt-table": [], "mp-pipes": [], "vm-mp-wide": [".replay"], "vm-mp-again": [".replay"], "vm-mp-rerun": [".replay"], "vm-mp-once": [".replay"], "vm-mp-time": [".replay"], "gpu-zipper": [], "xm-swans": [], "slop-cups": [], "bm-menu": [], "vm-bm-feast": [], "vm-bm-lost": [], "vm-bm-home": [], "vm-bm-then": [], "vm-bm-infl": [], "vm-bm-same": [], "vm-xm-swans": [], "vm-xm-cost": [], "vm-xm-movers": [], "vm-xm-online": [], "vm-xm-flip": [], "vm-xm-return": [], "lpi-half": [], "vm-lpi-drop": [], "vm-lpi-half": [], "vm-lpi-hurt": [], "vm-lpi-slow": [], "vm-lpi-sure": [], "vm-lpi-up": [], "oil-baton": [], "wc-score": [], "wc-ladder": [], "pk-morph": [], "mn-dist": [".note"], "hb-surv": [".replay", ".note"], "cc-map": [".note-s", ".why"],
+      "pt-table": [], "mp-pipes": [], "vm-mp-wide": [".replay"], "vm-mp-again": [".replay"], "vm-mp-rerun": [".replay"], "vm-mp-once": [".replay"], "vm-mp-time": [".replay"], "gpu-zipper": [], "xm-swans": [], "slop-cups": [], "bm-menu": [], "vm-bm-feast": [], "an-dots": [".eyebrow", "h2", ".sub", ".stats"], "vm-bm-lost": [], "vm-bm-home": [], "vm-bm-then": [], "vm-bm-infl": [], "vm-bm-same": [], "vm-xm-swans": [], "vm-xm-cost": [], "vm-xm-movers": [], "vm-xm-online": [], "vm-xm-flip": [], "vm-xm-return": [], "lpi-half": [], "vm-lpi-drop": [], "vm-lpi-half": [], "vm-lpi-hurt": [], "vm-lpi-slow": [], "vm-lpi-sure": [], "vm-lpi-up": [], "oil-baton": [], "wc-score": [], "wc-ladder": [], "pk-morph": [], "mn-dist": [".note"], "hb-surv": [".replay", ".note"], "cc-map": [".note-s", ".why"],
       "lk-matrix": [".cap"], "sq-map": [".cap"], "dc-map": [".replay", ".replay-row"], "pz-ai": [], "mc-trend": [".hint"], "tn-offseason": [], "tn-map": [],
       "bb-stops": [".bb-note"], "bw-animals": [".cstat", ".sec-p", ".tbl"], "uf-rate": [".cstat", ".sec-p"], "cf-scatter": [], "hk-dots": [], "ap-map": [".mcap"], "ap-c1": [".cap"], "ap-c2": [".cap"], "ap-c3": [".cap"], "ap-mapv": [".mcap"], "tc-year": [], "st-yard": [".replay"], "ts-record": [".replay-row"], "cr-c1": [".cap"], "cr-c2": [".cap"], "cr-c3": [".cap"], "cr-grid": [".trophy"], "da-skulls": [".mag"], "ut-ts": [".replay-row"]
     }[key] || (VMK ? [".replay", ".replay-row", ".swipe"] : []); /*VMCTRL*/
@@ -318,7 +319,7 @@
         if (rule.test(tn.nodeValue)) tn.nodeValue = tn.nodeValue.replace(rule, rep);
       }
     }
-    var KEEP = { "mp-pipes": ".pt-q, .leg, .replay", "pt-table": ".pt-q", "oil-baton": ".pt-q", "lpi-half": ".pt-q", "gpu-zipper": ".pt-q, .leg, #mode, #replay", "xm-swans": ".pt-q, .leg", "slop-cups": ".q, .menu, #replay", "bm-menu": ".pt-q, .leg, .ctl", "wc-score": ".pt-q, .leg", "wc-ladder": ".pt-q, .leg", "pk-morph": ".ctrl", "mn-dist": ".ctrl", "cc-map": ".slider, .ticks", "sq-map": "#sel", "tn-map": ".controls, .anim", "bb-stops": ".bb-chips", "bw-animals": ".controls", "uf-rate": ".controls", "cf-scatter": ".fp", "hk-dots": ".nB", "ap-map": ".dchips", "tc-year": ".replay .sl", "ut-ts": ".ctl", "cr-grid": ".cr-sort" };
+    var KEEP = { "mp-pipes": ".pt-q, .leg, .replay", "pt-table": ".pt-q", "oil-baton": ".pt-q", "lpi-half": ".pt-q", "gpu-zipper": ".pt-q, .leg, #mode, #replay", "xm-swans": ".pt-q, .leg", "slop-cups": ".q, .menu, #replay", "bm-menu": ".pt-q, .leg, .ctl", "an-dots": ".ctl, #ch", "wc-score": ".pt-q, .leg", "wc-ladder": ".pt-q, .leg", "pk-morph": ".ctrl", "mn-dist": ".ctrl", "cc-map": ".slider, .ticks", "sq-map": "#sel", "tn-map": ".controls, .anim", "bb-stops": ".bb-chips", "bw-animals": ".controls", "uf-rate": ".controls", "cf-scatter": ".fp", "hk-dots": ".nB", "ap-map": ".dchips", "tc-year": ".replay .sl", "ut-ts": ".ctl", "cr-grid": ".cr-sort" };
     // clicks, taps and keys on the chart's buttons, inputs and marks do nothing here (hover tooltips and info icons still work)
     var block = function (ev) {
       var t = ev.target;
