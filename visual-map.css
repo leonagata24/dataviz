@@ -265,3 +265,4 @@ html.human-map, html.human-map body { background-image: url(bg-pug-dune-blue.web
 .human-map .mtools { display: none; }
 .human-map .hdr { background: #0a1322; border-bottom-color: rgba(150,184,235,.25); }
 @media (max-width: 1000px) { .hnote { display: none; } }
+.human-map #mzlab { display: none; } /* the Human map has no connector labels (they would all read the same) */
