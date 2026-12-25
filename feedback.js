@@ -1,7 +1,7 @@
 /* Counting: first vote logs <key>/wag or /meh; undo logs undo-<vote>; a switch logs switch-<from>-to-<to>.
    Net wags = wag - undo-wag - switch-wag-to-meh + switch-meh-to-wag (same for meh).
    Pug-flavored thumbs feedback ("Wag" / "Meh") for The Pugs' Data Viz Studies.
-   Study pages: auto-mounts at the end of the page. Home page: window.pugFeedback(container, key).
+   Every page gets the floating paw thumbs up/down pill (the inline Wag wag / Meh buttons were retired Dec 25, 2026).
    Counts also go to Google Analytics as a pug_feedback dataLayer event. Counts go to GoatCounter as events (feedback/<key>/wag or /meh). No cookies; one vote per
    study per browser is remembered in localStorage (casual repeat guard only). */
 (function () {
@@ -76,7 +76,6 @@
     });
     host.appendChild(box);
   }
-  window.pugFeedback = function (host, key, q) { mount(host, key, true, q); };
   window.pugFeedbackFloat = function (key) { mount(document.body, key, false, null, true); };
   if (!/[?&]potd=/.test(location.search) && window.top === window) {
     var parts = location.pathname.replace(/^\/dataviz\//, "/").replace(/index\.html$/, "").split("/").filter(Boolean);
