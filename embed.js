@@ -71,6 +71,7 @@
     "bm-menu": ["#c-bm"],
     "an-dots": ["#c-an"],
     "bmh-lines": ["#c-h"],
+    "fch-effects": ["#c-eff"],
     "wc-score": ["#c-score"],
     "wc-ladder": ["#c-ladder"],
     "gr-tree": ["#card1"],
@@ -304,7 +305,7 @@
     }
     // on the home page the chart is a preview: remove the simulation controls and selections (they live on the full page)
     var CTRL = {
-      "bmh-lines": [".ctl", "details", "#read"], "pt-table": [], "mp-pipes": [], "vm-mp-wide": [".replay"], "vm-mp-again": [".replay"], "vm-mp-rerun": [".replay"], "vm-mp-once": [".replay"], "vm-mp-time": [".replay"], "gpu-zipper": [], "xm-swans": [], "slop-cups": [], "bm-menu": [], "vm-bm-feast": [], "an-dots": [".eyebrow", "h2", ".sub", ".stats"], "vm-bm-lost": [], "vm-bm-home": [], "vm-bm-then": [], "vm-bm-infl": [], "vm-bm-same": [], "vm-xm-swans": [], "vm-xm-cost": [], "vm-xm-movers": [], "vm-xm-online": [], "vm-xm-flip": [], "vm-xm-return": [], "lpi-half": [], "vm-lpi-drop": [], "vm-lpi-half": [], "vm-lpi-hurt": [], "vm-lpi-slow": [], "vm-lpi-sure": [], "vm-lpi-up": [], "oil-baton": [], "wc-score": [], "wc-ladder": [], "pk-morph": [], "mn-dist": [".note"], "hb-surv": [".replay", ".note"], "cc-map": [".note-s", ".why"],
+      "bmh-lines": [".ctl", "details", "#read"], "fch-effects": [".ctl", "details", "#read"], "pt-table": [], "mp-pipes": [], "vm-mp-wide": [".replay"], "vm-mp-again": [".replay"], "vm-mp-rerun": [".replay"], "vm-mp-once": [".replay"], "vm-mp-time": [".replay"], "gpu-zipper": [], "xm-swans": [], "slop-cups": [], "bm-menu": [], "vm-bm-feast": [], "an-dots": [".eyebrow", "h2", ".sub", ".stats"], "vm-bm-lost": [], "vm-bm-home": [], "vm-bm-then": [], "vm-bm-infl": [], "vm-bm-same": [], "vm-xm-swans": [], "vm-xm-cost": [], "vm-xm-movers": [], "vm-xm-online": [], "vm-xm-flip": [], "vm-xm-return": [], "lpi-half": [], "vm-lpi-drop": [], "vm-lpi-half": [], "vm-lpi-hurt": [], "vm-lpi-slow": [], "vm-lpi-sure": [], "vm-lpi-up": [], "oil-baton": [], "wc-score": [], "wc-ladder": [], "pk-morph": [], "mn-dist": [".note"], "hb-surv": [".replay", ".note"], "cc-map": [".note-s", ".why"],
       "lk-matrix": [".cap"], "sq-map": [".cap"], "dc-map": [".replay", ".replay-row"], "pz-ai": [], "mc-trend": [".hint"], "tn-offseason": [], "tn-map": [],
       "bb-stops": [".bb-note"], "bw-animals": [".cstat", ".sec-p", ".tbl"], "uf-rate": [".cstat", ".sec-p"], "cf-scatter": [], "hk-dots": [], "ap-map": [".mcap"], "ap-c1": [".cap"], "ap-c2": [".cap"], "ap-c3": [".cap"], "ap-mapv": [".mcap"], "tc-year": [], "st-yard": [".replay"], "ts-record": [".replay-row"], "cr-c1": [".cap"], "cr-c2": [".cap"], "cr-c3": [".cap"], "cr-grid": [".trophy"], "da-skulls": [".mag"], "ut-ts": [".replay-row"]
     }[key] || (VMK ? [".replay", ".replay-row", ".swipe"] : []); /*VMCTRL*/
