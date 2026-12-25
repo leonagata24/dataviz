@@ -9,6 +9,13 @@
   var key = m[1];
   var VMK = /^vm-/.test(key) || /^ap-/.test(key); // the visual map opens these charts fully interactive
   window.PUG_EMBED = true;
+  // The home page and the visual view size this frame to the chart's height, and every such change fires "resize" in here.
+  // Charts that redraw on resize can then change height again and shake forever (iPhone, Everest dots), so only a width change gets through.
+  var vw = window.innerWidth;
+  window.addEventListener("resize", function (e) {
+    if (e.isTrusted && window.innerWidth === vw) e.stopImmediatePropagation();
+    vw = window.innerWidth;
+  }, true);
   document.documentElement.classList.add("pug-embed");
 
   // key -> [selector, closest container to show]
