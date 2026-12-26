@@ -15,7 +15,10 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Sora",system-ui,sans-serif}
 .wrap{max-width:760px;margin:0 auto;padding:14px 16px 72px}
-h1{font-size:clamp(26px,5vw,38px);line-height:1.15;letter-spacing:-.02em;margin:26px 0 8px}
+.ahd{display:flex;align-items:flex-end;gap:14px;margin:30px 0 6px}.ahd img{height:clamp(104px,18vw,150px);width:auto;flex:none}
+.atl{font-weight:700;font-size:clamp(30px,5vw,46px);line-height:1.05;letter-spacing:-.035em;text-wrap:balance;color:var(--fg);text-decoration:none;min-width:0}
+.tail{display:block;width:150px;height:22px;margin:4px 0 6px;color:#C0915A}
+h1{font-size:clamp(22px,4vw,30px);line-height:1.15;letter-spacing:-.02em;margin:18px 0 8px}
 .lede{font-size:18px;color:var(--muted);margin:0 0 22px}
 h2{font-size:19px;margin:30px 0 10px}
 a{color:var(--acc)}
@@ -34,7 +37,8 @@ p{margin:0 0 12px}
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KF22G6CD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="wrap">
- <div class="pug-hdr"><a class="home pug-home" href="../">The Pugs’ Data Viz Studies</a><span class="pug-ai">Pugs do use AI assistants for science.</span></div>
+ <header class="ahd"><img src="../pug-rock.png" alt=""><a class="atl" href="../">The Pugs’ Data Viz Studies</a></header>
+ <svg class="tail" viewBox="0 0 150 22" aria-hidden="true"><path d="M2 15 C40 15 70 16 104 12 C122 10 132 4 126 2 C119 0 114 9 121 13 C128 17 138 12 140 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
  <h1>About this site</h1>
  <p class="lede">Every week the pugs take one public dataset, check how good it is, and look for what it says, from a pug’s point of view of the world.</p>
 
