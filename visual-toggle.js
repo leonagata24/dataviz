@@ -20,7 +20,7 @@
     if (!h || document.querySelector(".vtog")) return;
     var d = document.createElement("div");
     d.className = "vtog";
-    d.innerHTML = '<span class="seg" role="group" aria-label="Page view"><a href="./?view=words" aria-current="page" id="go-w">Words</a><a href="visual/" id="go-v">Visual</a><a href="visual/?view=questions" id="go-q">Questions</a>' + '<a href="' + (/\/(big-mac|himalayan-climbing|fastest-cars)\//.test(location.pathname) ? 'human/' : '../map/?view=human') + '">Human</a>' + '</span><span class="note"><b>Words</b> has detailed explanations. <b>Visual</b> is mostly charts and headlines. <b>Questions</b> tests what you remember. <b>Human</b> is where the human the pugs own takes over.</span>';
+    d.innerHTML = '<span class="seg" role="group" aria-label="Page view"><a href="visual/" id="go-v">Visual</a><a href="./?view=words" aria-current="page" id="go-w">Words</a><a href="visual/?view=questions" id="go-q">Questions</a>' + '<a href="' + (/\/(big-mac|himalayan-climbing|fastest-cars)\//.test(location.pathname) ? 'human/' : '../map/?view=human') + '">Human</a>' + '</span><span class="note"><b>Visual</b> is mostly charts and headlines. <b>Words</b> has detailed explanations. <b>Questions</b> tests what you remember. <b>Human</b> is where the human the pugs own takes over.</span>';
     h.parentNode.insertBefore(d, h.nextSibling);
     // Take colors from the page itself so the pill is readable on any theme, light or dark.
     try {
