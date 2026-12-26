@@ -16,7 +16,7 @@ ${CFG.home ? `<header class="hdr"><div class="hlogo"><a class="hlpic" href="../"
   <span class="ttl"><b>${CFG.title}</b> · ${CFG.eyebrow}</span>
   ${CFG.home ? `<div class="vt"><span class="note">${CFG.homeNote || ""}</span></div>` : `<div class="vt">
     <span class="seg" role="group" aria-label="Page view"><a href="./"${QMODE ? "" : ' aria-current="page"'}>Visual</a><a href="../" id="go-words">Words</a><a href="./?view=questions"${QMODE ? ' aria-current="page"' : ""}>Questions</a><a href="${CFG.human || "../../map/?view=human"}">Human</a></span>
-    <span class="note"><b>Visual</b> is mostly charts and headlines. <b>Words</b> has detailed explanations. <b>Questions</b> tests what you remember. <b>Human</b> is where the human the pugs own takes over.</span>
+    <span class="note"><b>Visual</b> is mostly charts and headlines. <b>Words</b> has detailed explanations. <b>Questions</b> is a question-led way in, then a quiz on each study’s points. <b>Human</b> goes beyond the data into broader strategic reflections.</span>
   </div>`}
 </div>
 ${CFG.summary && !CFG.home ? `<details class="sum" id="sum"><summary>About this study</summary><span>${CFG.summary}</span></details>` : ""}`}
