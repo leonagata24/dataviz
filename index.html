@@ -7,12 +7,12 @@
 
 <meta charset="utf-8">
 <script>
-/* Visual (the 3D map in /map/) is the default home view; "Cards" keeps this page. Embeds (?potd=) never redirect. */
+/* Visual (the 3D map in /map/) is the default home view; "Words" keeps this page. Embeds (?potd=) never redirect. */
 (function(){var q=location.search;if(/[?&]potd=/.test(q))return;var p="visual";try{p=localStorage.getItem("pug-home-view")||"visual";}catch(e){}
 if(!/[?&]view=/.test(q)&&p!=="cards"){location.replace("map/"+location.search+location.hash);return;}
 document.addEventListener("DOMContentLoaded",function(){var h=document.querySelector("header");if(!h||document.querySelector(".htog"))return;
 var s=document.createElement("style");s.textContent=".htog{display:inline-flex;gap:2px;padding:3px;margin:10px 0 0;border:1px solid rgba(127,127,127,.4);border-radius:99px;font-family:Sora,system-ui,sans-serif}.htog a{font:600 12px/1 Sora,system-ui,sans-serif;color:var(--ink,#241B16);text-decoration:none;padding:8px 14px;border-radius:99px;min-height:32px;display:inline-flex;align-items:center}.htog a[aria-current=page]{background:var(--ink,#241B16);color:var(--bg,#FBF5EC)}.htog a:focus-visible{outline:2px solid #ffb347;outline-offset:2px}";document.head.appendChild(s);
-var d=document.createElement("div");d.className="htog";d.setAttribute("role","group");d.setAttribute("aria-label","Home page view");d.innerHTML='<a href="map/" id="hv"><span>Visual</span></a><a href="./?view=cards" aria-current="page"><span>Cards</span></a><a href="map/?view=questions"><span>Questions</span></a><a href="map/?view=human"><span>Human</span></a>';
+var d=document.createElement("div");d.className="htog";d.setAttribute("role","group");d.setAttribute("aria-label","Home page view");d.innerHTML='<a href="map/" id="hv"><span>Visual</span></a><a href="./?view=cards" aria-current="page"><span>Words</span></a><a href="map/?view=questions"><span>Questions</span></a><a href="map/?view=human"><span>Human</span></a>';
 h.parentNode.insertBefore(d,h.nextSibling);d.querySelector("#hv").addEventListener("click",function(){try{localStorage.setItem("pug-home-view","visual");}catch(e){}});});})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
