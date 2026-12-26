@@ -87,7 +87,7 @@ body.open .hint { opacity: 0; }
 .mz { align-items: flex-end; } .mz button.lbl { width: auto; height: 34px; padding: 0 13px; font: 600 12.5px/1 Sora, system-ui, sans-serif; } .mz button[aria-pressed="true"] { background: #F3E8D9; color: #15100c; border-color: #F3E8D9; }
 .mz button:hover { background: rgba(60,44,30,.95); } .mz button:focus-visible { outline: 2px solid #ffb347; outline-offset: 2px; }
 body.open .mz { display: none; }
-.home-map { --fh: 30px; }
+.home-map { --fh: 0px; }
 .hfoot { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; height: var(--fh); display: flex; align-items: center; gap: 0; padding: 0 max(14px, env(safe-area-inset-left)); background: #15100c; border-top: 1px solid rgba(226,197,155,.22); font: 400 11px/1 Sora, system-ui, sans-serif; color: #b9a78d; white-space: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
 .hfoot::-webkit-scrollbar { display: none; }
 .hfoot a { color: #e2c59b; text-decoration: underline; text-underline-offset: 2px; }

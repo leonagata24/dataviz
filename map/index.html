@@ -10,7 +10,7 @@
 <title>The Pugs’ Data Viz Studies · Map</title>
 <meta name="description" content="Today’s viz of the day, and every study mapped by theme: closer studies share a theme, lines say how they connect.">
 <link rel="stylesheet" href="../pug-header.css">
-<link rel="stylesheet" href="../visual-map.css?v=35">
+<link rel="stylesheet" href="../visual-map.css?v=36">
 <script defer src="../feedback.js?v=6"></script>
 </head>
 <body>
@@ -409,7 +409,7 @@ function add(src){return new Promise(function(ok){var s=document.createElement("
     const hn = HUM.map(function(h){ return { theme: "Human pages", id: h.id, page: h.page, key: h.key, img: "../" + h.page + (/[?&]thumbs=chart/.test(location.search) ? "/card" : "/hero-card"), short: h.short, title: h.title, sub: h.sub, src: h.src, where: "The human takes over · " + h.study, href: "../" + h.page + "/", direct: true, hrefLabel: "Open the human page", ctx: "<b>About this page.</b> " + h.ctx + ' <a href="../' + h.id + '/visual/">See the study as a map</a>.' }; });
     const R = hn.length < 3 ? 3.7 : 6.5, hp = {}; hn.forEach(function(n, i){ const a = (i / hn.length) * Math.PI * 2; hp[n.id] = [Math.cos(a) * R, (i % 2 ? .6 : -.6), Math.sin(a) * R * (hn.length < 3 ? .35 : .8)]; });
     const he = []; for (let i = 0; i < hn.length; i++) for (let j = i + 1; j < hn.length; j++) he.push([hn[i].id, hn[j].id, 0.4, "the human takes over the last mile", "people"]);
-    window.VMAP = { humanView: true, home: true, homeZoom: .88, footer: FOOTER, positions: hp, spread: 1.1, title: "The human takes over", eyebrow: hn.length + " human pages", homeNote: "The human takes over: pages where the human the pugs own has the last word.", backLabel: "← Back to map", nodes: hn, edges: he };
+    window.VMAP = { humanView: true, home: true, homeZoom: .88, positions: hp, spread: 1.1, title: "The human takes over", eyebrow: hn.length + " human pages", homeNote: "The human takes over: pages where the human the pugs own has the last word.", backLabel: "← Back to map", nodes: hn, edges: he };
     await add("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js");
     await add("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js");
     await add("../visual-map.js?v=37");
@@ -439,7 +439,7 @@ function add(src){return new Promise(function(ok){var s=document.createElement("
     const a = ti / all.length * Math.PI * 2, cx = Math.cos(a) * 15, cz = Math.sin(a) * 15, cy = (ti % 2 ? 1.4 : -1.4);
     TH[t].forEach(function(id, mi, mem){ const b = mi / mem.length * Math.PI * 2 + a, r = 3.9; positions[id] = [cx + Math.cos(b) * r, cy + (mi - 1) * 1.1, cz + Math.sin(b) * r]; });
   });
-  window.VMAP = { music: "../home-rainbow.m4a", homeZoom: 0.5, search: "search.json", footer: FOOTER, positions: positions, home: true, spread: 1.1, title: "All studies", eyebrow: STUDIES.length + " studies, mapped by theme", backLabel: "See all studies →", start: today ? today.u.replace("/", "") : "", nodes: nodes, edges: EDGES };
+  window.VMAP = { music: "../home-rainbow.m4a", homeZoom: 0.5, search: "search.json", positions: positions, home: true, spread: 1.1, title: "All studies", eyebrow: STUDIES.length + " studies, mapped by theme", backLabel: "See all studies →", start: today ? today.u.replace("/", "") : "", nodes: nodes, edges: EDGES };
   await add("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js");
   await add("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js");
   await add("../questions.js?v=9");
