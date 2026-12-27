@@ -134,11 +134,9 @@ P("services-trade","Source: U.S. Bureau of Economic Analysis, via Voronoi (Makeo
  ("c5","Yard","Mexico’s goods deficit is about 182 containers; services cancel 2.5 of them","Three yards hold about 318 containers of $1B each, and services cancel about 48 (15%).",None),
 ],[("c1","c2",.8,"from big customers to the kibble bill"),("c1","c3",.7,"services, partner by partner"),("c2","c4",.8,"from offsets to the grand total"),("c3","c4",.4,"who leans on services"),("c1","c4",.5,"the ranking, summed up"),("c5","c2",.9,"the same three partners, as containers"),("c5","c4",.5,"Mexico moves the needle"),("c2","c3",.4,"services against goods")])
 
-P("ai-workslop","Source: BetterUp Labs and Stanford Social Media Lab survey, Harvard Business Review, January 2026, via MakeoverMonday 2026 Week 13. Self-reported.",[
- ('all', 'The table', '200 cups: who fills the workslop can', 'Each cup is 0.5% of respondents, filled to the share of AI work they call slop.', None),
- ('clean', 'Clean cups', '30% say none of their AI work is slop', 'That is 36% of AI users, by their own grading.', None),
- ('send', 'Who spills', '53% of everyone admits to sending some', 'The most common amount above zero is the smallest: 10%.', None),
- ('users', 'AI users only', 'Lids off: 63% of AI users admit to it', 'The 53% includes the 17% who did not use AI.', None),
- ('heavy', 'Heavy pourers', 'One AI user in eight says half or more is slop', '10.4% of everyone.', None),
- ('pour', 'One big can', 'Pooled, about 18% of AI work sent is slop', 'A pug estimate assuming equal amounts of AI work; the heaviest 1 in 8 pour about 47%.', None)
-],[('all', 'clean', 0.6, 'the green cups'), ('all', 'send', 0.8, 'everyone who spills'), ('send', 'users', 0.8, 'same people, new base'), ('send', 'heavy', 0.7, 'the fullest cups'), ('heavy', 'pour', 0.7, 'what they add up to'), ('clean', 'users', 0.4, 'two sides of AI users')])
+P("ai-workslop","Source: BetterUp Labs and Stanford Social Media Lab survey, September 2025, Harvard Business Review; 64% recalculated by the pugs from the MakeoverMonday 2026 Week 13 data. Self-reported.",[
+ ('all', 'The whole story', 'Your shortcut is their two hours', 'Served, eaten, remembered. Three groups, so three facts and not one chain.', None),
+ ('served', 'Served', '64% of AI users say some of what they send may be slop', '53% of all respondents, counted among AI users only.', None),
+ ('eaten', 'Eaten', '40% of desk workers say they got some in the past month', 'Each incident takes almost two hours to deal with.', None),
+ ('remembered', 'Remembered', '42% of those who got it trust the sender less', 'About half also saw the sender as less capable.', None)
+],[('all', 'served', 0.8, 'who serves it'), ('all', 'eaten', 0.8, 'who gets it'), ('all', 'remembered', 0.8, 'what sticks'), ('served', 'eaten', 0.5, 'two ends of a send'), ('eaten', 'remembered', 0.6, 'after receiving it')])

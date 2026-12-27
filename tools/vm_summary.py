@@ -2,7 +2,7 @@
 Edit SUM below, then run: python3 tools/vm_summary.py   (idempotent; safe to rerun after regenerating pages)"""
 import json,re,os
 SUM={
-"ai-workslop":"The pugs go bin diving into AI workslop: how many surveyed workers admit to sending it, how the answer changes when only AI users are counted, and who accounts for the most.",
+"ai-workslop":"Workslop is AI work that looks done and isn’t. The pugs follow it from the sender to the recipient: who serves it, who gets it, and what it does to the sender’s reputation.",
 "mario-pipes":"The pugs run 441.8 million copies of Super Mario platform games through a set of pipes, one per adventure, and separate the first release from every later port, remake and collection: which adventure sold the most, which was sold again the most, and which reruns beat the original.",
 "gpu-price-performance":"The pugs check 51 AI and graphics chips from 2008 to 2023 for speed per dollar: who set the records, how gaming cards compare with data center chips, what a bigger price buys, and what changes when the math switches to the kind AI uses.",
 "big-mac":"The pugs take US$20 on a world tour and count how many Big Macs it buys in 54 places, then look at which burgers have vanished since April 2000, who is stingier than the United States, and what inflation changes.",
