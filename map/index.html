@@ -18,15 +18,15 @@
 <script>
 const FOOTER = 'Music: our human’s piano recital, <a href="https://en.wikipedia.org/wiki/When_You_Wish_Upon_a_Star" target="_blank" rel="noopener">“When You Wish Upon a Star”</a>, by&nbsp;Leigh&nbsp;Harline<span class="sep">·</span><a href="https://makeovermonday.vercel.app/" target="_blank" rel="noopener">MakeoverMonday</a>&nbsp;community project<span class="sep">·</span><a href="https://www.edwardtufte.com/books/" target="_blank" rel="noopener">We venerate Edward Tufte, supreme priest of Data Visualization</a>&nbsp;(not affiliated)<span class="sep">·</span><a href="https://humphreypugcartoon.weebly.com/" target="_blank" rel="noopener">Inspiration: Humphrey the Pug cartoon by Mark Wood</a>&nbsp;(not affiliated)<span class="sep">·</span>Pug art by the daughter of the human we own<span class="sep">·</span>Background photo: Hana Nagata, Fort Funston pioneer explorer';
 const STUDIES = [
- {"id": "mario-pipes", "page": "mario-pipes", "img": "../mario-pipes/visual/votd", "key": "vm-mp-rerun", "short": "Mario pipes", "name": "The Pugs’ Plumbing Co.", "theme": "Words, music and games", "rep": "Did the rerun win?", "sub": "Three reruns outsold the first release.", "week": "MakeoverMonday 2026 · Week 10"},
- {"id": "big-mac", "page": "big-mac", "img": "../big-mac/visual/votd", "key": "vm-bm-lost", "short": "$20 world tour", "name": "The Pugs’ $20 World Tour", "theme": "Money and work", "rep": "Who ate our burgers?", "sub": "In all 27 places with both dates, US$20 buys fewer Big Macs than in 2000.", "week": "MakeoverMonday 2026 · Week 6"},
- {"id": "gpu-price-performance", "page": "gpu-price-performance", "img": "../gpu-price-performance/visual/flip", "key": "vm-gpu-flip", "short": "GPU value", "name": "The Pugs Go Jacket Shopping", "theme": "Tech and AI", "rep": "Which chip gives the most bark per buck?", "sub": "A gaming card leads by 26 times on plain math and 7 times on AI math.", "week": "MakeoverMonday 2026 · Week 21"},
- {"id": "ai-workslop", "page": "ai-workslop", "img": "../ai-workslop/visual/votd", "key": "vm-slop-all", "short": "AI workslop", "name": "The Pugs’ Slop Audit", "theme": "Tech and AI", "rep": "Who keeps filling the workslop can?", "sub": "53% of all surveyed admit to sending some AI workslop; among AI users it is 63%.", "week": "MakeoverMonday 2026 · Week 13"},
- {"id": "twelve-days-christmas", "page": "twelve-days-christmas", "img": "../twelve-days-christmas/visual/votd", "key": "vm-xm-swans", "short": "Christmas index", "name": "The Pugs’ Christmas Receipt", "theme": "Money and work", "rep": "What do the swans hide?", "sub": "Without swans the gifts grew 5.7 times since 1984; with them, 2.6 times.", "week": "MakeoverMonday 2026 · Week 51"},
+ {"id": "mario-pipes", "page": "mario-pipes", "img": "../mario-pipes/visual/words", "key": "vm-mp-rerun", "short": "Mario pipes", "name": "The Pugs’ Plumbing Co.", "theme": "Words, music and games", "rep": "Did the rerun win?", "sub": "Three reruns outsold the first release.", "week": "MakeoverMonday 2026 · Week 10"},
+ {"id": "big-mac", "page": "big-mac", "img": "../big-mac/visual/words", "key": "vm-bm-lost", "short": "$20 world tour", "name": "The Pugs’ $20 World Tour", "theme": "Money and work", "rep": "Who ate our burgers?", "sub": "In all 27 places with both dates, US$20 buys fewer Big Macs than in 2000.", "week": "MakeoverMonday 2026 · Week 6"},
+ {"id": "gpu-price-performance", "page": "gpu-price-performance", "img": "../gpu-price-performance/visual/words", "key": "vm-gpu-flip", "short": "GPU value", "name": "The Pugs Go Jacket Shopping", "theme": "Tech and AI", "rep": "Which chip gives the most bark per buck?", "sub": "A gaming card leads by 26 times on plain math and 7 times on AI math.", "week": "MakeoverMonday 2026 · Week 21"},
+ {"id": "ai-workslop", "page": "ai-workslop", "img": "../ai-workslop/visual/words", "key": "vm-slop-all", "short": "AI workslop", "name": "The Pugs’ Slop Audit", "theme": "Tech and AI", "rep": "Who keeps filling the workslop can?", "sub": "53% of all surveyed admit to sending some AI workslop; among AI users it is 63%.", "week": "MakeoverMonday 2026 · Week 13"},
+ {"id": "twelve-days-christmas", "page": "twelve-days-christmas", "img": "../twelve-days-christmas/visual/words", "key": "vm-xm-swans", "short": "Christmas index", "name": "The Pugs’ Christmas Receipt", "theme": "Money and work", "rep": "What do the swans hide?", "sub": "Without swans the gifts grew 5.7 times since 1984; with them, 2.6 times.", "week": "MakeoverMonday 2026 · Week 51"},
  {
   "id": "airline-grounding",
   "page": "airline-grounding",
-  "img": "../airline-grounding/visual/c5",
+  "img": "../airline-grounding/visual/words",
   "key": "ap-mapv",
   "short": "Ground stop",
   "name": "Sit. Stay. Ground stop.",
@@ -38,7 +38,7 @@ const STUDIES = [
  {
   "id": "bears-will-be-boys",
   "page": "bears-will-be-boys",
-  "img": "../bears-will-be-boys/visual/c1",
+  "img": "../bears-will-be-boys/visual/words",
   "key": "vm-bw-c1",
   "short": "Bears",
   "name": "Bears Will Be Boys",
@@ -50,7 +50,7 @@ const STUDIES = [
  {
   "id": "bigs-backyard",
   "page": "bigs-backyard",
-  "img": "../bigs-backyard/visual/attrition",
+  "img": "../bigs-backyard/visual/words",
   "key": "vm-bb-attrition",
   "short": "Last One Standing",
   "name": "Last One Standing",
@@ -62,7 +62,7 @@ const STUDIES = [
  {
   "id": "census-century",
   "page": "census-century",
-  "img": "../census-century/visual/map",
+  "img": "../census-century/visual/words",
   "key": "vm-cc-map",
   "short": "Census",
   "name": "The Census Century",
@@ -74,7 +74,7 @@ const STUDIES = [
  {
   "id": "cfb-budgets",
   "page": "cfb-budgets",
-  "img": "../cfb-budgets/visual/kf",
+  "img": "../cfb-budgets/visual/words",
   "key": "vm-cf-kf",
   "short": "College football",
   "name": "Money gets you in the poll",
@@ -86,7 +86,7 @@ const STUDIES = [
  {
   "id": "deadliest-animals",
   "page": "deadliest-animals",
-  "img": "../deadliest-animals/visual/c1",
+  "img": "../deadliest-animals/visual/words",
   "key": "vm-da-c1",
   "short": "Deadliest animals",
   "name": "The Pugs’ Most Wanted List",
@@ -98,7 +98,7 @@ const STUDIES = [
  {
   "id": "fastest-cars",
   "page": "fastest-cars",
-  "img": "../fastest-cars/visual/c4",
+  "img": "../fastest-cars/visual/words",
   "key": "vm-cr-grid",
   "short": "Hypercars",
   "name": "The Pugs Run the Hypercar Zoomies",
@@ -110,7 +110,7 @@ const STUDIES = [
  {
   "id": "himalayan-climbing",
   "page": "himalayan-climbing",
-  "img": "../himalayan-climbing/visual/c5",
+  "img": "../himalayan-climbing/visual/words",
   "key": "vm-hm-c5",
   "short": "Base Camp",
   "name": "The Pugs at Base Camp",
@@ -122,7 +122,7 @@ const STUDIES = [
  {
   "id": "hot-air-balloons",
   "page": "hot-air-balloons",
-  "img": "../hot-air-balloons/visual/surv",
+  "img": "../hot-air-balloons/visual/words",
   "key": "vm-hb-surv",
   "short": "Balloons",
   "name": "Things in the Sky That Are Not Squirrels",
@@ -134,7 +134,7 @@ const STUDIES = [
  {
   "id": "likely-phrases",
   "page": "likely-phrases",
-  "img": "../likely-phrases/visual/c1",
+  "img": "../likely-phrases/visual/words",
   "key": "vm-lp-c1",
   "short": "Likely",
   "name": "The Pug Oracle reads “likely”",
@@ -146,7 +146,7 @@ const STUDIES = [
  {
   "id": "mn-turkey",
   "page": "mn-turkey",
-  "img": "../mn-turkey/visual/flow",
+  "img": "../mn-turkey/visual/words",
   "key": "vm-mt-flow",
   "short": "Turkey",
   "name": "¿Por qué México?",
@@ -158,7 +158,7 @@ const STUDIES = [
  {
   "id": "more-cowbell",
   "page": "more-cowbell",
-  "img": "../more-cowbell/visual/trend",
+  "img": "../more-cowbell/visual/words",
   "key": "vm-mc-trend",
   "short": "Cowbell",
   "name": "More Cowbell",
@@ -170,7 +170,7 @@ const STUDIES = [
  {
   "id": "pisa-2025",
   "page": "pisa-2025",
-  "img": "../pisa-2025/visual/ai",
+  "img": "../pisa-2025/visual/words",
   "key": "vm-pz-ai",
   "short": "Robot homework",
   "name": "Did the Robot Do the Homework?",
@@ -182,7 +182,7 @@ const STUDIES = [
  {
   "id": "tourism-nights",
   "page": "tourism-nights",
-  "img": "../tourism-nights/visual/map",
+  "img": "../tourism-nights/visual/words",
   "key": "vm-tn-map",
   "short": "Platform nights",
   "name": "Europe's Platform Nights",
@@ -194,7 +194,7 @@ const STUDIES = [
  {
   "id": "space-launches",
   "page": "space-launches",
-  "img": "../space-launches/visual/map",
+  "img": "../space-launches/visual/words",
   "key": "vm-sl-map",
   "short": "Launches",
   "name": "The Pugs Watch the Rockets Go Up",
@@ -206,7 +206,7 @@ const STUDIES = [
  {
   "id": "data-centers",
   "page": "data-centers",
-  "img": "../data-centers/visual/map",
+  "img": "../data-centers/visual/words",
   "key": "vm-dc-map",
   "short": "Data centers",
   "name": "The Pugs Chase the Blinking Lights",
@@ -218,7 +218,7 @@ const STUDIES = [
  {
   "id": "squirrel-census",
   "page": "squirrel-census",
-  "img": "../squirrel-census/visual/map",
+  "img": "../squirrel-census/visual/words",
   "key": "vm-sq-map",
   "short": "Squirrels",
   "name": "The Pugs Go Squirrel Spotting",
@@ -230,7 +230,7 @@ const STUDIES = [
  {
   "id": "taylor-swift-tours",
   "page": "taylor-swift-tours",
-  "img": "../taylor-swift-tours/visual/votd",
+  "img": "../taylor-swift-tours/visual/words",
   "key": "vm-ts-votd",
   "short": "Setlists",
   "name": "The Pugs Spin the Setlists",
@@ -242,7 +242,7 @@ const STUDIES = [
  {
   "id": "services-trade",
   "page": "services-trade",
-  "img": "../services-trade/visual/c1",
+  "img": "../services-trade/visual/words",
   "key": "vm-st-c1",
   "short": "Services trade",
   "name": "The Invisible Containers",
@@ -254,7 +254,7 @@ const STUDIES = [
  {
   "id": "park-amenities",
   "page": "park-amenities",
-  "img": "../park-amenities/visual/c2",
+  "img": "../park-amenities/visual/words",
   "key": "vm-pk-c2",
   "short": "Parks",
   "name": "The Pugs Count Everything Around the Bench",
@@ -266,7 +266,7 @@ const STUDIES = [
  {
   "id": "tropical-cyclones",
   "page": "tropical-cyclones",
-  "img": "../tropical-cyclones/visual/c1v",
+  "img": "../tropical-cyclones/visual/words",
   "key": "vm-tc-c1v",
   "short": "Cyclones",
   "name": "The Pugs Circle Three Times",
@@ -278,7 +278,7 @@ const STUDIES = [
  {
   "id": "uk-temperatures",
   "page": "uk-temperatures",
-  "img": "../uk-temperatures/visual/ts",
+  "img": "../uk-temperatures/visual/words",
   "key": "vm-ut-ts",
   "short": "UK temps",
   "name": "The Pugs Take the UK’s Temperature",
@@ -290,7 +290,7 @@ const STUDIES = [
  {
   "id": "ufo-sightings",
   "page": "ufo-sightings",
-  "img": "../ufo-sightings/visual/map",
+  "img": "../ufo-sightings/visual/words",
   "key": "vm-uf-map",
   "short": "UFOs",
   "name": "UFO Sightings",
@@ -302,7 +302,7 @@ const STUDIES = [
  {
   "id": "world-population",
   "page": "world-population",
-  "img": "../world-population/visual/c1",
+  "img": "../world-population/visual/words",
   "key": "vm-wp-c1",
   "short": "Population",
   "name": "The Pugs Count the Pack",
@@ -314,7 +314,7 @@ const STUDIES = [
  {
   "id": "new-years-resolutions",
   "page": "new-years-resolutions",
-  "img": "../new-years-resolutions/visual/c1",
+  "img": "../new-years-resolutions/visual/words",
   "key": "vm-ny-c1",
   "short": "Resolutions",
   "name": "Dear 2015: the pugs read 4,950 resolutions",
@@ -326,7 +326,7 @@ const STUDIES = [
  {
   "id": "gen-z-betting",
   "page": "gen-z-betting",
-  "img": "../gen-z-betting/visual/c1",
+  "img": "../gen-z-betting/visual/words",
   "key": "vm-gb-c1",
   "short": "Bet slip",
   "name": "The Pugs Fade the Bet Slip",
@@ -338,7 +338,7 @@ const STUDIES = [
  {
   "id": "global-gdp-ranks",
   "page": "global-gdp-ranks",
-  "img": "../global-gdp-ranks/visual/c1",
+  "img": "../global-gdp-ranks/visual/words",
   "key": "vm-gr-c1",
   "short": "GDP ranks",
   "name": "Top Dog Economics",
@@ -350,7 +350,7 @@ const STUDIES = [
  {
   "id": "periodic-table-ai",
   "page": "periodic-table-ai",
-  "img": "../periodic-table-ai/visual/votd",
+  "img": "../periodic-table-ai/visual/words",
   "key": "vm-pt-chase",
   "short": "AI elements",
   "name": "The Pugs’ Take on Voronoi’s Periodic Table of AI Startups",
@@ -362,7 +362,7 @@ const STUDIES = [
  {
   "id": "women-conductors",
   "page": "women-conductors",
-  "img": "../women-conductors/visual/baton",
+  "img": "../women-conductors/visual/words",
   "key": "vm-wc-baton",
   "short": "Podium",
   "name": "The Pugs Take the Podium",
@@ -374,7 +374,7 @@ const STUDIES = [
  {
   "id": "oil-production",
   "page": "oil-production",
-  "img": "../oil-production/visual/votd",
+  "img": "../oil-production/visual/words",
   "key": "vm-oil-baton",
   "short": "Oil relay",
   "name": "The Pugs’ Oil Relay",
@@ -386,7 +386,7 @@ const STUDIES = [
  {
   "id": "living-planet-index",
   "page": "living-planet-index",
-  "img": "../living-planet-index/visual/votd",
+  "img": "../living-planet-index/visual/words",
   "key": "vm-lpi-half",
   "short": "Living planet",
   "name": "Nature From Pug Height",
