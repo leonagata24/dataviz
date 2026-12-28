@@ -51,6 +51,7 @@ g.dim{opacity:.14}.u{font-size:11px;color:var(--muted);margin:6px 0 0}.src{font-
 .hw.mc{display:inline-block;height:1.5em;width:auto;vertical-align:-.45em;margin:0 2px}.key s{text-decoration:line-through 2px #e88700}
 .hw.by{display:block;width:min(46%,140px);height:auto;margin:0}.col .u{text-align:center}
 @media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}.col .t{min-height:0}}
+.col{position:relative}.viz .col>svg.ptr{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;margin:0;overflow:visible;pointer-events:none}
 </style>
 <script defer src="../../feedback.js?v=6"></script>
 </head>
@@ -90,6 +91,12 @@ document.querySelectorAll(".key").forEach(u=>u.addEventListener("click",e=>{cons
 u.closest(".col").querySelector("svg").querySelectorAll(":scope>g").forEach(g=>g.classList.toggle("dim",!off&&!!g.querySelector(".on")!==(b.dataset.v==="1")))}));
 let T=[];function play(){T.forEach(clearTimeout);T=[];const all=[...document.querySelectorAll(".on")];if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;all.forEach(e=>e.style.opacity=0);["a","b","c"].forEach((id,k)=>$(id).querySelectorAll(".on").forEach((e,i)=>T.push(setTimeout(()=>e.style.opacity=1,k*900+i*11))))}
 $("r").onclick=play;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){play();o.disconnect()}},{threshold:.2}).observe(document.querySelector(".viz"));
+function point(){const col=$("c").closest(".col"),it=col.querySelector(".t s"),note=col.querySelector(".hw.by");if(!it||!note)return;
+let v=col.querySelector("svg.ptr");if(!v){v=document.createElementNS(NS,"svg");v.setAttribute("class","ptr");v.setAttribute("aria-hidden","true");v.innerHTML='<image href="hand-pointer.png" width="105" height="46"/>';col.appendChild(v)}
+const o=col.getBoundingClientRect(),a=it.getBoundingClientRect(),b=note.getBoundingClientRect(),x0=a.right-o.left-1,y0=a.top-o.top+3,x1=b.left-o.left-3,y1=b.top-o.top+b.height*.58;
+const ux=105-3,uy=3-46,vx=x1-x0,vy=y1-y0,d=ux*ux+uy*uy,p=(ux*vx+uy*vy)/d,q=(ux*vy-uy*vx)/d;
+v.firstChild.setAttribute("transform",`matrix(${p} ${q} ${-q} ${p} ${x0} ${y0}) translate(-1.5 ${1.5-46})`)}
+addEventListener("resize",point);addEventListener("load",point);document.fonts.ready.then(point);point();
 </script>
 </body>
 </html>
