@@ -188,7 +188,7 @@ function textureFor(n) {
     if (n.mesh) { n.mesh.scale.set(n.sz, n.aspect * n.sz, 1); refit(); }
   };
   n.aspect = .8; draw(null);
-  img.onload = () => draw(img); img.src = `${n.img}-${dark ? "dark" : "light"}.webp?v=2`;
+  img.onload = () => draw(img); img.src = `${n.img}-${dark ? "dark" : "light"}.webp?v=3`;
   (document.fonts && document.fonts.load ? document.fonts.load("700 52px Sora").then(() => draw(img.complete && img.naturalWidth ? img : null)).catch(() => {}) : 0);
   return tex;
 }
