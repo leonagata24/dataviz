@@ -149,6 +149,12 @@ tr:last-child td { border-bottom: 0; }
 .read { font: 600 13px var(--mono); color: var(--fg); margin: 4px 0 0; min-height: 20px; } .read b { color: var(--or-d); font-size: 17px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .read b { color: var(--or); } }
 .cell { transition: none; }
+#c1 .cell rect { cursor: pointer; }
+.tm-sel { fill: none; stroke: var(--fg); stroke-width: 2.5; pointer-events: none; }
+.tm-tip { position: absolute; z-index: 5; max-width: min(250px, calc(100% - 16px)); background: var(--panel); color: var(--fg); border: 1.5px solid var(--fg); border-radius: 10px; padding: 8px 11px; font: 500 12.5px/1.45 var(--disp); box-shadow: 0 6px 18px rgba(0,0,0,.25); pointer-events: none; }
+.tm-tip[hidden] { display: none; }
+.tm-tip b { display: block; font-size: 13.5px; }
+.tm-tip .tm-v { display: block; font: 700 17px/1.3 var(--mono); }
 </style>
 <script src="../words-jump.js?v=7"></script>
 </head>
@@ -200,9 +206,10 @@ tr:last-child td { border-bottom: 0; }
     <div class="card" id="card1">
       <div class="legend"><span><i class="sw t1"></i>The 4 economies that make half</span><span><i class="sw t2"></i>Ranks 5 to 20 (to 80%)</span><span><i class="sw t3"></i>Ranks 21 to 39 (to 90%)</span><span><i class="sw t4"></i>The other 153 (the last 10%)</span></div>
       <svg id="c1" role="img" aria-label="Treemap of 192 economies, each drawn with an area proportional to its 2026 nominal GDP. The United States and China fill about two fifths of the area; the smallest 96 economies are a speck in one corner."></svg>
+      <div class="tm-tip" id="c1Tip" role="status" hidden></div>
       <div class="ctrl replay"><button class="btn" id="c1Play" type="button">Replay</button></div>
       <p class="read" id="c1Read" aria-live="off"></p>
-      <p class="cap">Source: MakeoverMonday 2026 Week 34 file (IMF World Economic Outlook figures), 192 economies, nominal GDP in current U.S. dollars, mostly 2026 projections (four rows are 2024 or 2025). Area is proportional to GDP; shares are shares of the 192 listed economies, not of world GDP. Labels are shown where they fit, with the three-letter code where the name does not.</p>
+      <p class="cap">Source: MakeoverMonday 2026 Week 34 file (IMF World Economic Outlook figures), 192 economies, nominal GDP in current U.S. dollars, mostly 2026 projections (four rows are 2024 or 2025). Area is proportional to GDP; shares are shares of the 192 listed economies, not of world GDP. Tap or hover a block for its GDP and data year. Labels are shown where they fit, with the three-letter code where the name does not.</p>
     </div>
     <div class="card" id="card1b">
       <div class="legend"><span><i class="sw ln o"></i>Cumulative share of the total, economies counted from the largest down</span><span><i class="sw band"></i>The smallest 96 economies</span></div>
@@ -331,13 +338,13 @@ function draw1() {
   svg.innerHTML = ""; svg.setAttribute("viewBox", `0 0 ${W} ${H + foot}`);
   const items = ROWS.map((r, i) => ({ i, a: r.v / TOT * W * H }));
   const rects = squarify(items, 0, 0, W, H);
-  A1.cells = [];
+  A1.cells = []; A1.rects = rects;
   const g = el("g", {}, svg);
   rects.forEach(r => {
     const i = r.it.i, t = tierOf(i), row = ROWS[i], gap = Math.min(0.8, r.w / 3, r.h / 3);
     const cg = el("g", { class: "cell" }, g);
     const rc = el("rect", { x: r.x + gap, y: r.y + gap, width: Math.max(0.3, r.w - 2 * gap), height: Math.max(0.3, r.h - 2 * gap), class: "fl" + t }, cg);
-    el("title", {}, rc, `${row.name}: ${money(row.v)}, ${(row.v / TOT * 100).toFixed(row.v / TOT >= 0.01 ? 1 : 2)}% of the total, rank ${row.rank}`);
+    rc.dataset.i = i;
     if (r.w > 30 && r.h > 22) {
       const big = r.w > 96 && r.h > 50;
       let fs = big ? Math.min(15, Math.max(11.5, r.w / 11)) : 11, label = row.name;
@@ -362,6 +369,48 @@ function draw1() {
   el("text", { x: ax, y: H + 46, "text-anchor": an, class: "lab", style: "font-size:11.5px" }, A1.tail, narrow ? "1.4% of the total (inside the dashed outline)" : "(inside the dashed outline)");
   A1.W = W; A1.H = H;
   apply1(A1.k);
+  if (A1.sel != null) showTip(A1.sel);
+}
+/* tooltip: hover on a mouse, tap to pin on touch; tap again, tap elsewhere or press Escape to close */
+function showTip(i) {
+  const svg = $("c1"), tip = $("c1Tip"), row = ROWS[i], rc = svg.querySelector(`rect[data-i="${i}"]`);
+  if (!rc) return;
+  svg.querySelectorAll(".tm-sel").forEach(n => n.remove());
+  el("rect", { x: rc.getAttribute("x"), y: rc.getAttribute("y"), width: rc.getAttribute("width"), height: rc.getAttribute("height"), class: "tm-sel" }, svg);
+  const share = row.v / TOT * 100;
+  tip.textContent = "";
+  const add = (tag, text, cls) => { const n = document.createElement(tag); n.textContent = text; if (cls) n.className = cls; tip.appendChild(n); };
+  add("b", row.name);
+  add("span", "US" + money(row.v), "tm-v");
+  add("div", "GDP, current US dollars");
+  add("div", "Data year: " + row.yr + (row.yr === 2026 ? " (IMF projection)" : " (older than most rows)"));
+  add("div", "Rank " + row.rank + " of " + N + " · " + share.toFixed(share >= 1 ? 1 : share >= 0.01 ? 2 : 3) + "% of the total");
+  tip.hidden = false;
+  const card = tip.parentNode.getBoundingClientRect(), b = rc.getBoundingClientRect();
+  const left = Math.max(8, Math.min(b.left + b.width / 2 - card.left - tip.offsetWidth / 2, card.width - tip.offsetWidth - 8));
+  let top = b.top - card.top - tip.offsetHeight - 8;
+  if (top < 8) top = b.bottom - card.top + 8;
+  if (top + tip.offsetHeight > card.height - 8) top = Math.max(8, b.top - card.top + 8);
+  tip.style.left = left + "px"; tip.style.top = top + "px";
+}
+function hideTip() { A1.sel = null; $("c1Tip").hidden = true; $("c1").querySelectorAll(".tm-sel").forEach(n => n.remove()); }
+function finish1() { if (A1.k < N) { cancelAnimationFrame(A1.raf); A1.playing = false; A1.started = true; A1.k = N; apply1(N); } }
+function tipEvents() {
+  const svg = $("c1"), idx = e => { // by position, so labels, gaps and hair-thin blocks still answer
+    const m = svg.getScreenCTM(); if (!m) return null;
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    let best = null, bd = 4; // within 4 units of a block counts
+    for (const r of A1.rects) { const d = Math.hypot(Math.max(r.x - p.x, 0, p.x - r.x - r.w), Math.max(r.y - p.y, 0, p.y - r.y - r.h)); if (d === 0) return r.it.i; if (d < bd) { bd = d; best = r.it.i; } }
+    return best;
+  };
+  document.addEventListener("click", e => {
+    const i = svg.contains(e.target) ? idx(e) : null;
+    if (i == null || (i === A1.sel && e.pointerType !== "mouse")) { hideTip(); return; }
+    finish1(); A1.sel = i; showTip(i);
+  });
+  svg.addEventListener("pointermove", e => { if (e.pointerType !== "mouse" || A1.playing) return; const i = idx(e); if (i != null) showTip(i); });
+  svg.addEventListener("pointerleave", e => { if (e.pointerType !== "mouse") return; if (A1.sel != null) showTip(A1.sel); else hideTip(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") hideTip(); });
 }
 function apply1(k) {
   const full = Math.floor(k);
@@ -378,6 +427,7 @@ function timeToK(t) { // seconds -> economies counted; slow for the giants, fast
   return N;
 }
 function play1() {
+  hideTip();
   cancelAnimationFrame(A1.raf);
   if (REDUCED) { A1.k = N; apply1(N); return; }
   A1.playing = true; const t0 = performance.now();
@@ -520,6 +570,7 @@ function draw4() {
 function drawAll() { draw1(); draw1b(); draw2(); draw3(); draw4(); fillTiers(); }
 function init() {
   drawAll();
+  tipEvents();
   $("c1Play").addEventListener("click", play1);
   const wrap = $("card1");
   const start = () => { if (!A1.started) { A1.started = true; play1(); } };
