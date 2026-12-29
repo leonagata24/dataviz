@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>window.dataLayer=window.dataLayer||[];(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KF22G6CD');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs’ Fire Watch: measles was nearly out · MakeoverMonday Week 52</title>
+<meta name="description" content="MakeoverMonday 2026 Week 52: US measles fell from about 479,000 reported cases a year to 37, then came back to 9,934 in 2026. Three points, with a full data quality audit.">
+<script src="../visual-toggle.js?v=13"></script><script defer src="../pug-header.js?v=1"></script><script src="../embed.js?v=44"></script>
+<script defer src="../analytics.js"></script>
+<script defer src="../feedback.js?v=6"></script>
+<link rel="stylesheet" href="../pug-header.css">
+<style>
+:root{color-scheme:light;--disp:"Sora",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+--fg:#171a33;--muted:#575b7a;--bg:#f4f1ec;--panel:#fffdf9;--line:#ddd8d0;--axis:#8b8899;--fire:#d9620c;--fire-d:#8f3c00;--shield:#2f62a8;--low:#173660;--tile:#ebe7e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--fg:#f1eefc;--muted:#b0aecb;--bg:#0b0d1c;--panel:#131631;--line:#2b2f52;--axis:#777a9e;--fire:#ff8a2a;--fire-d:#ffb066;--shield:#5ea2ff;--low:#c3dcff;--tile:#1d2142}}
+:root[data-theme="dark"]{color-scheme:dark;--fg:#f1eefc;--muted:#b0aecb;--bg:#0b0d1c;--panel:#131631;--line:#2b2f52;--axis:#777a9e;--fire:#ff8a2a;--fire-d:#ffb066;--shield:#5ea2ff;--low:#c3dcff;--tile:#1d2142}
+[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--disp);font-size:14.5px;line-height:1.55}
+a{color:inherit}b{font-weight:600}
+.wrap{max-width:64rem;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.top{padding-top:16px;display:grid;gap:10px}.disclaimer{margin:0;font-size:12.5px;color:var(--muted)}
+.hero{position:relative;margin-top:14px;border-radius:22px;overflow:hidden;background:linear-gradient(#0d1030,#2b2350 62%,#7a3b4a);color:#fff7ee;display:grid;grid-template-columns:1.25fr 1fr;align-items:center}
+.hero-t{padding:clamp(18px,3.4vw,40px);display:grid;gap:12px;position:relative;z-index:2}
+.eyebrow{font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin:0;color:#ffbd7a}
+.title{font-weight:700;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.08;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.lede{margin:0}
+.scene{width:100%;height:100%;min-height:260px;display:block;align-self:end}
+.ember{animation:rise 4.5s ease-in infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-80px);opacity:0}}
+@media (max-width:700px){.hero{grid-template-columns:1fr}.scene{height:220px;min-height:0}}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-block:20px 56px}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,26px);display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.sec h2{margin:0;font-size:clamp(1.15rem,2.6vw,1.6rem);line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+.sec p{margin:0}
+.no{font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.stats{display:flex;flex-wrap:wrap;gap:8px 34px}
+.stat b{display:block;font-size:clamp(1.7rem,4.6vw,2.6rem);line-height:1.1;letter-spacing:-.04em;font-weight:700}
+.stat span{font-size:12px;color:var(--muted)}
+.f{color:var(--fire-d)}.s{color:var(--shield)}
+.chart{position:relative;min-width:0}.chart svg{display:block;width:100%;overflow:visible}
+.chart text{font:500 11px var(--mono);fill:var(--muted)}
+.chart text.k{fill:var(--fg)}
+.tip{font-size:12.5px;background:var(--tile);border-radius:10px;padding:7px 12px;min-height:2.9em}
+.ctl,.leg{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+button.b{font:600 12px var(--disp);color:var(--fg);background:var(--tile);border:0;border-radius:99px;padding:7px 13px;min-height:34px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+button.b[aria-pressed="true"]{background:var(--fg);color:var(--panel)}
+button.b:focus-visible{outline:3px solid var(--fire);outline-offset:2px}
+.cap{font-size:10.5px;line-height:1.45;color:var(--muted);margin:0}
+.shields{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px;max-width:34rem}
+.shields svg{width:100%;height:auto;display:block;transition:opacity .25s,transform .25s}
+.shields svg.off{opacity:0;transform:scale(.5)}.shields svg.dim{opacity:.18}
+.cav{margin:0;padding-left:1.1rem;display:grid;gap:8px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:640px}th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase}tr:last-child td{border-bottom:0}
+.pug-note{display:flex;gap:14px;align-items:center;border:1px dashed var(--fire);border-radius:16px;padding:14px 18px;background:var(--panel)}.pug-note img{width:52px}.pug-note p{margin:0}
+.foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;font-size:12px;color:var(--muted)}
+@media (max-width:640px){table{min-width:0}thead{display:none}tr,td{display:block}tr{border-bottom:1px solid var(--line);padding:6px 0}td{border:0;padding:2px 10px}td:first-child{font-weight:600}tr:last-child{border:0}}
+@media (prefers-reduced-motion:reduce){.ember{animation:none}.shields svg{transition:none}}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KF22G6CD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- End Google Tag Manager (noscript) -->
+<div class="wrap">
+<div class="top">
+ <div class="credits pug-hdr">
+  <a class="home pug-home" href="https://leonagata24.github.io/dataviz/">The Pugs’ Data Viz Studies</a>
+  <span class="pug-ai">Pugs do use AI assistants for science.</span>
+  <span><b>MakeoverMonday 2026 · Week 52</b></span>
+  <span>Project: <a href="https://makeovermonday.vercel.app/dataset/measles-came-back" target="_blank" rel="noopener">MakeoverMonday</a></span>
+  <span>Article: <a href="https://ourworldindata.org/measles-vaccines-save-lives" target="_blank" rel="noopener">Our World in Data: measles vaccines save lives</a></span>
+  <span>Data: <a href="https://ourworldindata.org/measles-vaccines-save-lives" target="_blank" rel="noopener">Project Tycho and CDC</a>, extended with <a href="https://www.cdc.gov/measles/data-research/index.html" target="_blank" rel="noopener">CDC</a></span>
+ </div>
+ <p class="disclaimer">The dataset stops at 2022. Later years come from CDC, and 2026 counts only up to <b>December 28</b>. See the <a href="#audit">data quality audit at the bottom</a>.</p>
+</div>
+<header class="hero">
+ <div class="hero-t">
+  <p class="eyebrow">US measles · 1929 to 2026</p>
+  <h1 class="title">The pugs’ fire watch: measles was nearly out. It is burning again.</h1>
+  <p class="lede">Three things the pugs see from the lookout: how far cases fell, how fast they returned, and where the protection has thinned.</p>
+ </div>
+ <svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A pug in a fire lookout tower watching small fires on dark hills">
+  <g fill="#fff" opacity=".6"><circle cx="40" cy="40" r="1.3"/><circle cx="110" cy="22" r="1"/><circle cx="330" cy="34" r="1.4"/><circle cx="368" cy="90" r="1"/><circle cx="70" cy="100" r="1"/></g>
+  <path d="M0 232 L70 190 L150 225 L230 178 L320 222 L400 194 V300 H0Z" fill="#221a3d"/>
+  <path d="M0 270 L90 238 L180 268 L280 232 L400 262 V300 H0Z" fill="#100e24"/>
+  <g stroke="#c9a27a" stroke-width="4" fill="none"><path d="M168 292 L188 150 M262 292 L242 150 M173 256 L252 210 M257 256 L178 210 M180 210 L248 178 M250 210 L182 178"/></g>
+  <rect x="164" y="146" width="102" height="9" fill="#c9a27a"/>
+  <rect x="178" y="82" width="74" height="64" fill="#ffe3b0"/>
+  <image href="../pug-head.png" x="188" y="90" width="55" height="50"/>
+  <path d="M166 84 L215 52 L264 84Z" fill="#c9a27a"/>
+  <g fill="#ff8a2a"><path d="M62 236q-12-14 2-30q0 12 9 16q4 10-3 15z"/><path d="M322 232q-9-11 2-23q0 9 7 12q3 8-2 11z"/><path d="M354 244q-7-8 1-17q0 6 5 9q2 6-2 8z"/>
+  <circle class="ember" cx="66" cy="200" r="2.4"/><circle class="ember" style="animation-delay:1.3s" cx="56" cy="212" r="1.8"/><circle class="ember" style="animation-delay:2.2s" cx="325" cy="204" r="2"/><circle class="ember" style="animation-delay:3.1s" cx="358" cy="222" r="1.6"/></g>
+ </svg>
+</header>
+<main>
+
+<section class="sec" id="c-out" aria-labelledby="h1">
+ <span class="no">1 · The near wipeout</span>
+ <h2 id="h1">Before the vaccine, about 479,000 reported cases a year. In 2004, just 37.</h2>
+ <div class="stats">
+  <div class="stat"><b class="f">478,744</b><span>average reported cases a year, 1958 to 1962</span></div>
+  <div class="stat"><b class="s">37</b><span>reported cases in 2004, more than 99.9% lower</span></div>
+ </div>
+ <div class="chart" id="ch-out"></div>
+ <p class="tip" id="tip-out" role="status">Tap or slide along the chart to read any year.</p>
+ <p class="cap chart-src">Source: MakeoverMonday file (Project Tycho and CDC), sum of 50 states and DC; 1989 onward use CDC national totals. Reported cases only: most infections were never reported.</p>
+</section>
+
+<section class="sec" id="c-back" aria-labelledby="h2">
+ <span class="no">2 · The comeback</span>
+ <h2 id="h2">2026 has 9,934 cases: past 1991, and 82 times the 2022 count</h2>
+ <div class="ctl" role="group" aria-label="Pug questions">
+  <button type="button" class="b" data-m="all" aria-pressed="true">Since 1989</button>
+  <button type="button" class="b" data-m="recent" aria-pressed="false">What did the file miss?</button>
+  <button type="button" class="b" data-m="replay">Replay</button>
+ </div>
+ <div class="leg" id="leg-back"></div>
+ <div class="chart" id="ch-back"></div>
+ <p class="tip" id="tip-back" role="status"></p>
+ <p class="cap chart-src">Source: CDC national totals (Pink Book for 1989 to 2012, CDC measles data pages since). 2025 and 2026 are preliminary; 2026 runs to December 28.</p>
+</section>
+
+<section class="sec" id="c-shield" aria-labelledby="h3">
+ <span class="no">3 · The thinning shield</span>
+ <h2 id="h3">39 states now sit below the 95% kindergarten vaccination target, up from 28</h2>
+ <p>Measles spreads so easily that communities need about 95% coverage to stop it. Nationally, kindergarten MMR coverage slid from <b>95.2%</b> (2019–20) to <b class="f">92.4%</b> (2025–26). Each shield below is one state under the target.</p>
+ <div class="ctl" role="group" aria-label="School year">
+  <button type="button" class="b" data-y="0" aria-pressed="false">2019–20</button>
+  <button type="button" class="b" data-y="1" aria-pressed="true">2025–26</button>
+ </div>
+ <div class="leg" id="leg-sh"></div>
+ <div class="shields" id="shields" role="img"></div>
+ <p class="tip" id="tip-sh" role="status"></p>
+ <p class="cap chart-src">Source: <a href="https://www.kff.org/medicaid/kindergarten-routine-vaccination-rates-continue-to-decline/" target="_blank" rel="noopener">KFF analysis of CDC kindergarten data</a>; national 2019–20 rate from CDC. Two states did not report for 2025–26. Shields are counts, not a map.</p>
+</section>
+
+<div class="pug-note"><img src="../pug-head.png" alt=""><p><b>From the lookout:</b> two doses of MMR are about 97% effective. The pugs suggest checking your family’s records, and asking a clinician if you are unsure.</p></div>
+
+<section class="sec" id="caveats">
+ <h2>What the pugs cannot see from here</h2>
+ <ul class="cav">
+  <li><b>Coverage does not explain every outbreak.</b> A state or national rate hides small under-vaccinated communities. The pugs do not claim that one state’s rate predicts its case count.</li>
+  <li><b>Reported is not infected.</b> Before the vaccine the US had an estimated 3 to 4 million cases a year, far more than were reported.</li>
+  <li><b>2026 is not finished.</b> The count will change with new reports and revisions.</li>
+  <li><b>Deaths are left off the charts.</b> CDC listed 23 measles deaths for 2026 as of December 28, and how to count them has been publicly disputed.</li>
+ </ul>
+</section>
+
+<section class="sec" id="audit">
+ <h2>Data quality audit: what the pugs sniffed out</h2>
+ <p><b>Usable for long trends, not alone for today.</b> The file has 6,103 rows covering 56 states and territories, 1888 to 2022, with no duplicate state-years.</p>
+ <div class="tbl-wrap"><table><thead><tr><th>Check</th><th>What was found</th><th>What was done</th></tr></thead><tbody>
+  <tr><td>Recency</td><td>Ends in 2022, before the 2025 and 2026 surges.</td><td>Added CDC national totals for 2023 to 2026.</td></tr>
+  <tr><td>1989 and 1990</td><td>State sums reach only 60% and 63% of CDC’s national 18,193 and 27,786.</td><td>Used CDC national totals from 1989 on.</td></tr>
+  <tr><td>Missing state-years</td><td>99 gaps in 1929 to 2022 among states and DC, mostly Alaska, Hawaii and DC.</td><td>Left as gaps, so some national sums run slightly low.</td></tr>
+  <tr><td>Early years</td><td>Before 1929, fewer states report and coverage changes often.</td><td>Charts start in 1929.</td></tr>
+  <tr><td>Source change</td><td>Project Tycho for history, CDC pages and CDC WONDER for recent years.</td><td>Named on each chart.</td></tr>
+  <tr><td>1992 to 2001</td><td>In several years the state sums fall more than 10% short of CDC, for example 2000: 65 against 86.</td><td>Replaced by CDC national totals.</td></tr>
+  <tr><td>Territories</td><td>Five territories are in the file, without case rates.</td><td>Left out of state sums.</td></tr>
+  <tr><td>Coverage data</td><td>Not part of the file. It is survey and school-record data with two states missing in 2025–26.</td><td>Shown separately, as counts of states.</td></tr>
+ </tbody></table></div>
+</section>
+<footer class="foot"><span>Source: <a href="https://ourworldindata.org/measles-vaccines-save-lives" target="_blank" rel="noopener">Our World in Data</a> and <a href="https://www.cdc.gov/measles/data-research/index.html" target="_blank" rel="noopener">CDC</a>, for <a href="https://makeovermonday.vercel.app/dataset/measles-came-back" target="_blank" rel="noopener">MakeoverMonday</a> 2026 Week 52.</span><span>Pug art by the daughter of the human we own.</span></footer>
+</main>
+</div>
+<script>
+(function(){
+const V=[433352,498653,549691,515096,492996,877289,926820,351303,368237,994343,447263,337946,964912,580805,704223,631310,158813,831626,247030,622979,606202,321197,508432,732889,508922,686492,529705,623650,459053,702030,374503,432221,408446,476520,329687,429766,263594,201095,58131,22555,24072,44865,71560,30060,25301,21136,23163,39033,52370,25520,12356,12865,2865,1595,1013,2152,2263,5761,3033,2687,18193,27786,9643,2237,312,963,309,508,138,100,100,86,116,44,56,37,66,55,43,140,71,63,220,55,189,667,188,86,120,381,1274,13,49,121,59,285,2289,9934];
+const v=y=>V[y-1929],f=n=>n.toLocaleString("en-US"),$=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const el=(p,t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e};
+function frame(box,H,max,step,fmt){
+ box.textContent="";const W=Math.max(280,box.clientWidth),m={l:56,r:10,t:18,b:40};
+ const s=el(box,"svg",{viewBox:`0 0 ${W} ${H}`,height:H});
+ const Y=n=>H-m.b-(n/max)*(H-m.b-m.t);
+ for(let t=0;t<=max;t+=step){el(s,"line",{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),stroke:"var(--line)"});el(s,"text",{x:m.l-6,y:Y(t)+4,"text-anchor":"end"},fmt(t))}
+ el(s,"text",{transform:`translate(11 ${(H-m.b+m.t)/2}) rotate(-90)`,"text-anchor":"middle"},"Reported cases");
+ el(s,"text",{x:(W+m.l)/2,y:H-4,"text-anchor":"middle"},"Year");
+ return{s,W,H,m,Y};
+}
+const K=t=>t?(t>=1e6?"1M":t/1000+"k"):"0";
+/* point 1 */
+function out(){
+ const{s,W,H,m,Y}=frame($("ch-out"),300,1000000,250000,K);
+ const X=y=>m.l+(y-1929)/(2005-1929)*(W-m.l-m.r);
+ let d=`M${X(1929)} ${Y(0)}`;for(let y=1929;y<=2005;y++)d+=`L${X(y)} ${Y(v(y))}`;d+=`L${X(2005)} ${Y(0)}Z`;
+ el(s,"path",{d,fill:"var(--fire)"});
+ for(const y of [1930,1950,1970,1990,2004])el(s,"text",{x:X(y),y:H-m.b+15,"text-anchor":"middle"},y);
+ el(s,"line",{x1:X(1963),x2:X(1963),y1:Y(940000),y2:Y(0),stroke:"var(--shield)","stroke-width":2,"stroke-dasharray":"5 4"});
+ el(s,"text",{x:X(1963)+6,y:Y(900000),class:"k"},"1963: vaccine");
+ const cur=el(s,"line",{y1:m.t,y2:Y(0),stroke:"var(--fg)",opacity:0});
+ const pick=e=>{const r=s.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width;
+  const y=Math.max(1929,Math.min(2005,Math.round(1929+(px-m.l)/(W-m.l-m.r)*76)));
+  cur.setAttribute("x1",X(y));cur.setAttribute("x2",X(y));cur.setAttribute("opacity",.6);$("tip-out").innerHTML=`<b>${y}:</b> ${f(v(y))} reported cases.`};
+ s.addEventListener("pointermove",pick);s.addEventListener("pointerdown",pick);s.style.touchAction="pan-y";
+}
+/* point 2 */
+let mode="all",sel=null,hi=null,play=!matchMedia("(prefers-reduced-motion:reduce)").matches,seen=false;
+const cat=y=>y<=2022?"file":"new";
+function back(){
+ const a=mode==="all"?1989:2015,max=mode==="all"?30000:10000;
+ const{s,W,H,m,Y}=frame($("ch-back"),320,max,max/5,K);
+ const n=2026-a+1,bw=(W-m.l-m.r)/n;
+ for(let y=a;y<=2026;y++){
+  const i=y-a,x=m.l+i*bw,c=cat(y),h=Math.max(1,Y(0)-Y(v(y)));
+  const g=el(s,"g",{});
+  const r=el(g,"rect",{x:x+bw*.12,y:Y(0)-h,width:bw*.76,height:h,fill:c==="new"?"var(--fire)":"var(--shield)",opacity:hi&&hi!==c?.2:1});
+  if(play&&seen)r.animate([{transform:"scaleY(0)"},{transform:"scaleY(1)"}],{duration:500,delay:i*(1800/n),fill:"backwards",easing:"ease-out"}),r.style.transformOrigin=`0 ${Y(0)}px`;
+  el(g,"rect",{x,y:m.t,width:bw,height:Y(0)-m.t,fill:"transparent"});
+  const show=()=>{$("tip-back").innerHTML=`<b>${y}:</b> ${f(v(y))} cases${y===2026?" through December 28":""}. ${y>2022?"Not in the dataset.":""}`};
+  g.addEventListener("pointerenter",show);g.addEventListener("pointerdown",show);
+  if(mode==="all"?[1990,2000,2010,2020].includes(y):(W>520||y%2===1))el(s,"text",{x:x+bw/2,y:H-m.b+15,"text-anchor":"middle"},mode==="all"?y:W>520?y:"’"+String(y).slice(2));
+ }
+ const lab=(y,t,anchor)=>el(s,"text",{x:m.l+(y-a+.5)*bw,y:Y(v(y))-6,"text-anchor":anchor,class:"k"},t);
+ if(mode==="all"){lab(1990,"1990: 27,786",W>600?"middle":"start");lab(2026,"2026: 9,934","end");lab(2004,"2004: 37","middle")}
+ else{lab(2026,"9,934","end");lab(2025,"2,289","end");lab(2019,"1,274","middle");lab(2022,"121","middle")}
+ $("tip-back").innerHTML=mode==="all"?"2026 has more cases than any year since 1990, and is still far below it. Tap a bar for its number.":"The dataset ends at 121 cases in 2022. The orange years came after it.";
+}
+[["file","Years in the dataset (to 2022)","var(--shield)"],["new","After the dataset (2023 to 2026)","var(--fire)"]].forEach(([id,t,c])=>{
+ const b=document.createElement("button");b.type="button";b.className="b";b.setAttribute("aria-pressed","false");b.innerHTML=`<i style="width:12px;height:12px;border-radius:3px;background:${c}"></i>${t}`;
+ b.onclick=()=>{hi=hi===id?null:id;$("leg-back").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b&&hi===id)));const p=play;play=false;back();play=p};$("leg-back").appendChild(b)});
+document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{if(b.dataset.m!=="replay"){mode=b.dataset.m;document.querySelectorAll("[data-m]:not([data-m=replay])").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))}seen=true;back()});
+/* point 3 */
+const SH='<path d="M12 1 22 4.500V12c0 6-4.3 9.6-10 11.5C6.300 21.600 2 18 2 12V4.500Z"/>';
+let yr=1,grp=null;const box=$("shields"),tiles=[];
+for(let i=0;i<39;i++){const t=document.createElement("div");box.appendChild(t);tiles.push(t)}
+const CNT=[[28,3],[39,18]];
+function shields(){
+ const[all,low]=CNT[yr];
+ tiles.forEach((t,i)=>{const isLow=i<low,g=isLow?"low":"mid";
+  t.innerHTML=`<svg viewBox="0 0 24 25" class="${i>=all?"off":grp&&grp!==g?"dim":""}" fill="${isLow?"var(--fire)":"var(--shield)"}">${SH}${isLow?'<path d="m13 3-4 8 5 2-4 9" fill="none" stroke="var(--panel)" stroke-width="2.4"/>':""}</svg>`});
+ box.setAttribute("aria-label",`${all} states below 95 percent, of which ${low} below 90 percent`);
+ $("tip-sh").innerHTML=yr?"<b>2025–26:</b> 39 states below 95%, and 18 of them below 90% (cracked shields).":"<b>2019–20, before the pandemic:</b> 28 states below 95%, and 3 of them below 90% (cracked shields).";
+}
+[["mid","90% to under 95%","var(--shield)"],["low","Below 90% (cracked)","var(--fire)"]].forEach(([id,t,c])=>{
+ const b=document.createElement("button");b.type="button";b.className="b";b.setAttribute("aria-pressed","false");b.innerHTML=`<i style="width:12px;height:12px;border-radius:3px;background:${c}"></i>${t}`;
+ b.onclick=()=>{grp=grp===id?null:id;$("leg-sh").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b&&grp===id)));shields()};$("leg-sh").appendChild(b)});
+document.querySelectorAll("[data-y]").forEach(b=>b.onclick=()=>{yr=+b.dataset.y;document.querySelectorAll("[data-y]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));shields()});
+let w=0;function all(){if($("ch-out").clientWidth===w)return;w=$("ch-out").clientWidth;out();const p=play;play=false;back();play=p}
+all();shields();addEventListener("resize",all);document.fonts&&document.fonts.ready.then(()=>{w=0;all()});
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){seen=true;back();o.disconnect()}},{threshold:.4}).observe($("ch-back"));
+})();
+</script>
+<script src="../words-jump.js?v=8"></script>
+</body>
+</html>

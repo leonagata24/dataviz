@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>window.dataLayer=window.dataLayer||[];(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KF22G6CD');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pugs’ Fire Watch · Visual map</title>
+<meta name="description" content="The charts of this study as a map you can orbit: closer charts share more of the same data, lines say how they connect.">
+<link rel="stylesheet" href="../../pug-header.css">
+<link rel="stylesheet" href="../../visual-map.css">
+<script defer src="../../feedback.js?v=6"></script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KF22G6CD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- End Google Tag Manager (noscript) -->
+<script>
+window.VMAP = {
+  summary: "The pugs climb a fire lookout over US measles: how far reported cases fell after the vaccine, how fast they returned after the dataset ends, and in how many states kindergarten coverage is under the 95% target.",
+  bg: {"img": "../bg-bw.webp?v=1", "pos": "center", "credit": "Illustration: the pugs’ fire lookout"},
+  spread: 1.15, title: "The Pugs’ Fire Watch", eyebrow: "MakeoverMonday 2026 · Week 52",
+  nodes: [
+  {"id": "out", "key": "vm-ms-out", "short": "The wipeout", "title": "From about 479,000 cases a year to 37", "sub": "478,744 a year on average in 1958 to 1962; 37 reported in 2004.", "src": "Source: CDC national totals and MakeoverMonday file (Project Tycho and CDC), MakeoverMonday 2026 Week 52."},
+  {"id": "back", "key": "vm-ms-back", "short": "The comeback", "title": "2026 passed 1991, at 9,934 cases", "sub": "121 cases in 2022. CDC count through December 28, 2026.", "src": "Source: CDC national totals; 2026 runs to December 28."},
+  {"id": "shield", "key": "vm-ms-shield", "short": "The shield", "title": "39 states are under the 95% target", "sub": "Up from 28 before the pandemic; 18 are under 90%.", "src": "Source: KFF analysis of CDC kindergarten data."}
+],
+  edges: [["out", "back", 0.8, "one record, the fall and the return"], ["back", "shield", 0.6, "cases and protection"], ["shield", "out", 0.3, "what keeps it low"]]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../../questions.js?v=11"></script><script src="../../visual-map.js?v=40"></script>
+<script defer src="../../analytics.js"></script>
+</body>
+</html>

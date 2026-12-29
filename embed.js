@@ -228,6 +228,10 @@
     "vm-gpu-records": ["#c-gpu"],
     "vm-gpu-rack": ["#c-gpu"],
     "vm-gpu-price": ["#c-gpu"],
+    "ms-back": ["#c-back"],
+    "vm-ms-out": ["#c-out"],
+    "vm-ms-back": ["#c-back"],
+    "vm-ms-shield": ["#c-shield"],
     "vm-xm-swans": ["#c-xm"],
     "vm-xm-cost": ["#c-xm"],
     "vm-xm-movers": ["#c-xm"],
@@ -326,7 +330,7 @@
         if (rule.test(tn.nodeValue)) tn.nodeValue = tn.nodeValue.replace(rule, rep);
       }
     }
-    var KEEP = { "mp-pipes": ".pt-q, .leg, .replay", "pt-table": ".pt-q", "oil-baton": ".pt-q", "lpi-half": ".pt-q", "gpu-zipper": ".pt-q, .leg, #mode, #replay", "xm-swans": ".pt-q, .leg", "slop-cups": ".key, #r", "bm-menu": ".pt-q, .leg, .ctl", "an-dots": ".ctl, #ch", "wc-score": ".pt-q, .leg", "wc-ladder": ".pt-q, .leg", "pk-morph": ".ctrl", "mn-dist": ".ctrl", "cc-map": ".slider, .ticks", "sq-map": "#sel", "tn-map": ".controls, .anim", "bb-stops": ".bb-chips", "bw-animals": ".controls", "uf-rate": ".controls", "cf-scatter": ".fp", "hk-dots": ".nB", "ap-map": ".dchips", "tc-year": ".replay .sl", "ut-ts": ".ctl", "cr-grid": ".cr-sort" };
+    var KEEP = { "mp-pipes": ".pt-q, .leg, .replay", "pt-table": ".pt-q", "oil-baton": ".pt-q", "lpi-half": ".pt-q", "gpu-zipper": ".pt-q, .leg, #mode, #replay", "xm-swans": ".pt-q, .leg", "ms-back": ".ctl, .leg", "slop-cups": ".key, #r", "bm-menu": ".pt-q, .leg, .ctl", "an-dots": ".ctl, #ch", "wc-score": ".pt-q, .leg", "wc-ladder": ".pt-q, .leg", "pk-morph": ".ctrl", "mn-dist": ".ctrl", "cc-map": ".slider, .ticks", "sq-map": "#sel", "tn-map": ".controls, .anim", "bb-stops": ".bb-chips", "bw-animals": ".controls", "uf-rate": ".controls", "cf-scatter": ".fp", "hk-dots": ".nB", "ap-map": ".dchips", "tc-year": ".replay .sl", "ut-ts": ".ctl", "cr-grid": ".cr-sort" };
     // clicks, taps and keys on the chart's buttons, inputs and marks do nothing here (hover tooltips and info icons still work)
     var block = function (ev) {
       var t = ev.target;
