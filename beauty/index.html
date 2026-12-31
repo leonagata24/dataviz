@@ -31,9 +31,10 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
 .scene>*{position:relative}
 .s-uk{background-image:url(uk-stripes-gray.svg);background-size:100% 100%;--veil:linear-gradient(rgba(6,8,8,.15),rgba(6,8,8,.15))}
 .s-tc{background-image:url(../tropical-cyclones/bg-bw.webp);--veil:linear-gradient(rgba(6,8,8,.5),rgba(6,8,8,.3))}
-.s-wc{background-image:url(../women-conductors/bg-bw.webp);--veil:linear-gradient(rgba(6,8,8,.5),rgba(6,8,8,.3))}
+.s-wc{background-image:url(../women-conductors/bg-bw.webp);background-size:auto 100%;background-repeat:no-repeat;background-position:center top;--veil:linear-gradient(rgba(6,8,8,.5),rgba(6,8,8,.3))}
 .stage.two.wc{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
 @media (max-width:980px){.stage.two.wc{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:981px){.scene.s-wc h2{max-width:44%}}
 .s-hm{background:#0b0e0d;padding-inline:0}
 .scene.s-hm>.kick,.scene.s-hm>h2,.scene.s-hm>.meta{margin-inline:var(--pad)}
 .s-hb{background:#4aa3e3;overflow:hidden;--veil:linear-gradient(rgba(8,30,70,.5),rgba(8,30,70,.12) 40%,rgba(8,30,70,0))}
