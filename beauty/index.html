@@ -26,7 +26,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
 .intro b{color:var(--fg)}
 :root{--pad:max(14px,calc((100vw - 1760px)/2),env(safe-area-inset-left))}
 .scene{position:relative;padding:clamp(18px,2.4vw,32px) var(--pad) clamp(22px,3vw,36px);scroll-snap-align:start;scroll-margin-top:72px;min-height:calc(100svh - 72px);display:flex;flex-direction:column;gap:12px;background-color:#0b0e0d;background-size:cover;background-position:center}
-.scene.s-tc{padding-top:14px;padding-bottom:14px;gap:8px}
+.scene.s-tc,.scene.s-wc{padding-top:14px;padding-bottom:14px;gap:8px}
 .scene::before{content:"";position:absolute;inset:0;background:var(--veil,none);pointer-events:none}
 .scene>*{position:relative}
 .s-uk{background-image:url(uk-stripes-gray.svg);background-size:100% 100%;--veil:linear-gradient(rgba(6,8,8,.15),rgba(6,8,8,.15))}
@@ -157,9 +157,12 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
   var hh = {};
   function sendTh() { var m = byKey("bt-tcmap"), a = byKey("bt-tcarea"); if (!m || !a) return; var h = window.innerWidth > 980 ? Math.max(hh.m || 0, hh.a || 0) : 0; lastTh = h;
     [m, a].forEach(function (f) { if (f.contentWindow) f.contentWindow.postMessage({ type: "pug-th", h: h }, "*"); }); }
-  window.addEventListener("resize", function () { sendTh(); sendThWC(); });
-  var wh = {}, lastWC = -1;
-  function sendThWC() { var a = byKey("bt-wcsank"), b = byKey("bt-wcscore"); if (!a || !b) return; var h = window.innerWidth > 980 ? Math.max(wh.s || 0, wh.c || 0) : 0; if (h === lastWC) return; lastWC = h;
+  window.addEventListener("resize", function () { sendTh(); wcMin = 0; sendThWC(); });
+  var wh = {}, lastWC = -1, wcMin = 0;
+  // the two charts are sized so the whole scene (title, charts, source) fits one desktop screen
+  function wcTarget() { var sc = document.getElementById("women-conductors"), st = sc.querySelector(".stage"), hd = document.querySelector(".hdr"); var over = sc.offsetHeight - st.offsetHeight;
+    return Math.round(Math.max(470, wcMin, Math.min(720, window.innerHeight - (hd ? hd.offsetHeight : 72) - over - 4))); }
+  function sendThWC() { var a = byKey("bt-wcsank"), b = byKey("bt-wcscore"); if (!a || !b) return; var h = window.innerWidth > 980 ? wcTarget() : 0; if (h === lastWC) return; lastWC = h;
     [a, b].forEach(function (f) { if (f.contentWindow) f.contentWindow.postMessage({ type: "pug-th", h: h }, "*"); }); }
   // Everest and UK animate when their scene scrolls into view
   var seen = {};
@@ -174,6 +177,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
       if (mk && e.source === mk.contentWindow) { hh.m = d.h; sendTh(); } else if (ak && e.source === ak.contentWindow) { hh.a = d.h; sendTh(); } }
     if (d.type === "pug-embed" && d.h > 0) { var sk = byKey("bt-wcsank"), sc = byKey("bt-wcscore");
       if (sk && e.source === sk.contentWindow) { wh.s = d.h; sendThWC(); } else if (sc && e.source === sc.contentWindow) { wh.c = d.h; sendThWC(); } }
+    if (d.type === "pug-wcmin") { var mn = Math.round(d.h || 0); if (mn > wcMin) { wcMin = mn; sendThWC(); } }
     if (d.type === "pug-wc") { var q = byKey("bt-wcsank"), r = byKey("bt-wcscore"); if (q && r) { if (e.source === q.contentWindow) r.contentWindow.postMessage(d, "*"); else if (e.source === r.contentWindow) q.contentWindow.postMessage(d, "*"); } }
     if (d.type === "pug-hem" || d.type === "pug-seek") { var m2 = byKey("bt-tcmap"), a2 = byKey("bt-tcarea"); if (m2 && a2) { if (e.source === m2.contentWindow) a2.contentWindow.postMessage(d, "*"); else if (e.source === a2.contentWindow) m2.contentWindow.postMessage(d, "*"); } }
     if (d.type === "pug-day") { var m = byKey("bt-tcmap"), a = byKey("bt-tcarea"); if (m && e.source === m.contentWindow && a) a.contentWindow.postMessage(d, "*"); }

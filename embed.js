@@ -300,7 +300,7 @@
     (key === "bt-tcmap" || key === "bt-tcarea" ? "html.pug-embed .pug-embed-target{background:rgba(7,9,10,.34)!important;backdrop-filter:none!important}" : "") +
     (key === "bt-tcmap" ? "html.pug-embed #cm>g>rect:first-of-type{fill-opacity:.22!important}html.pug-embed #cm .land{opacity:.3!important}html.pug-embed #card1v{display:flex!important;flex-direction:column}html.pug-embed #card1v #cmwrap{margin-block:auto}" : "") +
     (key === "bt-ut" ? "html.pug-embed .replay-row{display:flex!important}" : "") +
-    (key === "bt-hm" ? "html.pug-embed .replay{display:block!important}" : "") +
+    (key === "bt-hm" ? "html.pug-embed .replay{display:block!important}html.pug-embed .card.has-replay .cap{padding-right:92px!important;min-height:2.6em}" : "") +
     (key === "bt-hb" ? "html.pug-embed .skywrap .play{display:inline-block!important}" : "") +
     (key === "bt-hb" ? "html.pug-embed .pug-embed-target{background:transparent!important;backdrop-filter:none!important}html.pug-embed .pug-embed-target h3,html.pug-embed .pug-embed-target .note{color:#fff!important;font-weight:600}html.pug-embed .pug-embed-target h3,html.pug-embed .pug-embed-target .note,html.pug-embed .pug-embed-target .clg,html.pug-embed .pug-embed-target .clg li{color:#fff!important;text-shadow:0 1px 6px rgba(6,24,56,.85),0 0 2px rgba(6,24,56,.7)}" : "") +
     
