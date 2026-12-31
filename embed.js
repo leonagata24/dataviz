@@ -7,7 +7,7 @@
   var m = location.search.match(/[?&]potd=([\w-]+)/);
   if (!m) { window.PUG_EMBED = false; return; }
   var key = m[1];
-  var VMK = /^vm-/.test(key) || /^ap-/.test(key); // the visual map opens these charts fully interactive
+  var VMK = /^vm-/.test(key) || /^ap-/.test(key) || /^bt-/.test(key); // the visual map opens these charts fully interactive
   window.PUG_EMBED = true;
   // The home page and the visual view size this frame to the chart's height, and every such change fires "resize" in here.
   // Charts that redraw on resize can then change height again and shake forever (iPhone, Everest dots), so only a width change gets through.
@@ -17,6 +17,22 @@
     vw = window.innerWidth;
   }, true);
   document.documentElement.classList.add("pug-embed");
+  // Beauty frames: every chart but the balloons is shown in its dark palette, whatever the visitor's own setting is.
+  var BT = /^bt-/.test(key), BTDARK = BT && key !== "bt-hb";
+  window.PUG_VH = +((location.search.match(/[?&]vh=(\d+)/) || [])[1] || 0);
+  if (BTDARK) {
+    var de = document.documentElement; de.dataset.theme = "dark"; de.style.colorScheme = "dark";
+    var mm = window.matchMedia.bind(window);
+    window.matchMedia = function (q) { var r = mm(q); if (/prefers-color-scheme:\s*dark/.test(q)) { return { matches: true, media: q, addEventListener: function () {}, removeEventListener: function () {}, addListener: function () {}, removeListener: function () {}, onchange: null }; } return r; };
+    var fixSheets = function () {
+      for (var i = 0; i < document.styleSheets.length; i++) {
+        var rules; try { rules = document.styleSheets[i].cssRules; } catch (e) { continue; }
+        for (var j = 0; j < rules.length; j++) { var r = rules[j]; if (r.media && /prefers-color-scheme:\s*dark/.test(r.media.mediaText)) r.media.mediaText = "all"; }
+      }
+    };
+    new MutationObserver(fixSheets).observe(document.documentElement, { childList: true, subtree: true });
+    document.addEventListener("DOMContentLoaded", fixSheets);
+  }
 
   // key -> [selector, closest container to show]
   var T = {
@@ -255,7 +271,12 @@
     "vm-st-c3": ["#c3",".card"],
     "vm-st-c4": ["#c4",".card"],
     "vm-st-c5": ["#c5",".card"],
-    /*VM-END*/
+    "bt-ut": ["#c-ts",".card"],
+    "bt-hm": ["#c5",".card"],
+    "bt-tcmap": ["#card1v"],
+    "bt-tcarea": ["#card1"],
+    "bt-hb": ["#card-surv"],
+        /*VM-END*/
   };
 
   var css = document.createElement("style");
@@ -267,6 +288,10 @@
     "html.pug-embed .pug-embed-target{border:0!important;border-image:none!important;box-shadow:none!important;background-image:none!important;border-radius:0!important}" +
     "html.pug-embed .pug-embed-path::before,html.pug-embed .pug-embed-path::after,html.pug-embed .pug-embed-target::before,html.pug-embed .pug-embed-target::after{content:none!important;display:none!important}") +
     "html.pug-embed .pf{display:none!important}" +
+    (/^bt-/.test(key) ? "html.pug-embed .chart-src,html.pug-embed .chart-src *,html.pug-embed .music-credit,html.pug-embed .music-credit *{font-size:11px!important;line-height:1.45!important}html.pug-embed .chart-src{opacity:.85}" : "") +
+    (BT ? "html.pug-embed,html.pug-embed body,html.pug-embed .pug-embed-path{background:transparent!important}html.pug-embed .pug-embed-target{background:" + (BTDARK ? "rgba(7,9,10,.66)" : "rgba(255,253,248,.66)") + "!important;" + (BTDARK ? "backdrop-filter:blur(3px)" : "backdrop-filter:blur(7px)") + "}" : "") +
+    (key === "bt-tcmap" ? "html.pug-embed .pug-embed-target{background:rgba(7,9,10,.34)!important;backdrop-filter:none!important}html.pug-embed #cm>g>rect:first-of-type{fill-opacity:.22!important}html.pug-embed #cm .land{opacity:.3!important}html.pug-embed #card1v{display:flex!important;flex-direction:column}html.pug-embed #card1v #cmwrap{margin-block:auto}" : "") +
+    (key === "bt-hb" ? "html.pug-embed .skywrap{background:none!important}html.pug-embed .skyph{display:none!important}html.pug-embed .pug-embed-path{background:transparent!important}" : "") +
     (VMK ? "html.pug-embed .pug-embed-path{grid-template-columns:minmax(0,1fr)!important}html.pug-embed,html.pug-embed body{overflow-x:auto!important;overflow-y:hidden!important}" : "") +
     "html.pug-embed{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}" +
     // one typeface family on the home page: the studies keep their own type on their own pages, but the preview speaks the site's Sora
@@ -310,7 +335,7 @@
       "bmh-lines": [".ctl", "details", "#read"], "fch-effects": [".ctl", "details", "#read"], "pt-table": [], "mp-pipes": [], "vm-mp-wide": [".replay"], "vm-mp-again": [".replay"], "vm-mp-rerun": [".replay"], "vm-mp-once": [".replay"], "vm-mp-time": [".replay"], "gpu-zipper": [], "xm-swans": [], "slop-cups": [], "bm-menu": [], "vm-bm-feast": [], "an-dots": [".eyebrow", "h2", ".sub", ".stats"], "vm-bm-lost": [], "vm-bm-home": [], "vm-bm-then": [], "vm-bm-infl": [], "vm-bm-same": [], "vm-xm-swans": [], "vm-xm-cost": [], "vm-xm-movers": [], "vm-xm-online": [], "vm-xm-flip": [], "vm-xm-return": [], "lpi-half": [], "vm-lpi-drop": [], "vm-lpi-half": [], "vm-lpi-hurt": [], "vm-lpi-slow": [], "vm-lpi-sure": [], "vm-lpi-up": [], "oil-baton": [], "wc-score": [], "wc-ladder": [], "pk-morph": [], "mn-dist": [".note"], "hb-surv": [".replay", ".note"], "cc-map": [".note-s", ".why"],
       "lk-matrix": [".cap"], "sq-map": [".cap"], "dc-map": [".replay", ".replay-row"], "pz-ai": [], "mc-trend": [".hint"], "tn-offseason": [], "tn-map": [],
       "bb-stops": [".bb-note"], "bw-animals": [".cstat", ".sec-p", ".tbl"], "uf-rate": [".cstat", ".sec-p"], "cf-scatter": [], "hk-dots": [], "ap-map": [".mcap"], "ap-c1": [".cap"], "ap-c2": [".cap"], "ap-c3": [".cap"], "ap-mapv": [".mcap"], "tc-year": [], "st-yard": [".replay"], "ts-record": [".replay-row"], "cr-c1": [".cap"], "cr-c2": [".cap"], "cr-c3": [".cap"], "cr-grid": [".trophy"], "da-skulls": [".mag"], "ut-ts": [".replay-row"]
-    }[key] || (VMK ? [".replay", ".replay-row", ".swipe"] : []); /*VMCTRL*/
+    }[key] || (/^bt-/.test(key) ? [] : VMK ? [".replay", ".replay-row", ".swipe"] : []); /*VMCTRL*/
     for (var c = 0; c < CTRL.length; c++) {
       var hits = el.querySelectorAll(CTRL[c]);
       for (var h = 0; h < hits.length; h++) {

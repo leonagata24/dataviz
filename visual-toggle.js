@@ -12,7 +12,8 @@
     ".vtog .seg a{font:600 12px/1 'Sora',system-ui,sans-serif;color:var(--fg,#231b13);text-decoration:none;border-radius:99px;padding:8px 14px;min-height:32px;display:inline-flex;align-items:center}" +
     ".vtog .seg a[aria-current=page]{background:var(--fg,#231b13);color:var(--bg,#efeae1)}" +
     ".vtog .seg a:focus-visible{outline:2px solid #ffb347;outline-offset:2px}" +
-    ".vtog .note{font-size:12px;color:var(--muted,#66594a);line-height:1.4}";
+    ".vtog .note{font-size:12px;color:var(--muted,#66594a);line-height:1.4}" +
+    "@media (max-width:480px){.vtog .seg{max-width:100%}.vtog .seg a{padding:8px 6px;font-size:11.5px;flex:1 1 auto;justify-content:center}}";
   document.head.appendChild(css);
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -20,7 +21,7 @@
     if (!h || document.querySelector(".vtog")) return;
     var d = document.createElement("div");
     d.className = "vtog";
-    d.innerHTML = '<span class="seg" role="group" aria-label="Page view"><a href="visual/" id="go-v">Visual</a><a href="./?view=words" aria-current="page" id="go-w">Words</a><a href="visual/?view=questions" id="go-q">Questions</a>' + '<a href="' + (/\/(ai-workslop|big-mac|himalayan-climbing|fastest-cars|global-gdp-ranks)\//.test(location.pathname) ? 'human/' : '../map/?view=human') + '">Human</a>' + '</span><span class="note"><b>Visual</b> is mostly charts and headlines. <b>Words</b> has detailed explanations. <b>Questions</b> is a question-led way in, then a quiz on each study’s points. <b>Human</b> goes beyond the data into broader strategic reflections.</span>';
+    d.innerHTML = '<span class="seg" role="group" aria-label="Page view"><a href="visual/" id="go-v">Visual</a><a href="./?view=words" aria-current="page" id="go-w">Words</a><a href="visual/?view=questions" id="go-q">Questions</a>' + '<a href="' + (/\/(ai-workslop|big-mac|himalayan-climbing|fastest-cars|global-gdp-ranks)\//.test(location.pathname) ? 'human/' : '../map/?view=human') + '">Human</a>' + '<a href="../beauty/">Beauty</a>' + '</span><span class="note"><b>Visual</b> is mostly charts and headlines. <b>Words</b> has detailed explanations. <b>Questions</b> is a question-led way in, then a quiz on each study’s points. <b>Human</b> goes beyond the data into broader strategic reflections. <b>Beauty</b> is a few charts shown full screen.</span>';
     h.parentNode.insertBefore(d, h.nextSibling);
     // Take colors from the page itself so the pill is readable on any theme, light or dark.
     try {

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>window.dataLayer=window.dataLayer||[];(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KF22G6CD');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beauty · The Pugs’ Data Viz Studies</title>
+<meta name="description" content="A few of the pugs’ most beautiful charts, shown as large as the screen allows.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e1210;--fg:#f3efe4;--muted:rgba(243,239,228,.68);--line:rgba(243,239,228,.2);--acc:#ffb347}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,system-ui,sans-serif}
+.hdr{position:sticky;top:0;z-index:20;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px max(18px,env(safe-area-inset-left));background:#15100c;border-bottom:1px solid rgba(226,197,155,.22);font-family:Sora,system-ui,sans-serif}
+.hdr,.hdr *{box-sizing:border-box}
+.hlogo{display:flex;align-items:center;gap:14px;color:#F3E8D9;min-width:0}.hlogo img{height:56px;width:auto;flex:none}.hlpic{display:flex;flex:none}
+.hlogo .ht{display:flex;flex-direction:column;gap:2px;min-width:0}.hlogo b{font:700 20px/1.1 Sora,system-ui,sans-serif;letter-spacing:-.02em}.hltit{color:inherit;text-decoration:none}
+.hlrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}.habout{font:600 12px/1.3 Sora,system-ui,sans-serif;color:#FFB347;text-decoration:none;white-space:nowrap}.habout:hover,.habout:focus-visible{text-decoration:underline;text-underline-offset:3px;outline:none}
+.hview{display:inline-flex;gap:2px;padding:3px;margin-left:14px;border:1px solid rgba(226,197,155,.45);border-radius:99px;flex:none}
+.hview a{font:600 12px/1 Sora,system-ui,sans-serif;color:#F3E8D9;text-decoration:none;padding:8px 13px;border-radius:99px;min-height:32px;display:inline-flex;align-items:center}.hview a[aria-current=page]{background:#F3E8D9;color:#15100c}.hview a:focus-visible{outline:2px solid #ffb347;outline-offset:2px}
+@media (max-width:700px){.hdr{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px;row-gap:3px;padding:6px max(12px,env(safe-area-inset-left))}.hlogo,.hlogo .ht{display:contents}.hlogo img{grid-column:1;grid-row:1;height:38px}.hlogo b{font-size:15.5px}.hlrow{grid-column:2;grid-row:1;gap:0 10px}.hview{grid-column:1/-1;grid-row:2;margin:0;display:flex}.hview a{flex:1;justify-content:center;padding:7px 5px;font-size:11.5px}}
+
+.intro{max-width:1760px;margin:0 auto;padding:22px max(18px,env(safe-area-inset-left)) 0;color:var(--muted);font-size:13.5px}
+.intro b{color:var(--fg)}
+:root{--pad:max(14px,calc((100vw - 1760px)/2),env(safe-area-inset-left))}
+.scene{position:relative;padding:clamp(18px,2.4vw,32px) var(--pad) clamp(22px,3vw,36px);scroll-snap-align:start;scroll-margin-top:72px;min-height:calc(100svh - 72px);display:flex;flex-direction:column;gap:12px;background-color:#0b0e0d;background-size:cover;background-position:center}
+.scene::before{content:"";position:absolute;inset:0;background:var(--veil,none);pointer-events:none}
+.scene>*{position:relative}
+.s-uk{background-image:url(uk-stripes-gray.svg);background-size:100% 100%;--veil:linear-gradient(rgba(6,8,8,.15),rgba(6,8,8,.15))}
+.s-tc{background-image:url(../tropical-cyclones/bg-bw.webp);--veil:linear-gradient(rgba(6,8,8,.5),rgba(6,8,8,.3))}
+.s-hm{background:#0b0e0d;padding-inline:0}
+.scene.s-hm>.kick,.scene.s-hm>h2,.scene.s-hm>.meta{margin-inline:var(--pad)}
+.s-hb{background-image:url(../hot-air-balloons/sky-clouds.webp);background-position:center top;--veil:linear-gradient(rgba(8,30,70,.5),rgba(8,30,70,.12) 40%,rgba(8,30,70,0))}
+.s-hb .meta{background:rgba(8,20,44,.55);border-radius:12px;padding:8px 14px;backdrop-filter:blur(4px)}
+.kick{font:600 11px/1.3 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.scene h2{margin:0;max-width:62rem;font-weight:700;font-size:clamp(1.05rem,1.9vw,1.5rem);line-height:1.2;letter-spacing:-.02em;text-wrap:balance;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.stage{flex:1;display:grid;gap:12px;align-content:start}
+.stage.two{grid-template-columns:minmax(0,2.05fr) minmax(0,1fr);align-items:start}
+@media (max-width:980px){.stage.two{grid-template-columns:minmax(0,1fr)}}
+.stage iframe{display:block;width:100%;height:560px;border:0;border-radius:14px;background:transparent}
+.s-hm .stage iframe{border-radius:0}
+.s-hb .stage iframe{color-scheme:light}
+.meta{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 24px;font-size:13px;color:var(--muted)}
+.meta details{flex:1 1 30rem;max-width:62rem}
+.meta summary{cursor:pointer;font:600 12px/1.4 Sora,system-ui,sans-serif;color:var(--fg);letter-spacing:.02em;list-style:none;display:inline-flex;gap:8px;align-items:center;min-height:32px}
+.meta summary::-webkit-details-marker{display:none}
+.meta summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid var(--line);border-radius:50%;font:600 14px/1 Sora,sans-serif}
+.meta details[open] summary::before{content:"\2212"}
+.meta summary:focus-visible,.full:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.meta details p{margin:6px 0 0;line-height:1.6;color:var(--fg);opacity:.85}
+.full{font:600 13px/1 Sora,system-ui,sans-serif;color:#15100c;background:var(--acc);text-decoration:none;border-radius:99px;padding:11px 16px;min-height:38px;display:inline-flex;align-items:center;white-space:nowrap}
+.full:hover{filter:brightness(1.08)}
+.foot{max-width:1760px;margin:0 auto;padding:18px max(18px,env(safe-area-inset-left)) 40px;color:var(--muted);font-size:12px}
+</style>
+<script defer src="../analytics.js"></script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KF22G6CD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="hdr"><div class="hlogo"><a class="hlpic" href="../"><img src="../pug-rock.png" alt=""></a><span class="ht"><span class="hlrow"><a class="hltit" href="../"><b>The Pugs’ Data Viz Studies</b></a><a class="habout" href="../about/">About this site</a></span></span></div><span class="hview" role="group" aria-label="Home page view"><a href="../map/">Visual</a><a href="../?view=cards" onclick="try{localStorage.setItem('pug-home-view','cards')}catch(e){}">Words</a><a href="../map/?view=questions">Questions</a><a href="../map/?view=human">Human</a><a href="./" aria-current="page">Beauty</a></span></header>
+
+<main>
+<p class="intro"><b>Beauty</b> is a few of the pugs’ favorite charts, as large as your screen allows. The context is folded away; open it when you want it, or read the full study.</p>
+
+<section class="scene s-uk" id="uk-temperatures" aria-labelledby="h-uk">
+  <div class="kick">Week 32 · The pugs take the UK’s temperature</div>
+  <h2 id="h-uk">In all 17 UK temperature series, recent years sit higher than the Victorian ones</h2>
+  <div class="stage"><iframe title="UK mean temperature, 1884 to 2026: one bar per year in each of 17 panels" data-key="bt-ut" data-src="../uk-temperatures/?potd=bt-ut" loading="lazy"></iframe></div>
+  <div class="meta">
+    <details><summary>Context</summary><p>The Met Office’s UK mean temperature, 1884 to July 2026, shown as 17 time series: every month, the year and four seasons, one bar per year, colored by temperature (blue under 10 °C, orange above). The bars grow year by year, so each panel climbs. 2025 (10.1 °C) is the warmest year, October warmed fastest (0.15 °C per decade) and the last month below freezing was December 2010. The makeover keeps the original’s design and adds the motion.</p></details>
+    <a class="full" href="../uk-temperatures/?view=words">Read the full study →</a>
+  </div>
+</section>
+
+<section class="scene s-hm" id="himalayan-climbing" aria-labelledby="h-hm">
+  <div class="kick">Week 48 · The Pugs at Base Camp</div>
+  <h2 id="h-hm">On Everest, climbers die near 8,200 meters; hired staff die near 5,800</h2>
+  <div class="stage"><iframe title="Height of death on Everest by year of expedition, climbers and hired staff" data-key="bt-hm" data-src="../himalayan-climbing/?potd=bt-hm" loading="lazy"></iframe></div>
+  <div class="meta">
+    <details><summary>Context</summary><p>Each dot is one Everest death with a recorded height, by year of expedition: 303 of 306 deaths, through spring 2019. Climbers’ deaths cluster high, where 56% of them fall between 8,000 and 9,000 meters. Hired staff’s deaths cluster low, where 49% fall between 5,000 and 6,000 meters, mostly on the lower mountain. The data are about seven years old, and dots are nudged apart so each death shows.</p></details>
+    <a class="full" href="../himalayan-climbing/?view=words">Read the full study →</a>
+  </div>
+</section>
+
+<section class="scene s-tc" id="tropical-cyclones" aria-labelledby="h-tc">
+  <div class="kick">Week 27 · The Pugs Circle Three Times</div>
+  <h2 id="h-tc">A tropical storm is spinning somewhere on Earth on 71% of days</h2>
+  <div class="stage two">
+    <iframe title="Map of tropical storm positions, season by season, 1991 to 2025" data-key="bt-tcmap" data-src="../tropical-cyclones/?potd=bt-tcmap" loading="lazy"></iframe>
+    <iframe title="Storms active at once and share of years with a storm, by day of the year" data-key="bt-tcarea" data-src="../tropical-cyclones/?potd=bt-tcarea" loading="lazy"></iframe>
+  </div>
+  <div class="meta">
+    <details><summary>Context</summary><p>Tracks from the IBTrACS archive, 1991 to 2025. The map shows where storms were, with the season slider letting you step through the years; the companion charts show how many storms are active on each day of the year and how often a day has at least one. The busiest day is September 2, with 2.95 storms on average; the quietest is near May 1, with 0.41. Across all days, a storm is active somewhere on 71.2%.</p></details>
+    <a class="full" href="../tropical-cyclones/?view=words">Read the full study →</a>
+  </div>
+</section>
+
+<section class="scene s-hb" id="hot-air-balloons" aria-labelledby="h-hb">
+  <div class="kick">Week 45 · Things in the Sky That Are Not Squirrels</div>
+  <h2 id="h-hb">Balloons built in the early 1990s are a coin flip: 52% are still in service</h2>
+  <div class="stage"><iframe title="Share of hot air balloons still in service, by year built, with an animated balloon" data-key="bt-hb" data-src="../hot-air-balloons/?potd=bt-hb" loading="lazy"></iframe></div>
+  <div class="meta">
+    <details><summary>Context</summary><p>Balloons grouped by the year they were built, and the share the archive still lists as in service. The share falls steadily with age and crosses one half between the 1991 and 1992 builds, about 35 years old today. It is 20% for the 1970s and 93% for the 2010s. This is a snapshot, not a true survival curve: old balloons scrapped long ago are less likely to have been entered at all. Press play for the line to build up with music.</p></details>
+    <a class="full" href="../hot-air-balloons/?view=words">Read the full study →</a>
+  </div>
+</section>
+</main>
+<p class="foot">More charts will be added here over time.</p>
+
+<script>
+(function () {
+  var frames = [].slice.call(document.querySelectorAll("iframe[data-key]"));
+  var vh = Math.max(560, Math.round(window.innerHeight));
+  frames.forEach(function (f) { if (f.dataset.key === "bt-tcmap") f.addEventListener("load", function () { setTimeout(function () { sendTh(); }, 1500); }); var u = f.getAttribute("data-src"); if (f.dataset.key === "bt-hm") u += "&vh=" + vh; f.src = u; });
+  var lastTh = 0;
+  var hh = {};
+  function sendTh() { var m = byKey("bt-tcmap"), a = byKey("bt-tcarea"); if (!m || !a) return; var h = window.innerWidth > 980 ? Math.max(hh.m || 0, hh.a || 0) : 0; lastTh = h;
+    [m, a].forEach(function (f) { if (f.contentWindow) f.contentWindow.postMessage({ type: "pug-th", h: h }, "*"); }); }
+  window.addEventListener("resize", function () { sendTh(); });
+  function byKey(k) { for (var i = 0; i < frames.length; i++) if (frames[i].dataset.key === k) return frames[i]; }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d) return;
+    if (d.type === "pug-embed" && d.h > 0) { for (var i = 0; i < frames.length; i++) if (frames[i].contentWindow === e.source) frames[i].style.height = d.h + "px";
+      var mk = byKey("bt-tcmap"), ak = byKey("bt-tcarea");
+      if (mk && e.source === mk.contentWindow) { hh.m = d.h; sendTh(); } else if (ak && e.source === ak.contentWindow) { hh.a = d.h; sendTh(); } }
+    if (d.type === "pug-day") { var m = byKey("bt-tcmap"), a = byKey("bt-tcarea"); if (m && e.source === m.contentWindow && a) a.contentWindow.postMessage(d, "*"); }
+  });
+})();
+</script>
+</body>
+</html>

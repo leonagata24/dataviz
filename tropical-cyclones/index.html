@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Pugs Circle Three Times: Tropical Cyclones, 1842 to 2026 · IBTrACS</title>
 <meta name="description" content="MakeoverMonday 2026 Week 27: 13,553 tropical cyclone tracks from the IBTrACS archive. Is there ever a day with no storm on Earth, why storms speed up leaving the tropics, who broke the equator rule, and whether storms multiplied or the pugs learned to look. With a full data quality audit.">
-<script src="../visual-toggle.js?v=13"></script><script defer src="../pug-header.js?v=1"></script><script src="../embed.js?v=44">
+<script src="../visual-toggle.js?v=13"></script><script defer src="../pug-header.js?v=1"></script><script src="../embed.js?v=51">
 </script>
 <script defer src="../analytics.js"></script>
 <script defer src="../stat-info.js?v=2"></script>
@@ -327,11 +327,12 @@ const dayLabel = d => { const m = MSTART.findIndex((s, i) => d < MSTART[i + 1]);
 
 /* ---------- Chart 1: stacked area + share of years ---------- */
 function drawC1() {
-  const [s, W] = frame("c1", narrow(W0("c1")) ? 270 : 320); const H = +s.getAttribute("height"), nr = narrow(W);
+  const [s, W] = frame("c1", /[?&]potd=bt-tcarea/.test(location.search) ? 185 : narrow(W0("c1")) ? 270 : 320); const H = +s.getAttribute("height"), nr = narrow(W);
   const m = {l: nr ? 54 : 58, r: 12, t: 12, b: 44}, pw = W - m.l - m.r, ph = H - m.t - m.b;
   const order = ["WP","NA","EP","NI","SI","SP"], sm = {}; order.forEach(b => sm[b] = smooth(D.doy_basin[b], 15));
   const tot = Array.from({length: 365}, (_, i) => order.reduce((a, b) => a + sm[b][i], 0)), yMax = 3.4;
   const X = d => m.l + pw * d / 364, Y = v => m.t + ph * (1 - v / yMax);
+  window.C1G = {l: m.l, pw, t: m.t, b: m.b, W};
   const g = el("g", {class: "ax"}, s);
   [0,1,2,3].forEach(v => { el("line", {class: "g", x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v)}, g); el("text", {x: m.l - 7, y: Y(v) + 4, "text-anchor": "end"}, g, v); });
   let base = new Array(365).fill(0);
@@ -344,14 +345,14 @@ function drawC1() {
   el("line", {class: "a", x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0)}, g);
   for (let i = 0; i < 12; i++) { const c = (MSTART[i] + MSTART[i + 1]) / 2; el("text", {x: X(c), y: H - m.b + 16, "text-anchor": "middle"}, g, nr ? MONTHS[i][0] : MONTHS[i]); }
   axisTitle(g, W, H, m.l + pw / 2, H - 6, "Day of the year (UTC), 1991–2025 pooled");
-  axisTitle(g, W, H, 13, m.t + ph / 2, "Storms active at once (average)", true);
+  axisTitle(g, W, H, 13, m.t + ph / 2, /[?&]potd=bt-tcarea/.test(location.search) ? "Storms at once (avg.)" : "Storms active at once (average)", true);
   const pk = tot.indexOf(Math.max(...tot)), mn = tot.indexOf(Math.min(...tot));
   const t1 = el("text", {class: "note-t", x: X(pk) - 8, y: Y(3.22), "text-anchor": "end"}, s, nr ? `${dayLabel(pk)}: ${tot[pk].toFixed(2)}` : `${dayLabel(pk)}: ${tot[pk].toFixed(2)} storms on average, the busiest day`);
   el("line", {class: "lead", x1: X(pk), x2: X(pk), y1: Y(3.3), y2: Y(tot[pk])}, s);
   el("text", {class: "note-t", x: X(mn), y: Y(1.55), "text-anchor": nr ? "start" : "middle"}, s, nr ? `${dayLabel(mn)}: ${tot[mn].toFixed(2)}` : `${dayLabel(mn)}: only ${tot[mn].toFixed(2)}`);
   el("line", {class: "lead", x1: X(mn), x2: X(mn), y1: Y(1.45), y2: Y(tot[mn]) - 1}, s);
   // panel B
-  const [s2] = frame("c1b", nr ? 190 : 210); const H2 = +s2.getAttribute("height"), ph2 = H2 - m.t - m.b;
+  const [s2] = frame("c1b", /[?&]potd=bt-tcarea/.test(location.search) ? 135 : nr ? 190 : 210); const H2 = +s2.getAttribute("height"), ph2 = H2 - m.t - m.b;
   const sh = smooth(D.share, 15).map(v => v * 100), Y2 = v => m.t + ph2 * (1 - v / 100);
   const g2 = el("g", {class: "ax"}, s2);
   [0,25,50,75,100].forEach(v => { el("line", {class: "g", x1: m.l, x2: W - m.r, y1: Y2(v), y2: Y2(v)}, g2); el("text", {x: m.l - 7, y: Y2(v) + 4, "text-anchor": "end"}, g2, v + "%"); });
@@ -370,6 +371,30 @@ function drawC1() {
   el("line", {class: "lead", x1: X(hi), x2: X(hi), y1: Y2(80) - 14, y2: Y2(sh[hi]) + 2}, s2);
   if (!nr) el("text", {class: "note-t", x: W - m.r - 4, y: Y2(71.17) - 6, "text-anchor": "end"}, s2, "All days: 71.2%");
 }
+/* Beauty page: a vertical line that follows the storm map's day of the year */
+(function () {
+  if (/[?&]potd=bt-tcmap/.test(location.search)) {
+    window.addEventListener("message", e => { const d = e.data; if (!d || d.type !== "pug-th") return;
+      const card = $("card1v"); if (card) card.style.minHeight = d.h ? d.h + "px" : ""; });
+    return;
+  }
+  if (!/[?&]potd=bt-tcarea/.test(location.search)) return;
+  window.addEventListener("message", e => { const d = e.data; if (!d || d.type !== "pug-th") return; const card = $("card1"); if (card) card.style.minHeight = d.h ? d.h + "px" : ""; });
+  let day = null;
+  const ns = "http://www.w3.org/2000/svg";
+  function paint() {
+    if (day == null || !window.C1G) return; const G = window.C1G, x = G.l + G.pw * day / 364;
+    ["c1", "c1b"].forEach((id, i) => { const s = $(id); if (!s) return; const H = +s.getAttribute("height");
+      let g = s.querySelector(".daycur"); if (!g) { g = document.createElementNS(ns, "g"); g.setAttribute("class", "daycur"); g.setAttribute("pointer-events", "none");
+        g.innerHTML = '<line stroke="#fff" stroke-width="1.6" stroke-opacity=".9"></line><rect rx="3" height="16" fill="#fff"></rect><text font-size="11" font-weight="700" fill="#111" text-anchor="middle"></text>'; s.appendChild(g); }
+      const ln = g.querySelector("line"); ln.setAttribute("x1", x); ln.setAttribute("x2", x); ln.setAttribute("y1", G.t); ln.setAttribute("y2", H - G.b);
+      const tx = g.querySelector("text"), rc = g.querySelector("rect");
+      if (i === 0) { tx.textContent = dayLabel(day); const w = 8 + tx.textContent.length * 6.6; const cx = Math.max(G.l + w / 2, Math.min(G.l + G.pw - w / 2, x));
+        tx.setAttribute("x", cx); tx.setAttribute("y", H - G.b - 5); rc.setAttribute("x", cx - w / 2); rc.setAttribute("y", H - G.b - 17); rc.setAttribute("width", w); rc.style.display = ""; } else { tx.textContent = ""; rc.style.display = "none"; } });
+  }
+  window.addEventListener("message", e => { if (e.data && e.data.type === "pug-day") { day = e.data.day; paint(); } });
+  new MutationObserver(() => { if (day != null && !document.querySelector("#c1 .daycur")) paint(); }).observe(document.body, {childList: true, subtree: true});
+})();
 let _w = {}; function W0(id) { const s = $(id); return Math.max(300, s.parentNode.clientWidth - 24); }
 
 /* ---------- Chart 2: speed by latitude band ---------- */
@@ -473,7 +498,7 @@ const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches, DUR = 26
 function mapColors() { const cs = getComputedStyle(document.documentElement); MP.col = {or: cs.getPropertyValue("--or").trim(), gr: cs.getPropertyValue("--gr").trim()}; }
 function mapLayout() {
   const wrap = $("cmwrap"); if (!wrap) return; const s = $("cm"), W = Math.max(300, Math.floor(wrap.parentNode.clientWidth - 24)), nr = W < 560, L = LL(nr);
-  const mapW = W - L - 8, k = mapW / 360, ky = nr ? 1.7 : 1, mapH = 100 * k * ky, H = T + mapH + 44; MP.W = W; MP.k = k; MP.ky = ky; MP.mapW = mapW; MP.mapH = mapH; MP.L = L;
+  const mapW = W - L - 8, k = mapW / 360, ky = nr ? 1.7 : (window.PUG_KY || 1), mapH = 100 * k * ky, H = T + mapH + 44; MP.W = W; MP.k = k; MP.ky = ky; MP.mapW = mapW; MP.mapH = mapH; MP.L = L;
   s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.setAttribute("width", W); s.setAttribute("height", H); s.style.height = H + "px"; s.innerHTML = "";
   const g = el("g", {transform: `translate(${L},${T})`}, s);
   const X = d => (d + 180) * k, Y = la => (55 - la) * k * ky;
@@ -504,7 +529,7 @@ function mapDraw(idx) {
     dot(s, j, .9, 1); }
   ctx.globalAlpha = 1; mapRead(idx, n);
 }
-function mapRead(idx, n) { const r = $("cmRead"); if (!r) return; const d = Math.min(364, Math.floor(idx / 2)); r.innerHTML = n < 0 ? (MP.yr ? `Every storm position of the <b>${MP.yr}</b> season` : `Every storm position, <b>all 35 seasons</b>`) : MP.yr ? `${dayLabel(d)}, <b class="yr">${MP.yr}</b> · <b>${n}</b> ${n === 1 ? "dot" : "dots"}` : `${dayLabel(d)} · <b>${n}</b> dots` + (n >= 0 && MP.segs ? ` · ${(n / 35).toFixed(1)} storms per season on average` : ""); $("cmDay").value = d; }
+function mapRead(idx, n) { if (window.PUG_EMBED) { const dd = Math.min(364, Math.floor(idx / 2)); if (dd !== MP._pd) { MP._pd = dd; try { parent.postMessage({type: "pug-day", day: dd}, "*"); } catch (e) {} } } const r = $("cmRead"); if (!r) return; const d = Math.min(364, Math.floor(idx / 2)); r.innerHTML = n < 0 ? (MP.yr ? `Every storm position of the <b>${MP.yr}</b> season` : `Every storm position, <b>all 35 seasons</b>`) : MP.yr ? `${dayLabel(d)}, <b class="yr">${MP.yr}</b> · <b>${n}</b> ${n === 1 ? "dot" : "dots"}` : `${dayLabel(d)} · <b>${n}</b> dots` + (n >= 0 && MP.segs ? ` · ${(n / 35).toFixed(1)} storms per season on average` : ""); $("cmDay").value = d; }
 function mapFrame(ts) { if (!MP.playing) return; if (!MP.t0) MP.t0 = ts; const p = (ts - MP.t0) / (MP.yr ? 16000 : DUR) + MP.from; MP.idx = Math.min(729, p * 730); mapDraw(MP.idx);
   if (p >= 1) { MP.playing = false; $("cmPlay").textContent = "Replay"; MP.from = 0; return; } MP.raf = requestAnimationFrame(mapFrame); }
 function mapPlay(fromStart) { if (!MP.segs) return; cancelAnimationFrame(MP.raf); MP.static = false; if (fromStart || MP.idx >= 729) MP.idx = 0; MP.from = MP.idx / 730; MP.t0 = 0; MP.playing = true; $("cmPlay").textContent = "Pause"; MP.raf = requestAnimationFrame(mapFrame); }
