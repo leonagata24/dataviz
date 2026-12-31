@@ -8,8 +8,8 @@
 <meta charset="utf-8">
 <script>
 /* Visual (the 3D map in /map/) is the default home view; "Words" keeps this page. Embeds (?potd=) never redirect. */
-(function(){var q=location.search;if(/[?&]potd=/.test(q))return;var p="visual";try{p=localStorage.getItem("pug-home-view")||"visual";}catch(e){}
-if(!/[?&]view=/.test(q)&&p!=="cards"){location.replace("map/"+location.search+location.hash);return;}
+(function(){var q=location.search;if(/[?&]potd=/.test(q))return;var p="cards";try{p=localStorage.getItem("pug-home-view")||"cards";}catch(e){}
+if(!/[?&]view=/.test(q)&&p==="visual"){location.replace("map/"+location.search+location.hash);return;}
 document.addEventListener("DOMContentLoaded",function(){var v=document.getElementById("hv");if(v)v.addEventListener("click",function(){try{localStorage.setItem("pug-home-view","visual");}catch(e){}});});})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
