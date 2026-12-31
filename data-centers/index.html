@@ -346,34 +346,42 @@ let dots = [], playing = false, timer = 0;
   order.forEach(i => { const r = R[i]; const c = el("circle", { class: "dot", cx: r[0], cy: r[1], r: dotR, fill: CV[G[r[2]]], "fill-opacity": .8, "data-i": i }, groups[G[r[2]]]); dots.push(c); });
   // labels for the four biggest states, with leader lines
   const lab = [["VA", 52, -2, "Virginia"], ["GA", 56, 44, "Georgia"], ["TX", -20, 74, "Texas"], ["PA", -34, -74, "Pennsylvania"]];
-  const lg = el("g", { class: "maplabels" }, s);
+  const lg = el("g", { class: "maplabels" }, s), stLabs = [];
   lab.forEach(([st, dx, dy, nm]) => {
     const pts = R.filter(r => r[4] === st); const cx = pts.reduce((a, r) => a + r[0], 0) / pts.length, cy = pts.reduce((a, r) => a + r[1], 0) / pts.length;
     const n = pts.length, tx = cx + dx, ty = cy + dy;
     el("line", { class: "mapline", x1: cx, y1: cy, x2: tx - (dx < 0 ? -2 : 2), y2: ty - 4 }, lg);
-    const tx_ = el("text", { class: "mapnote", x: tx, y: ty, "text-anchor": dx < 0 ? "end" : "start" }, lg, (narrowMap ? st : nm) + " " + n); if (narrowMap) tx_.setAttribute("style", "font-size:" + Math.round(11.5 * sc * 0.62) + "px");
+    const tx_ = el("text", { class: "mapnote", x: tx, y: ty, "text-anchor": dx < 0 ? "end" : "start" }, lg, (narrowMap ? st : nm) + " " + n); stLabs.push([tx_, narrowMap ? st : nm, st]); if (narrowMap) tx_.setAttribute("style", "font-size:" + Math.round(11.5 * sc * 0.62) + "px");
   });
   s.addEventListener("pointermove", e => { const t = e.target; if (t.tagName !== "circle") { hideTip(); return; } const r = R[+t.getAttribute("data-i")]; showTip(e, `<b>${r[5].replace(/</g, "&lt;")}</b><br>${r[4]} · ${r[8]}<br>${r[3] != null ? num(r[3]) + " MW" : "MW not listed as one figure"}<br>${SRCN[r[6]]}`); });
   s.addEventListener("pointerleave", hideTip);
   const lgd = G.map(g => `<button type="button" data-g="${g}" aria-pressed="true"><i class="sw ${g}"></i>${GN[g]} <b class="mono">${num(R.filter(r => G[r[2]] === g).length)}</b></button>`).join("");
   legend("lg-map", lgd + `<span>Each dot is one record</span>`);
-  $("lg-map").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const g = b.dataset.g; visible[g] = !visible[g]; b.setAttribute("aria-pressed", visible[g]); groups[g].classList.toggle("off", !visible[g]); });
+  $("lg-map").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const g = b.dataset.g; visible[g] = !visible[g]; b.setAttribute("aria-pressed", visible[g]); groups[g].classList.toggle("off", !visible[g]); refreshCounts(); });
   // pick a state from the chips (or tap a dot): dim every other dot, box the state's dots and name it, and say what is there
   const SN = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "District of Columbia", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming" };
   const byState = {}; R.forEach((r, i) => (byState[r[4]] = byState[r[4]] || []).push(i));
   const topSt = Object.keys(byState).sort((a, b) => byState[b].length - byState[a].length).slice(0, 10);
   let SELST = null; const selG = el("g", {}, s), loc = $("dc-loc");
   $("stl").innerHTML = "<span>Find a state:</span>" + topSt.map(c => `<button type="button" data-st="${c}" aria-pressed="false">${SN[c] || c}<b>${byState[c].length}</b></button>`).join("");
+  const vis = i => visible[G[R[i][2]]], visIds = c => byState[c].filter(vis), visTotal = () => R.reduce((a, r) => a + (visible[G[r[2]]] ? 1 : 0), 0);
+  function refreshCounts() {
+    $("stl").querySelectorAll("button").forEach(b => { b.querySelector("b").textContent = visIds(b.dataset.st).length; });
+    stLabs.forEach(([t, nm, st]) => { t.textContent = nm + " " + visIds(st).length; });
+    if (!playing) { runN.textContent = num(visTotal()); runT.textContent = " of " + num(total) + " lights on" + (visTotal() < total ? " (some statuses hidden)" : ""); }
+    showSt();
+  }
   function showSt() {
     selG.innerHTML = ""; $("stl").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.st === SELST)));
     dots.forEach(c => c.classList.toggle("dim", !!SELST && R[+c.getAttribute("data-i")][4] !== SELST)); lg.style.opacity = SELST ? 0 : 1;
+    if (SELST && !visIds(SELST).length) { loc.innerHTML = `<b>${SN[SELST] || SELST}</b>: no records in the statuses shown. Turn a status back on in the legend. <button type="button" id="dc-clr">Clear</button>`; $("dc-clr").addEventListener("click", () => pickSt(null)); return; }
     if (!SELST) { loc.innerHTML = "<span style='color:var(--muted)'>Pick a state to see where its lights are on the map.</span>"; return; }
-    const ids = byState[SELST], xs = ids.map(i => R[i][0]), ys = ids.map(i => R[i][1]), pad = dotR * 3 + 4;
+    const ids = visIds(SELST), xs = ids.map(i => R[i][0]), ys = ids.map(i => R[i][1]), pad = dotR * 3 + 4;
     const x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad;
     el("rect", { class: "selbox", x: x0, y: y0, width: x1 - x0, height: y1 - y0, rx: 10 }, selG);
     const fs = Math.max(15, 12.5 * 975 / Math.max(MW_, 280)), nm = (SN[SELST] || SELST) + " " + ids.length, up = y0 > fs * 1.8, lab = el("text", { class: "sellab", x: Math.min(975 - nm.length * fs * .3, Math.max(nm.length * fs * .3 + 4, (x0 + x1) / 2)), y: up ? y0 - 8 : y1 + fs + 4, "text-anchor": "middle" }, selG, nm); lab.style.fontSize = fs + "px"; lab.style.strokeWidth = fs * .35 + "px";
     const cnt = G.map((g, gi) => [g, ids.filter(i => R[i][2] === gi).length]).filter(x => x[1]);
-    loc.innerHTML = `<b>${SN[SELST] || SELST}</b>: ${ids.length} of ${num(R.length)} records (${Math.round(ids.length / R.length * 100)}%). ` + cnt.map(([g, n]) => `${n} ${GN[g].toLowerCase()}`).join(", ") + `. <button type="button" id="dc-clr">Clear</button>`;
+    loc.innerHTML = `<b>${SN[SELST] || SELST}</b>: ${ids.length} of ${num(visTotal())} records shown (${Math.round(ids.length / visTotal() * 100)}%). ` + cnt.map(([g, n]) => `${n} ${GN[g].toLowerCase()}`).join(", ") + `. <button type="button" id="dc-clr">Clear</button>`;
     $("dc-clr").addEventListener("click", () => pickSt(null));
   }
   function pickSt(c) { SELST = SELST === c ? null : c; showSt(); }
@@ -382,7 +390,7 @@ let dots = [], playing = false, timer = 0;
   addEventListener("keydown", e => { if (e.key === "Escape" && SELST) pickSt(null); });
   showSt();
   const total = R.length, runN = $("run-n"), runT = $("run-t");
-  function finish() { playing = false; dots.forEach(c => c.classList.remove("hid")); runN.textContent = num(total); runT.textContent = " of " + num(total) + " lights on"; }
+  function finish() { playing = false; dots.forEach(c => c.classList.remove("hid")); refreshCounts(); }
   function play() {
     clearTimeout(timer); playing = true; dots.forEach(c => c.classList.add("hid")); runN.textContent = "0"; runT.textContent = " of " + num(total) + " lights on";
     let i = 0; const t0 = performance.now(), dur = 6200;
