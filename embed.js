@@ -291,6 +291,8 @@
     (/^bt-/.test(key) ? "html.pug-embed .chart-src,html.pug-embed .chart-src *,html.pug-embed .music-credit,html.pug-embed .music-credit *{font-size:11px!important;line-height:1.45!important}html.pug-embed .chart-src{opacity:.85}" : "") +
     (BT ? "html.pug-embed,html.pug-embed body,html.pug-embed .pug-embed-path{background:transparent!important}html.pug-embed .pug-embed-target{background:" + (BTDARK ? "rgba(7,9,10,.66)" : "rgba(255,253,248,.66)") + "!important;" + (BTDARK ? "backdrop-filter:blur(3px)" : "backdrop-filter:blur(7px)") + "}" : "") +
     (key === "bt-tcmap" ? "html.pug-embed .pug-embed-target{background:rgba(7,9,10,.34)!important;backdrop-filter:none!important}html.pug-embed #cm>g>rect:first-of-type{fill-opacity:.22!important}html.pug-embed #cm .land{opacity:.3!important}html.pug-embed #card1v{display:flex!important;flex-direction:column}html.pug-embed #card1v #cmwrap{margin-block:auto}" : "") +
+    (key === "bt-ut" ? "html.pug-embed .replay-row{display:flex!important}" : "") +
+    (key === "bt-hb" ? "html.pug-embed .skywrap .play{display:inline-block!important}" : "") +
     (key === "bt-hb" ? "html.pug-embed .skywrap{background:none!important}html.pug-embed .skyph{display:none!important}html.pug-embed .pug-embed-path{background:transparent!important}" : "") +
     (VMK ? "html.pug-embed .pug-embed-path{grid-template-columns:minmax(0,1fr)!important}html.pug-embed,html.pug-embed body{overflow-x:auto!important;overflow-y:hidden!important}" : "") +
     "html.pug-embed{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}" +

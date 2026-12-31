@@ -120,7 +120,7 @@ html.pug-embed .card.has-replay .cap { padding-right: 0; }
 .tip.on { opacity: 1; }
 </style>
 <link rel="stylesheet" href="../pug-header.css">
-<script src="../visual-toggle.js?v=13"></script><script defer src="../pug-header.js?v=1"></script><script src="../embed.js?v=51"></script><script defer src="../analytics.js"></script><script defer src="../stat-info.js?v=2"></script><script defer src="../feedback.js?v=6"></script>
+<script src="../visual-toggle.js?v=13"></script><script defer src="../pug-header.js?v=1"></script><script src="../embed.js?v=53"></script><script defer src="../analytics.js"></script><script defer src="../stat-info.js?v=2"></script><script defer src="../feedback.js?v=6"></script>
 <script src="../words-jump.js?v=8"></script>
 </head>
 <body>
@@ -295,7 +295,7 @@ function bindTip(node, html) {
 function legend(host, items) { host.innerHTML = ""; items.forEach(([cls, color, label]) => { const s = document.createElement("span"); s.innerHTML = `<i class="sw ${cls}" style="background:${color};color:${color}"></i>${label}`; host.appendChild(s); }); }
 function inkOn(hex) { const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim()); if (!m) return "#13242c"; const n = parseInt(m[1], 16), c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); const L = .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; return L > .32 ? "#0f1d24" : "#ffffff"; }
 function wrap(s, max) { if (s.length <= max) return [s]; const w = s.split(" "); let a = ""; for (let i = 0; i < w.length; i++) { if ((a + " " + w[i]).trim().length > max && a) return [a, w.slice(i).join(" ")]; a = (a + " " + w[i]).trim(); } return [s]; }
-const cardW = id => Math.max(300, Math.min(900, Math.floor($(id).closest(".card").clientWidth - 24)));
+const cardW = id => Math.max(300, Math.min(window.PUG_VH ? 2400 : 900, Math.floor($(id).closest(".card").clientWidth - 24)));
 function axisTitleX(svg, x, y, s) { return T(svg, x, y, s, { "font-size": 11.5, "text-anchor": "middle", fill: css("--muted") }); }
 function axisTitleY(svg, x, y, s) { return T(svg, x, y, s, { "font-size": 11.5, "text-anchor": "middle", fill: css("--muted"), transform: `rotate(-90 ${x} ${y})` }); }
 
@@ -477,7 +477,7 @@ let played5 = false, raf5 = 0;
 function chart5(animate) {
   cancelAnimationFrame(raf5);
   const svg = $("#c5"); svg.innerHTML = "";
-  const w = cardW("#c5"), narrow = w < 640, H0 = narrow ? 380 : (window.PUG_VH ? Math.max(440, window.PUG_VH - 270) : 440), L = 66, R = narrow ? 12 : 206, top = 30, B = 54, pw = w - L - R, ph = H0 - top - B, bandRows = 5, H = narrow ? H0 + 30 + 5 * 44 + 12 : H0;
+  const w = cardW("#c5"), narrow = w < 640, H0 = narrow ? 380 : (window.PUG_VH ? Math.max(440, Math.min(window.PUG_VH - 270, Math.round(0.3 * (w - 68) + 84))) : 440), L = 66, R = narrow ? 12 : 206, top = 30, B = 54, pw = w - L - R, ph = H0 - top - B, bandRows = 5, H = narrow ? H0 + 30 + 5 * 44 + 12 : H0;
   svg.setAttribute("viewBox", `0 0 ${w} ${H}`);
   const cc = "#7fd3ff", hh = "#ffaa55", axis = css("--axis"), ref = css("--ref");
   legend($("#lg5"), [["", cc, "Climber death"], ["", hh, "Hired-staff death"]]);

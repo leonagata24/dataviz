@@ -32,7 +32,16 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
 .s-tc{background-image:url(../tropical-cyclones/bg-bw.webp);--veil:linear-gradient(rgba(6,8,8,.5),rgba(6,8,8,.3))}
 .s-hm{background:#0b0e0d;padding-inline:0}
 .scene.s-hm>.kick,.scene.s-hm>h2,.scene.s-hm>.meta{margin-inline:var(--pad)}
-.s-hb{background-image:url(../hot-air-balloons/sky-clouds.webp);background-position:center top;--veil:linear-gradient(rgba(8,30,70,.5),rgba(8,30,70,.12) 40%,rgba(8,30,70,0))}
+.s-hb{background:#4aa3e3;overflow:hidden;--veil:linear-gradient(rgba(8,30,70,.5),rgba(8,30,70,.12) 40%,rgba(8,30,70,0))}
+.skyph{position:absolute!important;inset:0;overflow:hidden;z-index:0;background:#4aa3e3;pointer-events:none}
+.skyph::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.12)}
+.skyph img{position:absolute;display:block;max-width:none;height:auto;will-change:transform}
+.skyph .sk1{width:140%;height:300%;object-fit:cover;left:-20%;top:0;transform:translate3d(-7%,-43%,0);animation:skA 24s ease-in-out infinite alternate}
+.skyph .sk2{width:190%;height:380%;object-fit:cover;left:-45%;top:0;transform:translate3d(9%,-36%,0) scaleX(-1);mix-blend-mode:lighten;opacity:.6;animation:skB 24s ease-in-out infinite alternate}
+@keyframes skA{to{transform:translate3d(7%,-36%,0)}}
+@keyframes skB{to{transform:translate3d(-9%,-42%,0) scaleX(-1)}}
+@media (prefers-reduced-motion:reduce){.skyph img{animation:none}}
+.s-hb::before{z-index:1}.s-hb>:not(.skyph){z-index:2}
 .s-hb .meta{background:rgba(8,20,44,.55);border-radius:12px;padding:8px 14px;backdrop-filter:blur(4px)}
 .kick{font:600 11px/1.3 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
 .scene h2{margin:0;max-width:62rem;font-weight:700;font-size:clamp(1.05rem,1.9vw,1.5rem);line-height:1.2;letter-spacing:-.02em;text-wrap:balance;text-shadow:0 1px 10px rgba(0,0,0,.55)}
@@ -58,7 +67,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KF22G6CD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<header class="hdr"><div class="hlogo"><a class="hlpic" href="../"><img src="../pug-rock.png" alt=""></a><span class="ht"><span class="hlrow"><a class="hltit" href="../"><b>The Pugs’ Data Viz Studies</b></a><a class="habout" href="../about/">About this site</a></span></span></div><span class="hview" role="group" aria-label="Home page view"><a href="../map/">Visual</a><a href="../?view=cards" onclick="try{localStorage.setItem('pug-home-view','cards')}catch(e){}">Words</a><a href="../map/?view=questions">Questions</a><a href="../map/?view=human">Human</a><a href="./" aria-current="page">Beauty</a></span></header>
+<header class="hdr"><div class="hlogo"><a class="hlpic" href="../"><img src="../pug-rock.png" alt=""></a><span class="ht"><span class="hlrow"><a class="hltit" href="../"><b>The Pugs’ Data Viz Studies</b></a><a class="habout" href="../about/">About this site</a></span></span></div><span class="hview" role="group" aria-label="Home page view"><a href="../?view=cards" onclick="try{localStorage.setItem('pug-home-view','cards')}catch(e){}">Words</a><a href="../map/?view=questions">Questions</a><a href="../map/">Visual</a><a href="./" aria-current="page">Beauty</a><a href="../map/?view=human">Human</a></span></header>
 
 <main>
 <p class="intro"><b>Beauty</b> is a few of the pugs’ favorite charts, as large as your screen allows. The context is folded away; open it when you want it, or read the full study.</p>
@@ -97,6 +106,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
 </section>
 
 <section class="scene s-hb" id="hot-air-balloons" aria-labelledby="h-hb">
+  <div class="skyph" aria-hidden="true"><img class="sk1" src="../hot-air-balloons/sky-clouds.webp" alt=""><img class="sk2" src="../hot-air-balloons/sky-clouds.webp" alt=""></div>
   <div class="kick">Week 45 · Things in the Sky That Are Not Squirrels</div>
   <h2 id="h-hb">Balloons built in the early 1990s are a coin flip: 52% are still in service</h2>
   <div class="stage"><iframe title="Share of hot air balloons still in service, by year built, with an animated balloon" data-key="bt-hb" data-src="../hot-air-balloons/?potd=bt-hb" loading="lazy"></iframe></div>
