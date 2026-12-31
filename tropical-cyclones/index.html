@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Pugs Circle Three Times: Tropical Cyclones, 1842 to 2026 · IBTrACS</title>
 <meta name="description" content="MakeoverMonday 2026 Week 27: 13,553 tropical cyclone tracks from the IBTrACS archive. Is there ever a day with no storm on Earth, why storms speed up leaving the tropics, who broke the equator rule, and whether storms multiplied or the pugs learned to look. With a full data quality audit.">
-<script src="../visual-toggle.js?v=13"></script><script defer src="../pug-header.js?v=1"></script><script src="../embed.js?v=62">
+<script src="../visual-toggle.js?v=13"></script><script defer src="../pug-header.js?v=1"></script><script src="../embed.js?v=63">
 </script>
 <script defer src="../analytics.js"></script>
 <script defer src="../stat-info.js?v=3"></script>
@@ -326,6 +326,37 @@ function axisTitle(g, W, H, x, y, txt, rot) { const t = el("text", {class: "t", 
 const dayLabel = d => { const m = MSTART.findIndex((s, i) => d < MSTART[i + 1]); return MONTHS[m] + " " + (d - MSTART[m] + 1); };
 
 /* ---------- Chart 1: stacked area + share of years ---------- */
+/* Linked charts: the map's hemisphere buttons, the basin legend and layers of the area chart, and day clicks all steer each other (also across the Beauty page frames) */
+const NHB = new Set(["WP", "NA", "EP", "NI"]), BORD = ["WP", "NA", "EP", "NI", "SI", "SP"], BSEL = new Set();
+let HEM = null;
+function applyHemDim() {
+  document.querySelectorAll("#c1 path[data-b]").forEach(p => { p.style.opacity = (!BSEL.size || BSEL.has(p.dataset.b)) ? "" : ".14"; p.style.transition = "opacity .15s"; });
+  document.querySelectorAll("#card1 .legend [data-b]").forEach(i => i.setAttribute("aria-pressed", String(BSEL.has(i.dataset.b))));
+}
+function mapHem(h, quiet) {
+  HEM = h || null; if (typeof MP !== "undefined") { MP.hem = HEM; document.querySelectorAll(".hemb").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.h === HEM))); if (!MP.playing && MP.segs) mapDraw(MP.idx); }
+  if (!quiet && window.PUG_EMBED) try { parent.postMessage({type: "pug-hem", hem: HEM}, "*"); } catch (e) {}
+}
+function setHem(h, quiet) { BSEL.clear(); if (h) BORD.forEach(b => { if (NHB.has(b) === (h === "n")) BSEL.add(b); }); applyHemDim(); mapHem(h, quiet); }
+function legendToggle(b) {
+  BSEL.has(b) ? BSEL.delete(b) : BSEL.add(b); applyHemDim(); const on = [...BSEL];
+  const h = !on.length ? null : on.every(x => NHB.has(x)) ? "n" : on.every(x => !NHB.has(x)) ? "s" : null; mapHem(h);
+}
+function seekDay(day, quiet) {
+  if (!quiet && window.PUG_EMBED) { try { parent.postMessage({type: "pug-seek", day}, "*"); } catch (e) {} return; }
+  if (typeof MP === "undefined" || !MP.segs) return; mapPause(); MP.static = false; MP.idx = Math.max(0, Math.min(729, day * 2)); $("cmDay").value = day; mapDraw(MP.idx);
+}
+addEventListener("message", e => { const d = e.data; if (!d) return; if (d.type === "pug-hem") setHem(d.hem, true); if (d.type === "pug-seek") seekDay(d.day, true); });
+function wireAreaClicks() {
+  const lg = document.querySelector("#card1 .legend"); if (lg && !lg.__hem) { lg.__hem = 1; lg._lf = true; // own basin filter instead of the generic color matcher
+    const sp = [...lg.children].filter(x => !x.classList.contains("grp")); sp.forEach((x, i) => { x.dataset.b = BORD[i]; x.classList.add("lf-item"); x.setAttribute("role", "button"); x.setAttribute("tabindex", "0"); x.setAttribute("aria-pressed", "false"); });
+    lg.addEventListener("click", e => { const t = e.target.closest("[data-b]"); if (t) legendToggle(t.dataset.b); });
+    lg.addEventListener("keydown", e => { if (e.key !== "Enter" && e.key !== " ") return; const t = e.target.closest("[data-b]"); if (t) { e.preventDefault(); legendToggle(t.dataset.b); } }); }
+  ["c1", "c1b"].forEach(id => { const sv = $(id); if (!sv || sv.__ck) return; sv.__ck = 1; sv.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("path[data-b]"); if (b) { legendToggle(b.dataset.b); return; }
+    const G = window.C1G, r = sv.getBoundingClientRect(); if (!G) return; const x = (e.clientX - r.left) * (G.W / r.width); seekDay(Math.round(Math.max(0, Math.min(364, (x - G.l) / G.pw * 364)))); }); });
+}
+wireAreaClicks(); setTimeout(wireAreaClicks, 1200); setTimeout(wireAreaClicks, 3000);
 function drawC1() {
   const [s, W] = frame("c1", /[?&]potd=bt-tcarea/.test(location.search) ? 185 : narrow(W0("c1")) ? 270 : 320); const H = +s.getAttribute("height"), nr = narrow(W);
   const m = {l: nr ? 54 : 58, r: 12, t: 12, b: 44}, pw = W - m.l - m.r, ph = H - m.t - m.b;
@@ -340,7 +371,7 @@ function drawC1() {
     const top = base.map((v, i) => v + sm[b][i]);
     let d = "M" + X(0) + "," + Y(base[0]); for (let i = 0; i < 365; i++) d += " L" + X(i).toFixed(1) + "," + Y(top[i]).toFixed(1);
     for (let i = 364; i >= 0; i--) d += " L" + X(i).toFixed(1) + "," + Y(base[i]).toFixed(1); d += "Z";
-    el("path", {d, fill: BCOL[b]}, s); base = top;
+    el("path", {d, fill: BCOL[b], "data-b": b, style: "cursor:pointer"}, s); base = top;
   });
   el("line", {class: "a", x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0)}, g);
   for (let i = 0; i < 12; i++) { const c = (MSTART[i] + MSTART[i + 1]) / 2; el("text", {x: X(c), y: H - m.b + 16, "text-anchor": "middle"}, g, nr ? MONTHS[i][0] : MONTHS[i]); }
@@ -370,6 +401,7 @@ function drawC1() {
   el("text", {class: "note-t", x: X(hi), y: Y2(80), "text-anchor": "middle"}, s2, `${dayLabel(hi)}: ${sh[hi].toFixed(1)}%`);
   el("line", {class: "lead", x1: X(hi), x2: X(hi), y1: Y2(80) - 14, y2: Y2(sh[hi]) + 2}, s2);
   if (!nr) el("text", {class: "note-t", x: W - m.r - 4, y: Y2(71.17) - 6, "text-anchor": "end"}, s2, "All days: 71.2%");
+  applyHemDim();
 }
 /* Beauty page: a vertical line that follows the storm map's day of the year */
 (function () {
@@ -536,7 +568,7 @@ function mapPlay(fromStart) { if (!MP.segs) return; cancelAnimationFrame(MP.raf)
 function mapPause() { MP.playing = false; cancelAnimationFrame(MP.raf); $("cmPlay").textContent = MP.idx >= 729 ? "Replay" : "Play"; }
 function mapInit() {
   const wrap = $("cmwrap"); if (!wrap) return; mapLayout();
-  document.querySelectorAll(".hemb").forEach(b => b.addEventListener("click", () => { MP.hem = MP.hem === b.dataset.h ? null : b.dataset.h; document.querySelectorAll(".hemb").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.h === MP.hem))); if (!MP.playing) mapDraw(MP.idx); }));
+  document.querySelectorAll(".hemb").forEach(b => b.addEventListener("click", () => { setHem(MP.hem === b.dataset.h ? null : b.dataset.h); }));
   $("cmPlay").addEventListener("click", () => { if (MP.playing) mapPause(); else mapPlay(MP.idx >= 729); });
   $("cmDay").addEventListener("input", e => { mapPause(); MP.static = false; MP.idx = +e.target.value * 2; mapDraw(MP.idx); });
   const setYr = v => { MP.yr = v >= 1991 ? v : 0; $("cmYear").value = MP.yr || 1990; $("cmYearOut").textContent = MP.yr ? String(MP.yr) : "All 35 seasons"; $("cmYearAll").disabled = !MP.yr; $("cmYear").setAttribute("aria-valuetext", MP.yr ? "Season " + MP.yr : "All 35 seasons"); if (MP.segs) { if (REDUCED && MP.static) mapDraw(0); else mapDraw(MP.idx); } };

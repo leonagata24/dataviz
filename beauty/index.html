@@ -55,6 +55,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
 .stage iframe{display:block;width:100%;height:560px;border:0;border-radius:14px;background:transparent}
 .s-hm .stage iframe{border-radius:0}
 .s-hb .stage iframe{color-scheme:light}
+/* BEAUTY RULES: (0) charts that belong together are linked: legend filters or click filters in one highlight or filter the others. */
 /* BEAUTY RULES: (1) no solid, non-transparent chart backgrounds; charts sit on the scene picture through dark (or clear) transparent panels. (2) */
 /* BEAUTY RULE: every scene ends with one .src line under the chart: "Source: ... Photo: Name on Unsplash. (Music: ...)". Same 11px size for source and credits; in-chart source/credit lines are hidden in embed.js. */
 .scene.s-hm>.src{margin-inline:var(--pad)}
@@ -174,6 +175,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
     if (d.type === "pug-embed" && d.h > 0) { var sk = byKey("bt-wcsank"), sc = byKey("bt-wcscore");
       if (sk && e.source === sk.contentWindow) { wh.s = d.h; sendThWC(); } else if (sc && e.source === sc.contentWindow) { wh.c = d.h; sendThWC(); } }
     if (d.type === "pug-wc") { var q = byKey("bt-wcsank"), r = byKey("bt-wcscore"); if (q && r) { if (e.source === q.contentWindow) r.contentWindow.postMessage(d, "*"); else if (e.source === r.contentWindow) q.contentWindow.postMessage(d, "*"); } }
+    if (d.type === "pug-hem" || d.type === "pug-seek") { var m2 = byKey("bt-tcmap"), a2 = byKey("bt-tcarea"); if (m2 && a2) { if (e.source === m2.contentWindow) a2.contentWindow.postMessage(d, "*"); else if (e.source === a2.contentWindow) m2.contentWindow.postMessage(d, "*"); } }
     if (d.type === "pug-day") { var m = byKey("bt-tcmap"), a = byKey("bt-tcarea"); if (m && e.source === m.contentWindow && a) a.contentWindow.postMessage(d, "*"); }
   });
 })();
