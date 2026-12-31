@@ -26,6 +26,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
 .intro b{color:var(--fg)}
 :root{--pad:max(14px,calc((100vw - 1760px)/2),env(safe-area-inset-left))}
 .scene{position:relative;padding:clamp(18px,2.4vw,32px) var(--pad) clamp(22px,3vw,36px);scroll-snap-align:start;scroll-margin-top:72px;min-height:calc(100svh - 72px);display:flex;flex-direction:column;gap:12px;background-color:#0b0e0d;background-size:cover;background-position:center}
+.scene.s-tc{padding-top:14px;padding-bottom:14px;gap:8px}
 .scene::before{content:"";position:absolute;inset:0;background:var(--veil,none);pointer-events:none}
 .scene>*{position:relative}
 .s-uk{background-image:url(uk-stripes-gray.svg);background-size:100% 100%;--veil:linear-gradient(rgba(6,8,8,.15),rgba(6,8,8,.15))}
@@ -51,6 +52,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
 .stage iframe{display:block;width:100%;height:560px;border:0;border-radius:14px;background:transparent}
 .s-hm .stage iframe{border-radius:0}
 .s-hb .stage iframe{color-scheme:light}
+.src{margin:0;font-size:11px;line-height:1.45;color:var(--muted);max-width:90rem;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .meta{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 24px;font-size:13px;color:var(--muted)}
 .meta details{flex:1 1 30rem;max-width:62rem}
 .meta summary{cursor:pointer;font:600 12px/1.4 Sora,system-ui,sans-serif;color:var(--fg);letter-spacing:.02em;list-style:none;display:inline-flex;gap:8px;align-items:center;min-height:32px}
@@ -99,6 +101,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
     <iframe title="Map of tropical storm positions, season by season, 1991 to 2025" data-key="bt-tcmap" data-src="../tropical-cyclones/?potd=bt-tcmap" loading="lazy"></iframe>
     <iframe title="Storms active at once and share of years with a storm, by day of the year" data-key="bt-tcarea" data-src="../tropical-cyclones/?potd=bt-tcarea" loading="lazy"></iframe>
   </div>
+  <p class="src">Source: IBTrACS v04r01 “lite” file (MakeoverMonday 2026 Week 27), 1991 to 2025, 35 seasons overlaid; tropical storms with winds of 34 knots or more, reports at 00:00 and 12:00 UTC, February 29 dropped. Land outline: Natural Earth. Positions are rounded to half a degree; dot area grows with wind speed.</p>
   <div class="meta">
     <details><summary>Context</summary><p>Tracks from the IBTrACS archive, 1991 to 2025. The map shows where storms were, with the season slider letting you step through the years; the companion charts show how many storms are active on each day of the year and how often a day has at least one. The busiest day is September 2, with 2.95 storms on average; the quietest is near May 1, with 0.41. Across all days, a storm is active somewhere on 71.2%.</p></details>
     <a class="full" href="../tropical-cyclones/?view=words">Read the full study →</a>
@@ -128,6 +131,11 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
   function sendTh() { var m = byKey("bt-tcmap"), a = byKey("bt-tcarea"); if (!m || !a) return; var h = window.innerWidth > 980 ? Math.max(hh.m || 0, hh.a || 0) : 0; lastTh = h;
     [m, a].forEach(function (f) { if (f.contentWindow) f.contentWindow.postMessage({ type: "pug-th", h: h }, "*"); }); }
   window.addEventListener("resize", function () { sendTh(); });
+  // Everest and UK animate when their scene scrolls into view
+  var seen = {};
+  function live(k) { var f = byKey(k); if (f && f.contentWindow) { f.contentWindow.postMessage({ type: "pug-live" }, "*"); } }
+  ["bt-hm", "bt-ut"].forEach(function (k) { var f = byKey(k); if (!f) return; f.addEventListener("load", function () { live(k); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting && !seen[k]) { seen[k] = 1; setTimeout(function () { var g = byKey(k); if (g && g.contentWindow) g.contentWindow.postMessage({ type: "pug-replay" }, "*"); }, 400); } }); }, { threshold: 0.35 }).observe(f.closest(".scene")); });
   function byKey(k) { for (var i = 0; i < frames.length; i++) if (frames[i].dataset.key === k) return frames[i]; }
   window.addEventListener("message", function (e) {
     var d = e.data; if (!d) return;
