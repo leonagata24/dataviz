@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-pf-scenes>
 <head>
 <script>window.dataLayer=window.dataLayer||[];(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KF22G6CD');</script>
 <meta charset="utf-8">
@@ -65,6 +65,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
 .meta details[open] summary::before{content:"\2212"}
 .meta summary:focus-visible,.full:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
 .meta details p{margin:6px 0 0;line-height:1.6;color:var(--fg);opacity:.85}
+.acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
 .full{font:600 13px/1 Sora,system-ui,sans-serif;color:#15100c;background:var(--acc);text-decoration:none;border-radius:99px;padding:11px 16px;min-height:38px;display:inline-flex;align-items:center;white-space:nowrap}
 .full:hover{filter:brightness(1.08)}
 .foot{max-width:1760px;margin:0 auto;padding:18px max(18px,env(safe-area-inset-left)) 40px;color:var(--muted);font-size:12px}
@@ -85,7 +86,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
   <p class="src">Source: Met Office, UK mean temperature series (MakeoverMonday file), 1884 to July 2026. 2026 has January to July, Winter and Spring only, so Summer, Autumn and Annual end in 2025; Winter starts in 1885. Panels are in the original chart’s order.</p>
   <div class="meta">
     <details><summary>Context</summary><p>The Met Office’s UK mean temperature, 1884 to July 2026, shown as 17 time series: every month, the year and four seasons, one bar per year, colored by temperature (blue under 10 °C, orange above). The bars grow year by year, so each panel climbs. 2025 (10.1 °C) is the warmest year, October warmed fastest (0.15 °C per decade) and the last month below freezing was December 2010. The makeover keeps the original’s design and adds the motion.</p></details>
-    <a class="full" href="../uk-temperatures/?view=words">Read the full study →</a>
+    <span class="acts"><span class="fb" data-fb="beauty/uk-temperatures"></span><a class="full" href="../uk-temperatures/?view=words">Read the full study →</a></span>
   </div>
 </section>
 
@@ -96,7 +97,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
   <p class="src">Source: The Himalayan Database via TidyTuesday (2020-09-22); records through spring 2019, about seven years old. 303 of 306 Everest deaths have a recorded height (185 of 186 climbers, 118 of 120 hired staff). The summit line is the 8,850 m the file lists for Everest. The percentages show each group’s share of its own deaths in each 1,000 m band, rounded, so a group can total a point or so off 100. Photo: <a href="https://unsplash.com/@itskabita?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">kabita Darlami</a> on <a href="https://unsplash.com/photos/black-and-white-mountain-under-white-clouds-z2goRB28K6o?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a>.</p>
   <div class="meta">
     <details><summary>Context</summary><p>Each dot is one Everest death with a recorded height, by year of expedition: 303 of 306 deaths, through spring 2019. Climbers’ deaths cluster high, where 56% of them fall between 8,000 and 9,000 meters. Hired staff’s deaths cluster low, where 49% fall between 5,000 and 6,000 meters, mostly on the lower mountain. The data are about seven years old, and dots are nudged apart so each death shows.</p></details>
-    <a class="full" href="../himalayan-climbing/?view=words">Read the full study →</a>
+    <span class="acts"><span class="fb" data-fb="beauty/himalayan-climbing"></span><a class="full" href="../himalayan-climbing/?view=words">Read the full study →</a></span>
   </div>
 </section>
 
@@ -110,7 +111,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
   <p class="src">Source: IBTrACS v04r01 “lite” file (MakeoverMonday 2026 Week 27), 1991 to 2025, 35 seasons overlaid; tropical storms with winds of 34 knots or more, reports at 00:00 and 12:00 UTC, February 29 dropped. Land outline: Natural Earth. Positions are rounded to half a degree; dot area grows with wind speed. Photo: <a href="https://unsplash.com/@usgs?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">USGS</a> on <a href="https://unsplash.com/photos/a-blue-and-white-photo-of-a-swirl-in-the-sky-eFbxYl9M_lc?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a>.</p>
   <div class="meta">
     <details><summary>Context</summary><p>Tracks from the IBTrACS archive, 1991 to 2025. The map shows where storms were, with the season slider letting you step through the years; the companion charts show how many storms are active on each day of the year and how often a day has at least one. The busiest day is September 2, with 2.95 storms on average; the quietest is near May 1, with 0.41. Across all days, a storm is active somewhere on 71.2%.</p></details>
-    <a class="full" href="../tropical-cyclones/?view=words">Read the full study →</a>
+    <span class="acts"><span class="fb" data-fb="beauty/tropical-cyclones"></span><a class="full" href="../tropical-cyclones/?view=words">Read the full study →</a></span>
   </div>
 </section>
 
@@ -122,7 +123,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
   <p class="src"><b>Source:</b> <a href="https://thehabdatabase.com/" target="_blank" rel="noopener">The Hot Air Balloon Database</a>, via the <a href="https://www.kaggle.com/datasets/matthuff4/hot-air-balloon" target="_blank" rel="noopener">Hot Air Balloon dataset on Kaggle</a> (MakeoverMonday 2026 Week 45). Photo: <a href="https://unsplash.com/@iccup?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">iccup</a> on <a href="https://unsplash.com/photos/white-clouds-and-blue-sky-during-daytime-xNtwmcRP-gw?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a>. Music by <a href="https://pixabay.com/users/aurec-54643893/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=602643" target="_blank" rel="noopener">Mikko Virtanen</a> from <a href="https://pixabay.com/music//?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=602643" target="_blank" rel="noopener">Pixabay</a>. Starts only when you press play.</p>
   <div class="meta">
     <details><summary>Context</summary><p>Balloons grouped by the year they were built, and the share the archive still lists as in service. The share falls steadily with age and crosses one half between the 1991 and 1992 builds, about 35 years old today. It is 20% for the 1970s and 93% for the 2010s. This is a snapshot, not a true survival curve: old balloons scrapped long ago are less likely to have been entered at all. Press play for the line to build up with music.</p></details>
-    <a class="full" href="../hot-air-balloons/?view=words">Read the full study →</a>
+    <span class="acts"><span class="fb" data-fb="beauty/hot-air-balloons"></span><a class="full" href="../hot-air-balloons/?view=words">Read the full study →</a></span>
   </div>
 </section>
 </main>
@@ -153,5 +154,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
   });
 })();
 </script>
+<script defer src="../feedback.js?v=7"></script>
+<script>addEventListener("load",function(){var t=0,i=setInterval(function(){if(window.pugFeedbackScene){document.querySelectorAll("[data-fb]").forEach(function(h){window.pugFeedbackScene(h,h.dataset.fb)});clearInterval(i)}else if(++t>40)clearInterval(i)},100)})</script>
 </body>
 </html>

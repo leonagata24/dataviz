@@ -21,6 +21,9 @@
     ".pf.pf-fl{position:fixed;z-index:60;right:max(12px,env(safe-area-inset-right));bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--pf-lift,0px));width:auto;max-width:none;margin:0;padding:5px 7px;gap:2px;border-radius:99px;flex-wrap:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.28)}" +
     ".pf-fl .pf-b{gap:2px}.pf-fl button{border:0;padding:5px 7px;gap:0}.pf-fl button svg{width:28px;height:28px}.pf-fl.pf-done button:not([aria-pressed=true]){opacity:.4}" +
     ".pf-fl .pf-t{position:absolute;right:calc(100% + 8px);bottom:50%;transform:translateY(50%);width:max-content;max-width:220px;background:var(--pf-bg);color:var(--pf-ink);border:1px solid var(--pf-line);border-radius:10px;padding:7px 11px;font-size:12.5px;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}.pf-fl .pf-t.on{opacity:1}" +
+    ".pf.pf-sc{--pf-bg:#2A211B;--pf-ink:#F3E8D9;--pf-muted:#C3AE95;--pf-line:#3E3229;--pf-acc:#DDB07A;--pf-on:#E2C59B;--pf-onink:#17120E;position:relative;width:auto;max-width:none;margin:0;padding:5px 7px;gap:2px;border-radius:99px;flex-wrap:nowrap;flex:none}" +
+    ".pf-sc .pf-b{gap:2px}.pf-sc button{border:0;padding:5px 7px;gap:0}.pf-sc button svg{width:26px;height:26px}.pf-sc.pf-done button:not([aria-pressed=true]){opacity:.4}" +
+    ".pf-sc .pf-t{position:absolute;right:0;bottom:calc(100% + 8px);width:max-content;max-width:200px;background:var(--pf-bg);color:var(--pf-ink);border:1px solid var(--pf-line);border-radius:10px;padding:7px 11px;font-size:12.5px;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}.pf-sc .pf-t.on{opacity:1}" +
     "body.open .pf-fl.pf-onmap{display:none}.pf-pad{padding-bottom:72px}";
   var paw = '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5.5" ry="4.6"/><ellipse cx="5.2" cy="10" rx="2.2" ry="2.8"/><ellipse cx="9.5" cy="5.8" rx="2.2" ry="2.9"/><ellipse cx="14.5" cy="5.8" rx="2.2" ry="2.9"/><ellipse cx="18.8" cy="10" rx="2.2" ry="2.8"/></svg>';
   var up = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/><g fill="var(--pf-bg)"><ellipse cx="14" cy="16.6" rx="2.9" ry="2.3"/><ellipse cx="10.9" cy="12.6" rx="1.05" ry="1.4"/><ellipse cx="13.2" cy="11" rx="1.05" ry="1.4"/><ellipse cx="15.7" cy="11.4" rx="1.05" ry="1.4"/><ellipse cx="17.7" cy="13" rx="1" ry="1.3"/></g></svg>';
@@ -38,7 +41,7 @@
     box.setAttribute("aria-label", "Feedback");
     box.innerHTML = '<span class="pf-q">' + (q || "Did this one earn a tail wag?") + '</span><span class="pf-b"><button type="button" data-v="wag" aria-pressed="false">' + paw + 'Wag wag</button><button type="button" data-v="meh" aria-pressed="false">' + flat + 'Meh</button></span><span class="pf-t" role="status" aria-live="polite"></span>';
     if (fl) {
-      box.className = "pf pf-fl";
+      box.className = "pf " + (fl === "scene" ? "pf-sc" : "pf-fl");
       box.innerHTML = '<span class="pf-b"><button type="button" data-v="wag" aria-pressed="false" aria-label="Wag wag: I liked this page" title="Wag wag">' + up + '</button><button type="button" data-v="meh" aria-pressed="false" aria-label="Meh: this page could be better" title="Meh">' + down + '</button></span><span class="pf-t" role="status"></span>';
     }
     var note = box.querySelector(".pf-t");
@@ -76,8 +79,9 @@
     });
     host.appendChild(box);
   }
+  window.pugFeedbackScene = function (host, key) { mount(host, key, false, null, "scene"); };
   window.pugFeedbackFloat = function (key) { mount(document.body, key, false, null, true); };
-  if (!/[?&]potd=/.test(location.search) && window.top === window) {
+  if (!/[?&]potd=/.test(location.search) && window.top === window && !document.documentElement.hasAttribute("data-pf-scenes")) {
     var parts = location.pathname.replace(/^\/dataviz\//, "/").replace(/index\.html$/, "").split("/").filter(Boolean);
     var key = parts.length ? parts.join("/") : "home";
     var go = function () {
