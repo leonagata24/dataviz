@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Pugs Take the Podium: 103 Women on Broadway’s Conductor Timeline · MakeoverMonday Week 3</title>
 <meta name="description" content="MakeoverMonday 2026 Week 3: 103 women, 342 credits and 241 Broadway productions as one score. 54 of the 103 have held a lead title, 8 in 10 alternate and substitute credits come after 2010, and the file cannot say what share of Broadway this is. With a full data quality audit.">
-<script src="../visual-toggle.js?v=13"></script><script defer src="../pug-header.js?v=1"></script><script src="../embed.js?v=58">
+<script src="../visual-toggle.js?v=13"></script><script defer src="../pug-header.js?v=1"></script><script src="../embed.js?v=62">
 </script>
 <script defer src="../analytics.js"></script>
 <script defer src="../stat-info.js?v=2"></script>
@@ -142,6 +142,7 @@ tr:last-child td { border-bottom: 0; }
 .leg button.k:focus-visible { outline: 3px solid var(--or); outline-offset: 1px; }
 .leg .hint { font-size: 11.5px; color: var(--muted); font-style: italic; }
 #ladder.pf .bd { fill-opacity: .12; } #ladder.pf .bd.pon { fill-opacity: .95; }
+#score.lnk .note { opacity: .1; } #score.lnk .span { opacity: .08; } #score.lnk .note.lon { opacity: 1; } #score.lnk .span.lon { opacity: .9; }
 #score .row:hover .span { opacity: 1; stroke-width: 1.6; }
 #score .climb { stroke: var(--tL); stroke-width: 3; stroke-linecap: round; }
 #score .lead { stroke: var(--second); stroke-width: .8; opacity: .55; }
@@ -190,6 +191,7 @@ tr:last-child td { border-bottom: 0; }
 #ladder .bd { cursor: pointer; fill-opacity: .6; transition: fill-opacity .15s; outline: none; }
 #ladder.sel .bd { fill-opacity: .14; } #ladder.sel .bd.on { fill-opacity: .95; }
 #ladder .bd:hover, #ladder .bd:focus-visible { fill-opacity: .95; }
+#ladder.lkon .bd { fill-opacity: .1; } #ladder.lkon .bd.lk, #ladder.lkon .bd.lk:hover { fill-opacity: 1; }
 #ladder .clip rect { transition: width 1.5s cubic-bezier(.3,.1,.2,1); }
 .nL { fill: var(--tL); } .nS { fill: var(--tS); } .nA { fill: var(--tA); } .nT { fill: var(--tT); } .nB { fill: var(--tB); } .nD { fill: var(--span); }
 @media (max-width: 760px) { table, tbody, tr, td { display: block; min-width: 0; width: 100%; } thead { display: none; } tr { padding: 8px 10px; border-bottom: 1px solid var(--line); } tr:last-child { border-bottom: 0; } td { border: 0; padding: 2px 0; } td:first-child { font-weight: 700; } .tbl-wrap { overflow-x: visible; } }
@@ -358,6 +360,17 @@ const ERAS = [["<1980", 1957, 1980, "to 1979"], ["1980s", 1980, 1990, "1980s"], 
 
 // ---- drawing
 const svg = $("score"); let lens = null, W0 = 0, GEO = null;
+// Beauty page: the score and the ladder talk to each other through the parent page
+const BTW = /[?&]potd=bt-wc/.test(location.search); let lnkSet = null;
+function wcEmit(n) { if (BTW) try { parent.postMessage({ type: "pug-wc", src: "score", name: n }, "*"); } catch (e) {} }
+function applyLink() {
+  svg.classList.toggle("lnk", !!lnkSet);
+  svg.querySelectorAll(".note").forEach(n => n.classList.toggle("lon", !!lnkSet && lnkSet.has(+n.dataset.i)));
+  WOM.forEach((w, i) => { const e = $("sp" + i); if (e) e.classList.toggle("lon", !!lnkSet && lnkSet.has(i)); });
+}
+addEventListener("message", e => { const d = e.data; if (!d) return;
+  if (d.type === "pug-wc" && d.src === "sank") { lnkSet = d.names ? new Set(WOM.map((w, i) => d.names.indexOf(w.n) >= 0 ? i : -1).filter(i => i >= 0)) : null; applyLink(); }
+  if (d.type === "pug-th") { const c = $("c-score"); if (c) c.style.minHeight = d.h > 0 ? d.h + "px" : ""; } });
 function geo() {
   const w = Math.max(300, svg.parentNode.clientWidth), mob = w < 760;
   const L = 26, G = mob ? 92 : 168, T = 28, B = 50, p = mob ? 5.5 : 6.3, PW = w - L - G, H = T + NW * p + B;
@@ -402,7 +415,7 @@ function draw() {
   // hit rows
   WOM.forEach((w, i) => { s += `<rect class="hit" data-i="${i}" x="${g.L - 4}" y="${g.T + i * g.p}" width="${g.PW + 8}" height="${g.p}"/>`; });
   svg.innerHTML = s; svg.style.overflow = "visible";
-  applyLens(false);
+  applyLens(false); applyLink();
 }
 function onSets(L) {
   const on = new Set(), notes = new Set(), key = (i, j) => i + "_" + j;
@@ -523,12 +536,13 @@ function place(rect) {
   let y = Math.max(6, Math.min(vh - hh - 6, rect.top - hh / 2)); tip.style.left = x + "px"; tip.style.top = y + "px";
 }
 function showTip(i, pin, cy) {
+  wcEmit(WOM[i].n);
   tip.innerHTML = tipHTML(i); tip.classList.add("on"); tip.classList.toggle("pin", !!pin); if (pin) pinned = i;
   const r = svg.getBoundingClientRect(), g = GEO; const yy = r.top + g.y(i) * (r.height / g.H);
   place({ left: r.left + g.L, right: r.left + g.L + g.PW * .55, top: yy });
   svg.querySelectorAll(".row.sel").forEach(e => e.classList.remove("sel")); const row = svg.querySelector(`.row[data-i="${i}"]`); if (row) row.classList.add("sel");
 }
-function hideTip(force) { if (pinned != null && !force) return; pinned = null; tip.classList.remove("on", "pin"); svg.querySelectorAll(".row.sel").forEach(e => e.classList.remove("sel")); }
+function hideTip(force) { if (pinned != null && !force) return; pinned = null; wcEmit(null); tip.classList.remove("on", "pin"); svg.querySelectorAll(".row.sel").forEach(e => e.classList.remove("sel")); }
 svg.addEventListener("pointermove", e => { if (e.pointerType !== "mouse" || pinned != null) return; const h = e.target.closest(".hit"); if (h) showTip(+h.dataset.i, false); else hideTip(); });
 svg.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && pinned == null) hideTip(); });
 svg.addEventListener("click", e => { const h = e.target.closest(".hit"); if (!h) return; const i = +h.dataset.i; if (pinned === i) { hideTip(true); return; } showTip(i, true); });
@@ -557,7 +571,10 @@ const P = DATA.women.map(w => {
   const peak = w.cr.map(x => x[1]).reduce((a, b) => RK[b] > RK[a] ? b : a);
   return { n: w.n, k: w.cr.length, first: c[0][1], peak, dec: decOf(Math.floor(c[0][0])) };
 });
-let mode = "tier", sel = null, W0 = 0, G = null;
+let mode = "tier", sel = null, W0 = 0, G = null, TH = 0, CH = 0, lkName = null;
+const BTW = /[?&]potd=bt-wc/.test(location.search); let lastE = "";
+function wcEmit(names) { if (!BTW) return; const k = names ? names.join("|") : ""; if (k === lastE) return; lastE = k; try { parent.postMessage({ type: "pug-wc", src: "sank", names: names }, "*"); } catch (e) {} }
+function emitCur() { if (sel) wcEmit((G.F[sel] || []).map(p => p.n)); else if (PK.size) wcEmit(P.filter(p => PK.has(p.peak)).map(p => p.n)); else wcEmit(null); }
 const svg = $("ladder"), note = $("ld-note"), who = $("ld-who");
 const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
 const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -573,7 +590,7 @@ function NOTE() {
 }
 function draw() {
   svg.innerHTML = ""; const wrap = svg.parentNode; const w = Math.max(300, wrap.clientWidth); W0 = w; const mob = w < 520;
-  const T = 34, H = mob ? 330 : 380, gap = 12, LW = mob ? 74 : 150, RW = mob ? 74 : 150, x0 = LW + 8, x1 = w - RW - 8, nw = 12;
+  const T = 34, H = Math.max(mob ? 330 : 380, TH ? TH - CH - 44 : 0), gap = 12, LW = mob ? 74 : 150, RW = mob ? 74 : 150, x0 = LW + 8, x1 = w - RW - 8, nw = 12;
   svg.setAttribute("viewBox", `0 0 ${w} ${H + T + 10}`);
   const { L, F } = flows(); const sc = (H - gap * 4) / 103;
   const lh = L.map(l => ORD.reduce((s, r) => s + F[l + "|" + r].length, 0)), rh = ORD.map(r => L.reduce((s, l) => s + F[l + "|" + r].length, 0));
@@ -605,25 +622,37 @@ function draw() {
   if (!reduce) { requestAnimationFrame(() => requestAnimationFrame(() => cr.setAttribute("width", w))); }
   svg.classList.toggle("sel", !!sel); if (sel) { const b = svg.querySelector(`.bd[data-k="${sel}"]`); if (b) b.classList.add("on"); }
   svg.classList.toggle("pf", PK.size > 0); svg.querySelectorAll(".bd").forEach(b => b.classList.toggle("pon", PK.has(b.dataset.k.split("|")[1])));
+  applyLk();
 }
 function pick(k) {
   sel = sel === k ? null : k; svg.classList.toggle("sel", !!sel); svg.querySelectorAll(".bd.on").forEach(b => b.classList.remove("on"));
   if (!sel) { who.innerHTML = "Hover or tap a band to see who is on it."; return; }
   svg.querySelector(`.bd[data-k="${sel}"]`).classList.add("on"); show(sel);
 }
+function pickE(k) { pick(k); emitCur(); }
+function applyLk() {
+  svg.classList.toggle("lkon", !!lkName); svg.querySelectorAll(".bd.lk").forEach(b => b.classList.remove("lk"));
+  if (lkName) { const p = P.find(x => x.n === lkName); if (p) { const k = (mode === "tier" ? p.first : p.dec) + "|" + p.peak, b = svg.querySelector(`.bd[data-k="${k}"]`); if (b) b.classList.add("lk");
+    who.innerHTML = `<b>${p.n}</b>: ${mode === "tier" ? NM[p.first] : DEC[p.dec]} → ${NM[p.peak]} (${p.k} ${p.k === 1 ? "production" : "productions"}).`; } }
+  else if (!sel && !PK.size) who.innerHTML = "Hover or tap a band to see who is on it.";
+}
+addEventListener("message", e => { const d = e.data; if (!d) return;
+  if (d.type === "pug-wc" && d.src === "score") { lkName = d.name; applyLk(); }
+  if (d.type === "pug-th") { const c = $("c-ladder"); TH = d.h > 0 ? d.h : 0; if (c) { CH = c.offsetHeight - svg.getBoundingClientRect().height; c.style.minHeight = TH ? TH + "px" : ""; } draw(); } });
 function show(k) {
   const [l, r] = k.split("|"), f = (G.F[k] || []).slice().sort((a, b) => b.k - a.k || a.n.localeCompare(b.n));
   const from = mode === "tier" ? NM[l] : DEC[+l], climb = mode === "tier" && l !== r && r === "L" ? " (a climb to a lead title)" : "";
   who.innerHTML = `<b>${from} → ${NM[r]}: ${f.length} ${f.length === 1 ? "woman" : "women"}</b>${climb}. ` + f.map(p => p.n + (p.k > 1 ? ` (${p.k})` : "")).join(", ") + ". Numbers in parentheses are productions.";
 }
-svg.addEventListener("pointermove", e => { if (e.pointerType !== "mouse" || sel) return; const b = e.target.closest(".bd"); if (b) show(b.dataset.k); else who.innerHTML = "Hover or tap a band to see who is on it."; });
-svg.addEventListener("click", e => { const b = e.target.closest(".bd"); if (b) pick(b.dataset.k); else if (sel) pick(sel); });
-svg.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest(".bd")) { e.preventDefault(); pick(e.target.closest(".bd").dataset.k); } });
+svg.addEventListener("pointermove", e => { if (e.pointerType !== "mouse" || sel) return; const b = e.target.closest(".bd"); if (b) { show(b.dataset.k); wcEmit((G.F[b.dataset.k] || []).map(p => p.n)); } else { who.innerHTML = "Hover or tap a band to see who is on it."; emitCur(); } });
+svg.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !sel) { who.innerHTML = "Hover or tap a band to see who is on it."; emitCur(); } });
+svg.addEventListener("click", e => { const b = e.target.closest(".bd"); if (b) pickE(b.dataset.k); else if (sel) pickE(sel); });
+svg.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest(".bd")) { e.preventDefault(); pickE(e.target.closest(".bd").dataset.k); } });
 const ctl = $("ld-ctl");
 [["tier", "First title → highest title"], ["dec", "Debut decade → highest title"]].forEach(([m, t]) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.dataset.m = m; b.textContent = t; b.setAttribute("aria-pressed", m === mode); ctl.appendChild(b); });
 const rp = document.createElement("button"); rp.type = "button"; rp.className = "chip replay"; rp.textContent = "↻ Replay"; ctl.appendChild(rp);
-function setMode(m) { mode = m; sel = null; ctl.querySelectorAll("[data-m]").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m)); note.innerHTML = NOTE(); who.innerHTML = "Hover or tap a band to see who is on it."; draw(); }
-ctl.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; if (b.dataset.m) setMode(b.dataset.m); else { sel = null; who.innerHTML = "Hover or tap a band to see who is on it."; draw(); } });
+function setMode(m) { mode = m; sel = null; ctl.querySelectorAll("[data-m]").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m)); note.innerHTML = NOTE(); who.innerHTML = "Hover or tap a band to see who is on it."; draw(); emitCur(); }
+ctl.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; if (b.dataset.m) setMode(b.dataset.m); else { sel = null; who.innerHTML = "Hover or tap a band to see who is on it."; draw(); emitCur(); } });
 const PK = new Set();
 function applyPK() {
   svg.classList.toggle("pf", PK.size > 0); svg.querySelectorAll(".bd").forEach(b => b.classList.toggle("pon", PK.has(b.dataset.k.split("|")[1])));
@@ -632,7 +661,7 @@ function applyPK() {
   who.innerHTML = `<b>${c} women peak at ${n.join(" or ")}.</b> ${up} of them started on a lower rung. Select the title again to clear.`;
 }
 $("ld-leg").innerHTML = `<h3>Highest title ever held</h3>` + ORD.map(t => `<button type="button" class="k" data-t="${t}" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="2" class="n${t}"/></svg>${NM[t]}</button>`).join("") + `<span class="hint">Select a title to spotlight it</span>`;
-$("ld-leg").addEventListener("click", e => { const b = e.target.closest("button.k"); if (!b) return; const t = b.dataset.t; PK.has(t) ? PK.delete(t) : PK.add(t); b.setAttribute("aria-pressed", String(PK.has(t))); applyPK(); });
+$("ld-leg").addEventListener("click", e => { const b = e.target.closest("button.k"); if (!b) return; const t = b.dataset.t; PK.has(t) ? PK.delete(t) : PK.add(t); b.setAttribute("aria-pressed", String(PK.has(t))); applyPK(); emitCur(); });
 setMode("tier");
 let rt; if (window.ResizeObserver) new ResizeObserver(() => { const w = svg.parentNode.clientWidth; if (w && Math.abs(w - W0) > 2) { clearTimeout(rt); rt = setTimeout(draw, 100); } }).observe(svg.parentNode);
 })();

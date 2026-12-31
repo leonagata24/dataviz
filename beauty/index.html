@@ -31,6 +31,9 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
 .scene>*{position:relative}
 .s-uk{background-image:url(uk-stripes-gray.svg);background-size:100% 100%;--veil:linear-gradient(rgba(6,8,8,.15),rgba(6,8,8,.15))}
 .s-tc{background-image:url(../tropical-cyclones/bg-bw.webp);--veil:linear-gradient(rgba(6,8,8,.5),rgba(6,8,8,.3))}
+.s-wc{background-image:url(../women-conductors/bg-bw.webp);--veil:linear-gradient(rgba(6,8,8,.5),rgba(6,8,8,.3))}
+.stage.two.wc{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+@media (max-width:980px){.stage.two.wc{grid-template-columns:minmax(0,1fr)}}
 .s-hm{background:#0b0e0d;padding-inline:0}
 .scene.s-hm>.kick,.scene.s-hm>h2,.scene.s-hm>.meta{margin-inline:var(--pad)}
 .s-hb{background:#4aa3e3;overflow:hidden;--veil:linear-gradient(rgba(8,30,70,.5),rgba(8,30,70,.12) 40%,rgba(8,30,70,0))}
@@ -52,6 +55,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
 .stage iframe{display:block;width:100%;height:560px;border:0;border-radius:14px;background:transparent}
 .s-hm .stage iframe{border-radius:0}
 .s-hb .stage iframe{color-scheme:light}
+/* BEAUTY RULES: (1) no solid, non-transparent chart backgrounds; charts sit on the scene picture through dark (or clear) transparent panels. (2) */
 /* BEAUTY RULE: every scene ends with one .src line under the chart: "Source: ... Photo: Name on Unsplash. (Music: ...)". Same 11px size for source and credits; in-chart source/credit lines are hidden in embed.js. */
 .scene.s-hm>.src{margin-inline:var(--pad)}
 .s-hb .src{background:rgba(8,20,44,.55);border-radius:12px;padding:8px 14px;backdrop-filter:blur(4px);color:#eaf2ff;text-shadow:none}
@@ -126,6 +130,20 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
     <span class="acts"><span class="fb" data-fb="beauty/hot-air-balloons"></span><a class="full" href="../hot-air-balloons/?view=words">Read the full study →</a></span>
   </div>
 </section>
+<section class="scene s-wc" id="women-conductors" aria-labelledby="h-wc">
+  <div class="kick">Week 3 · The Pugs Take the Podium</div>
+  <h2 id="h-wc">Half of the 103 women have held a lead title; 49 never reached the top rung</h2>
+  <div class="stage two wc">
+    <iframe title="Ladder of 103 women conductors on Broadway: first title to highest title" data-key="bt-wcsank" data-src="../women-conductors/?potd=bt-wcsank" loading="lazy"></iframe>
+    <iframe title="Score of 103 women on Broadway’s conductor timeline, one line per woman" data-key="bt-wcscore" data-src="../women-conductors/?potd=bt-wcscore" loading="lazy"></iframe>
+  </div>
+  <p class="src">Source: Maestra, “Timeline of Broadway Conductors and MDs” (women and nonbinary conductors and music directors; compiled by Sariva Goetz, 2025), via MakeoverMonday 2026 Week 3. Productions through April 27, 2025. Only productions with at least one woman are listed, so no shares of Broadway can be computed. Photo: <a href="https://unsplash.com/@pir?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Pierre Goiffon</a> on <a href="https://unsplash.com/photos/conductor-leads-orchestra-during-a-performance-x_bYhvp0MEw?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a>.</p>
+  <div class="meta">
+    <details><summary>Context</summary><p>The pugs lined up every woman on Maestra’s Broadway timeline as one score: a line per woman, a note per production. 54 of the 103 have held a lead title (music director or conductor), and 8 in 10 alternate and substitute credits come after 2010. The ladder on the left shows each woman’s path from the first title in the file to the highest she ever held; hover or select a band and the women on it light up in the score, or hover a line in the score and her band lights up in the ladder.</p></details>
+    <span class="acts"><span class="fb" data-fb="beauty/women-conductors"></span><a class="full" href="../women-conductors/?view=words">Read the full study →</a></span>
+  </div>
+</section>
+
 </main>
 <p class="foot">More charts will be added here over time.</p>
 
@@ -138,7 +156,10 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
   var hh = {};
   function sendTh() { var m = byKey("bt-tcmap"), a = byKey("bt-tcarea"); if (!m || !a) return; var h = window.innerWidth > 980 ? Math.max(hh.m || 0, hh.a || 0) : 0; lastTh = h;
     [m, a].forEach(function (f) { if (f.contentWindow) f.contentWindow.postMessage({ type: "pug-th", h: h }, "*"); }); }
-  window.addEventListener("resize", function () { sendTh(); });
+  window.addEventListener("resize", function () { sendTh(); sendThWC(); });
+  var wh = {}, lastWC = -1;
+  function sendThWC() { var a = byKey("bt-wcsank"), b = byKey("bt-wcscore"); if (!a || !b) return; var h = window.innerWidth > 980 ? Math.max(wh.s || 0, wh.c || 0) : 0; if (h === lastWC) return; lastWC = h;
+    [a, b].forEach(function (f) { if (f.contentWindow) f.contentWindow.postMessage({ type: "pug-th", h: h }, "*"); }); }
   // Everest and UK animate when their scene scrolls into view
   var seen = {};
   function live(k) { var f = byKey(k); if (f && f.contentWindow) { f.contentWindow.postMessage({ type: "pug-live" }, "*"); } }
@@ -150,6 +171,9 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
     if (d.type === "pug-embed" && d.h > 0) { for (var i = 0; i < frames.length; i++) if (frames[i].contentWindow === e.source) frames[i].style.height = d.h + "px";
       var mk = byKey("bt-tcmap"), ak = byKey("bt-tcarea");
       if (mk && e.source === mk.contentWindow) { hh.m = d.h; sendTh(); } else if (ak && e.source === ak.contentWindow) { hh.a = d.h; sendTh(); } }
+    if (d.type === "pug-embed" && d.h > 0) { var sk = byKey("bt-wcsank"), sc = byKey("bt-wcscore");
+      if (sk && e.source === sk.contentWindow) { wh.s = d.h; sendThWC(); } else if (sc && e.source === sc.contentWindow) { wh.c = d.h; sendThWC(); } }
+    if (d.type === "pug-wc") { var q = byKey("bt-wcsank"), r = byKey("bt-wcscore"); if (q && r) { if (e.source === q.contentWindow) r.contentWindow.postMessage(d, "*"); else if (e.source === r.contentWindow) q.contentWindow.postMessage(d, "*"); } }
     if (d.type === "pug-day") { var m = byKey("bt-tcmap"), a = byKey("bt-tcarea"); if (m && e.source === m.contentWindow && a) a.contentWindow.postMessage(d, "*"); }
   });
 })();
