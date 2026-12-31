@@ -66,7 +66,7 @@ a { color: inherit; }
 .hero-art .badge { position: absolute; right: 14px; top: 14px; z-index: 2; width: 62px; height: 62px; border-radius: 50%; background: var(--hot-b); border: 2px solid #ffcfa8; display: grid; place-items: center; }
 .hero-art .badge img { width: 46px; height: auto; display: block; }
 .hero-art .credit { position: absolute; right: 12px; bottom: 8px; max-width: calc(100% - 24px); z-index: 2; margin: 0; font: 500 10.5px/1.35 var(--mono); color: #fff1e4; background: rgba(58,13,10,.82); padding: 4px 10px; border-radius: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-.hero-art .credit i { display: inline-block; width: 70px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--s0), var(--s1), var(--s2), var(--s3), var(--s4)); }
+.hero-art .credit i { display: inline-block; width: 70px; height: 8px; border-radius: 4px; background:  none; }
 @media (max-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr); } .hero-art { order: -1; min-height: 220px; } .hero-art::after { background: linear-gradient(0deg, var(--hot-b) 0%, rgba(58,13,10,0) 45%); } }
 
 main { display: grid; gap: 22px; padding-block: 22px 64px; }
@@ -97,7 +97,7 @@ main { display: grid; gap: 22px; padding-block: 22px 64px; }
 .sw.ln { width: 18px; height: 3px; border-radius: 2px; background: var(--second); opacity: .75; }
 .sw.dash { width: 18px; height: 0; border-radius: 0; border-top: 2px dashed var(--gr); background: none; }
 .sw.dash2 { width: 18px; height: 0; border-radius: 0; border-top: 2px dashed var(--gr-d); background: none; }
-.sw.grad { width: 90px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, var(--r0), var(--r1), var(--r2), var(--r3), var(--r4)); }
+.sw.grad { width: 90px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, var(--r0) 0%, var(--r1) 31%, var(--r2) 61%, var(--r3) 81%, var(--r4) 100%); }
 .cav { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; }
 .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
 table { border-collapse: collapse; width: 100%; font-size: 12.5px; min-width: 760px; }
@@ -165,9 +165,9 @@ html.pug-embed .replay-row, html.pug-embed .ctl { display: none; }
       </dl>
     </div>
     <div class="hero-art">
-      <svg class="stripes" id="stripes" role="img" aria-label="Warming stripes: one stripe for each year from 1884 to 2025, colored from pale peach for the coolest years to deep crimson for the warmest, with the darkest stripes at the right-hand end" preserveAspectRatio="none"></svg>
+      <svg class="stripes" id="stripes" role="img" aria-label="Warming stripes: one stripe for each year from 1884 to 2025, colored from blue for the coolest years to orange for the warmest, with the orange stripes at the right-hand end" preserveAspectRatio="none"></svg>
       <span class="badge" aria-hidden="true"><img src="../pug-head.png" alt=""></span>
-      <p class="credit">Each stripe is one year, 1884 to 2025 <i id="stripe-leg"></i> annual mean 7.0 to 10.1 °C. Source: Met Office.</p>
+      <p class="credit">Each stripe is one year, 1884 to 2025: bluest 7.0 °C <i id="stripe-leg"></i> most orange 10.1 °C (annual mean). Source: Met Office.</p>
     </div>
   </header>
 
@@ -182,9 +182,9 @@ html.pug-embed .replay-row, html.pug-embed .ctl { display: none; }
   <section class="sec" id="s0">
     <div class="fh"><span class="fb">The<br>original<b>★</b></span><span class="qn">The makeover</span><h2>One bar per year, 17 times, set in motion</h2></div>
     <div class="ans"><span class="stamp">Every panel climbs</span><span>The pugs kept the original’s design: 12 months, the year and four seasons, one bar per year from 1884 to 2026, colored by temperature, with a smooth trend line. Then they let the bars <b>grow year by year</b>, so each panel visibly climbs. In all 17, recent bars sit higher than the Victorian ones.</span></div>
-    <p>Hover over a panel to read a year’s value, and use the sliders to narrow the years (the trend line refits to the years shown). Bars start at 0 °C, as in the original. The pugs kept the original’s red color scale but swapped the pale blue for below-zero bars for the palest peach, in line with the site’s palette: the 13 months below freezing are the shortest, palest bars on the page.</p>
+    <p>Hover over a panel to read a year’s value, and use the sliders to narrow the years (the trend line refits to the years shown). Bars start at 0 °C, as in the original. Colors run from blue for temperatures under 10 °C to orange for warmer ones, so the cold months at the start of the series are blue and the recent warm bars are orange; the 13 months below freezing are the deepest blue.</p>
     <div class="card" id="c-ts">
-      <div class="legend"><span><i class="sw grad"></i>Mean temperature, <span id="rl0">−2.3</span> to <span id="rl1">17.8</span> °C</span><span><i class="sw ln"></i>Cubic trend line, fitted to the years shown, as in the original</span><span>Each bar is one year</span></div>
+      <div class="legend"><span><i class="sw grad"></i><span id="rl0">−2.3</span> °C (blue), 10 °C (pale), <span id="rl1">17.8</span> °C (orange)</span><span><i class="sw ln"></i>Cubic trend line, fitted to the years shown, as in the original</span><span>Each bar is one year</span></div>
       <div class="ctl"><label>From year <input type="range" id="yf" min="1884" max="2026" value="1884" aria-label="First year shown"><output id="yfo">1884</output></label><label>To year <input type="range" id="yt" min="1884" max="2026" value="2026" aria-label="Last year shown"><output id="yto">2026</output></label></div>
       <div class="host" id="ts-host"></div>
       <div class="replay-row"><button class="replay" id="replay" type="button" aria-label="Replay the time series animation">↻ Replay</button></div>
@@ -295,8 +295,8 @@ const MS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","D
 const TSO = [...MN, "Annual", "Autumn", "Winter", "Spring", "Summer"];
 const Y0 = 1884, Y1 = 2026, NY = Y1 - Y0 + 1;
 const dark = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
-const SL = [[-2.3, "#fbd9bb"], [3, "#f7ad7c"], [8, "#ee7140"], [13, "#d33a2f"], [17.8, "#8c0b2b"]];
-const SD = [[-2.3, "#ffe1c6"], [3, "#ffb47e"], [8, "#ff7a3f"], [13, "#f2303a"], [17.8, "#c8003c"]];
+const SL = [[-2.3, "#1d4f9f"], [4, "#6ea5dc"], [10, "#f1e6d2"], [14, "#f39a4a"], [17.8, "#c9500a"]];
+const SD = [[-2.3, "#2f6fe0"], [4, "#6aa3ee"], [10, "#d3c7b8"], [14, "#ff9a3c"], [17.8, "#ff6a00"]];
 const hx = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
 function ramp(v) {
   const S = dark() ? SD : SL;
@@ -324,7 +324,7 @@ function stripes() {
     const v = val("Annual", y), t = -2.3 + (v - 7.0) / (10.1 - 7.0) * (17.8 + 2.3);
     el("rect", { x: y - 1884, y: 0, width: 1.02, height: H, fill: ramp(t) }, s);
   }
-  $("#stripe-leg").style.background = "linear-gradient(90deg," + [0, 1, 2, 3, 4].map(i => (dark() ? SD : SL)[i][1]).join(",") + ")";
+  $("#stripe-leg").style.background = "linear-gradient(90deg," + [0, 1, 2, 3, 4].map(i => (dark() ? SD : SL)[i][1] + " " + Math.round((SL[i][0] + 2.3) / 20.1 * 100) + "%").join(",") + ")";
 }
 
 /* ---------- the animated time series (the clone) ---------- */
@@ -503,7 +503,7 @@ chart("h3", (h, W) => {
   axes(s, { l: mL, r: W - mR, t: mT, b: H - mB, x, y, yt: [-2, 0, 5, 10, 15], xt: [1900, 1920, 1940, 1960, 1980, 2000, 2020], xTitle: "Year", yTitle: "Monthly mean temperature (°C)" });
   el("line", { x1: mL, x2: W - mR, y1: y(0), y2: y(0), stroke: C("--fg"), "stroke-width": 1.3, opacity: .75 }, s);
   HOT.forEach(([yr, v]) => el("circle", { cx: x(yr), cy: y(v), r: 2.9, fill: C("--rd") }, s));
-  COLD.forEach(([yr, v]) => v < 0 ? el("circle", { cx: x(yr), cy: y(v), r: 4.6, fill: C("--rd-d") }, s) : el("circle", { cx: x(yr), cy: y(v), r: 2.9, fill: C("--or-l") }, s));
+  COLD.forEach(([yr, v]) => v < 0 ? el("circle", { cx: x(yr), cy: y(v), r: 4.6, fill: C("--gr-d") }, s) : el("circle", { cx: x(yr), cy: y(v), r: 2.9, fill: C("--or-l") }, s));
   const tx = [];
   const L = (yr, v, txt, dx, dy, anc) => { const n = el("text", { class: "lab b halo", x: x(yr) + dx, y: y(v) + dy, "text-anchor": anc }, s, txt); return n; };
   L(1895, -2.3, "Feb 1895: −2.3", 9, 4, "start"); L(1947, -2.1, "Feb 1947: −2.1", -9, 4, "end"); L(1963, -1.8, "Jan 1963: −1.8", 9, 4, "start");
@@ -511,7 +511,7 @@ chart("h3", (h, W) => {
   L(2006, 17.8, "Jul 2006: 17.8, the warmest", -8, -6, "end");
   el("text", { class: "lab", x: mL + 6, y: y(0) - 6, style: `fill:${C("--muted")};font-size:11px` }, s, "0 °C");
 });
-legend("lg3", [["rd", "Warmest month of the year"], ["orl", "Coldest month of the year"], ["rdd", "A coldest month below 0 °C (13 in all)"]]);
+legend("lg3", [["rd", "Warmest month of the year"], ["orl", "Coldest month of the year"], ["grd", "A coldest month below 0 °C (13 in all)"]]);
 
 /* Entry IV: share of months warmer than the normal */
 chart("h4", (h, W) => {
