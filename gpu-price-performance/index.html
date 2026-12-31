@@ -7,8 +7,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Pugs Go Jacket Shopping: GPU speed per dollar · MakeoverMonday Week 21</title>
-<meta name="description" content="MakeoverMonday 2026 Week 21: 51 AI and graphics chips, 2008 to 2023. On plain FP32 math gaming cards give the most speed per dollar; switch to tensor math and data center chips climb. With a full data quality audit.">
-<script src="../visual-toggle.js?v=13"></script><script defer src="../pug-header.js?v=1"></script><script src="../embed.js?v=57"></script>
+<meta name="description" content="MakeoverMonday 2026 Week 21: 51 AI and graphics chips, 2008 to 2023. On plain math gaming cards give the most speed per dollar; switch to AI math and data center chips climb. With a full data quality audit.">
+<script src="../visual-toggle.js?v=13"></script><script defer src="../pug-header.js?v=1"></script><script src="../embed.js?v=58"></script>
 <script defer src="../analytics.js"></script>
 <script defer src="../stat-info.js?v=2"></script>
 <script defer src="../feedback.js?v=6"></script>
@@ -54,6 +54,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-block:18p
 #plot text.ax{fill:#d5d2cb;font-size:11px}
 .dot{cursor:pointer}
 .detail{margin:6px 0 0;font-size:12.5px;min-height:3.2em;background:#222220;border-radius:10px;padding:7px 12px}
+.gloss{margin:6px 0 4px;font-size:12px;line-height:1.5;color:#d5d2cb}.gloss b{color:#f1efea}.gloss .g{display:inline-block;white-space:nowrap;margin:3px 10px 3px 0}.gloss .g .ii,th .ii.ii{position:relative;opacity:.9}.gloss .g .ii::before,th .ii.ii::before{content:"";position:absolute;inset:-6px}
 .foot-r{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-top:6px}
 .cap{font-size:10.5px;line-height:1.4;color:#b3afa6;margin:0}.replay{flex:none}
 .sec{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
@@ -96,27 +97,29 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
  </div>
  <span class="badge" aria-hidden="true"><img src="../pug-head.png" alt=""></span>
 </header>
+<script>window.STAT_TIPS={"flop": {"t": "FLOP", "s": [["What it is", "One FLOP is one piece of arithmetic, such as multiplying or adding two numbers that have decimals. It is short for “floating-point operation”."], ["Speed", "FLOPs per second counts how many of those sums a chip can do every second. More means faster."], ["On this chart", "The height shows billions of sums per second for each dollar of the chip’s price. A 10 means every dollar buys 10 billion sums a second. Higher is a better deal."]]}, "gpu": {"t": "GPU (graphics chip)", "s": [["What it is", "A chip that does many small sums at the same time. It was built to draw video game pictures and is now the main engine behind AI."]]}, "plain": {"t": "Plain math (FP32)", "s": [["What it is", "Sums done with numbers stored in 32 bits, which keeps about 7 digits. It is the usual yardstick, and the one in the pugs’ main file."], ["You may also see", "FP32, its technical name."]]}, "ai": {"t": "AI math (tensor FP16)", "s": [["What it is", "AI can work with rougher numbers, about 3 digits instead of 7. Some chips have special circuits that multiply whole grids of these numbers at once, so they go much faster."], ["You may also see", "Tensor FP16, its technical name. Only 14 of the 51 chips have this figure in the source."]]}, "log": {"t": "Stretched scale (log scale)", "s": [["How to read it", "Equal steps up mean multiplying, not adding. Going from 1 to 10 is the same distance as going from 10 to 100."], ["Why", "It lets tiny and huge values share one chart. A small step up can be a big jump."]]}, "money": {"t": "2024 dollars", "s": [["What it is", "Old prices raised to match what money was worth in 2024, so a 2008 chip and a 2023 chip can be compared fairly."]]}, "price": {"t": "Launch price", "s": [["What it is", "The price when the chip first went on sale. It is not today’s price, and big buyers often pay less."]]}, "peak": {"t": "Rated (peak) speed", "s": [["What it is", "The top speed on the maker’s specification sheet. Real jobs usually run slower, like a car’s top speed versus your commute."]]}, "median": {"t": "Typical value (median)", "s": [["What it is", "Line the chips up from lowest to highest and take the one in the middle. A few extreme chips can’t drag it around."]]}, "types": {"t": "Kinds of chip", "s": [["Gaming", "Cards sold to play video games at home."], ["Workstation", "Cards for professional desktop work such as design and video."], ["Data center", "Chips for the large computer halls that run websites and AI."], ["Note", "The pugs sorted the chips into these three groups."]]}};</script>
 <main>
 <div class="zip" aria-hidden="true"></div>
 <section class="card" id="c-gpu" aria-labelledby="gpu-h">
  <div class="pt-head"><h2 id="gpu-h">Gaming cards look like the bargain, until the chips switch to AI math</h2></div>
  <div class="pt-q" id="chips" role="group" aria-label="Pug questions"><span class="lbl">Ask pugs</span></div>
  <p class="pt-note" id="note" role="status" aria-live="polite"></p>
- <div class="ctl" id="mode" role="group" aria-label="Kind of math"><span class="lbl">Math</span><button type="button" class="chip" data-t="0">Plain (FP32, the file)</button><button type="button" class="chip" data-t="1">AI (tensor FP16)</button></div>
+ <div class="ctl" id="mode" role="group" aria-label="Kind of math"><span class="lbl">Math</span><button type="button" class="chip" data-t="0">Plain math</button><button type="button" class="chip" data-t="1">AI math</button></div>
+ <p class="gloss" id="gloss"><b>Higher dot = more computing for your money.</b> A FLOP is one sum, such as one multiplication. Tap an <span aria-hidden="true">ⓘ</span> for any word: <span class="g">GPU <button type="button" class="ii" data-k="gpu" aria-expanded="false" aria-label="What does GPU mean?">i</button></span> <span class="g">FLOP <button type="button" class="ii" data-k="flop" aria-expanded="false" aria-label="What does FLOP mean?">i</button></span><span class="g">Plain math <button type="button" class="ii" data-k="plain" aria-expanded="false" aria-label="What does plain math mean?">i</button></span><span class="g">AI math <button type="button" class="ii" data-k="ai" aria-expanded="false" aria-label="What does AI math mean?">i</button></span><span class="g">Stretched scale <button type="button" class="ii" data-k="log" aria-expanded="false" aria-label="What does a log scale mean?">i</button></span><span class="g">2024 dollars <button type="button" class="ii" data-k="money" aria-expanded="false" aria-label="What does 2024 dollars mean?">i</button></span><span class="g">Rated speed <button type="button" class="ii" data-k="peak" aria-expanded="false" aria-label="What does rated speed mean?">i</button></span><span class="g">Kinds of chip <button type="button" class="ii" data-k="types" aria-expanded="false" aria-label="What does the kinds of chip mean?">i</button></span><span class="g">Launch price <button type="button" class="ii" data-k="price" aria-expanded="false" aria-label="What does launch price mean?">i</button></span><span class="g">Typical value <button type="button" class="ii" data-k="median" aria-expanded="false" aria-label="What does median mean?">i</button></span></p>
  <div class="leg" id="leg"></div>
  <div id="plot"></div>
  <p class="detail" id="detail" aria-live="polite"></p>
- <div class="foot-r"><p class="cap chart-src">Data from 2008 to 2023 (old: newest chip is December 2023). Source: Epoch AI via Our World in Data; tensor FP16 and launch prices from Epoch AI’s hardware file. Peak rated speed per launch price in 2024 US$. Log scales.</p><button type="button" class="chip replay" id="replay">Replay</button></div>
+ <div class="foot-r"><p class="cap chart-src">Data from 2008 to 2023 (old: newest chip is December 2023). Source: Epoch AI via Our World in Data; AI-math speeds and launch prices from Epoch AI’s hardware file. Top rated speed per launch price in 2024 US$. Stretched (log) scales.</p><button type="button" class="chip replay" id="replay">Replay</button></div>
 </section>
 <section class="sec">
- <details><summary>All 51 chips as a table</summary><div class="tbl-wrap"><table><thead><tr><th>Chip</th><th>Released</th><th>Type</th><th>Launch price, US$</th><th>FP32: billion FLOP/s per 2024 $</th><th>Tensor FP16: same unit</th></tr></thead><tbody id="all-rows"></tbody></table></div></details>
+ <details><summary>All 51 chips as a table</summary><div class="tbl-wrap"><table><thead><tr><th>Chip</th><th>Released</th><th>Type <button type="button" class="ii" data-k="types" aria-expanded="false" aria-label="What does the kinds of chip mean?">i</button></th><th>Launch price, US$ <button type="button" class="ii" data-k="price" aria-expanded="false" aria-label="What does launch price mean?">i</button></th><th>Plain math: billions of FLOPs a second per 2024 $ <button type="button" class="ii" data-k="flop" aria-expanded="false" aria-label="What does FLOP mean?">i</button></th><th>AI math: same unit <button type="button" class="ii" data-k="ai" aria-expanded="false" aria-label="What does AI math mean?">i</button></th></tr></thead><tbody id="all-rows"></tbody></table></div></details>
 </section>
 <section class="sec" id="caveats">
  <h2>What this price tag cannot say</h2>
  <ul class="cav">
   <li><b>Speed is not the whole chip.</b> Memory size, links between chips, power and the server around the chip are all left out. A data center buys those too.</li>
-  <li><b>Rated, not raced.</b> These are peak figures from spec sheets, not timed AI jobs.</li>
-  <li><b>Tensor math is not identical everywhere.</b> Makers build and rate these units differently, so treat cross-brand gaps as rough.</li>
+  <li><b>Rated, not raced.</b> These are top speeds from the makers’ specification sheets, not timed AI jobs.</li>
+  <li><b>AI math is not identical everywhere.</b> Makers build and rate those circuits differently, so treat cross-brand gaps as rough.</li>
   <li><b>Not a shopping list.</b> Launch prices are not today’s prices, and these are not all the chips ever sold.</li>
   <li><b>Chip types are the pugs’ sorting.</b> Gaming includes the TITAN cards; workstation is Quadro and RTX A or Ada; the rest count as data center.</li>
  </ul>
@@ -147,10 +150,10 @@ const num=v=>v>=100?Math.round(v).toString():v>=10?v.toFixed(0):v.toFixed(1);
 const by=s=>D.find(d=>d.name===s);
 const H=by("NVIDIA H100 SXM5 80GB"),R=by("NVIDIA GeForce RTX 4090");
 const LENS=[
- {id:"flip",q:"What if it’s AI work?",note:"<b>The zipper goes up.</b> Fourteen chips also have a tensor FP16 rating, the faster math used in AI. The H100 climbs 15 times, the RTX 4090 4 times. The 4090 still leads, but by 7 times over the H100, not 26."},
+ {id:"flip",q:"What if it’s AI work?",note:"<b>The zipper goes up.</b> Fourteen chips also have a rating for AI math, a rougher and faster kind of sum. The H100 climbs 15 times, the RTX 4090 4 times. The 4090 still leads, but by 7 times over the H100, not 26."},
  {id:"records",q:"Who set the records?",note:"<b>Every record is a gaming card.</b> From the GTX 280 in 2008 to the RX 7900 XTX in 2022, the best plain-math value rose 87 times."},
- {id:"rack",q:"Gaming or data center?",note:`<b>Typical value differs 8 times.</b> Median billions per dollar: gaming ${num(MED.g.v)}, workstation ${num(MED.w.v)}, data center ${num(MED.d.v)}. Plain math only, and the three groups come from different years.`},
- {id:"price",q:"Does a bigger price buy more?",note:`<b>Not per dollar, on plain math.</b> The median data center chip cost ${money(MED.d.p)} at launch and the median gaming card ${money(MED.g.p)} (2024 dollars), yet the gaming card delivered more for each dollar.`}];
+ {id:"rack",q:"Gaming or data center?",note:`<b>Typical value differs 8 times.</b> Typical (middle) chip, in billions of FLOPs per dollar: gaming ${num(MED.g.v)}, workstation ${num(MED.w.v)}, data center ${num(MED.d.v)}. Plain math only, and the three groups come from different years.`},
+ {id:"price",q:"Does a bigger price buy more?",note:`<b>Not per dollar, on plain math.</b> The typical data center chip cost ${money(MED.d.p)} at launch and the typical gaming card ${money(MED.g.p)} (2024 dollars), yet the gaming card delivered more for each dollar.`}];
 let lens="flip",tmode=1,filt=null,sel=null,prog=1,raf=0,hasRun=false;
 const q=location.search.match(/[?&]potd=vm-gpu-(\w+)/);if(q&&LENS.some(l=>l.id===q[1]))lens=q[1];
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -168,7 +171,7 @@ function build(){
  const isP=lens==="price";
  const x=isP?d=>m.l+(L(d.real)-L(150))/(L(50000)-L(150))*(W-m.l-m.r):d=>m.l+(d.yr-2008)/16.3*(W-m.l-m.r);
  [.3,1,3,10,30,100,300].forEach(v=>{el("line",{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:"#3d3c38"},s);el("text",{x:m.l-6,y:y(v)+3.5,"text-anchor":"end"},s).textContent=v});
- el("text",{x:0,y:12,class:"ax"},s).textContent=narrow?"Billion FLOP/s per 2024 $ (log)":"Speed per dollar: billion FLOP/s per 2024 US$ (log scale)";
+ el("text",{x:0,y:12,class:"ax"},s).textContent=narrow?"Billions of FLOPs a second per $ (log)":"Speed per dollar: billions of FLOPs a second per 2024 US$ (log scale)";
  const ticks=isP?[[200,"$200"],[1000,"$1k"],[5000,"$5k"],[20000,"$20k"],[50000,"$50k"]]:[2008,2011,2014,2017,2020,2023].map(v=>[v,v]);
  ticks.forEach(t=>el("text",{x:isP?x({real:t[0]}):x({yr:t[0]+.01}),y:Hh-m.b+16,"text-anchor":t[0]===50000?"end":"middle"},s).textContent=t[1]);
  el("text",{x:(m.l+W-m.r)/2,y:Hh-4,"text-anchor":"middle",class:"ax"},s).textContent=isP?"Launch price, 2024 US$ (log scale)":"Release date";
@@ -212,7 +215,7 @@ function label(){
 }
 function detail(h){
  const i=h!=null?h:sel;
- $("detail").innerHTML=i==null?"Tap or hover a mark for the chip’s price tag.":(d=>`<b>${d.name}</b> (${C[d.type].n.toLowerCase()}, ${d.date}): launched at ${money(d.price)}, ${money(d.real)} in 2024 dollars. Plain FP32: <b>${num(d.v)}</b> billion per dollar.${d.v16?` Tensor FP16: <b>${num(d.v16)}</b>.`:" No tensor FP16 figure in Epoch’s file."}`)(D[i]);
+ $("detail").innerHTML=i==null?"Tap or hover a mark for the chip’s price tag.":(d=>`<b>${d.name}</b> (${C[d.type].n.toLowerCase()}, ${d.date}): launched at ${money(d.price)}, ${money(d.real)} in 2024 dollars. Plain math: <b>${num(d.v)}</b> billion FLOPs a second per dollar.${d.v16?` AI math: <b>${num(d.v16)}</b>.`:" No AI-math figure in Epoch’s file."}`)(D[i]);
 }
 function run(){
  cancelAnimationFrame(raf);
@@ -229,9 +232,9 @@ function ui(){
  $("leg").querySelectorAll(".lg").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===filt)));
  let note=LENS.find(l=>l.id===lens).note;
  if(lens==="flip"){
-  if(!tmode)note="<b>Plain math, as in the file.</b> All 51 chips on FP32. Tap AI math to see the 14 with a tensor rating climb.";
+  if(!tmode)note="<b>Plain math, as in the file.</b> All 51 chips on plain math. Tap AI math to see the 14 with an AI rating climb.";
   if(filt){const all=D.filter(d=>d.type===filt),n=all.filter(d=>d.v16).length;
-   note=`<b>${C[filt].n}: ${all.length} chips shown.</b> `+(!tmode?"Plain FP32 math.":n?`${n} have an AI rating and move up; the other ${all.length-n} stay at their plain-math value.`:"None has a tensor FP16 figure in Epoch’s file, so all stay at their plain-math value.")}
+   note=`<b>${C[filt].n}: ${all.length} chips shown.</b> `+(!tmode?"Plain math.":n?`${n} have an AI rating and move up; the other ${all.length-n} stay at their plain-math value.`:"None has an AI-math figure in Epoch’s file, so all stay at their plain-math value.")}
   else if(tmode)note+=" Faded marks have no AI rating.";
  }
  $("note").innerHTML=note;detail();
@@ -246,12 +249,12 @@ for(const k in C){const b=document.createElement("button");b.type="button";b.cla
 $("all-rows").innerHTML=D.slice().sort((a,b)=>b.v-a.v).map(d=>`<tr><td>${d.name}</td><td>${d.date}</td><td>${C[d.type].n}</td><td class="n">${money(d.price)}</td><td class="n">${d.v.toFixed(2)}</td><td class="n">${d.v16?d.v16.toFixed(1):"not listed"}</td></tr>`).join("");
 const ep='<a href="https://epoch.ai/data/machine-learning-hardware" target="_blank" rel="noopener">Epoch’s hardware data</a>';
 const AUDIT=[
-["Rebuild from source","ok","Pass",`All 51 values equal FP32 peak speed divided by launch price in 2024 dollars, using ${ep}. The inflation factor is consistent for every chip released in the same year.`,"Values used as they are."],
-["What is measured","bad","Narrow","Only FP32. AI work mostly uses tensor cores: the H100 is rated 67 trillion FLOP/s in FP32 and about 989 in tensor FP16 (<a href=\"https://www.nvidia.com/en-us/data-center/h100/\" target=\"_blank\" rel=\"noopener\">NVIDIA</a>).","Shown both ways where possible."],
-["Rated vs. measured","warn","Care","The source page mentions AI benchmark tests, but the values match spec-sheet peak ratings.","Called rated speed."],
+["Rebuild from source","ok","Pass",`All 51 values equal the plain-math top speed divided by launch price in 2024 dollars, using ${ep}. The inflation factor is consistent for every chip released in the same year.`,"Values used as they are."],
+["What is measured","bad","Narrow","Only plain math. AI work mostly uses special AI-math circuits: the H100 is rated 67 trillion FLOPs a second on plain math and about 989 on AI math (<a href=\"https://www.nvidia.com/en-us/data-center/h100/\" target=\"_blank\" rel=\"noopener\">NVIDIA</a>).","Shown both ways where possible."],
+["Rated vs. measured","warn","Care","The source page mentions AI benchmark tests, but the values match the top speeds on the makers’ specification sheets.","Called rated speed."],
 ["Prices","warn","Mixed","Launch prices without bulk discounts. The H100 has no official price; Epoch uses an analyst-reported $33,600. H20 and L20 prices come from a reseller listing.","Treated as approximate."],
 ["Age","warn","Old","Newest chip: December 6, 2023. Newer chips are missing.","Labeled on the page and chart."],
-["Tensor coverage","warn","Gap","Epoch lists tensor FP16 for only 14 of the 51. A blank does not mean a chip has none.","Only those 14 move."],
+["Tensor coverage","warn","Gap","Epoch lists an AI-math speed for only 14 of the 51. A blank does not mean a chip has none.","Only those 14 move."],
 ["Twins","warn","Repeat","Tesla K40s and K40t have identical values, and V100 appears in four versions.","Kept; they are separate rows at source."],
 ["Coverage","warn","Selective","Only chips used to train notable AI models or built for machine learning: 47 NVIDIA, 3 AMD, 1 Huawei.","No brand comparisons."]];
 $("audit-rows").innerHTML=AUDIT.map(a=>`<tr><td>${a[0]}</td><td><span class="v ${a[1]}">${a[2]}</span></td><td>${a[3]}</td><td>${a[4]}</td></tr>`).join("");
