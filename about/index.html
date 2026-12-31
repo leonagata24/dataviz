@@ -14,9 +14,12 @@
 @media (prefers-color-scheme:dark){:root{--bg:#15100c;--fg:#F3E8D9;--muted:#C3AE95;--panel:#211a14;--line:#3E3229;--acc:#FFB347}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Sora",system-ui,sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding:14px 16px 72px}
-.ahd{display:flex;align-items:flex-end;gap:14px;margin:30px 0 6px}.ahd img{height:clamp(104px,18vw,150px);width:auto;flex:none}
-.atl{font-weight:700;font-size:clamp(30px,5vw,46px);line-height:1.05;letter-spacing:-.035em;text-wrap:balance;color:var(--fg);text-decoration:none;min-width:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 72px}
+.ahd{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 calc(50% - 50vw);padding:8px max(16px,calc(50vw - 380px));background:var(--bg);border-bottom:1px solid var(--line)}.ahd img{height:44px;width:auto;flex:none}
+.atl{font-weight:700;font-size:clamp(17px,3.6vw,22px);line-height:1.1;letter-spacing:-.03em;color:var(--fg);text-decoration:none;min-width:0}
+.ahl{margin-left:auto;display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.ahl a{color:var(--acc);text-decoration:none;font-weight:600;white-space:nowrap}.ahl a:hover{text-decoration:underline}
+.v dt a{color:inherit;text-decoration:none}.v dt a:hover{color:var(--acc);text-decoration:underline}.v dt a::after{content:" →";color:var(--acc);font-weight:600}
+html{scroll-padding-top:70px}
 .tail{display:block;width:150px;height:22px;margin:4px 0 6px;color:#C0915A}
 h1{font-size:clamp(22px,4vw,30px);line-height:1.15;letter-spacing:-.02em;margin:18px 0 8px}
 .lede{font-size:18px;color:var(--muted);margin:0 0 22px}
@@ -37,8 +40,8 @@ p{margin:0 0 12px}
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KF22G6CD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="wrap">
- <header class="ahd"><img src="../pug-rock.png" alt=""><a class="atl" href="../">The Pugs’ Data Viz Studies</a></header>
- <svg class="tail" viewBox="0 0 150 22" aria-hidden="true"><path d="M2 15 C40 15 70 16 104 12 C122 10 132 4 126 2 C119 0 114 9 121 13 C128 17 138 12 140 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+ <header class="ahd"><img src="../pug-rock.png" alt=""><a class="atl" href="../">The Pugs’ Data Viz Studies</a><nav class="ahl" aria-label="Back"><a href="../">← Back to the studies</a><span id="prevw"><a href="../" id="prev">↩ Back to previous page</a></span></nav></header>
+ <svg class="tail" style="margin-top:22px" viewBox="0 0 150 22" aria-hidden="true"><path d="M2 15 C40 15 70 16 104 12 C122 10 132 4 126 2 C119 0 114 9 121 13 C128 17 138 12 140 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
  <h1>About this site</h1>
  <p class="lede">Every week the pugs take one public dataset, check how good it is, and look for what it says, from a pug’s point of view of the world.</p>
 
@@ -48,11 +51,11 @@ p{margin:0 0 12px}
 
  <h2>The five views</h2>
  <dl>
-  <div class="v"><dt>Words</dt><dd>The full study. The question, how the data was checked, every chart with its explanation and source, and the limits of what the data can say. <b>Detailed explanations.</b></dd></div>
-  <div class="v"><dt>Questions</dt><dd>Another way into the content: start from a question instead of a chart, and let curiosity pull you toward the deeper study. It is also a short quiz on the points each study makes, which gives you a reason to go back to the data and the analysis. <b>Questions that draw you in, then test what stuck.</b></dd></div>
-  <div class="v"><dt>Visual</dt><dd>The quick way in. A 3D map where each chart is a card with a headline, so you can turn it, zoom in and open the ones you care about. <b>Mostly charts and headlines.</b></dd></div>
-  <div class="v"><dt>Beauty</dt><dd>A few of the pugs’ favorite charts, shown as large as your screen allows on a dark page, with the headline and the chart in focus. The context is folded away until you open it, the source is small, and each chart links to its full study. Behind it is a simple idea: <b>smart is beautiful</b>. A chart that shows something true and clear deserves the whole screen. <b>Charts first, full screen.</b></dd></div>
-  <div class="v"><dt>Human</dt><dd>Where the human the pugs own takes over. It steps beyond the data into broader strategic reflections: what the analysis means, what it leaves out, and what the technique behind it can and cannot tell us. Only some studies have one so far. <b>Reflection beyond the data, clearly marked as one person’s view.</b></dd></div>
+  <div class="v"><dt><a href="../?view=cards">Words</a></dt><dd>The full study. The question, how the data was checked, every chart with its explanation and source, and the limits of what the data can say. <b>Detailed explanations.</b></dd></div>
+  <div class="v"><dt><a href="../map/?view=questions">Questions</a></dt><dd>Another way into the content: start from a question instead of a chart, and let curiosity pull you toward the deeper study. It is also a short quiz on the points each study makes, which gives you a reason to go back to the data and the analysis. <b>Questions that draw you in, then test what stuck.</b></dd></div>
+  <div class="v"><dt><a href="../map/">Visual</a></dt><dd>The quick way in. A 3D map where each chart is a card with a headline, so you can turn it, zoom in and open the ones you care about. <b>Mostly charts and headlines.</b></dd></div>
+  <div class="v"><dt><a href="../beauty/">Beauty</a></dt><dd>A few of the pugs’ favorite charts, shown as large as your screen allows on a dark page, with the headline and the chart in focus. The context is folded away until you open it, and each chart links to its full study. Behind it is a simple idea: <b>smart is beautiful</b>. A chart that shows something true and clear deserves the whole screen. <b>Charts first, full screen.</b></dd></div>
+  <div class="v"><dt><a href="../map/?view=human">Human</a></dt><dd>Where the human the pugs own takes over. It steps beyond the data into broader strategic reflections: what the analysis means, what it leaves out, and what the technique behind it can and cannot tell us. Only some studies have one so far. <b>Reflection beyond the data, clearly marked as one person’s view.</b></dd></div>
  </dl>
 
  <h2>On the home page</h2>
@@ -70,7 +73,6 @@ p{margin:0 0 12px}
   <li>Freddie Pug image at the header and Jewel-eyed pug art on banners were created by the daughter of the human we own.</li>
   <li>Background photo: Hana Nagata, Fort Funston pioneer explorer. It is the backdrop of the Visual, Questions and Human home maps (shown in dark blue on the Human map).</li>
  </ul>
- <p class="hdr-note"><a href="../">← Back to the studies</a> <span id="prevw">&nbsp;·&nbsp; <a href="../" id="prev">↩ Back to previous page</a></span></p>
  <script>(function(){var w=document.getElementById("prevw"),a=document.getElementById("prev");if(!a)return;var ok=false;try{ok=document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1}catch(e){}if(!ok){w.hidden=true;return}a.addEventListener("click",function(e){e.preventDefault();history.back()})})()</script>
 </div>
 <script defer src="../pug-header.js?v=1"></script>
