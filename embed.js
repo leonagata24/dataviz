@@ -368,6 +368,7 @@
       var t = ev.target;
       if (!el.contains(t) || !t.closest) return;
       if (VMK) return; // the visual map opens charts fully interactive
+      if (key === "dc-map") return; // data centers: legend toggles, state chips, dot taps and tooltips all work on the home page too
       if (KEEP[key] && t.closest(KEEP[key])) return; // the view controls and the time controls of a chart of the day work
       if (t.closest(".ii, a, .pf, [data-keep]")) return;
       if (key === "uf-rate" && t.closest("svg")) return; // a saucer opens the full page on that state
