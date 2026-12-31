@@ -94,6 +94,8 @@ main { display: grid; gap: 22px; padding-block: 22px 64px; }
 .sw { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
 .sw.sq { border-radius: 3px; }
 .sw.or { background: var(--or); } .sw.orl { background: var(--or-l); } .sw.rd { background: var(--rd); } .sw.rdd { background: var(--rd-d); } .sw.gr { background: var(--gr); } .sw.grd { background: var(--gr-d); }
+.gkey { white-space: nowrap; flex-wrap: nowrap; }
+.gkey small { font-size: 11px; color: var(--muted, var(--second)); margin-left: 4px; }
 .sw.ln { width: 18px; height: 3px; border-radius: 2px; background: var(--second); opacity: .75; }
 .sw.dash { width: 18px; height: 0; border-radius: 0; border-top: 2px dashed var(--gr); background: none; }
 .sw.dash2 { width: 18px; height: 0; border-radius: 0; border-top: 2px dashed var(--gr-d); background: none; }
@@ -184,7 +186,7 @@ html.pug-embed .replay-row, html.pug-embed .ctl { display: none; }
     <div class="ans"><span class="stamp">Every panel climbs</span><span>The pugs kept the original’s design: 12 months, the year and four seasons, one bar per year from 1884 to 2026, colored by temperature, with a smooth trend line. Then they let the bars <b>grow year by year</b>, so each panel visibly climbs. In all 17, recent bars sit higher than the Victorian ones.</span></div>
     <p>Hover over a panel to read a year’s value, and use the sliders to narrow the years (the trend line refits to the years shown). Bars start at 0 °C, as in the original. Colors run from blue for temperatures under 10 °C to orange for warmer ones, so the cold months at the start of the series are blue and the recent warm bars are orange; the 13 months below freezing are the deepest blue.</p>
     <div class="card" id="c-ts">
-      <div class="legend"><span><i class="sw grad"></i><span id="rl0">−2.3</span> °C (blue), 10 °C (pale), <span id="rl1">17.8</span> °C (orange)</span><span><i class="sw ln"></i>Cubic trend line, fitted to the years shown, as in the original</span><span>Each bar is one year</span></div>
+      <div class="legend"><span class="gkey"><span><span id="rl0">−2.3</span> °C</span><i class="sw grad"></i><span><span id="rl1">17.8</span> °C</span><small>pale = 10 °C</small></span><span><i class="sw ln"></i>Cubic trend line, fitted to the years shown, as in the original</span><span>Each bar is one year</span></div>
       <div class="ctl"><label>From year <input type="range" id="yf" min="1884" max="2026" value="1884" aria-label="First year shown"><output id="yfo">1884</output></label><label>To year <input type="range" id="yt" min="1884" max="2026" value="2026" aria-label="Last year shown"><output id="yto">2026</output></label></div>
       <div class="host" id="ts-host"></div>
       <div class="replay-row"><button class="replay" id="replay" type="button" aria-label="Replay the time series animation">↻ Replay</button></div>
