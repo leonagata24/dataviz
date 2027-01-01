@@ -26,12 +26,16 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
 .intro b{color:var(--fg)}
 :root{--pad:max(14px,calc((100vw - 1760px)/2),env(safe-area-inset-left))}
 .scene{position:relative;padding:clamp(18px,2.4vw,32px) var(--pad) clamp(22px,3vw,36px);scroll-snap-align:start;scroll-margin-top:72px;min-height:calc(100svh - 72px);display:flex;flex-direction:column;gap:12px;background-color:#0b0e0d;background-size:cover;background-position:center}
-.scene.s-tc,.scene.s-wc{padding-top:14px;padding-bottom:14px;gap:8px}
+.scene.s-tc,.scene.s-wc,.scene.s-pc{padding-top:14px;padding-bottom:14px;gap:8px}
 .scene::before{content:"";position:absolute;inset:0;background:var(--veil,none);pointer-events:none}
 .scene>*{position:relative}
 .s-uk{background-image:url(uk-stripes-gray.svg);background-size:100% 100%;--veil:linear-gradient(rgba(6,8,8,.15),rgba(6,8,8,.15))}
 .s-tc{background-image:url(../tropical-cyclones/bg-bw.webp);--veil:linear-gradient(rgba(6,8,8,.5),rgba(6,8,8,.3))}
 .s-wc{background-image:url(../women-conductors/bg-bw.webp);background-size:auto 100%;background-repeat:no-repeat;background-position:center top;--veil:linear-gradient(rgba(6,8,8,.5),rgba(6,8,8,.3))}
+.s-pc{background-image:url(../world-population/bg-bw.webp);--veil:linear-gradient(rgba(6,8,8,.55),rgba(6,8,8,.35))}
+.stage.pc{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-areas:"map bars" "map rank";align-items:start}
+.stage.pc iframe[data-key=bt-pcmap]{grid-area:map}.stage.pc iframe[data-key=bt-pcbars]{grid-area:bars}.stage.pc iframe[data-key=bt-pcrank]{grid-area:rank}
+@media (max-width:980px){.stage.pc{grid-template-columns:minmax(0,1fr);grid-template-areas:"map" "bars" "rank"}}
 .stage.two.wc{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
 @media (max-width:980px){.stage.two.wc{grid-template-columns:minmax(0,1fr)}}
 @media (min-width:981px){.scene.s-wc h2{max-width:44%}}
@@ -146,6 +150,21 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
   </div>
 </section>
 
+<section class="scene s-pc" id="world-population" aria-labelledby="h-pc">
+  <div class="kick">Week 39 · The Pugs Count the Pack</div>
+  <h2 id="h-pc">Seven economies hold half of humanity, and India passed China in 2021</h2>
+  <div class="stage pc">
+    <iframe title="Map of 217 economies as circles sized by population, running year by year from 1960 to 2025" data-key="bt-pcmap" data-src="../world-population/?potd=bt-pcmap" loading="lazy"></iframe>
+    <iframe title="Rank by population, 1960 to 2025, for 13 economies, drawn as the map advances" data-key="bt-pcrank" data-src="../world-population/?potd=bt-pcrank" loading="lazy"></iframe>
+    <iframe title="The 18 most populous economies, re-ranked as the map advances" data-key="bt-pcbars" data-src="../world-population/?potd=bt-pcbars" loading="lazy"></iframe>
+  </div>
+  <p class="src">Source: World Bank, <a href="https://data.worldbank.org/indicator/SP.POP.TOTL" target="_blank" rel="noopener">Population, total (SP.POP.TOTL)</a>, World Development Indicators (CC BY 4.0), built on the UN Population Division’s World Population Prospects (MakeoverMonday 2026 Week 39); 217 economies, 1960 to 2025, and 2025 is a modeled estimate. Area and map position: mledoze/countries (each circle sits at its country’s approximate center, so circles can overlap); borders: Natural Earth. Photo: <a href="https://unsplash.com/@judy_beth_morris_idaho?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Judy Beth Morris</a> on <a href="https://unsplash.com/photos/dogs-playing-in-a-shallow-water-park-with-people-watching-nPhV6BZt9Ks?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a>.</p>
+  <div class="meta">
+    <details><summary>Context</summary><p>Every circle is one of 217 economies, sized by the number of people who live there and placed near the country’s center. The map runs from 1960 to 2025 in fifteen seconds; the bars re-rank the 18 largest economies and the lines trace where 13 of them stood, year by year. Select a circle, a bar or a line and the other two charts follow. India and China lead throughout, and on the World Bank’s numbers India passes China in 2021, when the gap between them is 1.8 million people. Seven economies (India, China, the United States, Indonesia, Pakistan, Nigeria and Brazil) hold 51.2% of the 8.2 billion people in the 2025 estimate, while the median economy has 6.5 million. Ranks count the 217 economies, not the regional groups in the same file.</p></details>
+    <span class="acts"><span class="fb" data-fb="beauty/world-population"></span><a class="full" href="../world-population/?view=words">Read the full study →</a></span>
+  </div>
+</section>
+
 </main>
 <p class="foot">More charts will be added here over time.</p>
 
@@ -159,6 +178,16 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
   function sendTh() { var m = byKey("bt-tcmap"), a = byKey("bt-tcarea"); if (!m || !a) return; var h = window.innerWidth > 980 ? Math.max(hh.m || 0, hh.a || 0) : 0; lastTh = h;
     [m, a].forEach(function (f) { if (f.contentWindow) f.contentWindow.postMessage({ type: "pug-th", h: h }, "*"); }); }
   window.addEventListener("resize", function () { sendTh(); wcMin = 0; sendThWC(); });
+  var pcY = null, pcSel = null;
+  ["bt-pcrank", "bt-pcbars"].forEach(function (k) { var f = byKey(k); if (f) f.addEventListener("load", function () { setTimeout(function () { if (pcY) f.contentWindow.postMessage(pcY, "*"); if (pcSel) f.contentWindow.postMessage(pcSel, "*"); }, 200); }); });
+  var pcIn = false, pcSeen = false, pcLoad = false;
+  function pcGo() { if (pcIn && pcLoad && !pcSeen) { pcSeen = true; setTimeout(function () { var f = byKey("bt-pcmap"); if (f && f.contentWindow) f.contentWindow.postMessage({ type: "pug-replay" }, "*"); }, 500); } }
+  (function () { var f = byKey("bt-pcmap"), sc = document.getElementById("world-population"); if (!f || !sc) return; f.addEventListener("load", function () { pcLoad = true; pcGo(); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { pcIn = es[es.length - 1].isIntersecting; pcGo(); }, { threshold: 0.35 }).observe(sc); else { pcIn = true; pcGo(); } })();
+  var pch = {}, lastPC = -1;
+  function sendThPC() { var m = byKey("bt-pcmap"); if (!m || !m.contentWindow || !pch.b || !pch.r) return; var h = window.innerWidth > 980 ? pch.b + pch.r + 12 : 0; if (h === lastPC) return; lastPC = h; m.contentWindow.postMessage({ type: "pug-th", h: h }, "*"); }
+  window.addEventListener("resize", function () { lastPC = -1; sendThPC(); });
+  var mf = byKey("bt-pcmap"); if (mf) mf.addEventListener("load", function () { lastPC = -1; setTimeout(sendThPC, 300); });
   var wh = {}, lastWC = -1, wcMin = 0;
   // the two charts are sized so the whole scene (title, charts, source) fits one desktop screen
   function wcTarget() { var sc = document.getElementById("women-conductors"), st = sc.querySelector(".stage"), hd = document.querySelector(".hdr"); var over = sc.offsetHeight - st.offsetHeight;
@@ -178,9 +207,12 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Sora,syste
       if (mk && e.source === mk.contentWindow) { hh.m = d.h; sendTh(); } else if (ak && e.source === ak.contentWindow) { hh.a = d.h; sendTh(); } }
     if (d.type === "pug-embed" && d.h > 0) { var sk = byKey("bt-wcsank"), sc = byKey("bt-wcscore");
       if (sk && e.source === sk.contentWindow) { wh.s = d.h; sendThWC(); } else if (sc && e.source === sc.contentWindow) { wh.c = d.h; sendThWC(); } }
+    if (d.type === "pug-embed" && d.h > 0) { var pb = byKey("bt-pcbars"), pr = byKey("bt-pcrank"), pm = byKey("bt-pcmap");
+      if (pb && pr && pm && (e.source === pb.contentWindow || e.source === pr.contentWindow)) { if (e.source === pb.contentWindow) pch.b = d.h; else pch.r = d.h; sendThPC(); } }
     if (d.type === "pug-wcmin") { var mn = Math.round(d.h || 0); if (mn > wcMin) { wcMin = mn; sendThWC(); } }
     if (d.type === "pug-wc") { var q = byKey("bt-wcsank"), r = byKey("bt-wcscore"); if (q && r) { if (e.source === q.contentWindow) r.contentWindow.postMessage(d, "*"); else if (e.source === r.contentWindow) q.contentWindow.postMessage(d, "*"); } }
     if (d.type === "pug-hem" || d.type === "pug-seek") { var m2 = byKey("bt-tcmap"), a2 = byKey("bt-tcarea"); if (m2 && a2) { if (e.source === m2.contentWindow) a2.contentWindow.postMessage(d, "*"); else if (e.source === a2.contentWindow) m2.contentWindow.postMessage(d, "*"); } }
+    if (d.type === "pug-pcy" || d.type === "pug-pcsel") { if (d.type === "pug-pcy") pcY = d; else pcSel = d; ["bt-pcmap", "bt-pcrank", "bt-pcbars"].forEach(function (k) { var f = byKey(k); if (f && f.contentWindow && f.contentWindow !== e.source) f.contentWindow.postMessage(d, "*"); }); }
     if (d.type === "pug-day") { var m = byKey("bt-tcmap"), a = byKey("bt-tcarea"); if (m && e.source === m.contentWindow && a) a.contentWindow.postMessage(d, "*"); }
   });
 })();

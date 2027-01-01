@@ -165,7 +165,7 @@ a { color: inherit; }
 @keyframes roll { from { transform: translateX(0); } to { transform: translateX(-24px); } }
 </style>
 <link rel="stylesheet" href="../pug-header.css">
-<script src="../visual-toggle.js?v=13"></script><script defer src="../pug-header.js?v=1"></script><script src="../embed.js?v=64"></script><script defer src="../analytics.js"></script><script defer src="../stat-info.js?v=3"></script><script defer src="../feedback.js?v=7"></script>
+<script src="../visual-toggle.js?v=13"></script><script defer src="../pug-header.js?v=1"></script><script src="../embed.js?v=65"></script><script defer src="../analytics.js"></script><script defer src="../stat-info.js?v=3"></script><script defer src="../feedback.js?v=7"></script>
 <script src="../words-jump.js?v=8"></script>
 </head>
 <body>
@@ -596,7 +596,13 @@ function chart4() {
 }
 
 /* ---------- Chart 0: cartogram (area -> population -> by year) ---------- */
-const CART = { t: 0, y: 2025, yearMode: false, started: false, raf: 0, key: "" };
+const CART = { t: 0, y: 2025, yearMode: false, started: false, raf: 0, key: "", sel: null };
+/* Beauty mode (?potd=bt-pcmap | bt-pcbars | bt-pcrank): population only, a 10 second 1960-2025 run, and the three frames stay in sync through the parent page */
+const BTK = (location.search.match(/[?&]potd=(bt-pc\w*)/) || [])[1] || "", BTM = BTK === "bt-pcmap", BTB = BTK === "bt-pcbars", BTR = BTK === "bt-pcrank", BT = !!BTK;
+const BTH = +((location.search.match(/[?&]h=(\d+)/) || [])[1] || 0);
+const toParent = m => { try { parent.postMessage(m, "*"); } catch (e) {} };
+function applySel() { if (CART.update) CART.update(); else if (CART.bars) CART.bars(); if (CART.rank) CART.rank(); }
+function pickSel(n) { CART.sel = CART.sel === n ? null : n; applySel(); toParent({ type: "pug-pcsel", sel: CART.sel }); }
 const SHORT = { "Russian Federation": "Russia", "United States": "U.S.", "Congo, Dem. Rep.": "DR Congo", "Iran, Islamic Rep.": "Iran", "Egypt, Arab Rep.": "Egypt", "Turkiye": "Türkiye", "Bangladesh": "Bangl.", "Philippines": "Philip.", "Vietnam": "Vietnam", "Ethiopia": "Ethiopia", "Mexico": "Mexico" };
 const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const REDUCED = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -612,6 +618,7 @@ function chartCart() {
   const host = $("#c0"), W = Math.max(300, host.clientWidth), cd = D.cart, s = W / cd.W, H = cd.H * s + 46;
   const svg = svgIn(host, W, H), K = cd.years.k;
   const sea = mk("path", { d: cd.sphere, transform: `scale(${s})`, fill: "var(--ocean)" }, svg);
+  if (BT) sea.addEventListener("click", () => { if (CART.sel) pickSel(CART.sel); });
   const land = mk("path", { d: cd.land, transform: `scale(${s})`, fill: "var(--land)" }, svg);
   const bord = mk("path", { d: cd.borders, transform: `scale(${s})`, fill: "none", stroke: "var(--bord)", "stroke-width": 0.4, "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke" }, svg);
   const g = mk("g", {}, svg), els = [];
@@ -626,6 +633,7 @@ function chartCart() {
       const yr = CART.yearMode ? Math.round(CART.y) : 2025, p = Math.round(popAt(i, yr));
       return `<b>${n.n}</b><br>${yr} population: ${p ? fmt(p) : "n/a"}${yr === 2025 ? " (estimate)" : ""}<br>Area: ${fmt(Math.round(n.a))} km²<br>${p ? fmt(Math.round(p / n.a)) + " people per km²" : ""}`;
     });
+    if (BT) { c.style.cursor = "pointer"; c.addEventListener("click", ev => { ev.stopPropagation(); pickSel(n.n); }); }
     els.push({ i, n, c, t, labA, wTxt, seven: null });
   });
   const kx = 14, ky = H - 24;
@@ -639,9 +647,10 @@ function chartCart() {
       const n = o.n, r0 = rs[q], x = n.x * s, y = n.y * s, r = r0 * s;
       const pp = popAt(o.i, CART.y), bin = pp >= 2e8 ? 4 : pp >= 5e7 ? 3 : pp >= 1e7 ? 2 : pp >= 1e6 ? 1 : 0;
       if (o.bin !== bin) { o.bin = bin; o.c.setAttribute("fill", `var(--pr${bin})`); }
-      o.c.setAttribute("fill-opacity", bop);
+      const sl = CART.sel, isS = sl === n.n;
+      o.c.setAttribute("fill-opacity", sl && !isS ? ".2" : bop);
       o.c.setAttribute("cx", x.toFixed(1)); o.c.setAttribute("cy", y.toFixed(1)); o.c.setAttribute("r", Math.max(.4, r).toFixed(2));
-      const fit = 2 * r >= o.wTxt + 2, op = Math.min(1, (o.labA ? a : 0) + (fit ? e : 0));
+      const fit = 2 * r >= o.wTxt + 2, op = sl ? (isS ? 1 : Math.min(1, (o.labA ? a : 0) + (fit ? e : 0)) * .3) : Math.min(1, (o.labA ? a : 0) + (fit ? e : 0));
       o.t.setAttribute("x", x.toFixed(1)); o.t.setAttribute("y", (y + 4).toFixed(1)); o.t.setAttribute("opacity", op.toFixed(2));
     });
     const rk = (cd.keyArea + (cd.keyPop - cd.keyArea) * e) * s;
@@ -658,10 +667,11 @@ function chartCart() {
     }
     $("#lgt").textContent = CART.yearMode ? "Population in " + yr + ":" : "Color is 2025 population:";
     CART.bars && CART.bars();
+    if (BTM) toParent({ type: "pug-pcy", y: CART.y });
   }
   CART.update = update; update();
 }
-const BARN = 18;
+const BARN = BT ? 14 : 18;
 const nameOf = n => n.n === "Congo, Dem. Rep." ? "DR Congo" : n.n === "Congo, Rep." ? "Congo" : n.n === "Russian Federation" ? "Russia" : n.n === "Turkiye" ? "Türkiye" : n.n.replace(/, .*$/, "").replace(/ \(.*\)/, "");
 const barVal = p => p >= 1e9 ? (p / 1e9).toFixed(2) + "B" : p >= 1e7 ? Math.round(p / 1e6) + "M" : (p / 1e6).toFixed(1) + "M";
 function chartBars() {
@@ -685,7 +695,8 @@ function chartBars() {
     const mul = mk("text", { class: "t m", x: colM, y: rowH - 6, "text-anchor": "end", style: "font-size:11px" }, g, "");
     const gro = mk("text", { class: "t m", x: colG, y: rowH - 6, "text-anchor": "end", style: "font-size:11px" }, g, "");
     hover(g, () => { const yr = CART.yearMode ? Math.round(CART.y) : 2025, p = popAt(i, yr), p60 = popAt(i, Y0); return `<b>${nm[i].n}</b><br>Total area: ${fmt(Math.round(nm[i].a))} km²<br>${yr} population: ${fmt(Math.round(p))}<br>1960 population: ${fmt(Math.round(p60))}<br>${p60 ? (p / p60).toFixed(1) + "x the 1960 level" : ""}`; });
-    return { i, g, rect, tick, val, mul, gro, y: null, ty: 0, bin: null };
+    if (BT) { g.style.cursor = "pointer"; g.addEventListener("click", () => pickSel(nm[i].n)); }
+    return { i, g, rect, tick, val, mul, gro, lab, y: null, ty: 0, bin: null };
   });
   function place(r) { r.g.setAttribute("transform", `translate(0,${(top + r.y).toFixed(1)})`); r.g.setAttribute("opacity", Math.max(0, Math.min(1, 1 - (r.y - (BARN - 1) * rowH) / rowH)).toFixed(2)); }
   function step() {
@@ -709,6 +720,7 @@ function chartBars() {
       r.mul.textContent = ratio == null ? "n/a" : ratio.toFixed(1) + "x"; r.mul.setAttribute("opacity", e.toFixed(2));
       r.gro.textContent = yv - 5 < Y0 || !pb ? "n/a" : ((p / pb - 1) * 100 >= 0 ? "+" : "−") + Math.abs((p / pb - 1) * 100).toFixed(1) + "%"; r.gro.setAttribute("opacity", e.toFixed(2));
       if (r.bin !== bin) { r.bin = bin; r.rect.setAttribute("fill", `var(--pr${bin})`); }
+      { const dim = CART.sel && nm[r.i].n !== CART.sel ? ".3" : "1"; [r.rect, r.tick, r.lab, r.val, r.mul, r.gro].forEach(el => { el.style.opacity = dim; }); }
       if (r.y == null) { r.y = rank < BARN ? r.ty : BARN * rowH + rowH; }
     });
     cancelAnimationFrame(CART.braf); CART.braf = requestAnimationFrame(step);
@@ -733,18 +745,92 @@ function cartYears() {
   if (REDUCED()) { CART.t = 1; CART.y = Y1; CART.update(); return; }
   cartTween({ t: 1, y: Y0 }, 900, () => { CART.to = setTimeout(() => cartTween({ y: Y1, lin: true }, 14000), 300); });
 }
+let lastPlay = -1e9;
+function cartPlayBT() {
+  if (performance.now() - lastPlay < 1500) return; lastPlay = performance.now();
+  clearTimeout(CART.to); cancelAnimationFrame(CART.raf); CART.yearMode = true; CART.t = 1; CART.y = Y0; CART.update();
+  cartTween({ y: Y1, lin: true }, 15000);
+}
 function cartPlay() {
+  if (BT) { cartPlayBT(); return; }
   clearTimeout(CART.to); CART.yearMode = false; CART.key = ""; CART.t = 0; CART.y = Y1; CART.update();
   CART.to = setTimeout(() => cartTween({ t: 1 }, 3000, () => { CART.to = setTimeout(cartYears, 1400); }), 900);
 }
 document.querySelectorAll(".seg button[data-m]").forEach(b => b.addEventListener("click", () => { CART.started = true; clearTimeout(CART.to); const m = +b.dataset.m; if (m === 2) cartYears(); else cartMorph(m, 1600); }));
 document.querySelector(".seg .rp").addEventListener("click", () => { CART.started = true; cartPlay(); });
-addEventListener("message", e => { if (e.data && e.data.type === "pug-replay") { CART.started = true; cartPlay(); } });
+addEventListener("message", e => { const d = e.data; if (!d) return;
+  if (d.type === "pug-replay" && !BTB && !BTR) { CART.started = true; cartPlay(); }
+  if (d.type === "pug-pcy" && !BTM) { CART.y = d.y; if (CART.bars) CART.bars(); if (CART.rank) CART.rank(); }
+  if (d.type === "pug-pcsel") { CART.sel = d.sel || null; applySel(); }
+  if (d.type === "pug-th" && BTM) { const cd = $("#c0").closest(".card"); if (cd) cd.style.minHeight = d.h ? d.h + "px" : ""; } });
 $("#yrs").addEventListener("input", e => { clearTimeout(CART.to); cancelAnimationFrame(CART.raf); CART.yearMode = true; CART.t = 1; CART.y = +e.target.value; CART.update(); });
 if (REDUCED()) { CART.t = 1; }
-new IntersectionObserver((es, ob) => { if (es[0].isIntersecting && !CART.started) { CART.started = true; if (!REDUCED()) cartPlay(); ob.disconnect(); } }, { threshold: .45 }).observe(document.querySelector("#c0"));
+if (BT) { CART.yearMode = true; CART.t = 1; CART.y = BTM || BTB || BTR ? (REDUCED() ? Y1 : Y0) : Y1; }
+if (!BT) new IntersectionObserver((es, ob) => { if (es[0].isIntersecting && !CART.started) { CART.started = true; if (!REDUCED()) cartPlay(); ob.disconnect(); } }, { threshold: .45 }).observe(document.querySelector("#c0"));
 
-const R = [chartCart, chartBars, chart1, chart2a, chart2b, chart3, chart4];
+let RKM = null;
+function rankMatrix() {
+  if (RKM) return RKM;
+  const nm = D.cart.nodes, rows = D.cart.years.rows, N = nm.length, K = Y1 - Y0;
+  RKM = Array.from({ length: N }, () => new Array(K + 1));
+  for (let k = 0; k <= K; k++) nm.map((_, i) => i).sort((a, b) => (rows[b][k] || 0) - (rows[a][k] || 0)).forEach((i, r) => { RKM[i][k] = r + 1; });
+  return RKM;
+}
+function rankAt(i, y) { const M = rankMatrix()[i], f = Math.min(Y1 - Y0, Math.max(0, y - Y0)), lo = Math.floor(f), hi = Math.min(Y1 - Y0, lo + 1); return M[lo] + (M[hi] - M[lo]) * (f - lo); }
+const RKS = { "United States": "U.S.", "Russian Federation": "Russia", "United Kingdom": "U.K." };
+/* Beauty: rank lines that draw as the map's year advances */
+function chartRank() {
+  const host = $("#c2a"), W = Math.max(300, host.clientWidth), narrow = W < 520, nm = D.cart.nodes, M = rankMatrix();
+  const ser = D.slope.map(s => { const i = nm.findIndex(n => n.n === s.n); return { i, n: s.n, nm: RKS[s.n] || s.n, col: s.r60 - s.r25 > 1 ? "var(--grass)" : s.r60 - s.r25 < -1 ? "var(--clay)" : "var(--slate)" }; });
+  const RMAX = Math.max(...ser.map(o => Math.max(...M[o.i]))) + 1;
+  const H = BTH || (narrow ? 320 : 250), m = { l: 52, r: narrow ? 76 : 92, t: 34, b: 44 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const svg = svgIn(host, W, H), X = y => m.l + (y - Y0) / (Y1 - Y0) * pw, Y = r => m.t + (r - 1) / (RMAX - 1) * ph;
+  const ttl = mk("text", { class: "t b", x: 0, y: 14 }, svg, "");
+  if (!narrow) [["Climbed", "var(--grass)"], ["Held", "var(--slate)"], ["Fell", "var(--clay)"]].forEach((q, k) => {
+    const x = W - 8 - (2 - k) * 70; mk("circle", { cx: x - 40, cy: 10, r: 4, fill: q[1] }, svg); mk("text", { class: "t m", x: x - 32, y: 14, style: "font-size:11px" }, svg, q[0]); });
+  for (const r of [1, 5, 10, 15, 20, 25]) {
+    mk("line", { class: "grid", x1: m.l, x2: m.l + pw, y1: Y(r), y2: Y(r) }, svg);
+    mk("text", { class: "t ax", x: m.l - 8, y: Y(r) + 4, "text-anchor": "end" }, svg, r);
+  }
+  for (const y of [1960, 1970, 1980, 1990, 2000, 2010, 2020, 2025]) {
+    mk("line", { class: "axl", x1: X(y), x2: X(y), y1: m.t + ph, y2: m.t + ph + 4 }, svg);
+    if (y === 2020 || (narrow && (y === 1970 || y === 1990 || y === 2010))) continue;
+    mk("text", { class: "t ax", x: X(y), y: m.t + ph + 17, "text-anchor": y === 2025 ? "end" : "middle" }, svg, y);
+  }
+  mk("line", { class: "axl", x1: m.l, x2: m.l + pw, y1: m.t + ph, y2: m.t + ph }, svg);
+  mk("text", { class: "t ttl", x: m.l + pw / 2, y: H - 5, "text-anchor": "middle" }, svg, "Year");
+  mk("text", { class: "t ttl", transform: `translate(13 ${m.t + ph / 2}) rotate(-90)`, "text-anchor": "middle" }, svg, "Rank (1 = most people)");
+  ser.forEach(o => {
+    o.line = mk("path", { fill: "none", stroke: o.col, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    o.dot = mk("circle", { r: 3.6, fill: o.col }, svg);
+    o.lead = mk("line", { stroke: "var(--ref)", "stroke-width": 0.8 }, svg);
+    o.lab = mk("text", { class: "t b", "text-anchor": "start", style: "font-size:11px" }, svg, o.nm);
+    o.hit = mk("path", { fill: "none", stroke: "transparent", "stroke-width": 12, "stroke-linejoin": "round", style: "cursor:pointer;pointer-events:stroke" }, svg);
+    o.hit.addEventListener("click", () => pickSel(o.n));
+    hover(o.hit, () => { const yr = Math.round(CART.y), p = popAt(o.i, yr); return `<b>${o.n}</b><br>${yr}: rank ${Math.round(rankAt(o.i, yr))}<br>${fmt(Math.round(p))} people<br>1960: rank ${M[o.i][0]}, 2025: rank ${M[o.i][Y1 - Y0]}`; });
+  });
+  function draw() {
+    const yv = Math.min(Y1, Math.max(Y0, CART.y)), k = Math.floor(yv - Y0), sl = CART.sel;
+    ttl.textContent = Math.round(yv) <= Y0 ? "Rank among 217 economies, starting in 1960" : "Rank among 217 economies, 1960 to " + Math.round(yv);
+    const cur = ser.map(o => ({ o, r: rankAt(o.i, yv) })).sort((p, q) => p.r - q.r), G = 12.5, lo = m.t + 2, hi = m.t + ph + 8;
+    const ly = cur.map(c => Y(c.r) + 4);
+    for (let q = 1; q < ly.length; q++) ly[q] = Math.max(ly[q], ly[q - 1] + G);
+    for (let q = ly.length - 1; q >= 0; q--) { if (q === ly.length - 1) ly[q] = Math.min(ly[q], hi); else ly[q] = Math.min(ly[q], ly[q + 1] - G); }
+    for (let q = 0; q < ly.length; q++) { if (q === 0) ly[q] = Math.max(ly[q], lo); else ly[q] = Math.max(ly[q], ly[q - 1] + G); }
+    cur.forEach(({ o, r }, q) => {
+      let d = ""; for (let j = 0; j <= k; j++) d += (j ? "L" : "M") + X(Y0 + j).toFixed(1) + " " + Y(M[o.i][j]).toFixed(1);
+      if (yv - Y0 > k) d += "L" + X(yv).toFixed(1) + " " + Y(r).toFixed(1);
+      const isS = sl === o.n, dim = sl && !isS, px = X(yv);
+      o.line.setAttribute("d", d); o.hit.setAttribute("d", d);
+      o.line.setAttribute("stroke-width", isS ? 3.8 : 2.4); o.line.setAttribute("opacity", dim ? .2 : .95);
+      o.dot.setAttribute("cx", px.toFixed(1)); o.dot.setAttribute("cy", Y(r).toFixed(1)); o.dot.setAttribute("opacity", dim ? .25 : 1);
+      o.lead.setAttribute("x1", (px + 4).toFixed(1)); o.lead.setAttribute("y1", Y(r).toFixed(1)); o.lead.setAttribute("x2", (px + 14).toFixed(1)); o.lead.setAttribute("y2", (ly[q] - 4).toFixed(1)); o.lead.setAttribute("opacity", dim ? .15 : .7);
+      o.lab.setAttribute("x", (px + 17).toFixed(1)); o.lab.setAttribute("y", ly[q].toFixed(1)); o.lab.setAttribute("opacity", dim ? .45 : 1);
+    });
+  }
+  CART.rank = draw; draw();
+}
+const R = BTM ? [chartCart] : BTB ? [chartBars] : BTR ? [chartRank] : [chartCart, chartBars, chart1, chart2a, chart2b, chart3, chart4];
 function renderAll() { R.forEach(f => f()); }
 renderAll();
 let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(renderAll, 120); }).observe(document.querySelector(".wrap"));
