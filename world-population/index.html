@@ -610,10 +610,24 @@ const Y0 = 1960, Y1 = 2025;
 function popAt(i, y) {
   const r = D.cart.years.rows[i], f = Math.min(Y1 - Y0, Math.max(0, y - Y0)), lo = Math.floor(f), hi = Math.min(Y1 - Y0, lo + 1), w = f - lo;
   const a = r[lo] == null ? 0 : r[lo], b = r[hi] == null ? 0 : r[hi];
+  if (BT && r[lo] != null && r[hi] != null && w > 0) {
+    const p0 = r[Math.max(0, lo - 1)], p3 = r[Math.min(Y1 - Y0, hi + 1)];
+    if (p0 != null && p3 != null) { const w2 = w * w, w3 = w2 * w; return Math.max(0, 0.5 * (2 * a + (-p0 + b) * w + (2 * p0 - 5 * a + 4 * b - p3) * w2 + (-p0 + 3 * a - 3 * b + p3) * w3)); }
+  }
   return a + (b - a) * w;
 }
 const hexRGB = h => { h = h.trim().replace("#", ""); return [0, 2, 4].map(k => parseInt(h.slice(k, k + 2), 16)); };
 const mixHex = (a, b, t) => "rgb(" + a.map((v, k) => Math.round(v + (b[k] - v) * t)).join(",") + ")";
+let PRC = null;
+const prc = () => PRC || (PRC = [0, 1, 2, 3, 4].map(k => hexRGB(getComputedStyle(document.documentElement).getPropertyValue("--pr" + k))));
+const PRL = [5.5, 6.5, 7.35, 8.0, 8.6];
+function popCol(p) {
+  const L = Math.log10(Math.max(p, 1)), c = prc();
+  if (L <= PRL[0]) return mixHex(c[0], c[0], 0); if (L >= PRL[4]) return mixHex(c[4], c[4], 0);
+  let k = 0; while (L > PRL[k + 1]) k++;
+  return mixHex(c[k], c[k + 1], (L - PRL[k]) / (PRL[k + 1] - PRL[k]));
+}
+let BOP = null;
 function chartCart() {
   const host = $("#c0"), W = Math.max(300, host.clientWidth), cd = D.cart, s = W / cd.W, H = cd.H * s + 46;
   const svg = svgIn(host, W, H), K = cd.years.k;
@@ -641,12 +655,12 @@ function chartCart() {
   const kt = mk("text", { class: "t m", y: ky + 4 }, svg, "");
   function update() {
     const e = ease(CART.t), a = 1 - e, yr = Math.round(CART.y);
-    const bop = getComputedStyle(document.documentElement).getPropertyValue("--bop").trim() || ".7";
+    const bop = BOP || (BOP = getComputedStyle(document.documentElement).getPropertyValue("--bop").trim() || ".7");
     const rs = els.map(o => o.n.ra + (K * Math.sqrt(popAt(o.i, CART.y)) - o.n.ra) * e);
     els.forEach((o, q) => {
       const n = o.n, r0 = rs[q], x = n.x * s, y = n.y * s, r = r0 * s;
       const pp = popAt(o.i, CART.y), bin = pp >= 2e8 ? 4 : pp >= 5e7 ? 3 : pp >= 1e7 ? 2 : pp >= 1e6 ? 1 : 0;
-      if (o.bin !== bin) { o.bin = bin; o.c.setAttribute("fill", `var(--pr${bin})`); }
+      if (BT) o.c.setAttribute("fill", popCol(pp)); else if (o.bin !== bin) { o.bin = bin; o.c.setAttribute("fill", `var(--pr${bin})`); }
       const sl = CART.sel, isS = sl === n.n;
       o.c.setAttribute("fill-opacity", sl && !isS ? ".2" : bop);
       o.c.setAttribute("cx", x.toFixed(1)); o.c.setAttribute("cy", y.toFixed(1)); o.c.setAttribute("r", Math.max(.4, r).toFixed(2));
@@ -661,8 +675,8 @@ function chartCart() {
     document.querySelectorAll(".seg button[data-m]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.m === mode)));
     const yb = $("#yrbox"); yb.hidden = !CART.yearMode;
     if (CART.yearMode) {
-      $("#yrv").textContent = yr; $("#yrs").value = yr;
-      let tot = 0; for (let i = 0; i < cd.nodes.length; i++) tot += popAt(i, yr);
+      $("#yrv").textContent = yr; $("#yrs").value = BT ? CART.y : yr;
+      const ty = BT ? CART.y : yr; let tot = 0; for (let i = 0; i < cd.nodes.length; i++) tot += popAt(i, ty);
       $("#yrw").textContent = (tot / 1e9).toFixed(2) + " billion in the " + cd.nodes.length + " economies";
     }
     $("#lgt").textContent = CART.yearMode ? "Population in " + yr + ":" : "Color is 2025 population:";
@@ -719,7 +733,7 @@ function chartBars() {
       r.tick.setAttribute("x", (x0 + (xmax - x0) * (p60 / maxP) * e - .55).toFixed(1)); r.tick.setAttribute("opacity", p60 ? e.toFixed(2) : 0);
       r.mul.textContent = ratio == null ? "n/a" : ratio.toFixed(1) + "x"; r.mul.setAttribute("opacity", e.toFixed(2));
       r.gro.textContent = yv - 5 < Y0 || !pb ? "n/a" : ((p / pb - 1) * 100 >= 0 ? "+" : "−") + Math.abs((p / pb - 1) * 100).toFixed(1) + "%"; r.gro.setAttribute("opacity", e.toFixed(2));
-      if (r.bin !== bin) { r.bin = bin; r.rect.setAttribute("fill", `var(--pr${bin})`); }
+      if (BT) r.rect.setAttribute("fill", popCol(p)); else if (r.bin !== bin) { r.bin = bin; r.rect.setAttribute("fill", `var(--pr${bin})`); }
       { const dim = CART.sel && nm[r.i].n !== CART.sel ? ".3" : "1"; [r.rect, r.tick, r.lab, r.val, r.mul, r.gro].forEach(el => { el.style.opacity = dim; }); }
       if (r.y == null) { r.y = rank < BARN ? r.ty : BARN * rowH + rowH; }
     });
@@ -749,7 +763,7 @@ let lastPlay = -1e9;
 function cartPlayBT() {
   if (performance.now() - lastPlay < 1500) return; lastPlay = performance.now();
   clearTimeout(CART.to); cancelAnimationFrame(CART.raf); CART.yearMode = true; CART.t = 1; CART.y = Y0; CART.update();
-  cartTween({ y: Y1, lin: true }, 15000);
+  cartTween({ y: Y1, lin: true }, 25000);
 }
 function cartPlay() {
   if (BT) { cartPlayBT(); return; }
@@ -760,12 +774,12 @@ document.querySelectorAll(".seg button[data-m]").forEach(b => b.addEventListener
 document.querySelector(".seg .rp").addEventListener("click", () => { CART.started = true; cartPlay(); });
 addEventListener("message", e => { const d = e.data; if (!d) return;
   if (d.type === "pug-replay" && !BTB && !BTR) { CART.started = true; cartPlay(); }
-  if (d.type === "pug-pcy" && !BTM) { CART.y = d.y; if (CART.bars) CART.bars(); if (CART.rank) CART.rank(); }
+  if (d.type === "pug-pcy" && !BTM) { CART.y = d.y; if (!CART.pend) { CART.pend = 1; requestAnimationFrame(() => { CART.pend = 0; if (CART.bars) CART.bars(); if (CART.rank) CART.rank(); }); } }
   if (d.type === "pug-pcsel") { CART.sel = d.sel || null; applySel(); }
   if (d.type === "pug-th" && BTM) { const cd = $("#c0").closest(".card"); if (cd) cd.style.minHeight = d.h ? d.h + "px" : ""; } });
 $("#yrs").addEventListener("input", e => { clearTimeout(CART.to); cancelAnimationFrame(CART.raf); CART.yearMode = true; CART.t = 1; CART.y = +e.target.value; CART.update(); });
 if (REDUCED()) { CART.t = 1; }
-if (BT) { CART.yearMode = true; CART.t = 1; CART.y = BTM || BTB || BTR ? (REDUCED() ? Y1 : Y0) : Y1; }
+if (BT) { $("#yrs").step = "any"; CART.yearMode = true; CART.t = 1; CART.y = BTM || BTB || BTR ? (REDUCED() ? Y1 : Y0) : Y1; }
 if (!BT) new IntersectionObserver((es, ob) => { if (es[0].isIntersecting && !CART.started) { CART.started = true; if (!REDUCED()) cartPlay(); ob.disconnect(); } }, { threshold: .45 }).observe(document.querySelector("#c0"));
 
 let RKM = null;
